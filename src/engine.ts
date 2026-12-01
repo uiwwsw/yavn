@@ -103,6 +103,8 @@ const SAVE_PROGRESS_SCHEMA_VERSION = 2;
 const SAVE_BACKUP_SCHEMA_VERSION = 2;
 const MANUAL_SAVE_SUFFIX = ':manual';
 const CHAPTER_SAVE_SUFFIX = ':chapter';
+const QUICK_SAVE_SUFFIX = ':quick';
+const GALLERY_SUFFIX = ':gallery';
 const CHOICE_RECOVERY_SUFFIX = ':choice-recovery';
 const CHOICE_RECOVERY_TRAIL_SUFFIX = ':choice-recovery-trail';
 const MAX_CHAPTERS = 101;
@@ -213,7 +215,7 @@ type SaveProgress = {
   choiceAttempt?: ChoiceAttempt;
 };
 
-export type SaveSlotKind = 'auto' | 'manual' | 'manual2' | 'manual3' | 'chapter';
+export type SaveSlotKind = 'auto' | 'manual' | 'manual2' | 'manual3' | 'chapter' | 'quick';
 /** Player-owned save slots, in display order. 'manual' keeps its original storage key. */
 export const MANUAL_SAVE_SLOTS = ['manual', 'manual2', 'manual3'] as const;
 export type ManualSaveSlot = (typeof MANUAL_SAVE_SLOTS)[number];
@@ -2390,6 +2392,9 @@ function resolveSaveSlotKey(slot: SaveSlotKind): string {
   if (slot === 'chapter') {
     return `${currentAutosaveKey}${CHAPTER_SAVE_SUFFIX}`;
   }
+  if (slot === 'quick') {
+    return `${currentAutosaveKey}${QUICK_SAVE_SUFFIX}`;
+  }
   return currentAutosaveKey;
 }
 
@@ -2731,12 +2736,13 @@ function isVersionMismatch(save: SaveProgress, version: string | undefined): boo
   return Boolean(saved && current && saved !== current);
 }
 
-const RESUME_SLOTS = ['auto', ...MANUAL_SAVE_SLOTS, 'chapter'] as const;
+const RESUME_SLOTS = ['auto', ...MANUAL_SAVE_SLOTS, 'chapter', 'quick'] as const;
 
 function resolveSaveSlotKeyFor(scopeKey: string, slot: SaveSlotKind): string {
   if (slot === 'manual') return `${scopeKey}${MANUAL_SAVE_SUFFIX}`;
   if (slot === 'manual2' || slot === 'manual3') return `${scopeKey}${MANUAL_SAVE_SUFFIX}-${slot.slice(-1)}`;
   if (slot === 'chapter') return `${scopeKey}${CHAPTER_SAVE_SUFFIX}`;
+  if (slot === 'quick') return `${scopeKey}${QUICK_SAVE_SUFFIX}`;
   return scopeKey;
 }
 
@@ -2836,7 +2842,38 @@ export function getStoredProgressStatus(): StoredProgressStatus {
   return describeStoredProgress(currentAutosaveKey, { title: game?.meta.title, version: game?.meta.version });
 }
 
-export function saveCurrentProgress(slot: ManualSaveSlot = 'manual'): SaveSlotSummary {
+/**
+ * Pictures the player has seen in this game: background and sticker asset ids, kept apart from
+ * saves so the gallery survives a new game. Stored per game, like the save slots.
+ */
+export function getSeenPictureIds(): string[] {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(`${currentAutosaveKey}${GALLERY_SUFFIX}`) ?? '[]');
+    return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+let seenPictureCache: { key: string; ids: Set<string> } | undefined;
+function recordSeenPicture(id: string): void {
+  if (!currentAutosaveKey) return;
+  if (seenPictureCache?.key !== currentAutosaveKey) seenPictureCache = { key: currentAutosaveKey, ids: new Set(getSeenPictureIds()) };
+  if (seenPictureCache.ids.has(id)) return;
+  seenPictureCache.ids.add(id);
+  try {
+    localStorage.setItem(`${currentAutosaveKey}${GALLERY_SUFFIX}`, JSON.stringify([...seenPictureCache.ids]));
+  } catch {
+    // Storage can be full or blocked; the gallery is a convenience and must not stop the story.
+  }
+}
+
+/** One-key save: its own slot, overwritten each time, loadable with loadSaveSlot('quick'). */
+export function quickSave(): SaveSlotSummary {
+  return saveCurrentProgress('quick');
+}
+
+export function saveCurrentProgress(slot: ManualSaveSlot | 'quick' = 'manual'): SaveSlotSummary {
   const state = useVNStore.getState();
   if (!state.game || state.chapterLoading || state.gameOver || state.busy) {
     return { slot, exists: false };
@@ -4774,6 +4811,7 @@ function runActionsUntilPause(loopGuard: number): void {
     const options = normalizeBackground(action.bg);
     const place = typeof action.bg === 'string' ? undefined : action.bg.place;
     const labelOverride = typeof action.bg === 'string' ? undefined : action.bg.label;
+    recordSeenPicture(backgroundId(action.bg));
     const keepCast = typeof action.bg !== 'string' && action.bg.keepCast === true;
     const changed = state.background !== url;
     const followingIndex = followingPlace(scene.actions, state.actionIndex);
@@ -4841,6 +4879,7 @@ function runActionsUntilPause(loopGuard: number): void {
   if ('sticker' in action) {
     const path = game.assets.backgrounds[action.sticker.image];
     const previous = useVNStore.getState().stickers[action.sticker.id];
+    recordSeenPicture(action.sticker.image);
     cancelStickerClearTimer(action.sticker.id);
     useVNStore.getState().setSticker(buildStickerSlot(state.baseUrl, action.sticker.id, path, action.sticker, previous));
     const inputLockMs = useVNStore.getState().stickers[action.sticker.id] === previous

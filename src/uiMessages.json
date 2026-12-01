@@ -317,7 +317,7 @@
   "갈림길": "Choice",
   "단서": "Clue",
   "멈춘 운명": "Stopped fate",
-  "결말": "Ending",
+  "결말": "Endings",
   "이야기 지도를 불러오지 못했습니다. 다시 시도해 주세요.": "Could not load the story map. Please try again.",
   "이 지점의 이야기를 펼치는 중…": "Opening this point in the story…",
   "이 지점의 저장을 복원하지 못했습니다. 다른 지점을 선택해 주세요.": "Could not restore this point. Choose another scene.",
@@ -431,5 +431,16 @@
   "저장한 장면을 이 버전에서 찾지 못해 이 장의 처음부터 이어갑니다. 소지품과 관계는 그대로예요.": "Your saved scene isn't in this version, so you continue from the start of the chapter. Items and relationships are kept.",
   "내용 안내": "Content notice",
   "허구 안내": "A note on fiction",
-  ", 잠김": ", locked"
+  ", 잠김": ", locked",
+  "갤러리": "Gallery",
+  "그림": "Pictures",
+  "아직 보지 못한 결말": "Not found yet",
+  "아직 보지 못한 그림": "Not seen yet",
+  "그림 닫기": "Close picture",
+  "빠른 저장": "Quick save",
+  "빠른 저장 완료": "Quick save done",
+  "빠른 저장으로 돌아왔어요.": "Back at the quick save.",
+  "빠른 저장이 아직 없어요.": "No quick save yet.",
+  "지금 장면을 빠른 저장 칸에 저장합니다 (Q)": "Save this moment to the quick slot (Q)",
+  "빠른 저장한 장면으로 돌아갑니다 (L)": "Return to the quick save (L)"
 }

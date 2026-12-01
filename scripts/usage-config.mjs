@@ -52,6 +52,11 @@ export const usageConfig = {
     },
     {
       "match": "^$",
+      "path": "/screens/gallery",
+      "name": "gallery"
+    },
+    {
+      "match": "^$",
       "path": "/screens/settings",
       "name": "settings"
     },

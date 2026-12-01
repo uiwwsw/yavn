@@ -91,6 +91,8 @@ import {
   submitInputAnswer,
   submitChoiceOption,
   saveCurrentProgress,
+  quickSave,
+  getSeenPictureIds,
   MANUAL_SAVE_SLOTS,
   type ManualSaveSlot,
   unlockAudioFromGesture,
@@ -2001,7 +2003,10 @@ export default function App() {
   const startGateLaunchLockRef = useRef(false);
   const [inputAnswer, setInputAnswer] = useState('');
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [caseFileTab, setCaseFileTab] = useState<'log' | 'inventory' | 'system'>('log');
+  const [caseFileTab, setCaseFileTab] = useState<'log' | 'inventory' | 'gallery' | 'system'>('log');
+  const [seenPictureIds, setSeenPictureIds] = useState<string[]>([]);
+  const [galleryPictureId, setGalleryPictureId] = useState<string>();
+  const [quickNotice, setQuickNotice] = useState('');
   const [selectedInventoryItemId, setSelectedInventoryItemId] = useState<string | null>(null);
   const [inventoryDetailOpen, setInventoryDetailOpen] = useState(false);
   const [inspectedInventoryIds, setInspectedInventoryIds] = useState<ReadonlySet<string>>(() => new Set());
@@ -2077,7 +2082,7 @@ export default function App() {
   const [endingCreditsOpen, setEndingCreditsOpen] = useState(false);
   const [gameOverRecoveryOpen, setGameOverRecoveryOpen] = useState(false);
   const [storyMapOpen, setStoryMapOpen] = useState(false);
-  const usageScreen = settingsOpen ? ({log:'history',inventory:'inventory',system:'settings'} as const)[caseFileTab] : storyMapOpen ? 'story_map' : endingCreditsOpen ? 'ending' : startGate ? 'game_start' : game ? (isFinished ? 'ending' : 'play') : (uiLanguage === 'en' ? 'launcher_en' : 'launcher');
+  const usageScreen = settingsOpen ? ({log:'history',inventory:'inventory',gallery:'gallery',system:'settings'} as const)[caseFileTab] : storyMapOpen ? 'story_map' : endingCreditsOpen ? 'ending' : startGate ? 'game_start' : game ? (isFinished ? 'ending' : 'play') : (uiLanguage === 'en' ? 'launcher_en' : 'launcher');
   const lastUsageScreen = useRef(uiLanguage === 'en' ? 'launcher_en' : 'launcher');
   // While a story is playing, the HUD and dialogue controls recede after a short stillness so the
   // scene fills the screen. Any pointer, touch or key brings them straight back.
@@ -2963,6 +2968,21 @@ export default function App() {
         <button type="button" onClick={() => { setImportDraft(undefined); setSaveNotice(''); }}>{t("취소")}</button>
       </div>
   );
+  // Every picture the game declares, in authored order; unseen ones stay locked in the gallery.
+  const galleryPictures = useMemo(() => {
+    const seen = new Set(seenPictureIds);
+    const labels = game?.assets.backgroundLabels ?? {};
+    return Object.entries(game?.assets.backgrounds ?? {}).map(([id, path]) => {
+      const label = labels[id];
+      return {
+        id,
+        seen: seen.has(id),
+        url: resolveRuntimeAssetUrl(path, baseUrl, assetOverrides),
+        label: typeof label === 'string' ? label : undefined,
+      };
+    });
+  }, [assetOverrides, baseUrl, game, seenPictureIds]);
+  const openGalleryPicture = galleryPictures.find((picture) => picture.seen && picture.id === galleryPictureId);
   const seenEndingTitles = seenEndingIdsInCurrentGame
     .map((endingId) => game?.endings?.[endingId]?.title ?? endingId)
     .filter((title, index, arr) => title.length > 0 && arr.indexOf(title) === index);
@@ -3506,11 +3526,15 @@ export default function App() {
         setInventoryDetailOpen(false);
         return;
       }
+      if (galleryPictureId) {
+        setGalleryPictureId(undefined);
+        return;
+      }
       closeSettingsModal();
     };
     window.addEventListener('keydown', onEscape);
     return () => window.removeEventListener('keydown', onEscape);
-  }, [closeSettingsModal, inventoryDetailOpen, settingsOpen]);
+  }, [closeSettingsModal, galleryPictureId, inventoryDetailOpen, settingsOpen]);
 
   const onToggleBgmDisabled = useCallback(
     (disabled: boolean) => {
@@ -3571,6 +3595,38 @@ export default function App() {
     },
     [closeSettingsModal, refreshSaveSlots],
   );
+
+  const onQuickSave = useCallback(() => {
+    const result = quickSave();
+    setQuickNotice(result.exists ? t("빠른 저장 완료") : t("이 장면에서는 저장할 수 없어요."));
+    refreshSaveSlots();
+  }, [refreshSaveSlots]);
+  const onQuickLoad = useCallback(async () => {
+    // A click made just before loading must not carry over and advance the restored scene.
+    queuedManualAdvanceAtRef.current = null;
+    const loaded = await loadSaveSlot('quick').catch(() => false);
+    queuedManualAdvanceAtRef.current = null;
+    if (loaded) setRecoveredFailedChoice(undefined);
+    setQuickNotice(loaded ? t("빠른 저장으로 돌아왔어요.") : t("빠른 저장이 아직 없어요."));
+  }, []);
+  useEffect(() => {
+    if (!quickNotice) return undefined;
+    const timer = window.setTimeout(() => setQuickNotice(''), 1800);
+    return () => window.clearTimeout(timer);
+  }, [quickNotice]);
+  // Q saves, L loads: the two keys sit apart so a slip cannot undo the save it just made.
+  useEffect(() => {
+    if (!game || settingsOpen || storyMapOpen || gameOver) return undefined;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (event.code === 'KeyQ') { event.preventDefault(); onQuickSave(); }
+      else if (event.code === 'KeyL') { event.preventDefault(); void onQuickLoad(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [game, gameOver, onQuickLoad, onQuickSave, settingsOpen, storyMapOpen]);
 
   const onLoadLastChoice = useCallback(async () => {
     setSaveBusy(true);
@@ -5461,7 +5517,7 @@ export default function App() {
           >
             <header className="settings-modal-header">
               <div className="settings-modal-heading">
-                <h2>{caseFileTab === 'log' ? t("이야기 기록") : caseFileTab === 'inventory' ? t("소지품") : t("저장과 설정")}</h2>
+                <h2>{caseFileTab === 'log' ? t("이야기 기록") : caseFileTab === 'inventory' ? t("소지품") : caseFileTab === 'gallery' ? t("갤러리") : t("저장과 설정")}</h2>
                 <p>{game?.meta.title}</p>
               </div>
               <button
@@ -5509,6 +5565,24 @@ export default function App() {
                       ? (uiLanguage === 'en' ? `${newInventoryCount} new` : `새 ${newInventoryCount}`)
                       : `${ownedInventoryCount}/${totalInventoryCount}`}
                   </span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  className={`case-file-tab ${caseFileTab === 'gallery' ? 'is-active' : ''}`}
+                  aria-selected={caseFileTab === 'gallery'}
+                  id="game-menu-tab-gallery"
+                  aria-controls="game-menu-panel-gallery"
+                  tabIndex={caseFileTab === 'gallery' ? 0 : -1}
+                  onClick={() => {
+                    setInventoryDetailOpen(false);
+                    setGalleryPictureId(undefined);
+                    setSeenPictureIds(getSeenPictureIds());
+                    setCaseFileTab('gallery');
+                  }}
+                >
+                  <GameIcon name="image" /><span className="case-file-tab-label">{t("갤러리")}</span>
+                  <span className="case-file-tab-count">{galleryPictures.filter((picture) => picture.seen).length}/{galleryPictures.length}</span>
                 </button>
                 <button
                   type="button"
@@ -5731,6 +5805,50 @@ export default function App() {
                 )}
               </div>
             </div>
+            ) : caseFileTab === 'gallery' ? (
+              <div key="gallery" className="settings-modal-body gallery-body" role="tabpanel" id="game-menu-panel-gallery" aria-labelledby="game-menu-tab-gallery">
+                <div className="gallery-scroll">
+                  <section className="gallery-section" aria-labelledby="gallery-endings-title">
+                    <h3 id="gallery-endings-title">{t("결말")}<span>{seenEndingCount}/{totalEndingCount}</span></h3>
+                    <ul className="gallery-endings">
+                      {Object.entries(game?.endings ?? {}).map(([endingId, ending]) => {
+                        const found = seenEndingIdsInCurrentGame.includes(endingId);
+                        return (
+                          <li key={endingId} className={found ? 'is-found' : 'is-locked'}>
+                            {found ? <b>{ending.title ?? endingId}</b> : <b aria-label={t("아직 보지 못한 결말")}><GameIcon name="lock" />{t("아직 보지 못한 결말")}</b>}
+                            {found && ending.message && <p>{ending.message}</p>}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                  <section className="gallery-section" aria-labelledby="gallery-pictures-title">
+                    <h3 id="gallery-pictures-title">{t("그림")}<span>{galleryPictures.filter((picture) => picture.seen).length}/{galleryPictures.length}</span></h3>
+                    <ul className="gallery-grid">
+                      {galleryPictures.map((picture) => (
+                        <li key={picture.id}>
+                          {picture.seen ? (
+                            <button type="button" className="gallery-tile" onClick={() => setGalleryPictureId(picture.id)}>
+                              <img src={picture.url} alt="" loading="lazy" decoding="async" />
+                              {picture.label && <span>{picture.label}</span>}
+                            </button>
+                          ) : (
+                            <span className="gallery-tile is-locked" aria-label={t("아직 보지 못한 그림")}><GameIcon name="lock" /></span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                </div>
+                {openGalleryPicture && (
+                  <div className="gallery-viewer" role="dialog" aria-modal="true" aria-label={openGalleryPicture.label ?? t("그림")} onClick={() => setGalleryPictureId(undefined)}>
+                    <img src={openGalleryPicture.url} alt={openGalleryPicture.label ?? ''} />
+                    <button type="button" className="settings-close-button" autoFocus aria-label={t("그림 닫기")} onClick={() => setGalleryPictureId(undefined)}>
+                      <GameIcon name="close" />
+                    </button>
+                  </div>
+                )}
+              </div>
             ) : (
               <div key="system" className="settings-modal-body save-system-body" role="tabpanel" id="game-menu-panel-system" aria-labelledby="game-menu-tab-system">
                 <div className="save-protection-hero is-active">
@@ -6213,6 +6331,32 @@ export default function App() {
               }}
             >
               <GameIcon name="skip" /><span>{t("건너뛰기")}</span>
+            </button>
+            {quickNotice && <span className="quick-save-notice" role="status" aria-live="polite">{quickNotice}</span>}
+            <button
+              type="button"
+              className="dialog-toggle-button dialog-quick-button"
+              title={t("지금 장면을 빠른 저장 칸에 저장합니다 (Q)")}
+              aria-label={t("빠른 저장")}
+              onClick={(event) => {
+                event.stopPropagation();
+                onQuickSave();
+              }}
+            >
+              <GameIcon name="bookmark" /><span>{t("빠른 저장")}</span>
+            </button>
+            <button
+              type="button"
+              className="dialog-toggle-button dialog-quick-button"
+              title={t("빠른 저장한 장면으로 돌아갑니다 (L)")}
+              aria-label={t("불러오기")}
+              disabled={!saveSlotByKind.get('quick')?.exists}
+              onClick={(event) => {
+                event.stopPropagation();
+                void onQuickLoad();
+              }}
+            >
+              <GameIcon name="prev" /><span>{t("불러오기")}</span>
             </button>
             <button
               type="button"
