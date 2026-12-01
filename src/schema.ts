@@ -773,6 +773,23 @@ export const runtimeInventorySchema = z.object({
 
 const povSchema = z.string().trim().min(1).max(120).optional();
 
+/**
+ * A number the player can watch: how much someone trusts the protagonist, how many lights are
+ * left. It names a numeric state variable; the menu shows its value and the stage shows changes.
+ */
+export const meterSchema = z
+  .object({
+    name: z.string().trim().min(1).max(40),
+    /** Character whose portrait stands beside the meter. */
+    char: z.string().min(1).optional(),
+    min: z.number().int().optional(),
+    max: z.number().int(),
+    /** Shown beside the meter, e.g. what it opens later. */
+    note: z.string().trim().min(1).max(120).optional(),
+  })
+  .strict()
+  .refine((meter) => meter.max > (meter.min ?? 0), { message: 'meter.max must be greater than min', path: ['max'] });
+
 export const configSchema = z
   .object({
     title: z.string().min(1),
@@ -793,6 +810,7 @@ export const configSchema = z
     startScreen: startScreenSchema.optional(),
     endingScreen: endingScreenSchema.optional(),
     ui: uiConfigSchema.optional(),
+    meters: z.record(meterSchema).optional(),
   })
   .strict();
 
@@ -841,6 +859,7 @@ export const gameSchema = z.object({
   assets: fullAssetsSchema,
   state: runtimeStateSchema.optional(),
   inventory: runtimeInventorySchema.optional(),
+  meters: z.record(meterSchema).optional(),
   endings: z.record(endingDefinitionSchema).optional(),
   endingRules: z.array(endingRuleSchema).optional(),
   defaultEnding: z.string().min(1).optional(),

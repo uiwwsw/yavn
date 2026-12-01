@@ -26,6 +26,7 @@ import type {
   UiTemplateId,
   VNError,
   VideoCutsceneState,
+  MeterChange,
 } from './types';
 import { DEFAULT_STAGE_CAMERA } from './stageCamera';
 import { DEFAULT_UI_TEMPLATE } from './uiTemplates';
@@ -131,6 +132,8 @@ type VNState = {
   setChoiceGate: (choiceGate: Partial<ChoiceGateState>) => void;
   clearChoiceGate: () => void;
   setRouteVars: (routeVars: Record<string, RouteVarValue>) => void;
+  meterChange?: MeterChange;
+  setMeterChange: (change?: Omit<MeterChange, 'revision'>) => void;
   patchRouteVars: (routeVars: Record<string, RouteVarValue>) => void;
   addRouteVars: (routeVars: Record<string, number>) => void;
   setInventory: (inventory: Record<string, boolean>) => void;
@@ -434,6 +437,8 @@ export const useVNStore = create<VNState>((set) => ({
   setChoiceGate: (choiceGate) => set((state) => ({ choiceGate: { ...state.choiceGate, ...choiceGate } })),
   clearChoiceGate: () => set({ choiceGate: initialChoiceGate }),
   setRouteVars: (routeVars) => set({ routeVars }),
+  setMeterChange: (change) =>
+    set((state) => ({ meterChange: change ? { ...change, revision: (state.meterChange?.revision ?? 0) + 1 } : undefined })),
   patchRouteVars: (routeVars) =>
     set((state) => ({
       routeVars: {

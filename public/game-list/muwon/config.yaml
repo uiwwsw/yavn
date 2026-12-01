@@ -86,3 +86,14 @@ endings:
     music: night_well
     tone: tragic
 defaultEnding: covered_ledger
+meters:
+  trust_dowon:
+    name: "판관 도원의 믿음"
+    char: 도원
+    max: 3
+    note: "검안을 틀림없이 해낼 때마다 쌓인다."
+  trust_yeogeum:
+    name: "행수 여금의 믿음"
+    char: 여금
+    max: 1
+    note: "먼저 내보인 것이 있어야 얻는다."

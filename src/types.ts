@@ -626,6 +626,8 @@ export type GameData = {
   inventory?: {
     defaults: Record<string, InventoryItem>;
   };
+  /** Numeric state variables the player can watch, keyed by variable name. */
+  meters?: Record<string, MeterDefinition>;
   endings?: Record<string, EndingDefinition>;
   endingRules?: EndingRule[];
   defaultEnding?: string;
@@ -819,3 +821,14 @@ export type VNError = {
   column?: number;
   details?: string;
 };
+
+export type MeterDefinition = {
+  name: string;
+  char?: string;
+  min?: number;
+  max: number;
+  note?: string;
+};
+
+/** The latest change to a watched meter, for the on-stage notice. */
+export type MeterChange = { id: string; delta: number; value: number; revision: number };
