@@ -15,6 +15,7 @@ const paths = {
   prev: 'm15 5-7 7 7 7',
   next: 'm9 5 7 7-7 7',
   lock: 'M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z',
+  image: 'M4 5h16v14H4V5Zm0 10 4.5-4.5 4 4 2.5-2.5L20 17M15 9.5h.01',
 } as const;
 
 export function GameIcon({ name, className = '', style }: { name: keyof typeof paths; className?: string; style?: CSSProperties }) {
