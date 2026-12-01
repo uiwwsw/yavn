@@ -118,6 +118,7 @@ function parseHeaderAndChapters(source: string, warnings: string[]) {
   const names = new Map<string, string>();
   const endings = new Map<string, string>();
   const counters = new Map<string, number>();
+  const meters = new Map<string, { char?: string; max: number; note?: string }>();
   const chapters: ChapterSource[] = [];
   let chapter: ChapterSource | undefined;
   let scene: SceneSource | undefined;
@@ -154,11 +155,27 @@ function parseHeaderAndChapters(source: string, warnings: string[]) {
       if (!pair) { warnings.push(`${line}행: 첫 장(# 제목) 앞에는 "이름: 값" 설정만 쓸 수 있습니다.`); return; }
       const key = pair[1].trim();
       const value = pair[2].trim();
-      const scoped = /^(파일|인물|결말|점수)\s+(.+)$/.exec(key);
+      const scoped = /^(파일|인물|결말|점수|관계)\s+(.+)$/.exec(key);
       if (scoped?.[1] === '파일') files.set(scoped[2], value);
       else if (scoped?.[1] === '인물') names.set(scoped[2], value);
       else if (scoped?.[1] === '결말') endings.set(scoped[2], value);
       else if (scoped?.[1] === '점수') counters.set(scoped[2], Number(value) || 0);
+      else if (scoped?.[1] === '관계') {
+        // "관계 믿음: 도원, 최대 3, 시작 1" — a counter the player can watch, beside a portrait.
+        const meter: { char?: string; max: number; note?: string } = { max: 5 };
+        let start = 0;
+        for (const part of value.split(/[,、|]/).map((entry) => entry.trim()).filter(Boolean)) {
+          const max = /^최대\s*(\d+)$/.exec(part);
+          const begin = /^시작\s*(-?\d+)$/.exec(part);
+          const note = /^설명\s+(.+)$/.exec(part);
+          if (max) meter.max = Number(max[1]);
+          else if (begin) start = Number(begin[1]);
+          else if (note) meter.note = note[1];
+          else meter.char = part;
+        }
+        counters.set(scoped[2], start);
+        meters.set(scoped[2], meter);
+      }
       else header.set(key, value);
       return;
     }
@@ -171,7 +188,7 @@ function parseHeaderAndChapters(source: string, warnings: string[]) {
     scene.lines.push(entry);
     if (text.startsWith('```')) { entry.text = raw; fence = scene.lines; }
   });
-  return { header, files, names, endings, counters, chapters };
+  return { header, files, names, endings, counters, meters, chapters };
 }
 
 /* ------------------------------------------------------------------ compiler */
@@ -181,7 +198,7 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
   const available = new Set<string>();
   for (const path of options.assets ?? []) available.add(path.replace(/^\.?\//, '').normalize('NFC'));
   const wanted = new Set<string>();
-  const { header, files, names, endings, counters, chapters } = parseHeaderAndChapters(source.normalize('NFC'), warnings);
+  const { header, files, names, endings, counters, meters, chapters } = parseHeaderAndChapters(source.normalize('NFC'), warnings);
 
   if (chapters.length === 0) {
     chapters.push({ title: header.get('제목') ?? '이야기', scenes: [{ name: '시작', lines: [{ text: '아직 쓴 장면이 없습니다.', indent: 0, line: 1 }] }] });
@@ -559,6 +576,9 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
     for (const scene of Object.values(document.scenes)) for (const action of scene.actions) if (typeof action.ending === 'string') usedEndings.add(action.ending);
   }
 
+  // A meter's portrait must be a registered character, even one who never speaks on stage.
+  for (const meter of meters.values()) if (meter.char) character(meter.char);
+
   /* ---- base.yaml */
   const characterEntries: Record<string, unknown> = {};
   for (const [name, entry] of characters) {
@@ -621,6 +641,9 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
     },
     endings: endingEntries,
     defaultEnding: Object.keys(endingEntries)[0],
+    ...(meters.size > 0
+      ? { meters: Object.fromEntries([...meters].map(([id, meter]) => [id, { name: id, ...(meter.char ? { char: meter.char } : {}), max: meter.max, ...(meter.note ? { note: meter.note } : {}) }])) }
+      : {}),
   };
 
   const documents: Record<string, string> = {

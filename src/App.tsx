@@ -1400,6 +1400,26 @@ function LegalNoticeList({
   );
 }
 
+/** A short range reads as counted marks; a long one as a bar. Both say the number aloud. */
+function MeterGauge({ min, max, value }: { min: number; max: number; value: number }) {
+  const span = max - min;
+  const filled = Math.max(0, Math.min(span, value - min));
+  const label = `${value} / ${max}`;
+  if (span <= 10) {
+    return (
+      <span className="meter-gauge is-pips" role="img" aria-label={label}>
+        {Array.from({ length: span }, (_, index) => <i key={index} className={index < filled ? 'is-on' : ''} />)}
+      </span>
+    );
+  }
+  return (
+    <span className="meter-gauge is-bar" role="img" aria-label={label}>
+      <i style={{ width: `${(filled / span) * 100}%` }} />
+      <em>{label}</em>
+    </span>
+  );
+}
+
 function useAdvanceByKey(advanceLocked: boolean, onAdvance: () => void) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -1839,6 +1859,14 @@ function useUsageChoiceControl() {
 export default function App() {
   const usageChoice = useUsageChoiceControl();
   const routeVars = useVNStore((state) => state.routeVars);
+  const meterChange = useVNStore((state) => state.meterChange);
+  const [meterNoticeRevision, setMeterNoticeRevision] = useState<number>();
+  useEffect(() => {
+    if (!meterChange) { setMeterNoticeRevision(undefined); return undefined; }
+    setMeterNoticeRevision(meterChange.revision);
+    const timer = window.setTimeout(() => setMeterNoticeRevision(undefined), 2600);
+    return () => window.clearTimeout(timer);
+  }, [meterChange]);
   // Reading text may carry {{variable}} placeholders such as a player-chosen name.
   const fillText = useCallback((text: string) => interpolateText(text, routeVars), [routeVars]);
   useEffect(() => { document.documentElement.lang = uiLanguage; }, []);
@@ -2003,7 +2031,7 @@ export default function App() {
   const startGateLaunchLockRef = useRef(false);
   const [inputAnswer, setInputAnswer] = useState('');
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [caseFileTab, setCaseFileTab] = useState<'log' | 'inventory' | 'gallery' | 'system'>('log');
+  const [caseFileTab, setCaseFileTab] = useState<'log' | 'inventory' | 'meters' | 'gallery' | 'system'>('log');
   const [seenPictureIds, setSeenPictureIds] = useState<string[]>([]);
   const [galleryPictureId, setGalleryPictureId] = useState<string>();
   const [quickNotice, setQuickNotice] = useState('');
@@ -2082,7 +2110,7 @@ export default function App() {
   const [endingCreditsOpen, setEndingCreditsOpen] = useState(false);
   const [gameOverRecoveryOpen, setGameOverRecoveryOpen] = useState(false);
   const [storyMapOpen, setStoryMapOpen] = useState(false);
-  const usageScreen = settingsOpen ? ({log:'history',inventory:'inventory',gallery:'gallery',system:'settings'} as const)[caseFileTab] : storyMapOpen ? 'story_map' : endingCreditsOpen ? 'ending' : startGate ? 'game_start' : game ? (isFinished ? 'ending' : 'play') : (uiLanguage === 'en' ? 'launcher_en' : 'launcher');
+  const usageScreen = settingsOpen ? ({log:'history',inventory:'inventory',meters:'inventory',gallery:'gallery',system:'settings'} as const)[caseFileTab] : storyMapOpen ? 'story_map' : endingCreditsOpen ? 'ending' : startGate ? 'game_start' : game ? (isFinished ? 'ending' : 'play') : (uiLanguage === 'en' ? 'launcher_en' : 'launcher');
   const lastUsageScreen = useRef(uiLanguage === 'en' ? 'launcher_en' : 'launcher');
   // While a story is playing, the HUD and dialogue controls recede after a short stillness so the
   // scene fills the screen. Any pointer, touch or key brings them straight back.
@@ -2968,6 +2996,22 @@ export default function App() {
         <button type="button" onClick={() => { setImportDraft(undefined); setSaveNotice(''); }}>{t("취소")}</button>
       </div>
   );
+  const meterRows = useMemo(() => Object.entries(game?.meters ?? {}).map(([id, meter]) => {
+    const character = meter.char ? game?.assets.characters[meter.char] : undefined;
+    const value = routeVars[id];
+    return {
+      id,
+      name: fillText(meter.name),
+      note: meter.note ? fillText(meter.note) : undefined,
+      min: meter.min ?? 0,
+      max: meter.max,
+      value: typeof value === 'number' ? value : meter.min ?? 0,
+      portrait: character ? resolveRuntimeAssetUrl(character.avatar ?? character.base, baseUrl, assetOverrides) : undefined,
+    };
+  }), [assetOverrides, baseUrl, fillText, game, routeVars]);
+  const meterNotice = meterChange && meterChange.revision === meterNoticeRevision
+    ? meterRows.find((row) => row.id === meterChange.id)
+    : undefined;
   // Every picture the game declares, in authored order; unseen ones stay locked in the gallery.
   const galleryPictures = useMemo(() => {
     const seen = new Set(seenPictureIds);
@@ -5498,6 +5542,13 @@ export default function App() {
         </div>
       </div>
 
+      {meterNotice && meterChange && !settingsOpen && (
+        <div className={`meter-notice ${meterChange.delta > 0 ? 'is-up' : 'is-down'}`} key={meterChange.revision} role="status" aria-live="polite">
+          <b>{meterNotice.name}</b>
+          <MeterGauge min={meterNotice.min} max={meterNotice.max} value={meterChange.value} />
+          <span className="meter-notice-delta">{meterChange.delta > 0 ? `+${meterChange.delta}` : `−${Math.abs(meterChange.delta)}`}</span>
+        </div>
+      )}
       {settingsOpen && (
         <div
           className="settings-modal-backdrop"
@@ -5517,7 +5568,7 @@ export default function App() {
           >
             <header className="settings-modal-header">
               <div className="settings-modal-heading">
-                <h2>{caseFileTab === 'log' ? t("이야기 기록") : caseFileTab === 'inventory' ? t("소지품") : caseFileTab === 'gallery' ? t("갤러리") : t("저장과 설정")}</h2>
+                <h2>{caseFileTab === 'log' ? t("이야기 기록") : caseFileTab === 'inventory' ? t("소지품") : caseFileTab === 'meters' ? t("관계") : caseFileTab === 'gallery' ? t("갤러리") : t("저장과 설정")}</h2>
                 <p>{game?.meta.title}</p>
               </div>
               <button
@@ -5566,6 +5617,23 @@ export default function App() {
                       : `${ownedInventoryCount}/${totalInventoryCount}`}
                   </span>
                 </button>
+                {meterRows.length > 0 && (
+                  <button
+                    type="button"
+                    role="tab"
+                    className={`case-file-tab ${caseFileTab === 'meters' ? 'is-active' : ''}`}
+                    aria-selected={caseFileTab === 'meters'}
+                    id="game-menu-tab-meters"
+                    aria-controls="game-menu-panel-meters"
+                    tabIndex={caseFileTab === 'meters' ? 0 : -1}
+                    onClick={() => {
+                      setInventoryDetailOpen(false);
+                      setCaseFileTab('meters');
+                    }}
+                  >
+                    <GameIcon name="meter" /><span className="case-file-tab-label">{t("관계")}</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   role="tab"
@@ -5805,6 +5873,21 @@ export default function App() {
                 )}
               </div>
             </div>
+            ) : caseFileTab === 'meters' ? (
+              <div key="meters" className="settings-modal-body meter-body" role="tabpanel" id="game-menu-panel-meters" aria-labelledby="game-menu-tab-meters">
+                <ul className="meter-list">
+                  {meterRows.map((row) => (
+                    <li key={row.id}>
+                      {row.portrait ? <img className="meter-portrait" src={row.portrait} alt="" /> : <span className="meter-portrait is-empty" aria-hidden="true" />}
+                      <div className="meter-copy">
+                        <b>{row.name}</b>
+                        {row.note && <p>{row.note}</p>}
+                      </div>
+                      <MeterGauge min={row.min} max={row.max} value={row.value} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ) : caseFileTab === 'gallery' ? (
               <div key="gallery" className="settings-modal-body gallery-body" role="tabpanel" id="game-menu-panel-gallery" aria-labelledby="game-menu-tab-gallery">
                 <div className="gallery-scroll">

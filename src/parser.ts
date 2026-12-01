@@ -25,6 +25,7 @@ type ConfigYamlData = {
   startScreen?: GameData['startScreen'];
   endingScreen?: GameData['endingScreen'];
   ui?: GameData['ui'];
+  meters?: GameData['meters'];
 };
 
 type LayerAssets = {
@@ -92,6 +93,7 @@ const CONFIG_ONLY_KEYS = [
   'startScreen',
   'endingScreen',
   'ui',
+  'meters',
 ] as const;
 
 function parseSpeakerRef(raw: string): { id?: string; emotion?: string; invalid: boolean } {
@@ -935,6 +937,7 @@ export function resolveChapterGame(input: ResolveChapterInput): { data?: GameDat
     ...(input.config.data.startScreen ? { startScreen: input.config.data.startScreen } : {}),
     ...(input.config.data.endingScreen ? { endingScreen: input.config.data.endingScreen } : {}),
     ...(input.config.data.ui ? { ui: input.config.data.ui } : {}),
+    ...(input.config.data.meters ? { meters: input.config.data.meters } : {}),
   };
 
   return validateGameData(merged);
@@ -1068,6 +1071,15 @@ export function validateGameData(data: GameData): { data?: GameData; error?: VNE
       }
       return undefined;
     };
+
+    for (const [meterId, meter] of Object.entries(data.meters ?? {})) {
+      if (typeof data.state?.defaults[meterId] !== 'number') {
+        return { error: { message: `meter '${meterId}' needs a numeric state variable of the same name` } };
+      }
+      if (meter.char && !data.assets.characters[meter.char]) {
+        return { error: { message: `meter '${meterId}' names missing character '${meter.char}'` } };
+      }
+    }
 
     for (const [endingId, ending] of Object.entries(data.endings ?? {})) {
       if (ending.background && !data.assets.backgrounds[ending.background]) {

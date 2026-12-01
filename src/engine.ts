@@ -3314,18 +3314,34 @@ function applyInventoryUseToVars(target: InventoryOwnedMap, itemId?: string): vo
   target[itemId] = false;
 }
 
+/** Tell the stage when a watched meter moved, so the player sees what a choice did. */
+function announceMeterChanges(before: Record<string, RouteVarValue>): void {
+  const { game, routeVars } = useVNStore.getState();
+  for (const id of Object.keys(game?.meters ?? {})) {
+    const from = before[id];
+    const to = routeVars[id];
+    if (typeof from === 'number' && typeof to === 'number' && from !== to) {
+      useVNStore.getState().setMeterChange({ id, delta: to - from, value: to });
+    }
+  }
+}
+
 function applyStateSet(setMap?: StateSetMap): void {
   if (!setMap) {
     return;
   }
+  const before = useVNStore.getState().routeVars;
   useVNStore.getState().patchRouteVars(setMap);
+  announceMeterChanges(before);
 }
 
 function applyStateAdd(addMap?: StateAddMap): void {
   if (!addMap) {
     return;
   }
+  const before = useVNStore.getState().routeVars;
   useVNStore.getState().addRouteVars(addMap);
+  announceMeterChanges(before);
 }
 
 function applyInventoryGet(itemId?: string): void {
@@ -4505,6 +4521,7 @@ function prepareForSaveRestore(save: SaveProgress): void {
   clearTimers();
   trimChoiceRecoveryTrail(save);
   useVNStore.getState().setResumeNotice(undefined);
+  useVNStore.getState().setMeterChange(undefined);
   useVNStore.getState().setGameOver(undefined);
   useVNStore.getState().setFinished(false);
   useVNStore.getState().setWaitingInput(false);

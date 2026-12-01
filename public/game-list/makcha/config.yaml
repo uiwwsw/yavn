@@ -83,3 +83,8 @@ endings:
     music: tunnel
     tone: tragic
 defaultEnding: saved_one
+meters:
+  lights:
+    name: "4호차 형광등"
+    max: 7
+    note: "한 시간이 되감길 때마다, 틀린 사람을 지목할 때마다 하나씩 꺼진다."
