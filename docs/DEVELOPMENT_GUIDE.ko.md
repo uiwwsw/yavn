@@ -11,6 +11,7 @@
 ## 2026-12-01 변경 기록 — 대본 모드
 
 - `config.yaml` 없이 `story.txt` 하나만 있는 폴더나 ZIP을 엽니다. 대사집 형식의 글을 엔진이 YAML V3 문서로 바꿔 실행하고, 없는 그림은 임시 그림으로 채웁니다. 문법은 [대본 모드](SCREENPLAY.ko.md)에 있습니다.
+- `public/game-list/<폴더>/story.txt`만 있는 게임도 서재 카드·검색 페이지·사이트맵·오프라인 저장에 들어갑니다. 빌드 스크립트는 `scripts/screenplay-node.mjs`로 앱과 같은 변환기를 씁니다.
 - 변환기는 `src/screenplay.ts`의 `compileScreenplay`이고 부작용이 없습니다. 예시는 `examples/screenplay/story.txt`, 확인은 `src/screenplay.test.ts`입니다.
 
 ## 2026-11-26 변경 기록 — 장소가 바뀌면 인물도 함께 나간다

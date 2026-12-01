@@ -19,6 +19,8 @@ export type ScreenplayResult = {
   warnings: string[];
   /** Asset paths the screenplay would use if they existed, for the loader to probe. */
   wanted: string[];
+  /** What the library card shows: the same fields a hand-written launcher.yaml carries. */
+  launcher: { summary?: string; thumbnail: string; tags: string[]; languages: string[] };
 };
 
 export type ScreenplayOptions = {
@@ -626,6 +628,13 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
     'base.yaml': dump(base, { lineWidth: -1, noRefs: true }),
   };
   for (const [path, document] of Object.entries(chapterDocuments)) documents[path] = dump(document, { lineWidth: -1, noRefs: true });
-  return { documents, warnings, wanted: [...wanted] };
+  const list = (value: string | undefined): string[] => (value ?? '').split(/[,、]/).map((part) => part.trim()).filter(Boolean);
+  const launcher = {
+    ...(header.get('요약') ?? header.get('소개') ? { summary: header.get('요약') ?? header.get('소개') } : {}),
+    thumbnail: titleImage,
+    tags: list(header.get('태그')),
+    languages: list(header.get('언어')).length > 0 ? list(header.get('언어')) : ['ko'],
+  };
+  return { documents, warnings, wanted: [...wanted], launcher };
 }
 
