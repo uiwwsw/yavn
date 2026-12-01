@@ -35,6 +35,10 @@ scenes:
       - say: {text: 종이에서 내 이름을 찾았다.}
 ```
 
+## 대본 모드
+
+`story.txt` 하나만 있는 폴더나 ZIP도 게임으로 엽니다. `이름: 대사`, `[장소]`, `? 선택지`처럼 대사집 형식으로 쓰면 엔진이 인물 등록, 무대 배치, 장면 연결, 상태 변수를 채우고 없는 그림은 임시 그림으로 그립니다. 문법은 [docs/SCREENPLAY.ko.md](docs/SCREENPLAY.ko.md), 예시는 [examples/screenplay/story.txt](examples/screenplay/story.txt)입니다.
+
 ## Quick Start
 
 ```bash

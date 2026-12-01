@@ -347,6 +347,9 @@ let zipYamlByPathKey = new Map<string, JSZip.JSZipObject>();
 let zipBlobAssetMap: Record<string, string> = {};
 let zipAssetUrlByKey = new Map<string, string>();
 let yamlTextCache = new Map<string, Promise<string | undefined>>();
+// 대본 모드: YAML documents compiled from a plain-text screenplay, served in place of files.
+let screenplayDocuments: Map<string, string> | undefined;
+const screenplayByRoot = new Map<string, Promise<Map<string, string> | undefined>>();
 let yamlExistenceCache = new Map<string, Promise<boolean>>();
 let parsedConfigCache: ParsedConfigYaml | undefined;
 let parsedConfigPromise: Promise<ParsedConfigYaml> | undefined;
@@ -1463,6 +1466,7 @@ function resetSession() {
   zipBlobAssetMap = {};
   zipAssetUrlByKey = new Map<string, string>();
   yamlTextCache = new Map<string, Promise<string | undefined>>();
+  screenplayDocuments = undefined;
   yamlExistenceCache = new Map<string, Promise<boolean>>();
   parsedConfigCache = undefined;
   parsedConfigPromise = undefined;
@@ -5502,7 +5506,8 @@ export async function loadUrlStartScreenPreview(url: string): Promise<StartScree
   const baseUrl = resolveBaseUrlFromInputUrl(url);
   const configUrl = new URL('config.yaml', baseUrl).toString();
   void loadParser().catch(() => undefined);
-  const configRaw = await fetchYamlIfExists(configUrl);
+  const configRaw = await fetchYamlIfExists(configUrl)
+    ?? (await loadUrlScreenplay(baseUrl))?.get(normalizeChapterPathKey('config.yaml'));
   if (configRaw === undefined) {
     throw new Error('config.yaml not found at game root.');
   }
@@ -5530,6 +5535,7 @@ export async function loadUrlStartScreenPreview(url: string): Promise<StartScree
 export async function loadZipStartScreenPreview(file: File): Promise<StartScreenPreview> {
   const { default: JSZipRuntime } = await import('jszip');
   const zip = await JSZipRuntime.loadAsync(file);
+  await addZipScreenplay(zip);
   const files = Object.values(zip.files).filter((entry) => !entry.dir);
   const configEntry = files.find((entry) => normalizeChapterPathKey(entry.name) === normalizeChapterPathKey('config.yaml'));
   if (!configEntry) {
@@ -5600,6 +5606,51 @@ export async function loadZipStartScreenPreview(file: File): Promise<StartScreen
   };
 }
 
+/**
+ * 대본 모드 for a hosted folder: when there is no config.yaml, look for a screenplay file and
+ * compile it. Pictures and sounds are found by name, so the folder is probed for the files the
+ * screenplay could use; whatever is missing is drawn as a placeholder by the compiler.
+ */
+function loadUrlScreenplay(baseUrl: string): Promise<Map<string, string> | undefined> {
+  const cached = screenplayByRoot.get(baseUrl);
+  if (cached) return cached;
+  const promise = (async () => {
+    const { SCREENPLAY_FILE_NAMES, compileScreenplay } = await import('./screenplay');
+    let source: string | undefined;
+    for (const name of SCREENPLAY_FILE_NAMES) {
+      source = await fetchYamlIfExists(new URL(encodeURIComponent(name), baseUrl).toString()).catch(() => undefined);
+      if (source !== undefined) break;
+    }
+    if (source === undefined) return undefined;
+    const { wanted } = compileScreenplay(source);
+    const found = await Promise.all(wanted.map(async (path) => {
+      try {
+        const head = await fetch(new URL(path.split('/').map(encodeURIComponent).join('/'), baseUrl).toString(), { method: 'HEAD' });
+        return head.ok && !(head.headers.get('content-type') ?? '').toLowerCase().includes('text/html') ? path : undefined;
+      } catch {
+        return undefined;
+      }
+    }));
+    const compiled = compileScreenplay(source, { assets: found.filter((path): path is string => Boolean(path)) });
+    for (const warning of compiled.warnings) console.warn(`[대본] ${warning}`);
+    return new Map(Object.entries(compiled.documents).map(([path, text]) => [normalizeChapterPathKey(path), text]));
+  })();
+  screenplayByRoot.set(baseUrl, promise);
+  return promise;
+}
+
+/** 대본 모드 for a ZIP: add the compiled YAML to the archive in memory so the usual loader reads it. */
+async function addZipScreenplay(zip: JSZip): Promise<void> {
+  const entries = Object.values(zip.files).filter((entry) => !entry.dir);
+  if (entries.some((entry) => normalizeChapterPathKey(entry.name) === normalizeChapterPathKey('config.yaml'))) return;
+  const { SCREENPLAY_FILE_NAMES, compileScreenplay } = await import('./screenplay');
+  const story = entries.find((entry) => (SCREENPLAY_FILE_NAMES as readonly string[]).includes(entry.name.normalize('NFC')));
+  if (!story) return;
+  const compiled = compileScreenplay(await story.async('text'), { assets: entries.map((entry) => entry.name) });
+  for (const warning of compiled.warnings) console.warn(`[대본] ${warning}`);
+  for (const [path, text] of Object.entries(compiled.documents)) zip.file(path, text);
+}
+
 async function hasYamlFileAtUrl(url: string): Promise<boolean> {
   try {
     const head = await fetch(url, { method: 'HEAD', cache: 'no-store' });
@@ -5633,6 +5684,9 @@ async function loadYamlTextByPathKey(pathKey: string): Promise<string | undefine
   }
 
   const promise = (async () => {
+    if (screenplayDocuments) {
+      return screenplayDocuments.get(normalizedPathKey);
+    }
     if (runtimeMode === 'url') {
       if (!urlGameRootBase) {
         return undefined;
@@ -5665,6 +5719,9 @@ async function hasYamlByPathKey(pathKey: string): Promise<boolean> {
   }
 
   const promise = (async () => {
+    if (screenplayDocuments) {
+      return screenplayDocuments.has(normalizedPathKey);
+    }
     if (runtimeMode === 'url') {
       if (!urlGameRootBase) {
         return false;
@@ -5994,7 +6051,18 @@ export async function loadGameFromUrl(url: string, options: LoadGameOptions = {}
     urlGameRootBase = baseUrl;
     setAutosaveScopeKey(resolveAutosaveKeyForUrl(baseUrl));
 
-    const hasConfig = await hasYamlByPathKey('config.yaml');
+    let hasConfig = await hasYamlByPathKey('config.yaml');
+    if (!hasConfig) {
+      // No YAML package here: a screenplay file alone is enough to run.
+      screenplayByRoot.delete(baseUrl);
+      const compiled = await loadUrlScreenplay(baseUrl);
+      if (compiled) {
+        screenplayDocuments = compiled;
+        yamlTextCache = new Map<string, Promise<string | undefined>>();
+        yamlExistenceCache = new Map<string, Promise<boolean>>();
+        hasConfig = true;
+      }
+    }
     if (!hasConfig) {
       useVNStore.getState().setError({ message: 'config.yaml not found at game root.' });
       return;
@@ -6091,6 +6159,7 @@ export async function loadGameFromZip(file: File, options: LoadGameOptions = {})
     setAutosaveScopeKey(resolveAutosaveKeyForZip(file));
     const { default: JSZipRuntime } = await import('jszip');
     const zip = await JSZipRuntime.loadAsync(file);
+    await addZipScreenplay(zip);
     const files = Object.values(zip.files).filter((entry) => !entry.dir);
     const yamlFiles = files.filter((entry) => /\.ya?ml$/i.test(entry.name));
     const chapterCandidateYamlFiles = yamlFiles.filter((entry) => !/(^|\/)(config|base)\.ya?ml$/i.test(entry.name));
