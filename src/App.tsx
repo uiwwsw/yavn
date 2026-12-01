@@ -1861,12 +1861,6 @@ export default function App() {
   const routeVars = useVNStore((state) => state.routeVars);
   const meterChange = useVNStore((state) => state.meterChange);
   const [meterNoticeRevision, setMeterNoticeRevision] = useState<number>();
-  useEffect(() => {
-    if (!meterChange) { setMeterNoticeRevision(undefined); return undefined; }
-    setMeterNoticeRevision(meterChange.revision);
-    const timer = window.setTimeout(() => setMeterNoticeRevision(undefined), 2600);
-    return () => window.clearTimeout(timer);
-  }, [meterChange]);
   // Reading text may carry {{variable}} placeholders such as a player-chosen name.
   const fillText = useCallback((text: string) => interpolateText(text, routeVars), [routeVars]);
   useEffect(() => { document.documentElement.lang = uiLanguage; }, []);
@@ -2497,6 +2491,17 @@ export default function App() {
   }, [gameShellLocked]);
 
   const chapterCurtainVisible = useSceneCurtain(chapterLoading && !startGate);
+  // A change made while the start screen or a chapter curtain covers the stage (a loop that
+  // rewinds as the chapter opens), or under a full-screen card, waits until the stage shows,
+  // then stays up for its full time.
+  const stageCovered = Boolean(startGate) || chapterCurtainVisible || dialogChannel === 'card';
+  useEffect(() => {
+    if (!meterChange) { setMeterNoticeRevision(undefined); return undefined; }
+    if (stageCovered) return undefined;
+    setMeterNoticeRevision(meterChange.revision);
+    const timer = window.setTimeout(() => setMeterNoticeRevision(undefined), 2600);
+    return () => window.clearTimeout(timer);
+  }, [meterChange, stageCovered]);
   const playbackCovered = Boolean(startGate) || chapterCurtainVisible || documentHidden || storyMapOpen;
 
   const handleManualAdvance = useCallback(() => {
@@ -5542,7 +5547,7 @@ export default function App() {
         </div>
       </div>
 
-      {meterNotice && meterChange && !settingsOpen && (
+      {meterNotice && meterChange && !settingsOpen && !stageCovered && (
         <div className={`meter-notice ${meterChange.delta > 0 ? 'is-up' : 'is-down'}`} key={meterChange.revision} role="status" aria-live="polite">
           <b>{meterNotice.name}</b>
           <MeterGauge min={meterNotice.min} max={meterNotice.max} value={meterChange.value} />
@@ -5878,7 +5883,7 @@ export default function App() {
                 <ul className="meter-list">
                   {meterRows.map((row) => (
                     <li key={row.id}>
-                      {row.portrait ? <img className="meter-portrait" src={row.portrait} alt="" /> : <span className="meter-portrait is-empty" aria-hidden="true" />}
+                      {row.portrait && <img className="meter-portrait" src={row.portrait} alt="" />}
                       <div className="meter-copy">
                         <b>{row.name}</b>
                         {row.note && <p>{row.note}</p>}

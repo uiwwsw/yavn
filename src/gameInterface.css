@@ -359,7 +359,8 @@
 .app .meter-list { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--game-line); }
 .app .meter-list li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 2px; border-bottom: 1px solid var(--game-line); }
 .app .meter-portrait { width: 48px; height: 48px; border: 1px solid var(--game-line); border-radius: 50%; background: var(--game-sunk); object-fit: cover; object-position: 50% 18%; }
-.app .meter-portrait.is-empty { border-style: dashed; }
+/* A meter about a thing, not a person, has no portrait; its text takes the first column. */
+.app .meter-list li:not(:has(.meter-portrait)) { grid-template-columns: minmax(0, 1fr) auto; }
 .app .meter-copy b { font-size: 15px; font-weight: 650; }
 .app .meter-copy p { margin: 3px 0 0; color: var(--game-muted); font-size: 13px; line-height: 1.5; word-break: keep-all; }
 .meter-gauge { display: inline-flex; align-items: center; gap: 4px; }
@@ -380,6 +381,8 @@
   .app .meter-notice { left: 12px; right: 12px; justify-content: space-between; }
   .app .meter-list li { grid-template-columns: 40px minmax(0, 1fr); }
   .app .meter-list .meter-gauge { grid-column: 2; }
+  .app .meter-list li:not(:has(.meter-portrait)) { grid-template-columns: minmax(0, 1fr); }
+  .app .meter-list li:not(:has(.meter-portrait)) .meter-gauge { grid-column: 1; }
   .app .meter-portrait { width: 40px; height: 40px; }
 }
 /* Gallery: what this player has found. Endings read as a list; pictures as a contact sheet. */

@@ -78,6 +78,19 @@ describe('meters', () => {
     expect(useVNStore.getState().meterChange!.revision).toBeGreaterThan(first);
   });
 
+  it('announces a change made by the very first action of a chapter', async () => {
+    const original = documents['0.yaml'];
+    documents['0.yaml'] = original.replace('      - say: { text: "처음." }\n', '      - add: { trust: 1 }\n      - say: { text: "처음." }\n');
+    try {
+      void loadGameFromUrl('http://test/meter-first/');
+      await vi.advanceTimersByTimeAsync(3000);
+      expect(useVNStore.getState().dialog.fullText).toBe('처음.');
+      expect(useVNStore.getState().meterChange).toMatchObject({ id: 'trust', delta: 1, value: 2 });
+    } finally {
+      documents['0.yaml'] = original;
+    }
+  });
+
   it('rejects a meter without a numeric variable or with an unknown character', () => {
     const resolve = (config: string) => {
       const parsedConfig = parseConfigYaml(config, 'config.yaml');
