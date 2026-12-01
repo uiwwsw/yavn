@@ -7,6 +7,7 @@ from functools import lru_cache
 from math import exp, pi, sin, sqrt, tau
 from pathlib import Path
 from random import Random
+from shutil import which
 from subprocess import run
 from tempfile import TemporaryDirectory
 import sys
@@ -66,19 +67,11 @@ NONE = (None,) * 16
 CHIP_MOTIF = (0, None, 4, 7, 9, None, 7, 4, 2, None, 5, 9, 7, 5, 4, None)
 
 SCORES = {
-    "360": (
-        Track("void", 64, 31, ((0, 7),) * 4, NONE, "glass", "pad", ambience="space", level=.039),
-        Track("port", 72, 45, OPEN, (0, None, 7, None, 5, None, 2, None, None, 7, None, 9, 7, None, 2, None), "silk", "pad", phrase=0),
-        Track("market", 100, 45, MINOR, (0, 3, 5, None, 3, 0, -2, None, 0, None, 3, 5, 7, None, 5, 3), "reed", "triangle", "brush", phrase=12),
-        Track("ward", 68, 48, DISTANT, (7, None, 4, None, 0, None, 4, None, 5, None, 2, None, 0, -2, None, None), "glass", "pad", level=.052),
-        Track("now", 84, 45, MINOR, (0, None, 7, 3, None, 7, None, 2, 0, None, 7, 5, None, 3, None, 2), "felt", "pad", "brush"),
-        Track("birth", 66, 48, MAJOR, (0, None, 7, None, 4, None, None, 9, 7, None, 4, None, 2, None, 0, None), "silk", "breath", level=.058),
-    ),
-    "8bit-heart": (
-        Track("chip-home", 112, 48, MAJOR, CHIP_MOTIF, "pulse", "triangle", "chip", level=.081),
-        Track("chip-run", 146, 45, MINOR, (0, 3, 7, 3, 8, 7, 5, 3, 0, 3, 7, 10, 8, 7, 5, 3), "pulse", "triangle", "run", level=.084),
-        Track("chip-core", 124, 42, TENSE, (0, 1, 0, None, 6, None, 7, 6, 0, 1, 3, 1, None, -1, 0, None), "pulse", "triangle", "run", level=.081),
-        Track("chip-dawn", 86, 48, MAJOR, (0, None, 4, None, 7, None, 9, None, 7, 4, 2, None, 4, None, 0, None), "triangle", "triangle", level=.075),
+    "makcha": (
+        Track("rail", 92, 43, MINOR, (None, None, 7, None, None, None, 5, 3, None, None, 7, None, 10, None, 8, 7), "glass", "pad", "rail", ambience="fan", level=.050),
+        Track("tunnel", 60, 38, TENSE, NONE, "glass", "sub", ambience="wind", level=.034),
+        Track("pressure", 112, 41, TENSE, (0, None, 1, None, 0, None, 6, None, 7, None, 6, None, 1, None, 0, None), "pulse", "sub", "rail", ambience="fan", level=.060),
+        Track("dawn", 70, 48, MAJOR, (4, None, None, 7, None, None, 9, None, 7, None, None, 4, 2, None, None, None), "felt", "pad", level=.052),
     ),
     "muwon": (
         Track("night-well", 64, 43, OPEN, (0, None, None, 3, None, 5, None, None, 7, None, None, 5, None, 2, None, None), "breath", "bow", ambience="wind", level=.052),
@@ -206,6 +199,10 @@ def percussion(track, left, right, beat):
             hits.append(("click", index, .075, -.14))
             if index % 4 == 0:
                 hits.append(("low", index, .092, 0))
+        elif track.beat == "rail" and index % 4 in {0, 1}:
+            # Wheels over a rail joint: two knocks a beat apart, then the long gap to the next joint.
+            hits.append(("low", index + (.0 if index % 4 == 0 else .42), .14, -.1))
+            hits.append(("click", index + (.03 if index % 4 == 0 else .45), .035, .12))
         elif track.beat == "brush" and index % 4 in {0, 3}:
             hits.append(("brush", index, .11, -.21))
         for key, onset, level, pan in hits:
@@ -225,8 +222,7 @@ class Soundstage:
 
 # These settings belong to the world of each game, including its sound effects.
 SOUNDSTAGES = {
-    "360": Soundstage(8.2, 2.1, ((.29, .13, -.24), (.55, .09, .22)), .65, .90, .32, (.071, .09)),
-    "8bit-heart": Soundstage(1.2, .48, (), .42, .91, .92, (0, 0)),
+    "makcha": Soundstage(6.0, 1.6, ((.37, .14, .31), (.74, .08, -.4)), .58, .88, .46, (.045, .10)),
     "muwon": Soundstage(7.1, 2.7, ((.31, .16, .27), (.79, .11, -.53)), .78, .85, .58, (.126, .17)),
 }
 
@@ -311,16 +307,11 @@ def render_score(game, track):
 
 
 FOLEY = {
-    "360": {
-        "granary_key": [Layer(0, .18, .44, 1880, 1150, .30), Layer(.063, .32, .30, 2690, 2100, .32), Layer(.19, .15, .18, 3220, 2800, .39)],
-        "market_fire": [Layer(0, .94, .24, noise=1, tone=.065, attack=.09), Layer(.12, .14, .22, 160, 52, .85, .44), Layer(.39, .22, .34, 126, 86, .81, .38), Layer(.62, .17, .18, 200, 38, .65)],
-    },
-    "8bit-heart": {
-        "repair_switch": [Layer(0, .075, .65, 450, 290, .74, .65), Layer(.015, .08, .21, 155, 95, .30)],
-        "repair_battery": [Layer(0, .10, .23, noise=1, tone=.40, attack=.009), Layer(.083, .13, .62, 1620, 560, .61), Layer(.193, .07, .21, 477, 289, .57)],
-        "repair_tap": [Layer(0, .11, .69, 177, 119, .36), Layer(.146, .11, .53, 196, 127, .41)],
-        "repair_breath": [Layer(0, .36, .61, noise=1, tone=.22, attack=.06), Layer(.19, .17, .17, noise=1, tone=.66, attack=.034)],
-        "boot": [Layer(0, .09, .22, 392, 392, .03), Layer(.09, .12, .30, 523, 523, .04), Layer(.18, .18, .38, 659, 659, .03)],
+    "makcha": {
+        "clack": [Layer(0, .16, .60, 140, 60, .10, .14), Layer(.21, .16, .52, 132, 58, .12, .14), Layer(.02, .06, .14, noise=1, tone=.5, attack=.004)],
+        "radio": [Layer(0, .05, .30, noise=1, tone=.9, attack=.002), Layer(.05, .22, .18, noise=1, tone=.55, attack=.01), Layer(.27, .04, .25, 1150, 1150, .05)],
+        "note": [Layer(0, .22, .40, noise=1, tone=.42, attack=.016), Layer(.12, .10, .18, noise=1, tone=.7, attack=.006)],
+        "alarm": [Layer(0, .30, .42, 880, 880, .02), Layer(.34, .30, .42, 660, 660, .02), Layer(.68, .30, .42, 880, 880, .02)],
     },
     "muwon": {
         "well_rope": [Layer(0, .56, .36, 272, 144, .49, .10, .06), Layer(.17, .19, .24, 88, 44, .66, .18), Layer(.38, .55, .25, 164, 36, .82, .42, .024)],
@@ -381,7 +372,10 @@ def main():
                 source = staging / "score.wav"
                 compressed = staging / f"{track.name}.flac"
                 write_wav(source, render_score(game, track), .31, track.level)
-                run(["ffmpeg", "-v", "error", "-y", "-i", str(source), "-compression_level", "8", str(compressed)], check=True)
+                if which("ffmpeg"):
+                    run(["ffmpeg", "-v", "error", "-y", "-i", str(source), "-compression_level", "8", str(compressed)], check=True)
+                else:  # macOS ships afconvert, which writes FLAC too.
+                    run(["afconvert", "-f", "flac", "-d", "flac", str(source), str(compressed)], check=True)
                 compressed.replace(assets / "music" / compressed.name)
                 print(f"  {compressed.name}", flush=True)
             sfx_dir = assets / "sfx"

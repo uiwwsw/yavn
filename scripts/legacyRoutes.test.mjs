@@ -18,6 +18,8 @@ const RETIRED = {
   deokman: '/game-list/muwon/',
   'deokman-v8-preview': '/game-list/muwon/',
   'english-deokman': '/game-list/muwon/',
+  '360': '/',
+  '8bit-heart': '/',
   'erase-first': '/',
   erase: '/',
   conan: '/',

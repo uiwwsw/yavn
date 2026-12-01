@@ -56,7 +56,7 @@
   --ui-input-submit-color: var(--game-accent-ink);
   --ui-focus-ring: var(--game-focus);
 }
-/* 8비트 심장: a handheld's menu. Square corners, inverted selection, LCD-green wells. */
+/* neon-grid: a handheld's menu. Square corners, inverted selection, LCD-green wells. */
 :is(.app, .story-atlas)[data-ui-template='neon-grid'] {
   --game-accent: #8fe3cc;
   --game-accent-ink: #07211c;

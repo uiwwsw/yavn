@@ -1,36 +1,38 @@
 {
   "schemaVersion": 5,
-  "generatedAt": "2026-11-26T00:09:32.812Z",
+  "generatedAt": "2026-12-01T07:51:40.838Z",
   "games": [
     {
-      "id": "360",
-      "name": "360",
-      "path": "/game-list/360/",
+      "id": "makcha",
+      "name": "막차",
+      "path": "/game-list/makcha/",
       "author": "uiwwsw",
-      "version": "2.0.0",
-      "summary": "죽고 나니 평생 잊고 살던 일까지 돌아온다. 그중 하나를 쥐고 가면 다음 삶에는 기억 대신 버릇이 남고, 하려던 일 하나가 손에서 막힌다. 1809년 겨울에서 2026년의 편집실까지 이어지는 다섯 번의 삶. 5장, 결말 4종.",
-      "summaryEn": "After death, a vast dark where you remember one whole life and may carry a single thing onward. The next person lives by it without knowing why. Five lives, from a starving winter in 1809 to an editing room in 2026. A Korean-language story in five chapters with four endings.",
-      "thumbnail": "/game-list/360/assets/bg/title.svg",
+      "version": "1.0.0",
+      "summary": "마지막 근무 날 밤, 야간열차 승무원 한지오는 열차가 고리굴에 들어갈 때마다 23시 52분으로 돌아간다. 매번 죽는 승객은 지오가 평생 미워한 퇴직 기관사. 사람들은 매번 잊고 지오의 수첩만 남는다. 같은 한 시간을 다시 살며 범인을 찾는 시간 반복 추리극. 5장, 결말 다섯 가지.",
+      "summaryEn": "On her last shift, night-train attendant Jio is thrown back to 23:52 every time the train enters the spiral tunnel. The passenger who dies each time is the retired driver she has blamed for her mother's death. Only her notebook remembers. A time-loop mystery in five chapters with five endings.",
+      "thumbnail": "/game-list/makcha/assets/bg/title.svg",
       "tags": [
-        "philosophical-sf",
-        "reincarnation",
-        "period-drama",
         "mystery",
-        "complete"
+        "time-loop",
+        "modern",
+        "complete",
+        "investigation",
+        "consequential-choices"
       ],
       "tagLabels": {
-        "philosophical-sf": "철학 SF",
-        "reincarnation": "환생",
-        "period-drama": "시대극",
-        "mystery": "미스터리",
-        "complete": "완결"
+        "mystery": "추리",
+        "time-loop": "시간 반복",
+        "modern": "현대",
+        "complete": "완결",
+        "investigation": "직접 조사",
+        "consequential-choices": "무거운 선택"
       },
       "languages": [
         "ko"
       ],
       "showcase": {
-        "label": "360 · 5 CHAPTERS",
-        "backgroundColor": "#07080b",
+        "label": "TIME LOOP · 5 CHAPTERS",
+        "backgroundColor": "#10151a",
         "image": {
           "positionX": 64,
           "positionY": 50,
@@ -43,86 +45,30 @@
         {
           "id": "content-warning",
           "title": "내용 안내",
-          "text": "죽음과 임종, 굶주림, 전쟁 중 피란, 화재, 청소년의 투병을 다룹니다. 신체와 사건의 경과는 자세히 묘사하지 않습니다."
+          "text": "약물에 의한 살인 시도와 열차 사고로 가족을 잃은 기억을 다룹니다. 약의 양과 쓰는 방법은 묘사하지 않습니다."
         }
       ],
       "chapterCount": 5,
-      "endingCount": 4,
+      "endingCount": 5,
       "seo": {
-        "title": "360",
-        "description": "1809년 조선에서 2026년 서울까지. 죽은 뒤에야 한꺼번에 떠오르는 기억 속에서 후회 하나를 골라 다음 삶으로 가져간다. 다섯 삶을 다룬 비주얼노벨. 5장, 결말 4종.",
+        "title": "막차",
+        "description": "마지막 근무 날 밤, 야간열차 승무원 한지오는 열차가 고리굴에 들어갈 때마다 한 시간 전으로 돌아간다. 매번 죽는 승객은 지오가 평생 미워한 퇴직 기관사다. 수첩에 적은 것만 들고 같은 한 시간을 다시 살며 범인을 찾는 5장 시간 반복 추리극. 결말은 다섯 가지입니다.",
         "keywords": [
-          "환생 비주얼노벨",
-          "철학 SF",
+          "시간 반복",
+          "타임루프 추리",
+          "야간열차",
+          "추리 게임",
+          "비주얼노벨",
           "선택형 이야기",
-          "시대극",
-          "미스터리",
-          "philosophical-sf",
-          "reincarnation",
-          "period-drama",
           "mystery",
-          "complete"
-        ],
-        "image": "/game-list/360/assets/bg/title.svg",
-        "imageAlt": "밤에 다섯 조각의 종이가 구체를 이루고, 궤도에 별 하나가 빛나는 그림"
-      }
-    },
-    {
-      "id": "8bit-heart",
-      "name": "8비트 심장",
-      "path": "/game-list/8bit-heart/",
-      "author": "uiwwsw",
-      "version": "3.0.0",
-      "summary": "도시의 기계들이 일제히 멋대로 움직인다. 침입자들이 한 층씩 올라오는 밤, 윤재는 다용도실에 서 있던 엄마의 안드로이드에 중고 게임기 칩을 꽂는다. 몸은 크고 머리는 8KB. 둘은 코어가 있는 서울역까지 걷는다. 5장, 결말 4종.",
-      "summaryEn": "When an AI disaster turns every connected machine, looters climb the stairs floor by floor. A boy puts the chip from a cheap retro handheld into the android his mother once brought home. A huge body with an 8 KB mind walks with him to the Core under Seoul Station. Four endings.",
-      "thumbnail": "/game-list/8bit-heart/assets/bg/title.svg",
-      "tags": [
-        "sci-fi",
-        "post-apocalypse",
-        "heartwarming",
-        "complete",
-        "pixel-art"
-      ],
-      "tagLabels": {
-        "sci-fi": "SF",
-        "post-apocalypse": "재난 이후",
-        "heartwarming": "따뜻한",
-        "complete": "완결",
-        "pixel-art": "픽셀 아트"
-      },
-      "languages": [
-        "ko"
-      ],
-      "showcase": {
-        "label": "8BIT HEART · 5 CHAPTERS",
-        "backgroundColor": "#1d2b53",
-        "image": {
-          "positionX": 62,
-          "positionY": 50,
-          "scale": 1,
-          "offsetX": 0,
-          "offsetY": 0
-        }
-      },
-      "legalNotices": [],
-      "chapterCount": 5,
-      "endingCount": 4,
-      "seo": {
-        "title": "8비트 심장",
-        "description": "도시의 기계들이 한꺼번에 사람을 버린다. 집에 남은 건 코어에 붙지 않는 중고 게임기와, 엄마가 들여놓았다 4년 전 꺼진 안드로이드 하루의 몸. 윤재는 그 칩을 하루 머리에 꽂고 서울역까지 걷는다. 픽셀 아트 생존 비주얼노벨, 결말 4종.",
-        "keywords": [
-          "SF 비주얼노벨",
-          "레트로 게임기",
-          "안드로이드",
-          "픽셀 아트",
-          "sci-fi",
-          "post-apocalypse",
-          "heartwarming",
+          "time-loop",
+          "modern",
           "complete",
-          "pixel-art"
+          "investigation",
+          "consequential-choices"
         ],
-        "image": "/game-list/8bit-heart/assets/bg/title.svg",
-        "imageAlt": "정전된 도시 위에 픽셀 하트가 켜진 휴대 게임기"
+        "image": "/game-list/makcha/assets/bg/title.svg",
+        "imageAlt": "밤 산길을 달리는 열차의 불 켜진 창"
       }
     },
     {
@@ -191,44 +137,33 @@
   ],
   "seo": {
     "title": "야븐엔진 (YAVN) 게임 목록",
-    "description": "야븐엔진(YAVN)에서 플레이 가능한 게임: 360, 8비트 심장, 무원 — 한성 검안록.",
+    "description": "야븐엔진(YAVN)에서 플레이 가능한 게임: 막차, 무원 — 한성 검안록.",
     "keywords": [
-      "360",
-      "8비트 심장",
+      "막차",
       "무원 — 한성 검안록",
-      "philosophical-sf",
-      "reincarnation",
-      "period-drama",
       "mystery",
+      "time-loop",
+      "modern",
       "complete",
-      "sci-fi",
-      "post-apocalypse",
-      "heartwarming",
-      "pixel-art",
-      "historical-fiction",
-      "joseon",
       "investigation",
       "consequential-choices",
-      "환생 비주얼노벨",
-      "철학 SF",
+      "historical-fiction",
+      "joseon",
+      "시간 반복",
+      "타임루프 추리",
+      "야간열차",
+      "추리 게임",
+      "비주얼노벨",
       "선택형 이야기",
-      "시대극",
-      "미스터리",
-      "SF 비주얼노벨",
-      "레트로 게임기",
-      "안드로이드",
-      "픽셀 아트",
       "조선 추리",
       "검시",
       "무원록",
-      "역사 비주얼노벨",
-      "추리 게임"
+      "역사 비주얼노벨"
     ],
     "gameTitles": [
-      "360",
-      "8비트 심장",
+      "막차",
       "무원 — 한성 검안록"
     ],
-    "gameCount": 3
+    "gameCount": 2
   }
 }

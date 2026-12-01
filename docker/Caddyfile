@@ -13,6 +13,12 @@
 	redir /game-list/english-deokman /game-list/muwon/ 308
 	redir /game-list/english-deokman/ /game-list/muwon/ 308
 	redir /game-list/english-deokman/* /game-list/muwon/ 308
+redir /game-list/360 / 308
+	redir /game-list/360/ / 308
+	redir /game-list/360/* / 308
+	redir /game-list/8bit-heart / 308
+	redir /game-list/8bit-heart/ / 308
+	redir /game-list/8bit-heart/* / 308
 	redir /game-list/erase-first / 308
 	redir /game-list/erase-first/ / 308
 	redir /game-list/erase-first/* / 308

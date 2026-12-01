@@ -1,0 +1,249 @@
+assets:
+  backgrounds:
+    title: assets/bg/title.svg
+    crew_room: assets/bg/crew_room.svg
+    car4: assets/bg/car4.svg
+    car3: assets/bg/car3.svg
+    cafe: assets/bg/cafe.svg
+    gangway: assets/bg/gangway.svg
+    baggage: assets/bg/baggage.svg
+    solje_platform: assets/bg/solje_platform.svg
+    tunnel_mouth: assets/bg/tunnel_mouth.svg
+    gangneung_dawn: assets/bg/gangneung_dawn.svg
+    pill_bottle_sticker: assets/items/pill_bottle.svg
+    receipt_sticker: assets/items/receipt.svg
+    badge_sticker: assets/items/badge.svg
+    journal_sticker: assets/items/journal.svg
+    journal_page_sticker: assets/items/journal_page.svg
+    video_frame_sticker: assets/items/video_frame.svg
+    cup_lid_sticker: assets/items/cup_lid.svg
+    business_card_sticker: assets/items/business_card.svg
+    candy_sticker: assets/items/candy.svg
+    notebook_sticker: assets/items/notebook.svg
+    resignation_sticker: assets/items/resignation.svg
+  backgroundLabels:
+    title: false
+    crew_room: "승무원실"
+    car4: "4호차"
+    car3: "3호차"
+    cafe: "카페칸"
+    gangway: "3·4호차 연결부"
+    baggage: "수하물칸"
+    solje_platform: "솔재역"
+    tunnel_mouth: "고리굴"
+    gangneung_dawn: "강릉역"
+  characters:
+    지오:
+      name: "승무원 한지오"
+      placement: prompt-top
+      base: assets/char/jio.svg
+      facing: front
+      defaultFraming: portrait
+      framings:
+        portrait: { scale: 1, cropBottom: 0.3 }
+        full: { scale: 1 }
+      defaultDelivery: calm
+      emotions:
+        think: assets/char/jio-think.svg
+        shock: assets/char/jio-shock.svg
+        resolve: assets/char/jio-resolve.svg
+    백성호:
+      name: "백성호"
+      placement: prompt-top
+      base: assets/char/baek.svg
+      facing: front
+      defaultFraming: portrait
+      framings:
+        portrait: { scale: 1, cropBottom: 0.3 }
+        full: { scale: 1 }
+      defaultDelivery: neutral
+      emotions:
+        soft: assets/char/baek-soft.svg
+        pain: assets/char/baek-pain.svg
+    미란:
+      name: "오미란"
+      placement: prompt-top
+      base: assets/char/miran.svg
+      facing: front
+      defaultFraming: portrait
+      framings:
+        portrait: { scale: 1, cropBottom: 0.3 }
+        full: { scale: 1 }
+      defaultDelivery: neutral
+      emotions:
+        worried: assets/char/miran-worried.svg
+        tears: assets/char/miran-tears.svg
+    강태우:
+      name: "강태우"
+      placement: prompt-top
+      base: assets/char/kang.svg
+      facing: front
+      defaultFraming: portrait
+      framings:
+        portrait: { scale: 1, cropBottom: 0.3 }
+        full: { scale: 1 }
+      defaultDelivery: calm
+      emotions:
+        cold: assets/char/kang-cold.svg
+    다인:
+      name: "서다인"
+      placement: prompt-top
+      base: assets/char/dain.svg
+      facing: front
+      defaultFraming: portrait
+      framings:
+        portrait: { scale: 1, cropBottom: 0.3 }
+        full: { scale: 1 }
+      defaultDelivery: nervous
+      emotions:
+        scared: assets/char/dain-scared.svg
+    할머니:
+      name: "마정숙 할머니"
+      placement: prompt-top
+      base: assets/char/grandma.svg
+      facing: front
+      defaultFraming: portrait
+      framings:
+        portrait: { scale: 1, cropBottom: 0.3 }
+        full: { scale: 1 }
+      defaultDelivery: neutral
+  music:
+    rail: assets/music/rail.flac
+    tunnel: assets/music/tunnel.flac
+    pressure: assets/music/pressure.flac
+    dawn: assets/music/dawn.flac
+  sfx:
+    clack: assets/sfx/clack.wav
+    radio: assets/sfx/radio.wav
+    note: assets/sfx/note.wav
+    alarm: assets/sfx/alarm.wav
+
+state:
+  lights: 7
+  credibility: 3
+  truth: 0
+  clock: 0
+  baek_alive: false
+  journal_safe: false
+  l_dain_trust: false
+  l_badge_seen: false
+  l_spilled: false
+  l_miran_ally: false
+  l_cup_kept: false
+  l_receipt: false
+  l_video: false
+  l_badge_photo: false
+  l_pills_counted: false
+  l_grandma: false
+  l_journal: false
+  l_radio_police: false
+  left_a: 18
+  d_radio: false
+  d_baek: false
+  d_dain: false
+  d_miran: false
+  d_grandma: false
+  c1_called: false
+  c1_kang: false
+  c1_miran: false
+  c1_grandma: false
+  c1_dain: false
+  c1_baek: false
+  c1_candy: false
+  c1_reported: false
+  c2_seen_pills: false
+  c2_seen_grandma: false
+  c2_seen_receipt: false
+  c2_accused_miran: false
+
+inventory:
+  k_coffee:
+    name: "마신 건 커피였다"
+    description: "00:47 연결부. 쓰러진 백성호 곁에 종이컵이 굴러다녔다. 커피 냄새. 숨이 끊기기 직전에 “봉투”라고 했다."
+    image: assets/items/notebook.svg
+    category: "수첩"
+    order: 10
+  k_yellow:
+    name: "불이 노랗다"
+    description: "00:38 4호차. 백성호가 창에 이마를 대고 “불이 와 이리 노랗게 번지노” 했다. 창밖엔 불이 없었다."
+    image: assets/items/notebook.svg
+    category: "수첩"
+    order: 20
+  k_dain_secret:
+    name: "다인은 표가 없다"
+    description: "13석 서다인. 판매 기록이 없다. 학원 가방, 모의고사 성적표. 부모에게 연락이 갈까 봐 떤다."
+    image: assets/items/notebook.svg
+    category: "수첩"
+    order: 30
+  k_pills:
+    name: "가벼운 약통"
+    description: "백성호의 심장약. 오늘 조제한 30정. 00:18에 흔들어 보고 “오늘 받은 긴데 가볍네” 했다."
+    image: assets/items/pill_bottle.svg
+    category: "수첩"
+    order: 40
+  k_two_cups:
+    name: "넥타이의 커피 두 잔"
+    description: "마정숙 할머니: “넥타이가 커피 두 잔 들고 가서 하나는 영감 줬어.” 00:24."
+    image: assets/items/notebook.svg
+    category: "수첩"
+    order: 50
+  k_receipt:
+    name: "00:21 영수증"
+    description: "카페칸 영수증. 아메리카노 2잔, 카드, 강*우. 미란 언니가 통에 꽂는다."
+    image: assets/items/receipt.svg
+    category: "수첩"
+    order: 60
+  k_spill:
+    name: "쏟으면 산다"
+    description: "00:33 커피를 쏟으면 백성호는 쓰러지지 않는다. 그래도 00:52에 터널이 온다."
+    image: assets/items/notebook.svg
+    category: "수첩"
+    order: 70
+  k_2009:
+    name: "2009년 11월 14일"
+    description: "백성호는 해마다 오늘 막차 4호차 12석에 탄다. 2009년 고리굴 사고의 기관사. 3번 신호기는 지금도 가끔 깜박인다."
+    image: assets/items/notebook.svg
+    category: "수첩"
+    order: 80
+  k_badge:
+    name: "재킷 속 출입증"
+    description: "강태우의 재킷 안주머니. “한빛철도 안전본부 부장 강태우.” 손해사정사가 아니다. 00:12 카페칸 의자."
+    image: assets/items/badge.svg
+    category: "수첩"
+    order: 90
+  k_video:
+    name: "00:31 창에 비친 손"
+    description: "다인의 영상. 까만 창에 비친 강태우가 컵 위에서 냅킨을 두 번 턴다."
+    image: assets/items/video_frame.svg
+    category: "수첩"
+    order: 100
+  k_golfbag:
+    name: "골프 가방"
+    description: "00:41 강태우가 선반의 종이봉투를 수하물칸 골프 가방 클럽 사이에 꽂는다."
+    image: assets/items/notebook.svg
+    category: "수첩"
+    order: 110
+  k_journal:
+    name: "백성호의 일지"
+    description: "2009년 11월 14일. 00:50 3번 신호 녹색. 00:52 진입 직후 적색, 비상제동. 4호차 12석 여아 무사, 오미란 승무원이 업고 나옴. 붙은 점검표: 3번 신호기 이상 없음, 점검자 강태우."
+    image: assets/items/journal_page.svg
+    category: "수첩"
+    order: 120
+  k_kid:
+    name: "4호차 12석의 아이"
+    description: "그 아이가 나였다. 백성호는 기억한다. 운동화 한 짝. 해마다 그 자리에 앉는다."
+    image: assets/items/notebook.svg
+    category: "수첩"
+    order: 130
+  k_miran_2009:
+    name: "언니의 진술서"
+    description: "2009년 미란 언니는 회사가 써 온 진술서(“기관사가 서두르는 걸 봤다”)에 서명했다. 끝까지 브레이크를 잡던 손을 봤다."
+    image: assets/items/notebook.svg
+    category: "수첩"
+    order: 140
+  k_rule:
+    name: "00:52에 우리 손에"
+    description: "일지가 백성호나 내 손에 있지 않으면 되감긴다. 증거 없이 맞서면 강태우는 일지부터 버린다."
+    image: assets/items/notebook.svg
+    category: "수첩"
+    order: 150

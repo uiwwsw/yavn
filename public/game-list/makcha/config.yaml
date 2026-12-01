@@ -1,0 +1,85 @@
+title: "막차"
+pov: "승무원 한지오"
+author:
+  name: "uiwwsw"
+version: "1.0.0"
+seo:
+  description: "마지막 근무 날 밤, 야간열차 승무원 한지오는 열차가 고리굴에 들어갈 때마다 한 시간 전으로 돌아간다. 매번 죽는 승객은 지오가 평생 미워한 퇴직 기관사다. 수첩에 적은 것만 들고 같은 한 시간을 다시 살며 범인을 찾는 5장 시간 반복 추리극. 결말은 다섯 가지입니다."
+  keywords:
+    - "시간 반복"
+    - "타임루프 추리"
+    - "야간열차"
+    - "추리 게임"
+    - "비주얼노벨"
+    - "선택형 이야기"
+  image: "assets/bg/title.svg"
+  imageAlt: "밤 산길을 달리는 열차의 불 켜진 창"
+textSpeed: 30
+autoSave: true
+clickToInstant: true
+chapters: 5
+ui:
+  template: cinematic-noir
+legalNotices:
+  - id: content-warning
+    title: "내용 안내"
+    text: "약물에 의한 살인 시도와 열차 사고로 가족을 잃은 기억을 다룹니다. 약의 양과 쓰는 방법은 묘사하지 않습니다."
+startScreen:
+  enabled: true
+  music: assets/music/rail.flac
+  image: assets/bg/title.svg
+  imagePosition: "50% 50%"
+  mobileImagePosition: "70% 50%"
+  showTitle: true
+  titleColor: "#f1ede2"
+  startButtonText: "승무원실에서 깨어난다"
+  buttonPosition: bottom-left
+  eyebrow: "23:52 원주 → 00:52 고리굴 · 5장 · 결말 5종"
+  subtitle: "고리굴에 들어가면 한 시간 전으로 돌아간다. 매번 죽는 사람은 엄마를 죽게 한 기관사다."
+  scene:
+    layout: split
+    motion: drift
+    duration: 24000
+    parallax: 10
+    particles: none
+    intensity: 0.4
+    fog: false
+    light: breathe
+    accent: "#e07a3f"
+endings:
+  terminus:
+    title: "종착"
+    message: "00시 53분, 1709열차가 처음으로 고리굴을 빠져나왔다. 강릉역 승강장에서 강태우가 경찰을 따라갔고, 백성호는 일지를 품에 안았다."
+    epilogue: "사직서는 반으로 접힌 채 아직 지오의 주머니에 있다. 국밥을 먹으면서 정하기로 했다."
+    background: gangneung_dawn
+    music: dawn
+    tone: hopeful
+  late_terminus:
+    title: "늦은 종착"
+    message: "열차는 고리굴을 빠져나왔다. 강릉역에서 강태우는 경찰을 따라갔다. 그를 불러 세운 노인은 그 자리에 없었다."
+    epilogue: "일지 마지막 장에 지오가 오늘 날짜와 백성호의 이름을 적었다. 4호차 형광등은 일곱 개가 다 켜져 있었다."
+    background: gangneung_dawn
+    music: dawn
+    tone: tragic
+  saved_one:
+    title: "살린 사람"
+    message: "백성호는 살았고 일지도 무사했다. 강태우는 강릉역에서 아무 일 없다는 듯 택시를 탔다."
+    epilogue: "오전 10시, 백성호가 신문사 문을 열었다. 지오가 그 뒤에 서 있었다. 터널은 끝났고, 싸움은 지금부터다."
+    background: gangneung_dawn
+    music: rail
+    tone: mystery
+  got_off:
+    title: "내린 사람"
+    message: "솔재역 승강장에서 열차의 불빛이 산모퉁이로 사라졌다. 지오는 벤치에서 첫차를 기다렸다."
+    epilogue: "아침 7시, 휴대폰에 뉴스 한 줄이 떴다. '퇴직 기관사, 야간열차에서 심정지.'"
+    background: solje_platform
+    music: tunnel
+    tone: tragic
+  endless:
+    title: "끝나지 않는 막차"
+    message: "4호차 천장의 형광등이 하나도 켜져 있지 않다."
+    epilogue: "23시 52분, 원주. 무전기가 칙 소리를 낸다. 지오는 이번엔 일어나지 않는다."
+    background: crew_room
+    music: tunnel
+    tone: tragic
+defaultEnding: saved_one
