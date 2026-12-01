@@ -4,10 +4,10 @@ import { describe, expect, it } from 'vitest';
 import { parseBaseYaml, parseChapterYaml, parseConfigYaml, resolveChapterGame } from './parser';
 
 // Every game in public/game-list has to survive the production schema, chapter by chapter.
-// muwonGame.test.ts and threeSixtyGame.test.ts check their own game in detail; this one is the
+// muwonGame.test.ts and makchaGame.test.ts check their own game in detail; this one is the
 // floor under all of them, so a typo in a scene id or a goto that points nowhere fails here
 // instead of in a player's browser.
-const games = ['360', '8bit-heart', 'muwon'];
+const games = ['makcha', 'muwon'];
 
 const gameRoot = (id: string): string => fileURLToPath(new URL(`../public/game-list/${id}/`, import.meta.url));
 

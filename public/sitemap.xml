@@ -34,34 +34,18 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://yavn.vercel.app/game-list/360/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yavn.vercel.app/game-list/360/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yavn.vercel.app/en/game-list/360/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yavn.vercel.app/en/game-list/360/"/>
+    <loc>https://yavn.vercel.app/game-list/makcha/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yavn.vercel.app/game-list/makcha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yavn.vercel.app/en/game-list/makcha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yavn.vercel.app/en/game-list/makcha/"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yavn.vercel.app/en/game-list/360/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yavn.vercel.app/game-list/360/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yavn.vercel.app/en/game-list/360/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yavn.vercel.app/en/game-list/360/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://yavn.vercel.app/game-list/8bit-heart/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yavn.vercel.app/game-list/8bit-heart/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yavn.vercel.app/en/game-list/8bit-heart/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yavn.vercel.app/en/game-list/8bit-heart/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://yavn.vercel.app/en/game-list/8bit-heart/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yavn.vercel.app/game-list/8bit-heart/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yavn.vercel.app/en/game-list/8bit-heart/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yavn.vercel.app/en/game-list/8bit-heart/"/>
+    <loc>https://yavn.vercel.app/en/game-list/makcha/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yavn.vercel.app/game-list/makcha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yavn.vercel.app/en/game-list/makcha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yavn.vercel.app/en/game-list/makcha/"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

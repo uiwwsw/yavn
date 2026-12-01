@@ -84,6 +84,36 @@
       "permanent": true
     },
     {
+      "source": "/game-list/360",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/game-list/360/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/game-list/360/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/game-list/8bit-heart",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/game-list/8bit-heart/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/game-list/8bit-heart/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/game-list/erase-first",
       "destination": "/",
       "permanent": true
