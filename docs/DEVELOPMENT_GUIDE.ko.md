@@ -8,6 +8,11 @@
 
 작품 대사를 편집할 때는 [인물·관계·장면 상태 자료](NARRATIVE_CONTEXT.ko.md)를 먼저 읽습니다. `node scripts/narrative-context.mjs --check`로 모든 화자와 관계 참조를 확인하고, `--game`·`--scene`으로 해당 장면의 실제 대사와 조건부 사실을 함께 조회할 수 있습니다.
 
+## 2026-12-01 변경 기록 — 대본 모드
+
+- `config.yaml` 없이 `story.txt` 하나만 있는 폴더나 ZIP을 엽니다. 대사집 형식의 글을 엔진이 YAML V3 문서로 바꿔 실행하고, 없는 그림은 임시 그림으로 채웁니다. 문법은 [대본 모드](SCREENPLAY.ko.md)에 있습니다.
+- 변환기는 `src/screenplay.ts`의 `compileScreenplay`이고 부작용이 없습니다. 예시는 `examples/screenplay/story.txt`, 확인은 `src/screenplay.test.ts`입니다.
+
 ## 2026-11-26 변경 기록 — 장소가 바뀌면 인물도 함께 나간다
 
 - 배경이 다른 그림으로 바뀌면 보이던 인물이 옛 장소와 함께 사라집니다. 전에는 새 배경이 녹아드는 동안 옛 인물이 그 위에 서 있다가, `with` 없는 다음 줄에서 다시 나타나곤 했습니다.

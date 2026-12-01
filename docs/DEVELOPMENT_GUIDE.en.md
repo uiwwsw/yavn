@@ -10,6 +10,8 @@ YAVN is a YAML-based visual novel engine for browser games and choice-driven sto
 
 ## Start a project
 
+Fastest start: a folder or ZIP that holds only `story.txt` runs as a game. The engine compiles the plain-text screenplay (`# chapter`, `## scene`, `[place]`, `Name: line`, `? choice` with `- option → scene`) into the YAML V3 documents described below and draws stand-in art for any missing picture. See the [screenplay reference (Korean)](SCREENPLAY.ko.md) and `examples/screenplay/story.txt`.
+
 Use Node 22.13 or later and the pinned pnpm version in package.json. Run `pnpm install`, `pnpm test` and `pnpm dev`.
 
 Use the repository's [sample.yaml](../sample.yaml) and existing packages under `public/game-list/` as executable references. The DSL is YAML V3: `config.yaml` contains game identity and presentation, `base.yaml` shared assets/state/inventory, and numbered chapter files contain scripts and scenes. Keep asset paths relative to the declaring package unless explicitly referencing shared root assets.
