@@ -1,6 +1,7 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { isStory } from './story-catalog.mjs';
+import { compileScreenplayFolder } from './screenplay-node.mjs';
 import { load as parseYaml } from 'js-yaml';
 
 const workspaceRoot = process.cwd();
@@ -241,9 +242,11 @@ function resolveAuthorName(authorField) {
   return normalizeText(authorField.name);
 }
 
-async function resolveGameMetadata(gameDirPath, gameId, chapterYamlPaths) {
+async function resolveGameMetadata(gameDirPath, gameId, chapterYamlPaths, screenplay) {
   const configPath = path.join(gameDirPath, 'config.yaml');
-  const config = await readYamlObject(configPath, `${gameId}/config.yaml`);
+  // A screenplay game has no YAML on disk: its config and card come from compiling story.txt.
+  // A launcher.yaml beside the screenplay still wins, field by field.
+  const config = screenplay ? screenplay.config : await readYamlObject(configPath, `${gameId}/config.yaml`);
   const launcherPath = path.join(gameDirPath, 'launcher.yaml');
   let launcher;
   try {
@@ -258,6 +261,7 @@ async function resolveGameMetadata(gameDirPath, gameId, chapterYamlPaths) {
     }
     launcher = undefined;
   }
+  if (screenplay) launcher = { ...screenplay.launcher, ...(launcher ?? {}) };
 
   let displayName = normalizeText(config?.title);
 
@@ -279,7 +283,9 @@ async function resolveGameMetadata(gameDirPath, gameId, chapterYamlPaths) {
   const seo = isRecord(config?.seo) ? config.seo : undefined;
   const startScreenImage = normalizeText(startScreen?.image);
   const launcherThumbnail = normalizeText(launcher?.thumbnail);
-  const seoImage = toGameAssetPath(gameId, normalizeText(seo?.image) ?? launcherThumbnail ?? startScreenImage);
+  // A stand-in drawn by the screenplay compiler is an inline picture; a link preview needs a real file.
+  const shareable = (value) => (value && !value.startsWith('data:') ? value : undefined);
+  const seoImage = toGameAssetPath(gameId, shareable(normalizeText(seo?.image)) ?? shareable(launcherThumbnail) ?? shareable(startScreenImage));
   const seoKeywords = mergeUniqueTextList(normalizeTagList(seo?.keywords), normalizeTagList(launcher?.tags));
   const resolvedName = displayName ?? toTitle(gameId);
 
@@ -295,7 +301,7 @@ async function resolveGameMetadata(gameDirPath, gameId, chapterYamlPaths) {
     languages: normalizeTagList(launcher?.languages).filter(code => /^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(code)),
     showcase: normalizeLauncherShowcase(launcher?.showcase),
     legalNotices: normalizeLegalNotices(config?.legalNotices),
-    chapterCount: chapterYamlPaths.length,
+    chapterCount: screenplay ? screenplay.chapterCount : chapterYamlPaths.length,
     endingCount: config?.endings && typeof config.endings === 'object' ? Object.keys(config.endings).length : 0,
     seo: {
       title: resolvedName,
@@ -339,10 +345,12 @@ async function collectGameFolders() {
     const gameDirPath = path.join(gameListDir, folder.name);
     const yamlPaths = await collectYamlPaths(gameDirPath);
     const chapterYamlPaths = yamlPaths.filter((yamlPath) => !/^(config|base|launcher)\.ya?ml$/i.test(path.basename(yamlPath)));
-    if (chapterYamlPaths.length === 0) {
+    const screenplay = chapterYamlPaths.length === 0 ? await compileScreenplayFolder(gameDirPath) : undefined;
+    if (chapterYamlPaths.length === 0 && !screenplay) {
       continue;
     }
-    const metadata = await resolveGameMetadata(gameDirPath, folder.name, chapterYamlPaths);
+    for (const warning of screenplay?.warnings ?? []) console.warn(`[game-list] ${folder.name}/${screenplay.file}: ${warning}`);
+    const metadata = await resolveGameMetadata(gameDirPath, folder.name, chapterYamlPaths, screenplay);
     games.push({
       id: folder.name,
       name: metadata.name,

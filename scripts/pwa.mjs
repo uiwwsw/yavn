@@ -201,7 +201,8 @@ export function collectOfflinePacks(publicDir, { maxBytes = OFFLINE_MAX_BYTES } 
   for (const entry of readdirSync(gameListDir, { withFileTypes: true })) {
     if (!entry.isDirectory() || entry.name.startsWith('.')) continue;
     const gameDir = path.join(gameListDir, entry.name);
-    if (!existsSync(path.join(gameDir, 'config.yaml'))) continue;
+    // A YAML package, or a screenplay the app compiles when it opens (see src/screenplay.ts).
+    if (!['config.yaml', 'story.txt', 'story.md', '대본.txt'].some((name) => existsSync(path.join(gameDir, name)))) continue;
     // Fixtures do not ship (scripts/prune-fixtures.mjs), so there is nothing to save offline.
     if (!isStory({ id: entry.name })) continue;
     const files = listFiles(gameDir).map((file) => {
