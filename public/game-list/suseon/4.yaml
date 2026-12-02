@@ -1,0 +1,590 @@
+chapterTitle: "셔터"
+
+script:
+  - scene: c5_open
+
+scenes:
+  c5_open:
+    title: "일요일 저녁"
+    time: "일요일 저녁 5시 50분"
+    actions:
+      - bg: { id: shop_dusk, transition: cut }
+      - music: alley
+      - say: { channel: action, with: [], text: "다섯 시 오십 분. 사거리 약국 간판에 불이 들어온다. 세탁소 간판에는 불이 없다. 형광등이 나간 지 3년 됐다고 기찬이 말했다." }
+      - say: { channel: thought, with: [], when: { var: allies, op: eq, value: 0 }, text: "여섯 시에 오겠다고 한 사람은 오현수 하나다." }
+      - branch:
+          cases:
+            - when: { var: a_ok, op: eq, value: true }
+              goto: c5_arr_a
+          default: c5_arr_b_check
+
+  c5_arr_a:
+    actions:
+      - say: { channel: action, with: [], text: "사거리 저쪽에서 1톤 트럭이 온다. 짐칸에 알루미늄 사다리가 묶여 있고 조끼 입은 아저씨 둘이 타고 있다. 운전석에서 키 큰 남자가 내린다." }
+      - bg: { id: shop_inside, transition: dissolve, duration: 300 }
+      - char: { id: 동철, position: right }
+      - say: { channel: action, with: [동철], text: "배동철이 가게로 들어와 레일에서 은색 재킷을 내린다. 비닐을 벗긴다. 거울 앞에 선다." }
+      - say: { char: 동철, with: [], text: "이백 번을 입었는디, 셔터 다 올려놓고 입는 것은 첨이네." }
+      - say: { channel: action, with: [동철], text: "점퍼를 벗고 재킷을 입는다. 스팽글이 형광등 불빛을 받는다. 유리문 밖에서 조끼 아저씨들이 휘파람을 분다." }
+      - say: { char: 나, with: [동철], text: "사모님한테는 뭐라고 하셨어요." }
+      - say: { char: 동철, with: [], text: "어젯밤에 말했제. 17년 맡겨 놓은 옷이 있다고. 집사람이 그래. ‘알어. 달마다 첫 일요일이면 당신 러닝셔츠에 반짝이가 묻어 와.’" }
+      - say: { char: 동철.panic, with: [], text: "17년을 나만 숨긴 줄 알았어야." }
+      - goto: c5_arr_b_check
+
+  c5_arr_b_check:
+    actions:
+      - branch:
+          cases:
+            - when: { var: b_ok, op: eq, value: true }
+              goto: c5_arr_b
+          default: c5_arr_c_check
+
+  c5_arr_b:
+    actions:
+      - bg: { id: shop_inside, transition: dissolve, duration: 300 }
+      - say: { channel: action, with: [], sound: bell, text: "종이 운다. 정말순이 보온병을 들고 들어온다. 가디건 안에 연분홍 저고리를 받쳐 입었다." }
+      - char: { id: 말순, position: left }
+      - say: { char: 말순, with: [], text: "식혜 갖고 왔다. 가게 문 닫는 날은 단것을 먹어야 써." }
+      - say: { char: 말순.laugh, with: [], when: { var: a_ok, op: eq, value: true }, text: "워매, 동철이 저것 봐라. 저 반짝이가 17년 만에 볕을 보네." }
+      - say: { channel: action, with: [말순], text: "여자가 카운터에 보온병을 놓고 다리미대 앞으로 간다. 발 모양으로 꺼진 방석을 발끝으로 바로 놓는다." }
+      - say: { char: 말순, with: [], text: "여기 서 있었제, 순임이가. 삼십 년을." }
+      - goto: c5_arr_c_check
+
+  c5_arr_c_check:
+    actions:
+      - branch:
+          cases:
+            - when: { var: c_ok, op: eq, value: true }
+              goto: c5_arr_c
+          default: c5_hyeonsu
+
+  c5_arr_c:
+    actions:
+      - bg: { id: shop_inside, transition: dissolve, duration: 300 }
+      - say: { channel: action, with: [], sound: bell, text: "종이 또 운다. 유나가 근무복 위에 점퍼를 걸치고 들어온다. 클립보드를 겨드랑이에 꼈다." }
+      - char: { id: 유나, position: left }
+      - say: { char: 유나, with: [], text: "교대하고 바로 왔어요. 병동 세탁물 인수 대장을 복사해 왔어요. 필요하실 것 같아서요." }
+      - say: { char: 유나, with: [], text: "어르신은 코트를 입은 채로 주무세요. 벗기려고 하면 깨세요." }
+      - goto: c5_hyeonsu
+
+  c5_hyeonsu:
+    title: "정산"
+    time: "일요일 저녁 6시"
+    actions:
+      - bg: { id: shop_inside, transition: dissolve, duration: 400 }
+      - music: ledger
+      - say: { channel: action, with: [], sound: bell, text: "여섯 시 정각. 종이 운다. 오현수가 서류철을 들고 들어온다. 문턱에서 구두 흙을 턴다." }
+      - char: { id: 현수, position: right }
+      - say: { char: 현수, with: [], when: { var: allies, op: gte, value: 2 }, text: "…사람이 많네요." }
+      - say: { char: 현수, with: [], text: "정산서대로 한 줄씩 보겠습니다. 근거가 있으면 그 줄은 고칩니다. 없으면 그대로 두고 서명을 받겠습니다." }
+      - goto: c5_line1
+
+  c5_line1:
+    title: "첫째 줄 — 미납 임대료"
+    actions:
+      - say: { channel: record, with: [], text: "첫째 줄. 미납 임대료 1,500,000원. 월 50만 원 중 25만 원 부족, 여섯 달." }
+      - say: { char: 현수, with: [], text: "통장에는 달마다 25만 원만 들어왔습니다. 서류상으로는 미납입니다." }
+      - choice:
+          key: c5_l1
+          prompt: "첫째 줄에 내놓을 것이 있는가?"
+          with: [현수]
+          options:
+            - text: "근거를 카운터에 올려놓는다"
+              requires:
+                any:
+                  - { var: e_book, op: eq, value: true }
+                  - { var: k_marks, op: eq, value: true }
+                  - { var: k_wed, op: eq, value: true }
+              lockedText: "내놓을 것이 없다."
+              goto: c5_l1_book
+            - text: "할 말이 없다"
+              goto: c5_l1_keep
+
+  c5_l1_book:
+    actions:
+      - branch:
+          cases:
+            - when: { var: e_proper, op: eq, value: true }
+              goto: c5_l1_proper
+            - when: { var: e_book, op: eq, value: true }
+              goto: c5_l1_pried
+          default: c5_l1_marks
+
+  c5_l1_proper:
+    actions:
+      - say: { char: 나, with: [현수], when: { var: env_e, op: eq, value: false }, text: "아버님 수첩입니다. 오늘 아침에 아버님이 봉투를 손수 열어서 주셨어요. 뵈주라고 하셨습니다." }
+      - say: { char: 나, with: [현수], when: { var: env_e, op: eq, value: true }, text: "아버님 수첩입니다. 봉투는 제가 뜯었습니다. 오늘 아침에 그 말씀을 드렸고, 아버님이 도로 주셨어요. 갖고 가라고 하셨습니다." }
+      - sticker: { id: c5_book, image: pocketbook_sticker, x: 50, y: 34, width: "clamp(200px, 30%, 380px)", enter: fadeIn }
+      - say: { channel: record, with: [], text: "세탁소 세 50. 25는 돈으로, 25는 우리 집 빨래로 침. 96년부터. 말로 한 약속." }
+      - clearSticker: { id: c5_book, leave: fadeOut }
+      - say: { channel: action, with: [현수], text: "오현수가 수첩을 받는다. 겉장을 보고 손이 멈춘다. 첫 장을 넘긴다. 한 장씩, 끝까지 넘긴다." }
+      - say: { char: 현수.tired, with: [], text: "…아버지 글씨가 맞습니다. 7 자에 가로줄을 긋는 사람은 아버지뿐입니다." }
+      - add: { l1: 2 }
+      - branch:
+          cases:
+            - when: { var: told_truth, op: eq, value: true }
+              goto: c5_l1_signed
+          default: c5_l1_marks
+
+  c5_l1_signed:
+    actions:
+      - say: { channel: action, with: [현수], text: "맨 뒷장에서 손이 멈춘다. 볼펜 글씨가 아래로 흘러내린 한 줄이다." }
+      - say: { channel: record, with: [], text: "26. 3. 순임이 죽음. 세는 다 받았음. 밀린 것 없음. 오만복." }
+      - say: { char: 현수.tired, with: [], text: "이건… 오늘 쓰신 겁니까. 아버지가." }
+      - say: { char: 나, with: [현수], text: "아침 여덟 시에요. 엄마가 죽었다고 말씀드렸더니 볼펜을 달라고 하셨어요." }
+      - say: { channel: action, with: [현수], text: "오현수가 안경을 벗어 서류철 위에 놓는다. 한참 있다가 다시 쓴다." }
+      - add: { l1: 1 }
+      - goto: c5_l1_marks
+
+  c5_l1_pried:
+    actions:
+      - say: { char: 나, with: [현수], text: "아버님 수첩입니다. 코트 주머니 봉투에 있던 겁니다." }
+      - say: { char: 현수, with: [], text: "이걸 어떻게 갖고 계십니까. 아버지가 주셨습니까." }
+      - choice:
+          key: c5_pried
+          prompt: "오현수가 수첩과 내 얼굴을 번갈아 본다."
+          with: [현수]
+          options:
+            - text: "봉투를 내가 뜯었다고 말한다"
+              goto: c5_l1_pried_true
+            - text: "아버님이 주셨다고 한다"
+              goto: c5_l1_pried_lie
+
+  c5_l1_pried_true:
+    actions:
+      - say: { char: 나, with: [현수], text: "제가 봉투를 뜯었습니다. 허락은 못 받았어요. 엄마는 삼십 년 동안 한 번도 안 뜯은 봉투입니다." }
+      - say: { channel: action, with: [현수], text: "오현수가 한참 말이 없다. 수첩을 편다. 첫 장을 읽는다." }
+      - sticker: { id: c5_book_p, image: pocketbook_sticker, x: 50, y: 34, width: "clamp(200px, 30%, 380px)", enter: fadeIn }
+      - say: { channel: record, with: [], text: "세탁소 세 50. 25는 돈으로, 25는 우리 집 빨래로 침. 96년부터. 말로 한 약속." }
+      - clearSticker: { id: c5_book_p, leave: fadeOut }
+      - say: { char: 현수.tired, with: [], text: "절차는 잘못됐습니다. 그건 적어 두겠습니다. 그런데 글씨는 아버지 글씨가 맞습니다." }
+      - add: { l1: 1 }
+      - goto: c5_l1_marks
+
+  c5_l1_pried_lie:
+    actions:
+      - say: { char: 나, with: [현수], text: "아버님이 주셨습니다." }
+      - say: { char: 현수, with: [], text: "오늘 아침에 제가 병원에 있었습니다. 코트 꼬리표에 봉투가 달려 있더군요. 비어 있었고, 심이 한 번 펴졌다 접혀 있었습니다." }
+      - say: { char: 현수, with: [], text: "아버지는 봉투를 뜯고 심을 도로 눌러 놓는 분이 아닙니다. 이 수첩은 보지 않겠습니다." }
+      - say: { channel: action, with: [현수], text: "오현수가 수첩을 덮어 카운터 끝으로 민다. 기찬이 다리미대 쪽으로 고개를 돌린다." }
+      - goto: c5_l1_marks
+
+  c5_l1_marks:
+    actions:
+      - branch:
+          cases:
+            - when: { var: k_marks, op: eq, value: true }
+              goto: c5_l1_marks_do
+          default: c5_l1_wed
+
+  c5_l1_marks_do:
+    actions:
+      - char: { id: 기찬, position: left }
+      - say: { char: 나, with: [현수], text: "엄마 장부입니다. 말일마다 ‘방 25.’ 1996년 3월부터 올해 1월까지입니다." }
+      - say: { char: 기찬, with: [현수], text: "삼백오십아홉 줄이에요. 제가 셌어요. 한 달도 안 빠져요." }
+      - say: { char: 현수, with: [기찬], text: "임차인 쪽 기록이군요. 혼자 적은 것일 수도 있습니다만… 삼십 년을 지어내서 적는 사람은 없겠죠." }
+      - add: { l1: 1 }
+      - goto: c5_l1_wed
+
+  c5_l1_wed:
+    actions:
+      - branch:
+          cases:
+            - when:
+                all:
+                  - { var: k_wed, op: eq, value: true }
+                  - { var: c_ok, op: eq, value: true }
+              goto: c5_l1_wed_log
+            - when: { var: k_wed, op: eq, value: true }
+              goto: c5_l1_wed_said
+          default: c5_l1_sum
+
+  c5_l1_wed_log:
+    actions:
+      - char: { id: 유나, position: left }
+      - say: { char: 유나, with: [현수], text: "달못요양병원 3병동 세탁물 인수 대장이에요. 302호 오만복, 수요일 14시, 인수자 서명. 작년 3월부터 쉰 번이 넘어요. 청구 금액은 전부 0원이고요." }
+      - say: { char: 현수, with: [유나], text: "…서류로 있었습니까." }
+      - say: { char: 유나, with: [현수], text: "병원은 다 적어요. 원무과 청구를 안 하시는 사유도 적어야 해서 제가 받아 적었어요. ‘방앗간 세 까는 것.’" }
+      - add: { l1: 1 }
+      - goto: c5_l1_sum
+
+  c5_l1_wed_said:
+    actions:
+      - say: { char: 나, with: [현수], text: "요양병원 서유나 간호사한테 들었습니다. 수요일 두 시마다 엄마가 302호 빨래를 걷어 갔고, 돈은 안 받았답니다. ‘방앗간 세 까는 거’라고 했대요." }
+      - say: { char: 현수, with: [], text: "전해 들은 말이군요. 병원에 확인은 해 보겠습니다. 일단 적어 둡니다." }
+      - add: { l1: 1 }
+      - goto: c5_l1_sum
+
+  c5_l1_sum:
+    actions:
+      - branch:
+          cases:
+            - when: { var: l1, op: gte, value: 3 }
+              goto: c5_l1_full
+            - when:
+                all:
+                  - { var: l1, op: eq, value: 2 }
+                  - { var: son_soft, op: eq, value: true }
+              goto: c5_l1_soft
+            - when: { var: l1, op: eq, value: 2 }
+              goto: c5_l1_half
+          default: c5_l1_short
+
+  c5_l1_full:
+    actions:
+      - char: { id: 기찬, position: left }
+      - say: { char: 현수, with: [], text: "임대인 쪽 기록과 임차인 쪽 기록이 맞습니다. 다만 2월과 3월은 어머님이 안 계셨습니다. 그 두 달 빨래는…" }
+      - say: { char: 기찬, with: [현수], text: "제가 했는데요." }
+      - say: { char: 기찬, with: [현수], text: "수요일 두 시에 자루를 받아다가 빨고 다려서 목요일에 갖다 놨어요. 사장님이 하던 거라서요. 장부에는 안 적었어요. 제가 적을 건 아니라서요." }
+      - say: { char: 유나, with: [현수], when: { var: c_ok, op: eq, value: true }, text: "맞아요. 2월 둘째 주부터는 인수 서명이 ‘주기찬’이에요." }
+      - say: { channel: action, with: [현수], text: "오현수가 볼펜으로 첫째 줄을 긋는다. 두 번 긋는다." }
+      - say: { char: 현수.tired, with: [], text: "미납 임대료는 없는 것으로 고칩니다. 150만 원을 돌려드립니다." }
+      - add: { money: 150 }
+      - goto: c5_line2
+
+  c5_l1_soft:
+    actions:
+      - say: { char: 현수, with: [], text: "이것만으로는 절반입니다. 맞춰 볼 기록이 하나 모자랍니다. 서류상으로는 75만 원만 고칠 수 있습니다." }
+      - say: { channel: action, with: [현수], text: "볼펜이 첫째 줄 위에서 멈춘다. 오현수가 유리문 밖을 본다. 요양병원 쪽이다." }
+      - say: { char: 현수.tired, with: [], text: "아침에 아버지가 그 코트를 입고 계셨습니다. 저를 보고 ‘따숩다’ 하셨습니다. 저한테 한 말인지는 모르겠습니다만." }
+      - say: { char: 현수.tired, with: [], text: "나머지 절반은 제가 아버지께 진작 못 여쭤본 값으로 하겠습니다. 150만 원을 돌려드립니다." }
+      - add: { money: 150 }
+      - goto: c5_line2
+
+  c5_l1_half:
+    actions:
+      - say: { char: 현수, with: [], text: "이것만으로는 절반입니다. 맞춰 볼 기록이 하나 모자랍니다. 75만 원만 고칩니다." }
+      - add: { money: 75 }
+      - goto: c5_line2
+
+  c5_l1_short:
+    actions:
+      - say: { char: 현수, with: [], when: { var: l1, op: eq, value: 1 }, text: "하나로는 못 고칩니다. 맞춰 볼 다른 기록이 없습니다." }
+      - say: { char: 현수, with: [], text: "첫째 줄은 그대로 둡니다." }
+      - goto: c5_line2
+
+  c5_l1_keep:
+    actions:
+      - say: { char: 현수, with: [], text: "첫째 줄은 그대로 둡니다." }
+      - goto: c5_line2
+
+  c5_line2:
+    title: "둘째 줄 — 원상복구비"
+    actions:
+      - say: { channel: record, with: [], text: "둘째 줄. 원상복구비 2,000,000원. 보일러, 배관, 기계 철거." }
+      - say: { char: 현수, with: [], text: "임차인은 나갈 때 원래대로 해 놓고 나가야 합니다. 계약서 7조입니다." }
+      - branch:
+          cases:
+            - when: { var: k_demolish, op: eq, value: true }
+              goto: c5_l2_demolish
+            - when: { var: k_marks, op: eq, value: true }
+              goto: c5_l2_boiler
+          default: c5_l2_keep
+
+  c5_l2_demolish:
+    actions:
+      - char: { id: 동철, position: left }
+      - say: { char: 동철, with: [현수], text: "어이, 현수야. 내가 한마디 하자." }
+      - say: { char: 현수, with: [동철], text: "위원장님. …그 옷은 뭡니까." }
+      - say: { char: 동철, with: [현수], text: "안전조끼여. 그것은 됐고. 이 건물 5월에 헌다고 철거 신고 들어왔제? 주민자치회 접수 대장 14번. 내가 도장 찍었어." }
+      - say: { char: 동철, with: [현수], text: "부술 집 보일러를 뜯어서 원래대로 해 놓으라고? 원래대로 해 놓으면 포클레인이 좋아라 하냐." }
+      - say: { char: 현수, with: [동철], text: "매수인 쪽 철거 일정은 저도 압니다. 계약서 조항이라 넣은 겁니다." }
+      - say: { char: 동철, with: [현수], text: "조항이 건물보다 오래 살겄다, 아주." }
+      - say: { channel: action, with: [현수], text: "오현수가 서류철을 뒤적인다. 매매 계약서 사본이 나온다. ‘현 상태대로 인도.’ 그 줄을 손가락으로 짚고 숨을 내쉰다." }
+      - say: { char: 현수.tired, with: [], text: "매수인이 현 상태로 받기로 했습니다. 제가 복구할 일이 없으면 복구비를 받을 근거도 없습니다. 200만 원을 돌려드립니다." }
+      - add: { money: 200 }
+      - goto: c5_line3
+
+  c5_l2_boiler:
+    actions:
+      - say: { char: 나, with: [현수], text: "보일러는 엄마 돈으로 달았습니다. 장부 2011년 11월. ‘보일러 내 돈 80. 영감 OK.’" }
+      - say: { char: 현수, with: [], text: "임차인이 단 설비라는 말씀이군요. 아버지 동의가 있었다고 적혀 있고요." }
+      - say: { char: 현수, with: [], text: "그 80만 원은 빼겠습니다. 배관과 기계 철거는 그대로입니다. 120만 원으로 고칩니다." }
+      - add: { money: 80 }
+      - goto: c5_line3
+
+  c5_l2_keep:
+    actions:
+      - say: { char: 현수, with: [], text: "둘째 줄은 그대로 둡니다." }
+      - goto: c5_line3
+
+  c5_line3:
+    title: "셋째 줄 — 간판 철거비"
+    actions:
+      - say: { channel: record, with: [], text: "셋째 줄. 간판 철거비 300,000원." }
+      - branch:
+          cases:
+            - when: { var: a_ok, op: eq, value: true }
+              goto: c5_l3_team
+            - when: { var: gichan, op: gte, value: 3 }
+              goto: c5_l3_gichan
+          default: c5_l3_keep
+
+  c5_l3_team:
+    actions:
+      - char: { id: 동철, position: left }
+      - say: { char: 동철, with: [현수], text: "간판은 우리 조기축구회가 내린다. 밖에 사다리 대 놨어. 30만 원은 지워라." }
+      - say: { char: 현수, with: [동철], text: "철거가 끝난 것을 확인하면 지우겠습니다." }
+      - say: { char: 동철, with: [현수], text: "아따, 서류 좋아하는 것은 느그 아부지를 안 닮았어야. 오 분만 기다려." }
+      - bg: { id: shop_dusk, transition: dissolve, duration: 400 }
+      - say: { channel: action, with: [], text: "사다리가 간판에 걸린다. 조끼 아저씨 둘이 올라간다. 볼트 네 개. 은색 재킷을 입은 남자가 밑에서 사다리를 잡는다." }
+      - say: { channel: action, with: [], text: "간판이 내려온다. 가까이서 보니 바랜 앞 글자가 읽힌다. {{player_name}}세탁. 생각보다 크다. 내 키만 하다." }
+      - char: { id: 동철, position: right }
+      - say: { char: 동철, with: [], text: "이것은 어디다 실어 줄까. 고물상?" }
+      - say: { char: 나, with: [동철], text: "…화물로 부칠 수 있어요?" }
+      - say: { char: 동철, with: [], text: "니 이름인디 니가 갖고 가야제. 부쳐 줄게. 주소 적어." }
+      - bg: { id: shop_inside, transition: dissolve, duration: 400 }
+      - char: { id: 현수, position: right }
+      - say: { char: 현수, with: [], text: "확인했습니다. 30만 원을 돌려드립니다." }
+      - add: { money: 30 }
+      - goto: c5_line4
+
+  c5_l3_gichan:
+    actions:
+      - char: { id: 기찬, position: left }
+      - say: { char: 기찬, with: [현수], text: "간판은 제가 내릴게요. 드라이버 있어요. 볼트 네 개예요. 작년에 닦을 때 봤어요." }
+      - say: { char: 현수, with: [기찬], text: "혼자서 되겠습니까." }
+      - say: { char: 기찬, with: [현수], text: "둘이요. 간판 씨가 밑에서 받쳐 주면요." }
+      - bg: { id: shop_dusk, transition: dissolve, duration: 400 }
+      - say: { channel: action, with: [], text: "기찬이 의자 위에 박스를 놓고 올라선다. 나는 밑에서 간판 아래를 받친다. 볼트 네 개. 마지막 볼트가 빠지자 무게가 한꺼번에 내 팔로 온다." }
+      - say: { channel: action, with: [], text: "가까이서 보니 바랜 앞 글자가 읽힌다. {{player_name}}세탁. 생각보다 크다. 내 키만 하다." }
+      - bg: { id: shop_inside, transition: dissolve, duration: 400 }
+      - char: { id: 현수, position: right }
+      - say: { char: 현수, with: [], text: "확인했습니다. 30만 원을 돌려드립니다." }
+      - add: { money: 30 }
+      - goto: c5_line4
+
+  c5_l3_keep:
+    actions:
+      - say: { char: 현수, with: [], text: "간판은 내일 철거 업체가 뗍니다. 셋째 줄은 그대로 둡니다." }
+      - goto: c5_line4
+
+  c5_line4:
+    title: "넷째 줄 — 미수령 세탁물"
+    actions:
+      - say: { channel: record, with: [], text: "넷째 줄. 미수령 세탁물 배상 예치금 1,200,000원. 한 벌 20만 원, 여섯 벌." }
+      - say: { char: 현수, with: [], text: "한 벌씩 확인하겠습니다. 주인이 가져갔거나 인수 확인이 있는 옷만 뺍니다." }
+      - say: { char: 동철, with: [현수], when: { var: g_a, op: eq, value: true }, text: "반짝이 웃도리. 주인이 입고 서 있다. 됐제?" }
+      - say: { channel: action, with: [현수], when: { var: g_a, op: eq, value: false }, text: "은색 재킷은 레일에 걸려 있다. 오현수가 꼬리표를 읽고 표에 가위표를 친다." }
+      - say: { char: 말순, with: [현수], when: { var: b_ok, op: eq, value: true }, text: "혼주 한복은 내가 입고 왔다. 저고리 보이제? 치마는 집에 있어." }
+      - say:
+          char: 나
+          with: [현수]
+          when:
+            all:
+              - { var: g_b, op: eq, value: true }
+              - { var: b_ok, op: eq, value: false }
+          text: "한복은 목련빌라 301호에서 받아 갔습니다. 외상 12만 원도 그 자리에서 받았고요."
+      - say: { channel: action, with: [현수], when: { var: g_b, op: eq, value: false }, text: "연분홍 한복은 레일에 걸려 있다. 가위표가 하나 는다." }
+      - say:
+          char: 유나
+          with: [현수]
+          when:
+            all:
+              - { var: g_c, op: eq, value: true }
+              - { var: c_ok, op: eq, value: true }
+          text: "교복 치마는 제가 받았어요. 인수증 써 드릴까요?"
+      - say:
+          char: 나
+          with: [현수]
+          when:
+            all:
+              - { var: g_c, op: eq, value: true }
+              - { var: c_ok, op: eq, value: false }
+          text: "교복 치마는 요양병원 서유나 간호사가 받아 갔습니다."
+      - say: { channel: action, with: [현수], when: { var: g_c, op: eq, value: false }, text: "교복 치마는 레일에 걸려 있다. 가위표가 하나 는다." }
+      - say: { char: 기찬, with: [현수], when: { var: g_d, op: eq, value: true }, text: "과일 트럭 양복은 제가 받았어요. 인수증 여기요." }
+      - say: { char: 나, with: [현수], when: { var: g_d, op: eq, value: false }, text: "검정 양복은 헌옷 수거함에 넣었습니다." }
+      - say: { char: 현수, with: [], when: { var: g_d, op: eq, value: false }, text: "폐기 확인서가 있습니까. …없으면 못 뺍니다. 수거함은 확인서를 써 주지 않습니다." }
+      - say: { char: 현수.tired, with: [], text: "낙타색 코트는 제가 봤습니다. 아버지가 입고 계셨습니다. 뺍니다." }
+      - say: { char: 나, with: [현수], when: { var: opened_mine, op: eq, value: true }, text: "감색 정장은 제 겁니다. 꼬리표에 제 이름이 있어요." }
+      - say: { char: 기찬, with: [현수], when: { var: opened_mine, op: eq, value: false }, text: "맨 끝 옷은 제가 보관해요. 보관증 썼어요." }
+      - branch:
+          cases:
+            - when:
+                any:
+                  - { var: g_a, op: eq, value: false }
+                  - { var: g_b, op: eq, value: false }
+                  - { var: g_c, op: eq, value: false }
+              goto: c5_left
+          default: c5_sum
+
+  c5_left:
+    title: "남은 옷"
+    actions:
+      - say: { char: 현수, with: [], text: "레일에 남은 옷은 주인이 오거나 폐기 확인서가 있어야 뺍니다. 없으면 한 벌에 20만 원씩 그대로 둡니다." }
+      - say: { channel: message, thread: 새로고침 자원, side: them, speakerName: "새로고침 자원", text: "사장님, 근처입니다. 남은 것 있으면 지금 들러서 확인서 써 드릴게요." }
+      - char: { id: 기찬, position: left }
+      - say: { char: 기찬, with: [현수], text: "저한테 줘도 돼요. 자취방 행거에 걸면 돼요. 꼬리표는 그대로 두고요. 확인서는 못 써 드리지만요." }
+      - choice:
+          key: c5_left
+          prompt: "남은 옷을 어떻게 할까?"
+          with: [기찬]
+          options:
+            - text: "기찬에게 맡긴다. 안 찾아가도 안 버린다"
+              goto: c5_left_keep
+            - text: "헌옷 업체를 불러 폐기 확인서를 받는다"
+              set: { scrapped_left: true }
+              goto: c5_scrap_a
+
+  c5_left_keep:
+    actions:
+      - say: { char: 나, with: [기찬], text: "기찬 씨가 맡아 줘요. 주인이 오면 내주고요." }
+      - say: { char: 기찬.soft, with: [], text: "규칙 셋." }
+      - say: { char: 현수, with: [], text: "그 옷값은 그대로 둡니다." }
+      - goto: c5_sum
+
+  c5_scrap_a:
+    actions:
+      - say: { channel: message, thread: 새로고침 자원, side: me, char: 나, text: "지금 와 주세요. 남은 옷 전부요." }
+      - say: { channel: action, with: [], text: "10분 뒤에 1톤 트럭이 가게 앞에 선다. 기사가 저울을 내린다. 기찬은 뒷방으로 들어가 문을 닫는다." }
+      - branch:
+          cases:
+            - when: { var: g_a, op: eq, value: false }
+              goto: c5_scrap_a_do
+          default: c5_scrap_b
+
+  c5_scrap_a_do:
+    actions:
+      - say: { channel: record, with: [], text: "은색 재킷 1점. 0.6kg. 폐기." }
+      - add: { money: 20 }
+      - goto: c5_scrap_b
+
+  c5_scrap_b:
+    actions:
+      - branch:
+          cases:
+            - when: { var: g_b, op: eq, value: false }
+              goto: c5_scrap_b_do
+          default: c5_scrap_c
+
+  c5_scrap_b_do:
+    actions:
+      - say: { channel: record, with: [], text: "혼주 한복 1점. 0.9kg. 폐기." }
+      - add: { money: 20 }
+      - goto: c5_scrap_c
+
+  c5_scrap_c:
+    actions:
+      - branch:
+          cases:
+            - when: { var: g_c, op: eq, value: false }
+              goto: c5_scrap_c_do
+          default: c5_scrap_done
+
+  c5_scrap_c_do:
+    actions:
+      - say: { channel: record, with: [], text: "교복 치마 1점. 0.3kg. 폐기." }
+      - add: { money: 20 }
+      - goto: c5_scrap_done
+
+  c5_scrap_done:
+    actions:
+      - char: { id: 현수, position: right }
+      - say: { char: 현수, with: [], text: "폐기 확인서를 받았습니다. 그 옷값은 뺍니다." }
+      - say: { channel: thought, with: [현수], text: "꼬리표는 기사가 떼어서 바닥에 버렸다. 분홍 종이가 문턱에 붙어 있다. 줍지 않는다." }
+      - goto: c5_sum
+
+  c5_sum:
+    title: "셈"
+    actions:
+      - char: { id: 현수, position: right }
+      - say: { channel: action, with: [현수], text: "오현수가 계산기를 두드린다. 고친 줄마다 도장을 찍고 맨 아래에 숫자를 새로 쓴다. 정산서를 돌려 내 앞에 놓는다." }
+      - say: { channel: thought, with: [현수], text: "내 손에 들어오는 돈은 모두 {{money}}만 원. 카드값은 380만 원이다." }
+      - say: { channel: thought, with: [현수], when: { var: money, op: eq, value: 379 }, text: "만 원이 모자란다. 달라고 해서 받은 돈으로는 거기까지다." }
+      - say: { char: 현수, with: [], text: "내일 오전에 입금하겠습니다. 여기 서명해 주십시오." }
+      - say: { channel: action, with: [현수], text: "서명한다. {{player_name}}. 간판에 있던 글자와 같다." }
+      - say: { char: 현수, with: [], when: { var: l_done, op: eq, value: true }, text: "장부는 가져가십니까. …‘코찔찔이’는 지워 주십시오." }
+      - say: { char: 기찬, with: [현수], when: { var: l_done, op: eq, value: true }, text: "별 그려진 줄은 못 지워요. 안 받은 건 안 지우는 거라서요." }
+      - say: { channel: action, with: [현수], when: { var: l_done, op: eq, value: true }, text: "오현수가 처음으로 웃는다. 웃다가 안경을 고쳐 쓴다." }
+      - say: { char: 현수.tired, with: [], when: { var: l1, op: gte, value: 2 }, text: "수요일 빨래는 이제 제가 맡기겠습니다. 병원 앞에 빨래방이 있더군요. 값을 치르고요." }
+      - say: { channel: action, with: [], sound: bell, text: "오현수가 서류철을 끼고 나간다. 종이 운다." }
+      - goto: c5_close
+
+  c5_close:
+    title: "셔터"
+    actions:
+      - music: shutter
+      - say: { channel: action, with: [], text: "다리미대 앞에 선다. 다리미는 식었다. 코드는 아직 꽂혀 있다." }
+      - say: { channel: record, with: [], continueLabel: "코드를 뽑는다", text: "넷. 문 닫을 때 다리미 코드 뽑았나 본다." }
+      - say: { channel: action, with: [], text: "코드를 뽑는다. 엄마가 감던 대로 둥글게 감아 손잡이에 건다. 다리미는 박스에 넣지 않고 손에 든다." }
+      - branch:
+          cases:
+            - when: { var: opened_mine, op: eq, value: false }
+              goto: c5_end_kept
+            - when:
+                all:
+                  - { var: money, op: gte, value: 380 }
+                  - { var: allies, op: gte, value: 2 }
+                  - { var: scrapped_left, op: eq, value: false }
+              goto: c5_end_claimed
+            - when: { var: money, op: gte, value: 380 }
+              goto: c5_end_settled
+            - when:
+                all:
+                  - { var: b_ok, op: eq, value: true }
+                  - { var: allies, op: gte, value: 2 }
+                  - { var: scrapped_left, op: eq, value: false }
+              goto: c5_end_tab
+          default: c5_end_empty
+
+  c5_end_claimed:
+    title: "찾아간 사람"
+    actions:
+      - bg: { id: shop_dusk, transition: dissolve, duration: 600 }
+      - char: { id: 기찬, position: right }
+      - say: { channel: action, with: [기찬], sound: shutter, text: "셔터를 내린다. 반쯤에서 한 번 걸린다. 기찬이 밑을 발로 툭 찬다. 끝까지 내려간다." }
+      - say: { char: 기찬, with: [], text: "사장님도 맨날 거기서 찼어요." }
+      - say: { char: 말순, with: [], when: { var: b_ok, op: eq, value: true }, text: "곗돈은 다음 달에 부쳐 줄란다. 순임이가 탈 차례였응께. 외상 12만 원도 얹어서. 달라고 안 해도 줄 것은 준다." }
+      - say: { char: 유나, with: [], when: { var: c_ok, op: eq, value: true }, text: "수요일에 어르신께 말씀드릴게요. 코트 갖다준 분이 서울 잘 갔다고요. 기억은 못 하셔도 듣는 건 좋아하세요." }
+      - say: { char: 동철, with: [], text: "간판은 내일 화물로 부친다. 착불이여." }
+      - say: { char: 기찬.soft, with: [], when: { var: g_d, op: eq, value: true }, text: "화요일 면접은 붙으면 문자 할게요. 떨어져도 하고요." }
+      - say: { channel: action, with: [], text: "옷 커버를 어깨에 멘다. 한 손에는 다리미. 버스 정류장까지 걸어서 4분이다. 소매에서 가게 냄새가 난다." }
+      - ending: claimed
+
+  c5_end_tab:
+    title: "외상"
+    actions:
+      - say: { channel: thought, with: [], text: "{{money}}만 원으로는 카드값이 안 된다. 모자라는 만큼은 할부로 돌려야 한다." }
+      - char: { id: 말순, position: right }
+      - say: { char: 말순, with: [], text: "야, 간판. 이리 와 봐라." }
+      - say: { channel: action, with: [말순], text: "정말순이 가디건 주머니에서 봉투를 꺼낸다. 두껍다. 농협 봉투에 고무줄을 두 번 감았다." }
+      - say: { char: 말순, with: [], text: "곗돈이여. 순임이가 스무 달을 부었어. 다음 달이 순임이 타는 차례였제. 삼백이다. 한 달 당겨 준다고 누가 뭐라 하겄냐." }
+      - say: { char: 나, with: [말순], text: "이건 엄마 장부에 없는 돈인데요." }
+      - say: { char: 말순.laugh, with: [], text: "계는 계주 장부에 있제. 내가 계주여. 느그 엄마가 돈은 나한테 삼십 년을 맡겼어야. 한복만 넉 달을 안 내줬제." }
+      - bg: { id: shop_dusk, transition: dissolve, duration: 600 }
+      - say: { channel: action, with: [], sound: shutter, text: "셔터를 내린다. 반쯤에서 한 번 걸린다. 정말순이 밑을 발로 툭 찬다. 끝까지 내려간다." }
+      - say: { char: 말순, with: [], text: "순임이도 맨날 여기서 찼어." }
+      - ending: tab
+
+  c5_end_settled:
+    title: "정산 완료"
+    actions:
+      - bg: { id: shop_dusk, transition: dissolve, duration: 600 }
+      - say: { channel: action, with: [], sound: shutter, text: "셔터를 내린다. 반쯤에서 한 번 걸린다. 밀어도 안 내려간다. 밑을 발로 차야 내려간다는 것을 세 번째에 안다." }
+      - char: { id: 기찬, position: right }
+      - say: { char: 기찬, with: [], text: "열쇠는 제가 건물주한테 갖다줄게요. 가세요. 버스 끊겨요." }
+      - say: { channel: action, with: [], when: { var: scrapped_left, op: eq, value: true }, text: "문턱에 분홍 꼬리표 한 장이 붙어 있다. 글씨 쪽이 바닥을 보고 있다." }
+      - say: { channel: thought, with: [], text: "돈은 맞았다. 숫자로는 빠진 것이 없다." }
+      - ending: settled
+
+  c5_end_kept:
+    title: "보관 중"
+    actions:
+      - bg: { id: shop_dusk, transition: dissolve, duration: 600 }
+      - char: { id: 기찬, position: right }
+      - say: { channel: action, with: [기찬], sound: shutter, text: "셔터를 내린다. 기찬이 옷 커버를 어깨에 멘다. 꼬리표는 뒤집힌 채다." }
+      - say: { char: 기찬, with: [], text: "내년 3월에 날짜를 새로 쓸게요. 사장님이 하던 대로요. 찾으러 올 때까지요." }
+      - say: { char: 나, with: [기찬], text: "뭐가 적혀 있는지 기찬 씨는 알아요?" }
+      - say: { char: 기찬, with: [], text: "몰라요. 저도 안 뒤집어 봤어요. 규칙 하나." }
+      - ending: kept
+
+  c5_end_empty:
+    title: "빈 옷걸이"
+    actions:
+      - bg: { id: shop_dusk, transition: dissolve, duration: 600 }
+      - say: { channel: thought, with: [], text: "{{money}}만 원으로는 카드값이 안 된다. 모자라는 만큼은 할부로 돌려야 한다." }
+      - say: { channel: action, with: [], sound: shutter, text: "셔터를 내린다. 반쯤에서 한 번 걸린다. 밑을 발로 차야 내려간다." }
+      - say: { channel: action, with: [], when: { var: scrapped_left, op: eq, value: true }, text: "문턱에 분홍 꼬리표 한 장이 붙어 있다. 글씨 쪽이 바닥을 보고 있다." }
+      - say: { channel: action, with: [], text: "사거리 약국에 불이 켜져 있다. 세탁소 자리만 어둡다." }
+      - ending: empty

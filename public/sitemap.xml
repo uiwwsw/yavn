@@ -65,4 +65,20 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://yavn.vercel.app/game-list/suseon/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yavn.vercel.app/game-list/suseon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yavn.vercel.app/en/game-list/suseon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yavn.vercel.app/en/game-list/suseon/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yavn.vercel.app/en/game-list/suseon/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yavn.vercel.app/game-list/suseon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yavn.vercel.app/en/game-list/suseon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yavn.vercel.app/en/game-list/suseon/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

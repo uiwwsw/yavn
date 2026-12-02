@@ -1,0 +1,204 @@
+chapterTitle: "마지막 꼬리표"
+
+script:
+  - scene: c4_pack
+
+scenes:
+  c4_pack:
+    title: "일요일 오후 1시"
+    time: "일요일 오후 1시"
+    actions:
+      - bg: { id: shop_inside, transition: cut }
+      - music: steam
+      - say: { channel: action, with: [], text: "오후 한 시. 박스 테이프 뜯는 소리가 가게를 채운다. 옷걸이 삼백 개를 스무 개씩 묶는다. 실패, 단추 통, 초크, 줄자." }
+      - char: { id: 기찬, position: right }
+      - say: { char: 기찬, with: [], text: "기계는 내일 고물상에서 가져가요. 고철값은 실어 가는 값으로 퉁친대요. 미싱은 안 판다고 했어요." }
+      - say: { char: 나, with: [기찬], text: "누가요." }
+      - say: { char: 기찬, with: [], text: "제가요. 고물상이 3만 원을 부르길래요. 사장님이 처음 끌고 온 미싱인데 3만 원은 아니잖아요." }
+      - say:
+          char: 기찬
+          with: []
+          when:
+            all:
+              - { var: e_book, op: eq, value: false }
+              - { var: env_e, op: eq, value: false }
+          text: "수첩은요. 병원에서 받아 왔어요?"
+      - say:
+          char: 나
+          with: [기찬]
+          when:
+            all:
+              - { var: e_book, op: eq, value: false }
+              - { var: env_e, op: eq, value: false }
+          text: "주머니에 도로 넣어 드렸어요. 물어볼 수가 없어서요."
+      - say:
+          char: 기찬.soft
+          with: []
+          when:
+            all:
+              - { var: e_book, op: eq, value: false }
+              - { var: env_e, op: eq, value: false }
+          text: "…사장님이면 그랬을 거예요. 손해는 손해고요."
+      - say: { channel: action, with: [기찬], text: "벽을 치운다. 요금표, 영업신고증, 농협 달력. 달력은 2월에 멈춰 있다. 그 뒤로는 아무도 넘기지 않았다." }
+      - say: { channel: action, with: [기찬], text: "달력을 떼자 뒤에서 종이가 한 장 더 나온다. 규칙 셋과 같은 누런 종이, 같은 매직 글씨다. 볕을 안 봐서 글씨가 새까맣다." }
+      - sticker: { id: c4_rule4, image: rule4_sticker, x: 50, y: 34, width: "clamp(220px, 34%, 420px)", enter: fadeIn }
+      - say: { channel: record, with: [], text: "넷. 문 닫을 때 다리미 코드 뽑았나 본다." }
+      - clearSticker: { id: c4_rule4, leave: fadeOut }
+      - get: k_rule4
+      - say: { char: 기찬, with: [], text: "어. 넷이 있었네요." }
+      - say: { char: 기찬, with: [], text: "이건 손님 보라고 쓴 게 아니네요. 본인 보라고 쓴 거지. 달력 넘길 때마다 보이게요." }
+      - say: { channel: thought, with: [기찬], text: "엄마는 쓰러진 날 다리미를 켜 놓고 있었다. 코드를 뽑은 사람은 기찬이다. 규칙 넷은 그날 처음으로 엄마가 못 지켰다." }
+      - goto: c4_suit
+
+  c4_suit:
+    title: "과일 트럭의 양복"
+    actions:
+      - say: { channel: action, with: [기찬], text: "레일에 검정 양복이 걸려 있다. ‘과일 트럭.’ 찾아갈 사람이 없는 옷이다. 여섯 시가 되면 이 옷값 20만 원은 건물주 쪽에 남는다." }
+      - say: { char: 나, with: [기찬], text: "화요일 면접에 이거 입어요." }
+      - say: { char: 기찬.sulk, with: [], text: "돌아가신 분 옷인데요." }
+      - say: { char: 나, with: [기찬], text: "한 번도 못 입은 옷이에요. 사진 찍으려고 다려만 놓은 거잖아요. 엄마가 두 번 다렸고요." }
+      - say: { channel: action, with: [기찬], text: "기찬이 재킷을 걸쳐 본다. 소매는 맞는데 어깨가 주먹 하나만큼 남는다. 김병도 씨는 이십 년 동안 과일 상자를 들었다." }
+      - say: { char: 기찬, with: [], text: "어깨가 커요. 이러고 가면 빌려 입은 줄 알아요." }
+      - choice:
+          key: c4_mend
+          prompt: "엄마의 미싱이 카운터 옆에 있다. 덮개는 아직 안 씌웠다."
+          with: [기찬]
+          options:
+            - text: "미싱 앞에 앉아 어깨를 직접 줄인다"
+              goto: c4_mend_self
+            - text: "기찬에게 줄여 입으라고 건넨다"
+              goto: c4_mend_gichan
+            - text: "헌옷 수거함에 넣자고 한다"
+              goto: c4_mend_bin
+
+  c4_mend_self:
+    actions:
+      - say: { channel: action, with: [기찬], text: "미싱 앞에 앉는다. 발판에 발을 올린다. 열네 살까지 숙제를 이 옆에서 했다. 그 뒤로는 근처에도 안 왔다." }
+      - say: { char: 기찬, with: [], text: "할 줄 알아요?" }
+      - say: { char: 나, with: [기찬], text: "실 끼우는 것까지는 알아요. 그다음은 해 봐야 알죠." }
+      - say: { channel: action, with: [기찬], sound: sewing, text: "어깨 솔기를 뜯는다. 가위를 들었다가 내려놓는다. 남는 천을 자르지 않고 안으로 접어 넣는다. 시침핀을 꽂고 발판을 밟는다." }
+      - say: { channel: action, with: [기찬], sound: sewing, text: "바늘이 내려간다. 첫 줄은 비뚤다. 뜯고 다시 박는다. 두 번째 줄은 솔기를 따라간다." }
+      - say: { char: 기찬, with: [], text: "안 잘랐네요." }
+      - say: { char: 나, with: [기찬], text: "어깨는 일하면 도로 넓어져요. 그때 내면 되니까요." }
+      - say: { channel: action, with: [기찬], sound: hiss, text: "다리미로 솔기를 누른다. 김이 오른다. 기찬이 다시 입는다. 어깨선이 어깨 끝에 걸린다." }
+      - say: { char: 기찬.soft, with: [], text: "…맞네요." }
+      - set: { mended: true, g_d: true }
+      - add: { gichan: 1, money: 20 }
+      - say: { char: 기찬.soft, with: [], text: "인수증 쓸게요. ‘과일 트럭 양복 한 벌, 주기찬 받음.’ 사장님 장부 식으로요." }
+      - goto: c4_last
+
+  c4_mend_gichan:
+    actions:
+      - say: { char: 나, with: [기찬], text: "기찬 씨가 줄여요. 2년 했으면 어깨는 줄이잖아요." }
+      - say: { char: 기찬, with: [], text: "줄이죠. 사장님한테 배웠으니까요." }
+      - say: { channel: action, with: [기찬], sound: sewing, text: "기찬이 미싱 앞에 앉는다. 솔기를 뜯고, 남는 천을 접어 넣고, 박는다. 십 분이 안 걸린다. 나는 박스에 테이프를 붙인다." }
+      - set: { g_d: true }
+      - add: { money: 20 }
+      - say: { char: 기찬, with: [], text: "인수증 쓸게요. ‘과일 트럭 양복 한 벌, 주기찬 받음.’" }
+      - goto: c4_last
+
+  c4_mend_bin:
+    actions:
+      - say: { char: 나, with: [기찬], text: "됐어요. 안 맞는 걸 억지로 입을 건 없죠. 주민센터 앞 헌옷 수거함에 넣어요." }
+      - say: { channel: action, with: [기찬], text: "기찬이 재킷을 벗어 옷걸이에 도로 건다. 단추를 채우고 비닐을 씌운다." }
+      - say: { char: 기찬.sulk, with: [], text: "수거함에는 제가 못 넣어요. 간판 씨가 넣어요." }
+      - say: { channel: action, with: [], text: "주민센터까지 걸어서 3분이다. 수거함 투입구는 양복 한 벌이 들어가기에는 좁다. 접어서 민다. 바닥에 닿는 소리가 난다." }
+      - goto: c4_last
+
+  c4_last:
+    title: "맨 끝 옷"
+    time: "일요일 오후 4시"
+    actions:
+      - bg: { id: rack, transition: dissolve, duration: 400 }
+      - music: null
+      - say: { channel: action, with: [], text: "네 시. 레일 맨 끝. 지퍼 달린 옷 커버가 걸려 있다. 꼬리표는 글씨가 안으로 가게 뒤집혀 묶여 있다." }
+      - char: { id: 기찬, position: right }
+      - say: { char: 기찬, with: [], text: "그건 사장님이 저한테도 못 만지게 한 거예요. 어떻게 할지는 간판 씨가 정해요." }
+      - choice:
+          key: c4_open
+          prompt: "꼬리표가 손끝에 닿는다."
+          with: [기찬]
+          options:
+            - text: "꼬리표를 뒤집는다"
+              goto: c4_turn
+            - text: "뒤집지 않고 기찬에게 맡긴다"
+              goto: c4_leave
+
+  c4_turn:
+    actions:
+      - sticker: { id: c4_mytag, image: tag_me_sticker, x: 50, y: 34, width: "clamp(200px, 30%, 380px)", enter: fadeIn }
+      - say: { channel: record, with: [], text: "{{player_name}} — 감색 정장. 바지 단 다시 내림. 본인이 와서 입어 봐야 함." }
+      - say: { channel: thought, with: [], text: "이름이다. 별명이 아니다. 장부 여섯 권과 꼬리표를 다 뒤져도 엄마가 이름으로 적은 손님은 이것 하나다." }
+      - say: { channel: record, with: [], text: "16.3. 17.3. 18.3. 19.3. 20.3. 21.3. 22.3. 23.3. 24.3. 25.3." }
+      - say: { channel: action, with: [], text: "날짜가 열 개다. 아홉 개에 줄이 그어져 있다. 해마다 3월에 꼬리표를 새로 쓰고 지난해 날짜를 지웠다. 마지막 ‘25.3’에만 줄이 없다." }
+      - clearSticker: { id: c4_mytag, leave: fadeOut }
+      - get: k_mytag
+      - music: steam
+      - say: { channel: thought, with: [], text: "2016년 3월. 면접 전날 밤에 엄마가 바지 단을 줄여 놨다. 아침에 입어 보니 발목이 다 나왔다." }
+      - say: { channel: thought, with: [], text: "나는 말했다. 엄마 손만 닿으면 다 망가진다고. 이 옷에서도 가게 냄새가 난다고. 청바지를 입고 버스를 탔다. 면접은 떨어졌다." }
+      - say: { channel: action, with: [], text: "봉투가 달려 있다. ‘주머니에서 나온 것: 면접 안내문 1.’ 심 두 개. 십 년 동안 아무도 열지 않았다." }
+      - char: { id: 기찬, position: right }
+      - say: { char: 기찬, with: [], text: "그건 뜯어도 돼요. 본인 주머니니까요." }
+      - say: { channel: action, with: [기찬], sound: staple, text: "심을 젖힌다. 접힌 종이 한 장. 면접 안내문이다. ‘솔기 어패럴 수선·리폼 센터 신입 채용. 2016년 3월 14일 오전 10시.’" }
+      - say: { channel: action, with: [기찬], text: "뒷면에 볼펜 글씨가 있다. 스물네 살의 내 글씨다. 예상 질문과 답을 적어 놨다." }
+      - say: { channel: record, with: [], text: "지원 동기: 옷을 오래 입게 하는 일을 하고 싶습니다." }
+      - say: { channel: thought, with: [기찬], text: "지금 나는 하루에 사백 벌을 보고 버릴 옷을 찍는다." }
+      - say: { channel: action, with: [기찬], text: "지퍼를 내린다. 감색 정장. 바지를 꺼내 단을 뒤집어 본다. 안쪽에 접었다 편 자국이 두 줄 남아 있다. 3센치 폭이다." }
+      - sticker: { id: c4_hem, image: hem_sticker, x: 50, y: 34, width: "clamp(200px, 30%, 380px)", enter: fadeIn }
+      - say: { char: 기찬, with: [], text: "잘랐으면 못 내려요. 접어서 줄인 거예요. 그날 바로 도로 내렸네요. 박은 실이 같은 타래예요." }
+      - clearSticker: { id: c4_hem, leave: fadeOut }
+      - get: k_fold
+      - say: { channel: thought, with: [기찬], text: "자르지 않고 접었다. 그래서 내릴 수 있었다. 엄마는 그날 아침에 내려 놓고, 내가 와서 입어 보기를 십 년 동안 기다렸다." }
+      - choice:
+          key: c4_try
+          prompt: "‘본인이 와서 입어 봐야 함.’"
+          with: [기찬]
+          options:
+            - text: "뒷방에 가서 입어 본다"
+              goto: c4_try_on
+            - text: "입지 않고 커버째 들고 간다"
+              goto: c4_carry
+
+  c4_try_on:
+    actions:
+      - bg: { id: back_room, transition: dissolve, duration: 400 }
+      - say: { channel: action, with: [], text: "뒷방. 엄마의 전신 거울 앞에서 바지를 입는다. 단이 구두 등에 닿는다. 발목은 안 보인다." }
+      - say: { channel: thought, with: [], text: "맞다. 십 년 전에도 맞았을 것이다. 엄마는 그날 아침에 바로 내려 놨다. 나는 그걸 보지 않고 버스를 탔다." }
+      - say: { channel: action, with: [], text: "재킷은 어깨가 조금 낀다. 소매를 코에 댄다. 드라이 기름, 다리미 김, 눅눅한 비닐." }
+      - bg: { id: shop_inside, transition: dissolve, duration: 400 }
+      - char: { id: 기찬, position: right }
+      - say: { char: 기찬.soft, with: [], text: "단은 딱 맞네요. 어깨는 간판 씨가 컸고요. 내 드릴까요? 시접 남아 있을 텐데요." }
+      - say: { char: 나, with: [기찬], text: "아뇨. 이건 이대로 입을게요." }
+      - set: { opened_mine: true, g_f: true }
+      - add: { money: 20 }
+      - goto: c4_end
+
+  c4_carry:
+    actions:
+      - say: { channel: action, with: [기찬], text: "바지를 도로 접어 커버에 넣는다. 지퍼를 올린다. 꼬리표는 글씨가 밖으로 보이게 다시 묶는다." }
+      - say: { char: 기찬, with: [], text: "안 입어 봐요? ‘본인이 와서 입어 봐야 함’인데요." }
+      - say: { char: 나, with: [기찬], text: "왔잖아요. 입는 건 서울 가서 할게요." }
+      - set: { opened_mine: true, g_f: true }
+      - add: { money: 20 }
+      - goto: c4_end
+
+  c4_leave:
+    actions:
+      - say: { channel: action, with: [기찬], text: "손을 내린다. 꼬리표는 뒤집힌 채로 흔들리다 멈춘다." }
+      - say: { char: 나, with: [기찬], text: "이건 기찬 씨가 맡아 줘요. 저는 못 보겠어요." }
+      - say: { char: 기찬, with: [], text: "뭔지 알고 그러는 거예요?" }
+      - say: { char: 나, with: [기찬], text: "모르니까요." }
+      - say: { channel: action, with: [기찬], text: "기찬이 커버째 내려서 제 가방 옆에 세운다. 꼬리표는 건드리지 않는다." }
+      - say: { char: 기찬, with: [], text: "보관증 쓸게요. 사장님이 십 년을 건 옷이라 제가 버릴 수는 없어요. 찾으러 오세요. 언제든요." }
+      - set: { g_f: true }
+      - add: { money: 20 }
+      - goto: c4_end
+
+  c4_end:
+    title: "일요일 오후 5시 반"
+    actions:
+      - bg: { id: shop_dusk, transition: dissolve, duration: 600 }
+      - music: alley
+      - say: { channel: action, with: [], text: "다섯 시 반. 박스 열두 개가 문 옆에 쌓였다. 다리미만 다리미대 위에 그대로 있다. 코드는 꽂혀 있다." }
+      - say: { channel: thought, with: [], text: "30분 뒤에 오현수가 온다. 정산서는 네 줄이다. 지금까지 모은 것이 {{money}}만 원, 카드값은 380만 원이다." }
+      - goto: /4.yaml

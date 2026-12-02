@@ -1,0 +1,309 @@
+chapterTitle: "주머니에서 나온 것"
+
+script:
+  - scene: c3_open
+
+scenes:
+  c3_open:
+    title: "일요일 아침"
+    time: "일요일 아침"
+    actions:
+      - bg: { id: shop_inside, transition: cut }
+      - music: steam
+      - say: { channel: action, with: [], text: "일요일. 낙타색 코트를 레일에서 내린다. 무겁다. 요즘 코트가 아니다. 안감에 ‘달못 양복점 1987’ 라벨이 붙어 있다." }
+      - say: { channel: action, with: [], when: { var: env_e, op: eq, value: false }, text: "꼬리표와 봉투는 그대로 달려 있다. ‘수첩 1.’ 심 두 개도 그대로다." }
+      - say: { channel: action, with: [], when: { var: env_e, op: eq, value: true }, text: "봉투는 비었다. 수첩은 내 가방에 있다. 젖혔던 심을 엄지로 눌러 놨지만 자국이 남는다." }
+      - branch:
+          cases:
+            - when: { var: c_ok, op: eq, value: true }
+              goto: c3_clear
+          default: c3_fog
+
+  c3_clear:
+    title: "달못요양병원 302호"
+    time: "일요일 아침 8시"
+    actions:
+      - bg: { id: hospital_hall, transition: dissolve, duration: 400 }
+      - music: alley
+      - say: { channel: action, with: [], text: "여덟 시. 병원 옆문이 안에서 열린다. 유나가 손가락을 입에 대고 복도 끝을 가리킨다." }
+      - char: { id: 유나, position: right }
+      - say: { char: 유나, with: [], text: "아침 다 드셨어요. 지금이에요. 한 시간쯤 가요. 맑으실 때는 다 알아들으시니까 아이 대하듯 하지는 마시고요." }
+      - say: { char: 유나, with: [], text: "대신 오늘 들으신 걸 내일 기억하실지는 저도 몰라요." }
+      - bg: { id: hospital_room, transition: dissolve, duration: 400 }
+      - say: { channel: action, with: [], text: "302호. 창가 침대에 노인이 앉아 있다. 환자복 단추를 맨 위까지 채웠다. 내가 든 코트를 보고 허리를 편다." }
+      - char: { id: 만복, position: right, emotion: clear }
+      - say: { char: 만복.clear, speakerName: "창가의 노인", with: [], text: "순임이 왔는가." }
+      - say: { channel: action, with: [만복], text: "노인이 내 얼굴을 본다. 오래 본다." }
+      - say: { char: 만복.clear, with: [], text: "…아니네. 순임이는 더 작제. 니가 간판이구나. 느그 엄마가 맨날 간판, 간판 해 쌓더니." }
+      - say: { char: 만복.clear, with: [], text: "순임이는 어째 안 오고 니가 왔냐. 수요일도 아닌디." }
+      - choice:
+          key: c3_tell
+          prompt: "노인이 대답을 기다린다."
+          with: [만복]
+          options:
+            - text: "엄마가 돌아가셨다고 말한다"
+              set: { told_truth: true }
+              goto: c3_truth
+            - text: "바빠서 못 왔다고 말한다"
+              goto: c3_busy
+
+  c3_truth:
+    actions:
+      - say: { char: 나, with: [만복], text: "엄마는 2월에 돌아가셨어요. 다리미대 앞에서 쓰러지셨어요." }
+      - say: { channel: action, with: [만복], text: "노인이 창밖을 본다. 주차장에 병원 승합차가 서 있다. 한참 동안 그것만 본다." }
+      - say: { char: 만복.clear, with: [], text: "…나보다 먼저 가 부렀네." }
+      - say: { char: 만복.clear, with: [], text: "스물일곱 묵은 것이 배가 이만해 갖고 미싱 한 대 끌고 왔어. 방앗간 닫고 비워 둔 자리에. 그 뱃속에 든 것이 니여." }
+      - say: { char: 만복.clear, with: [], text: "96년에 내가 세를 50으로 올린다 했제. 순임이가 그래. ‘25는 돈으로 드리고 25는 영감님 댁 빨래로 칠게라. 평생.’" }
+      - say: { char: 만복.clear, with: [], text: "평생이라고 했어. 나는 그것이 내 평생인 줄 알았는디. 지 평생이었네." }
+      - goto: c3_coat
+
+  c3_busy:
+    actions:
+      - say: { char: 나, with: [만복], text: "가게가 바빠서요. 제가 대신 왔어요." }
+      - say: { char: 만복.clear, with: [], text: "그라제. 순임이는 맨날 바쁘제. 봄이라 이불이 밀렸겄다." }
+      - say: { char: 만복.clear, with: [], text: "수요일에 오라 해라. 내 할 말이 있응께." }
+      - say: { channel: thought, with: [만복], text: "네, 하고 대답한다. 수요일에 올 사람은 없다." }
+      - goto: c3_coat
+
+  c3_coat:
+    actions:
+      - say: { channel: action, with: [만복], text: "코트를 침대 위에 편다. 노인이 소매부터 만진다. 꼬리표를 눈에서 멀리 떼어 읽는다." }
+      - say: { char: 만복.clear, with: [], text: "‘방앗간 영감.’ 허허. 방앗간 닫은 지가 삼십 년이 넘었는디 나는 여태 방앗간 영감이여." }
+      - say: { char: 만복.clear, with: [], text: "‘추워지면 찾아간다 함.’ 내가 그랬제. 내 발로 간다고. 그래서 순임이가 기다렸겄다. 봄이 와 부렀는디." }
+      - branch:
+          cases:
+            - when: { var: env_e, op: eq, value: true }
+              goto: c3_coat_pried
+          default: c3_coat_intact
+
+  c3_coat_intact:
+    actions:
+      - say: { channel: action, with: [만복], text: "노인이 봉투를 손끝으로 더듬는다. 심 두 개를 엄지손톱으로 하나씩 젖힌다. 오래 걸린다. 나는 손을 대지 않는다." }
+      - say: { char: 만복.clear, with: [], text: "순임이는 이것을 안 열어 봐. 삼십 년을 맡겨도 주머니에 든 것이 그대로 와." }
+      - sticker: { id: c3_book, image: pocketbook_sticker, x: 50, y: 34, width: "clamp(200px, 30%, 380px)", enter: fadeIn }
+      - say: { channel: record, with: [], text: "세탁소 세 50. 25는 돈으로, 25는 우리 집 빨래로 침. 96년부터. 말로 한 약속." }
+      - say: { channel: record, with: [], text: "그 아래로 달마다 한 줄. ‘세탁소 받음.’ 작년 8월이 마지막이다." }
+      - clearSticker: { id: c3_book, leave: fadeOut }
+      - say: { char: 만복.clear, with: [], text: "우리 현수는 이것을 몰라. 말로 한 것이라 종이가 없어. 갸는 종이에 없는 것은 없는 것인 줄 아는 애여." }
+      - say: { char: 만복.clear, with: [], text: "갖고 가서 뵈줘라. 애비 글씨는 알아볼 것이다." }
+      - get: k_book
+      - set: { e_book: true, e_proper: true }
+      - branch:
+          cases:
+            - when: { var: told_truth, op: eq, value: true }
+              goto: c3_sign
+          default: c3_wear
+
+  c3_coat_pried:
+    actions:
+      - say: { channel: action, with: [만복], text: "노인이 봉투를 손끝으로 더듬는다. 납작하다. 심 자리를 엄지로 문지른다." }
+      - say: { char: 만복.clear, with: [], text: "누가 열었다냐. 순임이는 안 여는디." }
+      - say: { char: 나, with: [만복], text: "제가 열었어요. 월세 얘기가 적혀 있을까 봐서요. 수첩은 여기 있어요." }
+      - say: { channel: action, with: [만복], text: "가방에서 수첩을 꺼내 건넨다. 노인이 받아서 겉장을 쓸어 본다. 펴 보지는 않는다." }
+      - say: { char: 만복.clear, with: [], text: "…봤으면 알겄네. 세를 어찌 받았는지." }
+      - say: { char: 만복.clear, with: [], text: "느그 엄마 같으면 나한테 먼저 물어봤을 것이다." }
+      - branch:
+          cases:
+            - when: { var: told_truth, op: eq, value: true }
+              goto: c3_pried_given
+          default: c3_pried_kept
+
+  c3_pried_given:
+    actions:
+      - say: { char: 만복.clear, with: [], text: "그래도 니가 순임이 간 것을 내 앞에서 똑바로 말했응께. 그것은 쉬운 말이 아니여." }
+      - set: { e_proper: true }
+      - goto: c3_sign
+
+  c3_pried_kept:
+    actions:
+      - say: { channel: action, with: [만복], text: "노인이 수첩을 이불 위에 내려놓고 코트 쪽으로 손을 뻗는다. 수첩 얘기는 더 하지 않는다. 나는 그것을 도로 가방에 넣는다." }
+      - goto: c3_wear
+
+  c3_sign:
+    actions:
+      - say: { char: 만복.clear, with: [], text: "볼펜 있냐." }
+      - say: { channel: action, with: [만복], text: "노인이 수첩 맨 뒷장을 편다. 볼펜을 주먹으로 쥔다. 글씨가 아래로 흘러내린다. 한 줄을 쓰는 데 한참 걸린다." }
+      - say: { channel: record, with: [], text: "26. 3. 순임이 죽음. 세는 다 받았음. 밀린 것 없음. 오만복." }
+      - say: { char: 만복.clear, with: [], text: "셈은 산 사람이 닫아 줘야제. 죽은 사람이 빚진 것맨치로 두면 못써. 이것은 내가 주는 것이다. 갖고 가." }
+      - goto: c3_wear
+
+  c3_wear:
+    actions:
+      - say: { channel: action, with: [만복], text: "노인이 환자복 위에 코트를 걸친다. 어깨가 남는다. 단추는 내가 채운다. 39년 된 코트에서 드라이 기름 냄새가 난다." }
+      - say: { char: 만복.clear, with: [], text: "따숩다." }
+      - set: { g_e: true }
+      - add: { money: 20 }
+      - say: { char: 만복.clear, with: [], when: { var: told_truth, op: eq, value: false }, text: "순임이한테 잘 받았다고 전해라. 수요일에 보자고." }
+      - say: { channel: action, with: [만복], text: "복도에서 아홉 시 종이 울린다. 노인이 창밖을 보다가 나를 돌아본다." }
+      - say: { char: 만복, with: [], text: "…떡 찾으러 왔는가. 아직 안 쪘어. 점심 지나서 와." }
+      - say: { channel: thought, with: [만복], text: "한 시간이 끝났다. 코트 단추는 맨 위까지 채워져 있다. 한 벌, 20만 원이 돌아온다." }
+      - goto: c3_hall
+
+  c3_fog:
+    title: "달못요양병원"
+    time: "일요일 오전 10시"
+    actions:
+      - bg: { id: hospital_hall, transition: dissolve, duration: 400 }
+      - music: alley
+      - say: { channel: action, with: [], text: "열 시. 면회 시간이 시작된다. 접수대에 이름을 적고 3층으로 올라간다." }
+      - branch:
+          cases:
+            - when:
+                all:
+                  - { var: d_c, op: eq, value: false }
+                  - { var: k_who_c, op: eq, value: true }
+              goto: c3_fog_skirt
+          default: c3_fog_room
+
+  c3_fog_skirt:
+    actions:
+      - char: { id: 유나, position: right }
+      - say: { char: 나, with: [유나], text: "서유나 선생님이시죠. 사거리 세탁소에서 왔어요. 이거, 18년 전에 맡기신 거요." }
+      - say: { channel: action, with: [유나], text: "쇼핑백에서 남색 주름치마를 꺼낸다. 간호사가 차트를 든 채로 선다." }
+      - say: { char: 유나.laugh, with: [], when: { var: env_c, op: eq, value: false }, text: "…이게 아직 있어요? 10센치 줄여 달라고 했다가 쫓겨난 건데. 꼬리표에 2센치 줄여 놨다고 써 있네요." }
+      - say: { char: 유나, with: [], when: { var: env_c, op: eq, value: true }, text: "…이게 아직 있어요? 봉투는 열어 보셨네요. 괜찮아요. 18년 전 건데요." }
+      - say: { char: 유나, with: [], text: "사장님은 일 년을 수요일마다 저를 보시면서 이 얘기를 한 번도 안 하셨어요. 302호 빨래를 걷으러 오셨거든요. 돈도 안 받으시고요. ‘방앗간 세 까는 거요’ 하시면서." }
+      - get: k_wed
+      - set: { g_c: true }
+      - add: { money: 20 }
+      - say: { char: 유나, with: [], text: "어르신은 이 시간에는 흐리세요. 아침 여덟 시쯤이 맑으신데. 어제 오셨으면 제가 말씀드렸을 텐데요." }
+      - goto: c3_fog_room
+
+  c3_fog_room:
+    title: "달못요양병원 302호"
+    actions:
+      - bg: { id: hospital_room, transition: dissolve, duration: 400 }
+      - say: { channel: action, with: [], text: "302호. 창가 침대에 노인이 누워 있다. 눈은 떴는데 천장의 한 군데만 본다." }
+      - char: { id: 만복, position: right }
+      - say: { char: 나, with: [만복], text: "어르신. 사거리 세탁소에서 왔어요. 맡기신 코트요." }
+      - say: { char: 만복, speakerName: "창가의 노인", with: [], text: "떡 찾으러 왔는가. 아직 안 쪘어. 점심 지나서 와." }
+      - say: { char: 나, with: [만복], text: "코트요. 추워지면 찾아가신다고 한 거요." }
+      - say: { channel: action, with: [만복], text: "코트를 이불 위에 올려놓는다. 노인의 손이 소매를 찾아 쥔다. 손은 이 옷을 안다." }
+      - say: { char: 만복, with: [], text: "내 것이네. 순임이가 다려 왔는가. 순임이는 주름을 칼같이 잡어." }
+      - set: { g_e: true }
+      - add: { money: 20 }
+      - branch:
+          cases:
+            - when: { var: env_e, op: eq, value: true }
+              goto: c3_fog_done
+          default: c3_fog_env
+
+  c3_fog_env:
+    actions:
+      - say: { channel: thought, with: [만복], text: "꼬리표에 봉투가 달려 있다. ‘수첩 1.’ 주인은 눈앞에 있는데 물어볼 수가 없다. 월세 얘기가 저 안에 있을지도 모른다." }
+      - choice:
+          key: c3_fog_env
+          prompt: "봉투를 어떻게 할까?"
+          with: [만복]
+          options:
+            - text: "봉투를 뜯어 수첩을 꺼낸다"
+              set: { env_e: true, e_book: true }
+              goto: c3_fog_pry
+            - text: "봉투째 코트 주머니에 넣어 드린다"
+              goto: c3_fog_leave
+
+  c3_fog_pry:
+    actions:
+      - say: { channel: action, with: [만복], sound: staple, text: "심을 젖힌다. 농협 달력 수첩이 나온다. 노인은 소매만 쥐고 있다." }
+      - sticker: { id: c3_book_f, image: pocketbook_sticker, x: 50, y: 34, width: "clamp(200px, 30%, 380px)", enter: fadeIn }
+      - say: { channel: record, with: [], text: "세탁소 세 50. 25는 돈으로, 25는 우리 집 빨래로 침. 96년부터. 말로 한 약속." }
+      - say: { channel: record, with: [], text: "그 아래로 달마다 한 줄. ‘세탁소 받음.’ 작년 8월이 마지막이다." }
+      - clearSticker: { id: c3_book_f, leave: fadeOut }
+      - get: k_book
+      - say: { channel: thought, with: [만복], text: "적혀 있다. 엄마는 월세를 안 밀렸다. 수첩을 가방에 넣는다. 주인은 내가 뭘 가져가는지 모른다." }
+      - goto: c3_fog_done
+
+  c3_fog_leave:
+    actions:
+      - say: { channel: action, with: [만복], text: "봉투를 꼬리표에서 떼어 코트 안주머니에 넣는다. 원래 있던 자리다. 노인의 손이 주머니 위를 한 번 누른다." }
+      - say: { char: 만복, with: [], text: "순임이는 주머니 것을 안 봐." }
+      - say: { channel: thought, with: [만복], text: "누구한테 하는 말인지 모르겠다. 수첩에 뭐가 적혔는지는 끝내 모른다." }
+      - goto: c3_fog_done
+
+  c3_fog_done:
+    actions:
+      - say: { channel: action, with: [만복], text: "노인이 코트를 턱까지 끌어 덮는다. 이불은 밀어 놓고 코트를 덮는다." }
+      - say: { char: 만복, with: [], text: "따숩다." }
+      - say: { channel: thought, with: [만복], text: "한 벌, 20만 원이 돌아온다. 노인은 눈을 감는다." }
+      - goto: c3_hall
+
+  c3_hall:
+    title: "병원 복도"
+    actions:
+      - bg: { id: hospital_hall, transition: dissolve, duration: 400 }
+      - music: ledger
+      - say: { channel: action, with: [], text: "복도로 나온다. 엘리베이터에서 남자가 내린다. 한 손에 반찬통 보자기, 한 손에 귤 봉지. 그제 들고 온 서류철은 없다." }
+      - char: { id: 현수, position: right }
+      - say: { char: 현수, with: [], text: "아… 세탁소. 여기는 어떻게." }
+      - say: { channel: action, with: [현수], text: "남자가 302호 문틈으로 안을 본다. 아버지가 낙타색 코트 속에 있다. 보자기 든 손이 내려간다." }
+      - say: { char: 현수.tired, with: [], text: "저 코트가 거기 있었습니까. 가을부터 코트를 찾으셨는데 무슨 코트인지를 몰라서… 새로 사다 드렸더니 내 것이 아니라고 하셨습니다." }
+      - choice:
+          key: c3_son
+          prompt: "남자가 문 앞에서 들어가지 못하고 서 있다."
+          with: [현수]
+          options:
+            - text: "아버님이 ‘따숩다’고 하셨다고 전한다"
+              set: { son_soft: true }
+              goto: c3_son_soft
+            - text: "‘방앗간 집 코찔찔이’가 누구냐고 묻는다"
+              when: { var: l_done, op: eq, value: true }
+              goto: c3_son_nick
+            - text: "목례만 하고 지나간다"
+              goto: c3_son_pass
+
+  c3_son_soft:
+    actions:
+      - say: { char: 나, with: [현수], text: "입으시고 ‘따숩다’고 하셨어요. 단추는 맨 위까지 채워 드렸고요." }
+      - say: { channel: action, with: [현수], text: "남자가 고개를 끄덕인다. 귤 봉지를 다른 손으로 옮겨 쥔다." }
+      - say: { char: 현수.tired, with: [], text: "저는 일요일마다 옵니다. 열 번 오면 두 번쯤 저를 알아보십니다. 나머지는 떡 찾으러 온 손님입니다." }
+      - say: { char: 현수.tired, with: [], text: "건물은 병원비 때문에 팔았습니다. 서류는 서류대로 해야 해서 정산서를 그렇게 뽑았고요. 저녁에 뵙겠습니다. 가져오실 것이 있으면 다 가져오십시오. 보겠습니다." }
+      - goto: c3_back
+
+  c3_son_nick:
+    actions:
+      - say: { char: 나, with: [현수], text: "엄마 장부에 ‘방앗간 집 코찔찔이’라는 손님이 있던데요. 1994년, 교복 바지 무릎 덧댐." }
+      - say: { channel: action, with: [현수], text: "남자의 귀가 빨개진다. 보자기 매듭을 고쳐 쥔다." }
+      - say: { char: 현수, with: [], text: "…그건 누가 적은 겁니까." }
+      - say: { char: 나, with: [현수], text: "엄마가요. 값은 안 받았다고 별이 그려져 있어요." }
+      - say: { char: 현수, with: [], text: "서류에 없는 얘기는 하지 않겠습니다. 여섯 시에 뵙죠." }
+      - say: { channel: thought, with: [], text: "남자가 병실로 들어간다. 문은 조용히 닫는다. 꺼낼 거면 저녁에 꺼낼 걸 그랬다." }
+      - goto: c3_back
+
+  c3_son_pass:
+    actions:
+      - say: { channel: action, with: [현수], text: "목례를 한다. 남자도 목례를 한다. 엇갈려 지나간다." }
+      - say: { channel: action, with: [], text: "등 뒤에서 병실 문이 열린다. ‘아버지, 저 왔습니다.’ 대답이 들린다. ‘떡 찾으러 왔는가.’" }
+      - goto: c3_back
+
+  c3_back:
+    title: "돌아오는 길"
+    actions:
+      - bg: { id: shop_front, transition: dissolve, duration: 600 }
+      - music: alley
+      - say: { channel: action, with: [], text: "사거리로 돌아온다. 셔터는 올라가 있고 유리문 아래가 뿌옇다. 기찬이 다리미를 켜 놨다." }
+      - say:
+          channel: thought
+          with: []
+          when:
+            all:
+              - { var: e_proper, op: eq, value: true }
+              - { var: told_truth, op: eq, value: true }
+          text: "가방에 수첩이 있다. 맨 뒷장에 영감의 글씨로 한 줄이 늘었다."
+      - say:
+          channel: thought
+          with: []
+          when:
+            all:
+              - { var: e_proper, op: eq, value: true }
+              - { var: told_truth, op: eq, value: false }
+          text: "가방에 수첩이 있다. 영감은 수요일에 엄마가 오는 줄 안다."
+      - say:
+          channel: thought
+          with: []
+          when:
+            all:
+              - { var: e_book, op: eq, value: true }
+              - { var: e_proper, op: eq, value: false }
+          text: "가방에 수첩이 있다. 주인이 내준 것은 아니다."
+      - say: { channel: thought, with: [], when: { var: e_book, op: eq, value: false }, text: "가방은 비었다. 코트 한 벌 값은 돌아왔고, 월세 150만 원은 그대로다." }
+      - goto: /3.yaml
