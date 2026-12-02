@@ -13,6 +13,40 @@ import { resolveCharacterFraming } from './characterFraming';
 import { CHARACTER_MOTIONS, clampMotionRepeat, resolveMotionDuration, type CharacterMotion } from './characterEmotes';
 import { resolveAutoCharacterPosition, resolveDialogueVisibleCharacterIds } from './characterLayout';
 import { choiceSaveValue, MAX_STORY_LOG_ENTRIES, selectRouteHistoryForChapter } from './history';
+import { collapsePathDots, normalizeAssetKey, normalizeChapterPathKey, normalizeGotoChapterTarget } from './chapterPaths';
+import {
+  CHAPTER_SAVE_SUFFIX,
+  describeStoredProgress,
+  GAME_AUTOSAVE_KEY_PREFIX,
+  isSameGameAsIdentity,
+  isSaveCompatibleWithGameIdentity,
+  isVersionMismatch,
+  LEGACY_AUTOSAVE_KEY,
+  loadProgressByKey,
+  MANUAL_SAVE_SLOTS,
+  MANUAL_SAVE_SUFFIX,
+  normalizeGameVersion,
+  parseSaveProgress,
+  QUICK_SAVE_SUFFIX,
+  RESUME_SLOTS,
+  resolveSaveSlotKeyFor,
+  SAVE_PROGRESS_SCHEMA_VERSION,
+  savedAtTime,
+  saveProgressToKey,
+  summarizeSave,
+  findLatestProgress,
+  type ChoiceAttempt,
+  type GameSaveIdentity,
+  type InventoryOwnedMap,
+  type ManualSaveSlot,
+  type SaveProgress,
+  type SaveSlotKind,
+  type SaveSlotSummary,
+  type StoredProgressStatus,
+} from './saveStore';
+
+export { describeStoredProgressForGame, hasStoredProgressForGame, MANUAL_SAVE_SLOTS } from './saveStore';
+export type { ManualSaveSlot, SaveSlotKind, SaveSlotSummary, StoredProgressStatus } from './saveStore';
 import { waitForVisibleStaticImages } from './imageReady';
 import { imageResources } from './imageResources';
 import { buildLive2DLoadKey, resetLive2DLoadTracker, waitForLive2DLoad } from './live2dLoadTracker';
@@ -94,16 +128,10 @@ declare global {
   }
 }
 
-const LEGACY_AUTOSAVE_KEY = 'vn-engine-autosave';
-const GAME_AUTOSAVE_KEY_PREFIX = 'vn-engine-autosave:game:';
 const PATH_AUTOSAVE_KEY_PREFIX = 'vn-engine-autosave:path:';
 const ZIP_AUTOSAVE_KEY_PREFIX = 'vn-engine-autosave:zip:';
 const GAME_SETTINGS_STORAGE_PREFIX = 'vn-engine-settings:';
-const SAVE_PROGRESS_SCHEMA_VERSION = 2;
 const SAVE_BACKUP_SCHEMA_VERSION = 2;
-const MANUAL_SAVE_SUFFIX = ':manual';
-const CHAPTER_SAVE_SUFFIX = ':chapter';
-const QUICK_SAVE_SUFFIX = ':quick';
 const GALLERY_SUFFIX = ':gallery';
 const CHOICE_RECOVERY_SUFFIX = ':choice-recovery';
 const CHOICE_RECOVERY_TRAIL_SUFFIX = ':choice-recovery-trail';
@@ -184,65 +212,11 @@ export type PlayerExperienceSettings = {
   sfxVolume: number;
 };
 
-type InventoryOwnedMap = Record<string, boolean>;
 
-type ChoiceAttempt = {
-  key: string;
-  value: string;
-  label?: string;
-  optionIndex: number;
-  ledToGameOver: boolean;
-};
 
-type SaveProgress = {
-  schemaVersion?: number;
-  savedAt?: string;
-  gameTitle?: string;
-  gameVersion?: string;
-  chapterIndex: number;
-  chapterPath?: string;
-  /** Display-only; older saves lack it and the UI falls back to the chapter number. */
-  chapterTitle?: string;
-  sceneId: string;
-  actionIndex: number;
-  backgroundAssetId?: string;
-  sceneTime?: string;
-  routeVars: Record<string, RouteVarValue>;
-  inventory: InventoryOwnedMap;
-  routeHistory: RouteHistoryEntry[];
-  storyLog: StoryLogEntry[];
-  resolvedEndingId?: string;
-  choiceAttempt?: ChoiceAttempt;
-};
 
-export type SaveSlotKind = 'auto' | 'manual' | 'manual2' | 'manual3' | 'chapter' | 'quick';
-/** Player-owned save slots, in display order. 'manual' keeps its original storage key. */
-export const MANUAL_SAVE_SLOTS = ['manual', 'manual2', 'manual3'] as const;
-export type ManualSaveSlot = (typeof MANUAL_SAVE_SLOTS)[number];
 
-export type SaveSlotSummary = {
-  slot: SaveSlotKind;
-  exists: boolean;
-  savedAt?: string;
-  chapterIndex?: number;
-  chapterPath?: string;
-  chapterTitle?: string;
-  sceneId?: string;
-  /** Last dialogue line at the saved point and who said it. */
-  speaker?: string;
-  line?: string;
-  /** Authored game version recorded in the save. */
-  savedVersion?: string;
-  /** The save was written by a different authored version of this game. */
-  versionMismatch?: boolean;
-};
 
-/** What 이어하기 would load right now, before the game starts. */
-export type StoredProgressStatus = {
-  status: 'none' | 'resume' | 'older-version';
-  slot?: SaveSlotSummary;
-  currentVersion?: string;
-};
 
 export type ChoiceRecoverySummary = Omit<SaveSlotSummary, 'slot'> & {
   actionIndex?: number;
@@ -880,18 +854,7 @@ export function getBgmEnabled(): boolean {
   return runtimeGameSettings.bgmEnabled;
 }
 
-/**
- * What 이어하기 would load for a library game, using the same rule as the loader:
- * the newest of auto, manual 1–3 and chapter. The launcher badge reads this.
- */
-export function describeStoredProgressForGame(gameId: string, currentVersion?: string, title?: string): StoredProgressStatus {
-  return describeStoredProgress(`${GAME_AUTOSAVE_KEY_PREFIX}${gameId}`, { title, version: currentVersion });
-}
 
-/** Whether this browser holds a resumable save for a library game. */
-export function hasStoredProgressForGame(gameId: string): boolean {
-  return describeStoredProgressForGame(gameId).status !== 'none';
-}
 
 export function getPlayerExperienceSettings(): PlayerExperienceSettings {
   return {
@@ -2407,14 +2370,6 @@ function resolveChoiceRecoveryTrailKey(): string {
   return `${currentAutosaveKey}${CHOICE_RECOVERY_TRAIL_SUFFIX}`;
 }
 
-function saveProgressToKey(key: string, payload: SaveProgress): boolean {
-  try {
-    localStorage.setItem(key, JSON.stringify(payload));
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 function clearChoiceRecoveryPoint(): void {
   pendingChoiceRecovery = undefined;
@@ -2466,164 +2421,6 @@ function trimChoiceRecoveryTrail(save: SaveProgress): void {
   }
 }
 
-function parseSaveProgress(raw: string | null): SaveProgress | undefined {
-  if (!raw) {
-    return undefined;
-  }
-  try {
-    const parsed = JSON.parse(raw) as Partial<SaveProgress> & {
-      schemaVersion?: unknown;
-      savedAt?: unknown;
-      gameTitle?: unknown;
-      gameVersion?: unknown;
-      chapterTitle?: unknown;
-      sceneId?: string;
-      actionIndex?: number;
-      chapterPath?: unknown;
-      backgroundAssetId?: unknown;
-      sceneTime?: unknown;
-      routeVars?: unknown;
-      inventory?: unknown;
-      routeHistory?: unknown;
-      storyLog?: unknown;
-      resolvedEndingId?: unknown;
-      choiceAttempt?: unknown;
-    };
-    if (
-      (parsed.schemaVersion !== undefined &&
-        (typeof parsed.schemaVersion !== 'number' ||
-          !Number.isInteger(parsed.schemaVersion) ||
-          parsed.schemaVersion < 1 ||
-          parsed.schemaVersion > SAVE_PROGRESS_SCHEMA_VERSION)) ||
-      typeof parsed.sceneId !== 'string' ||
-      parsed.sceneId.trim().length === 0 ||
-      typeof parsed.actionIndex !== 'number' ||
-      !Number.isInteger(parsed.actionIndex) ||
-      parsed.actionIndex < 0
-    ) {
-      return undefined;
-    }
-    const routeVars: Record<string, RouteVarValue> = {};
-    if (parsed.routeVars && typeof parsed.routeVars === 'object' && !Array.isArray(parsed.routeVars)) {
-      for (const [key, value] of Object.entries(parsed.routeVars as Record<string, unknown>)) {
-        if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
-          routeVars[key] = value;
-        }
-      }
-    }
-    const inventory: InventoryOwnedMap = {};
-    if (parsed.inventory && typeof parsed.inventory === 'object' && !Array.isArray(parsed.inventory)) {
-      for (const [key, value] of Object.entries(parsed.inventory as Record<string, unknown>)) {
-        if (typeof value === 'boolean') {
-          inventory[key] = value;
-        }
-      }
-    }
-    const routeHistory = Array.isArray(parsed.routeHistory)
-      ? (parsed.routeHistory.filter((entry): entry is RouteHistoryEntry => {
-          if (!entry || typeof entry !== 'object') {
-            return false;
-          }
-          const value = entry as Partial<RouteHistoryEntry>;
-          return (
-            (value.kind === 'choice' || value.kind === 'input') &&
-            typeof value.key === 'string' &&
-            typeof value.value === 'string' &&
-            (value.chapterPath === undefined || typeof value.chapterPath === 'string') &&
-            typeof value.sceneId === 'string' &&
-            typeof value.actionIndex === 'number'
-          );
-        }) as RouteHistoryEntry[])
-      : [];
-    const storyLog = Array.isArray(parsed.storyLog)
-      ? parsed.storyLog
-          .filter((entry): entry is StoryLogEntry => {
-            if (!entry || typeof entry !== 'object') {
-              return false;
-            }
-            const value = entry as Partial<StoryLogEntry>;
-            const hasCursor =
-              (value.chapterPath === undefined || typeof value.chapterPath === 'string') &&
-              typeof value.sceneId === 'string' &&
-              typeof value.actionIndex === 'number';
-            if (!hasCursor) {
-              return false;
-            }
-            if (value.kind === 'dialogue') {
-              return (
-                typeof value.text === 'string' &&
-                (value.speaker === undefined || typeof value.speaker === 'string') &&
-                (value.thread === undefined || typeof value.thread === 'string') &&
-                (value.channel === undefined ||
-                  value.channel === 'dialogue' ||
-                  value.channel === 'narration' ||
-                  value.channel === 'record' ||
-                  value.channel === 'system' ||
-                  value.channel === 'thought' ||
-                  value.channel === 'action' ||
-                  value.channel === 'message' ||
-                  value.channel === 'card')
-              );
-            }
-            return (
-              (value.kind === 'choice' || value.kind === 'input') &&
-              typeof value.prompt === 'string' &&
-              typeof value.value === 'string'
-            );
-          })
-          .slice(-MAX_STORY_LOG_ENTRIES)
-      : [];
-    const rawChoiceAttempt = parsed.choiceAttempt;
-    const choiceAttempt = rawChoiceAttempt
-      && typeof rawChoiceAttempt === 'object'
-      && !Array.isArray(rawChoiceAttempt)
-      && typeof (rawChoiceAttempt as Partial<ChoiceAttempt>).key === 'string'
-      && typeof (rawChoiceAttempt as Partial<ChoiceAttempt>).value === 'string'
-      && typeof (rawChoiceAttempt as Partial<ChoiceAttempt>).optionIndex === 'number'
-      && Number.isInteger((rawChoiceAttempt as Partial<ChoiceAttempt>).optionIndex)
-      && ((rawChoiceAttempt as Partial<ChoiceAttempt>).optionIndex ?? -1) >= 0
-      ? {
-          key: (rawChoiceAttempt as ChoiceAttempt).key,
-          value: (rawChoiceAttempt as ChoiceAttempt).value,
-          label: typeof (rawChoiceAttempt as ChoiceAttempt).label === 'string' ? (rawChoiceAttempt as ChoiceAttempt).label : undefined,
-          optionIndex: (rawChoiceAttempt as ChoiceAttempt).optionIndex,
-          ledToGameOver: (rawChoiceAttempt as Partial<ChoiceAttempt>).ledToGameOver === true,
-        }
-      : undefined;
-    return {
-      schemaVersion: SAVE_PROGRESS_SCHEMA_VERSION,
-      savedAt: typeof parsed.savedAt === 'string' ? parsed.savedAt : undefined,
-      gameTitle: typeof parsed.gameTitle === 'string' ? parsed.gameTitle : undefined,
-      gameVersion: typeof parsed.gameVersion === 'string' ? parsed.gameVersion : undefined,
-      ...(typeof parsed.chapterTitle === 'string' && parsed.chapterTitle.trim() ? { chapterTitle: parsed.chapterTitle } : {}),
-      chapterIndex:
-        typeof parsed.chapterIndex === 'number' &&
-        Number.isInteger(parsed.chapterIndex) &&
-        parsed.chapterIndex >= 0
-          ? parsed.chapterIndex
-          : 0,
-      chapterPath:
-        typeof parsed.chapterPath === 'string'
-          ? normalizeGotoChapterTarget(parsed.chapterPath) ?? normalizeChapterPathKey(parsed.chapterPath)
-          : undefined,
-      ...(typeof parsed.sceneTime === 'string' && parsed.sceneTime.trim() ? { sceneTime: parsed.sceneTime } : {}),
-      sceneId: parsed.sceneId,
-      actionIndex: parsed.actionIndex,
-      backgroundAssetId:
-        typeof parsed.backgroundAssetId === 'string' && parsed.backgroundAssetId.trim().length > 0
-          ? parsed.backgroundAssetId
-          : undefined,
-      routeVars,
-      inventory,
-      routeHistory,
-      storyLog,
-      resolvedEndingId: typeof parsed.resolvedEndingId === 'string' ? parsed.resolvedEndingId : undefined,
-      choiceAttempt,
-    };
-  } catch {
-    return undefined;
-  }
-}
 
 function loadChoiceRecoveryTrail(): void {
   choiceRecoveryTrail = [];
@@ -2686,112 +2483,22 @@ function getChoiceRecoveryForGameOver(gameOver: GameOverDefinition): SaveProgres
   return getChoiceRecoveryProgress();
 }
 
-function loadProgressByKey(key: string): SaveProgress | undefined {
-  try {
-    const raw = localStorage.getItem(key);
-    const progress = parseSaveProgress(raw);
-    if (progress && raw) {
-      const stored = JSON.parse(raw) as { schemaVersion?: unknown };
-      if (stored.schemaVersion !== SAVE_PROGRESS_SCHEMA_VERSION) {
-        saveProgressToKey(key, progress);
-      }
-    }
-    return progress;
-  } catch {
-    return undefined;
-  }
-}
 
-type GameSaveIdentity = {
-  title: string;
-  version?: string;
-};
 
-function normalizeGameVersion(version: string | undefined): string | undefined {
-  const normalized = version?.trim();
-  return normalized ? normalized : undefined;
-}
 
-function isSaveCompatibleWithGameIdentity(save: SaveProgress, identity: GameSaveIdentity): boolean {
-  if (save.gameTitle && save.gameTitle !== identity.title) {
-    return false;
-  }
-  const savedVersion = normalizeGameVersion(save.gameVersion);
-  const currentVersion = normalizeGameVersion(identity.version);
-  return !savedVersion || !currentVersion || savedVersion === currentVersion;
-}
 
-/** Same game (title), any authored version. Older versions are loadable after the player is told. */
-function isSameGameAsIdentity(save: SaveProgress, identity: Partial<GameSaveIdentity>): boolean {
-  return !save.gameTitle || !identity.title || save.gameTitle === identity.title;
-}
 
 function isSameGameSave(save: SaveProgress): boolean {
   const game = useVNStore.getState().game;
   return Boolean(game) && isSameGameAsIdentity(save, { title: game!.meta.title });
 }
 
-function isVersionMismatch(save: SaveProgress, version: string | undefined): boolean {
-  const saved = normalizeGameVersion(save.gameVersion);
-  const current = normalizeGameVersion(version);
-  return Boolean(saved && current && saved !== current);
-}
 
-const RESUME_SLOTS = ['auto', ...MANUAL_SAVE_SLOTS, 'chapter', 'quick'] as const;
 
-function resolveSaveSlotKeyFor(scopeKey: string, slot: SaveSlotKind): string {
-  if (slot === 'manual') return `${scopeKey}${MANUAL_SAVE_SUFFIX}`;
-  if (slot === 'manual2' || slot === 'manual3') return `${scopeKey}${MANUAL_SAVE_SUFFIX}-${slot.slice(-1)}`;
-  if (slot === 'chapter') return `${scopeKey}${CHAPTER_SAVE_SUFFIX}`;
-  if (slot === 'quick') return `${scopeKey}${QUICK_SAVE_SUFFIX}`;
-  return scopeKey;
-}
 
-function savedAtTime(save: SaveProgress): number {
-  const parsed = Date.parse(save.savedAt ?? '');
-  return Number.isFinite(parsed) ? parsed : 0;
-}
 
-/**
- * The single rule for 이어하기: the newest save of this game among auto, manual 1–3 and
- * chapter, by savedAt. Ties go to the auto slot, which is written on every step.
- */
-function findLatestProgress(scopeKey: string, identity: Partial<GameSaveIdentity>): { slot: SaveSlotKind; save: SaveProgress } | undefined {
-  let best: { slot: SaveSlotKind; save: SaveProgress } | undefined;
-  for (const slot of RESUME_SLOTS) {
-    const save = loadProgressByKey(resolveSaveSlotKeyFor(scopeKey, slot));
-    if (!save || !isSameGameAsIdentity(save, identity)) continue;
-    if (!best || savedAtTime(save) > savedAtTime(best.save)) best = { slot, save };
-  }
-  return best;
-}
 
-function summarizeSave(slot: SaveSlotKind, save: SaveProgress, currentVersion?: string): SaveSlotSummary {
-  const lastLine = [...save.storyLog].reverse().find((entry) => entry.kind === 'dialogue');
-  return {
-    slot,
-    exists: true,
-    savedAt: save.savedAt,
-    chapterIndex: save.chapterIndex,
-    chapterPath: save.chapterPath,
-    ...(save.chapterTitle ? { chapterTitle: save.chapterTitle } : {}),
-    sceneId: save.sceneId,
-    ...(lastLine?.kind === 'dialogue' ? { line: lastLine.text, ...(lastLine.speaker ? { speaker: lastLine.speaker } : {}) } : {}),
-    ...(save.gameVersion ? { savedVersion: save.gameVersion } : {}),
-    ...(isVersionMismatch(save, currentVersion) ? { versionMismatch: true } : {}),
-  };
-}
 
-function describeStoredProgress(scopeKey: string, identity: Partial<GameSaveIdentity>): StoredProgressStatus {
-  const latest = findLatestProgress(scopeKey, identity)
-    ?? (() => {
-      const legacy = scopeKey !== LEGACY_AUTOSAVE_KEY && identity.title ? loadProgressByKey(LEGACY_AUTOSAVE_KEY) : undefined;
-      return legacy && legacy.gameTitle === identity.title ? { slot: 'auto' as const, save: legacy } : undefined;
-    })();
-  if (!latest) return { status: 'none', currentVersion: identity.version };
-  const slot = summarizeSave(latest.slot, latest.save, identity.version);
-  return { status: slot.versionMismatch ? 'older-version' : 'resume', slot, currentVersion: identity.version };
-}
 
 function createSaveProgress(sceneId: string, actionIndex: number): SaveProgress {
   const state = useVNStore.getState();
@@ -3644,38 +3351,8 @@ export function mergeInventoryWithDefaults(
   return merged;
 }
 
-function normalizeAssetKey(path: string): string {
-  const normalized = path.replace(/\\/g, '/').replace(/^(\.\/|\/)+/, '');
-  try {
-    return decodeURIComponent(normalized);
-  } catch {
-    return normalized;
-  }
-}
 
-function collapsePathDots(path: string): string {
-  const normalized = normalizeAssetKey(path);
-  const parts = normalized.split('/');
-  const stack: string[] = [];
-  for (const part of parts) {
-    if (!part || part === '.') {
-      continue;
-    }
-    if (part === '..') {
-      if (stack.length > 0) {
-        stack.pop();
-      }
-      continue;
-    }
-    stack.push(part);
-  }
-  return stack.join('/');
-}
 
-function normalizeChapterPathKey(rawPath: string): string {
-  const normalized = collapsePathDots(rawPath.replace(/^(\.\/|\/)+/, ''));
-  return `./${normalized}`;
-}
 
 export function resolveChapterPathIndex(pathKeys: readonly string[], rawPath: string): number {
   const normalizedPath = normalizeChapterPathKey(rawPath);
@@ -3720,22 +3397,6 @@ function getCurrentChapterPathKey(): string | undefined {
   return preparedChapters[activeChapterIndex]?.pathKey;
 }
 
-function normalizeGotoChapterTarget(rawTarget: string): string | undefined {
-  const trimmed = rawTarget.trim();
-  if (!trimmed.startsWith('./') && !trimmed.startsWith('/')) {
-    return undefined;
-  }
-  const normalizedSlashes = trimmed.replace(/\\/g, '/');
-  const withoutPrefix = normalizedSlashes.replace(/^(\.\/|\/)+/, '');
-  if (!withoutPrefix) {
-    return undefined;
-  }
-  if (withoutPrefix.split('/').some((segment) => segment === '..')) {
-    return undefined;
-  }
-  const withExt = /\.(ya?ml)$/i.test(withoutPrefix) ? withoutPrefix : `${withoutPrefix}.yaml`;
-  return normalizeChapterPathKey(withExt);
-}
 
 function buildNumberedChapterCandidatePaths(dir: string, number: number): string[] {
   return [`${dir}${number}.yaml`, `${dir}${number}.yml`];

@@ -1,12 +1,9 @@
-import { matchesStorySearch } from './storySearch';
-import { t, uiLanguage, languageLabel, libraryHref, normalizeGameLanguages, gameHref } from './uiLanguage';
+import { t, uiLanguage, libraryHref, normalizeGameLanguages } from './uiLanguage';
 import {
   ChangeEvent,
-  KeyboardEvent as ReactKeyboardEvent,
   lazy,
   memo,
   MouseEvent,
-  PointerEvent as ReactPointerEvent,
   type ReactNode,
   Suspense,
   useCallback,
@@ -16,7 +13,6 @@ import {
   useRef,
   useState,
 } from 'react';
-import useEmblaCarousel from 'embla-carousel-react';
 import { useShallow } from 'zustand/react/shallow';
 import thirdPartyNoticesUrl from '../THIRD_PARTY_NOTICES.md?url';
 import suiteLicenseUrl from '../assets/licenses/fonts/LICENSE?url';
@@ -24,7 +20,6 @@ import easyCl2dLicenseUrl from '../assets/licenses/live2d/easy-cl2d-LICENSE.live
 import easyCl2dNoticeUrl from '../assets/licenses/live2d/easy-cl2d-NOTICE.md?url';
 import live2dRedistributableFilesUrl from '../assets/licenses/live2d/RedistributableFiles.txt?url';
 import { CinematicLayer } from './CinematicLayer';
-import { YavnLogo } from './YavnLogo';
 import { TitleScene } from './TitleScene';
 import { GameIcon } from './GameIcon';
 import { ResourceImage } from './ResourceImage';
@@ -58,7 +53,6 @@ import {
   completeBackgroundTransition,
   completeVideoCutscene,
   deleteSaveSlot,
-  describeStoredProgressForGame,
   exportSaveBackup,
   flushAutosave,
   getBgmEnabled,
@@ -114,9 +108,6 @@ import type {
 import { SaveSlotMeta, UpdateBanner, VersionGate, VersionLine, VersionStamp, olderVersionMessage } from './VersionSaves';
 import { formatRelativeSaveTime, formatSaveChapter, resolveSlotIntent, type SlotIntent } from './saveMeta';
 import { consumeBootIntent, readGameIdFromPath, reloadIntoNewBuild, setBootIntent, useUpdateWatch } from './updateCheck';
-import { canOpenGame } from './pwa/offlinePacks';
-import { OfflineNote, OfflinePackControl, offlineCopy } from './pwa/OfflineControls';
-import { useOfflinePacks, useReachable } from './pwa/useOffline';
 import {
   buildImageCharacterRenderKey,
   resolveCharacterFocusPresentation,
@@ -127,16 +118,6 @@ import {
   type CharacterStageRenderPlacement,
 } from './characterLayout';
 import {
-  buildLauncherDemoSharePath,
-  clearLauncherDemoSharePath,
-  normalizeLauncherDemoLocationPath,
-  parseLauncherDemoHash,
-  parseLauncherDemoQuery,
-  resolveInitialCarouselGameId,
-  shuffleCarouselGames,
-  wrapCarouselIndex,
-} from './launcherCarousel';
-import {
   parseGameIdFromPath,
   resolveInitialBootPresentation,
   shouldShowGameRouteBoot,
@@ -144,10 +125,19 @@ import {
 } from './bootPresentation';
 import { gameContentPath, parseGameRoute } from './gameRoute';
 import {
-  buildLauncherShowcaseStyle,
-  normalizeLauncherShowcase,
-  type LauncherShowcase,
-} from './launcherPresentation';
+  applySeoMetadata,
+  DEFAULT_CANONICAL_URL,
+  DEFAULT_SEO_DESCRIPTION,
+  DEFAULT_SEO_IMAGE,
+  DEFAULT_SEO_IMAGE_ALT,
+  DEFAULT_SEO_KEYWORDS,
+  DEFAULT_SEO_TITLE,
+  DYNAMIC_JSON_LD_SCRIPT_ID,
+  mergeUniqueTextList,
+  resolveAbsoluteSeoUrl,
+} from './seoMetadata';
+import { LegalNoticeList } from './LegalNoticeList';
+import { ENDING_PROGRESS_STORAGE_PREFIX, parseEndingProgress } from './endingProgress';
 import { buildLive2DLoadKey } from './live2dLoadTracker';
 import {
   GAME_SHELL_LOCK_CLASS,
@@ -621,47 +611,9 @@ const DialogueText = memo(function DialogueText() {
   );
 });
 
-type GameListSeoEntry = {
-  title?: string;
-  description?: string;
-  keywords: string[];
-  image?: string;
-  imageAlt?: string;
-};
 
-type GameListManifestSeo = {
-  title?: string;
-  description?: string;
-  keywords: string[];
-  gameTitles: string[];
-  gameCount?: number;
-};
 
-type GameListManifestEntry = {
-  id: string;
-  name: string;
-  path: string;
-  author?: string;
-  version?: string;
-  summary?: string;
-  summaryEn?: string;
-  thumbnail?: string;
-  tags: string[];
-  tagLabels?: Record<string, string>;
-  languages: string[];
-  showcase?: LauncherShowcase;
-  legalNotices: LegalNotice[];
-  chapterCount?: number;
-  endingCount?: number;
-  seo?: GameListSeoEntry;
-};
 
-type GameListManifest = {
-  schemaVersion?: number;
-  generatedAt?: string;
-  games: GameListManifestEntry[];
-  seo?: GameListManifestSeo;
-};
 
 type StartGateState =
   | {
@@ -712,7 +664,6 @@ type StartGateState =
     legalNotices: LegalNotice[];
   };
 
-const ENDING_PROGRESS_STORAGE_PREFIX = 'vn-ending-progress:';
 // Items the player has opened at least once; anything owned but not here is shown as new.
 const INVENTORY_INSPECTED_STORAGE_PREFIX = 'vn-inventory-inspected:';
 // Reading size is a player preference, not a per-game setting.
@@ -737,51 +688,15 @@ function readInspectedInventory(title: string | undefined): Set<string> {
   }
 }
 const START_GATE_SESSION_PREFIX = 'vn-start-gate-session:';
-const ALL_TAG_FILTER = '__all';
-const DEFAULT_VISIBLE_LAUNCHER_TAGS = 8;
-const LAUNCHER_CAROUSEL_OPTIONS = {
-  align: 'start',
-  containScroll: false,
-  dragFree: false,
-  duration: 20,
-  loop: true,
-  skipSnaps: false,
-} as const;
 
 function haveSameCharacterIds(left: readonly string[], right: readonly string[]): boolean {
   return left.length === right.length && left.every((id) => right.includes(id));
 }
 
-const DEFAULT_LAUNCHER_SUMMARY = t("당신의 선택으로 이어지는 이야기. 첫 장을 열어보세요.");
 const DEFAULT_START_BUTTON_TEXT = t("시작하기");
 const DEFAULT_LOAD_BUTTON_TEXT = t("이어하기");
-const DEFAULT_SEO_TITLE = uiLanguage === 'en' ? 'YAVN — Visual Novel & Story RPG Game Maker' : '야븐 YAVN — 비주얼노벨·스토리 RPG 게임 만들기';
-const DEFAULT_SEO_DESCRIPTION =
-  uiLanguage === 'en' ? 'Make browser visual novels and choice-driven story RPGs with YAML scenes, dialogue, branching choices, inventory and Live2D. Play free web game demos.' : '야븐으로 비주얼노벨·선택형 스토리 RPG 웹게임을 만들어 보세요. YAML 장면·대사·분기·아이템·Live2D로 게임 만들기부터 브라우저 데모 플레이까지 지원합니다.';
-const DEFAULT_SEO_KEYWORDS = [
-  'RPG 만들기', '게임 만들기', '웹게임 만들기', '비주얼노벨 만들기', 'RPG game maker', 'make a game', 'web game maker', 'visual novel maker',
-  '야븐엔진',
-  '야븐 엔진',
-  '야븐',
-  'YAVN',
-  '비주얼노벨 게임',
-  '대사게임',
-  'YAML 게임엔진',
-  'typing novel engine',
-  'visual novel engine',
-  'dialogue game',
-  'YouTube 게임 에셋',
-  '유튜브 영상 씬',
-  '유튜브 배경음악',
-  'Live2D 엔진',
-  'Live2D 비주얼노벨',
-];
-const DEFAULT_SEO_IMAGE = 'https://yavn.vercel.app/favicon.svg';
-const DEFAULT_SEO_IMAGE_ALT = 'YAVN (야븐) 로고';
 // React 18 forwards the standards-based lowercase attribute without warning.
 const HIGH_PRIORITY_IMAGE_PROPS = { fetchpriority: 'high' } as const;
-const DEFAULT_CANONICAL_URL = `https://yavn.vercel.app/${uiLanguage === 'en' ? 'en/' : ''}`;
-const DYNAMIC_JSON_LD_SCRIPT_ID = 'yavn-dynamic-jsonld';
 // Preserve the actual published story languages when replacing its initial JSON-LD.
 const INITIAL_GAME_LANGUAGES = (() => {
   if (typeof document === 'undefined') return [];
@@ -809,9 +724,6 @@ type InventoryCatalogEntry = {
   order: number;
 };
 
-function isObjectRecord(value: unknown): value is Record<string, unknown> {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-}
 
 function formatSaveSlotMeta(
   slot?: Pick<SaveSlotSummary, 'exists' | 'savedAt' | 'chapterIndex' | 'chapterTitle'>,
@@ -822,93 +734,9 @@ function formatSaveSlotMeta(
   return `${formatSaveChapter(slot)} · ${formatRelativeSaveTime(slot.savedAt)}`;
 }
 
-function normalizeText(value: unknown): string | undefined {
-  if (typeof value !== 'string') {
-    return undefined;
-  }
-  const normalized = value.trim();
-  return normalized.length > 0 ? normalized : undefined;
-}
 
-function normalizeTags(value: unknown): string[] {
-  if (!Array.isArray(value)) {
-    return [];
-  }
-  const tags: string[] = [];
-  for (const rawTag of value) {
-    const normalized = normalizeText(rawTag);
-    if (!normalized || tags.includes(normalized)) {
-      continue;
-    }
-    tags.push(normalized);
-  }
-  return tags;
-}
 
-function normalizeLegalNotices(value: unknown): LegalNotice[] {
-  if (!Array.isArray(value)) {
-    return [];
-  }
 
-  const notices: LegalNotice[] = [];
-  const ids = new Set<string>();
-  for (const rawNotice of value) {
-    if (!isObjectRecord(rawNotice) || notices.length >= 12) {
-      continue;
-    }
-    const id = normalizeText(rawNotice.id)?.slice(0, 64);
-    const title = normalizeText(rawNotice.title)?.slice(0, 120);
-    const noticeText = normalizeText(rawNotice.text)?.slice(0, 2000);
-    if (!id || !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(id) || !title || !noticeText || ids.has(id)) {
-      continue;
-    }
-
-    const links: NonNullable<LegalNotice['links']> = [];
-    if (Array.isArray(rawNotice.links)) {
-      for (const rawLink of rawNotice.links) {
-        if (!isObjectRecord(rawLink) || links.length >= 8) {
-          continue;
-        }
-        const label = normalizeText(rawLink.label)?.slice(0, 80);
-        const href = normalizeText(rawLink.href)?.slice(0, 2048);
-        if (!label || !href || !/^https?:\/\//i.test(href)) {
-          continue;
-        }
-        try {
-          new URL(href);
-        } catch {
-          continue;
-        }
-        links.push({ label, href });
-      }
-    }
-
-    ids.add(id);
-    notices.push({
-      id,
-      title,
-      text: noticeText,
-      ...(normalizeText(rawNotice.copyright)
-        ? { copyright: normalizeText(rawNotice.copyright)?.slice(0, 240) }
-        : {}),
-      ...(links.length > 0 ? { links } : {}),
-    });
-  }
-  return notices;
-}
-
-function mergeUniqueTextList(...values: string[][]): string[] {
-  const merged: string[] = [];
-  for (const value of values) {
-    for (const entry of value) {
-      if (!entry || merged.includes(entry)) {
-        continue;
-      }
-      merged.push(entry);
-    }
-  }
-  return merged;
-}
 
 function isMobilePointerEnvironment(): boolean {
   if (typeof window === 'undefined' || typeof navigator === 'undefined') {
@@ -926,117 +754,13 @@ function waitForStartGateLaunchTransition(duration = 500): Promise<void> {
   return new Promise((resolve) => window.setTimeout(resolve, duration));
 }
 
-function normalizeGameListSeoEntry(value: unknown, fallbackTitle?: string): GameListSeoEntry | undefined {
-  if (!isObjectRecord(value)) {
-    return fallbackTitle
-      ? {
-          title: fallbackTitle,
-          keywords: [],
-        }
-      : undefined;
-  }
 
-  const keywords = normalizeTags(value.keywords);
-  return {
-    title: normalizeText(value.title) ?? fallbackTitle,
-    description: normalizeText(value.description),
-    keywords,
-    image: normalizeText(value.image),
-    imageAlt: normalizeText(value.imageAlt),
-  };
-}
 
-function normalizeGameListManifestSeo(value: unknown): GameListManifestSeo | undefined {
-  if (!isObjectRecord(value)) {
-    return undefined;
-  }
 
-  return {
-    title: normalizeText(value.title),
-    description: normalizeText(value.description),
-    keywords: normalizeTags(value.keywords),
-    gameTitles: normalizeTags(value.gameTitles),
-    gameCount: normalizeChapterCount(value.gameCount),
-  };
-}
 
-function setMetaTagByName(name: string, content: string): void {
-  const element = document.head.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
-  if (element) {
-    element.setAttribute('content', content);
-  }
-}
 
-function setMetaTagByProperty(property: string, content: string): void {
-  const element = document.head.querySelector<HTMLMetaElement>(`meta[property="${property}"]`);
-  if (element) {
-    element.setAttribute('content', content);
-  }
-}
 
-function setCanonicalUrl(url: string): void {
-  const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (canonical) {
-    canonical.setAttribute('href', url);
-  }
-}
 
-function setDynamicJsonLd(value?: Record<string, unknown>): void {
-  const existing = document.getElementById(DYNAMIC_JSON_LD_SCRIPT_ID);
-  if (!value) {
-    existing?.remove();
-    return;
-  }
-
-  const script =
-    existing instanceof HTMLScriptElement
-      ? existing
-      : (() => {
-          const created = document.createElement('script');
-          created.type = 'application/ld+json';
-          created.id = DYNAMIC_JSON_LD_SCRIPT_ID;
-          document.head.appendChild(created);
-          return created;
-        })();
-
-  script.text = JSON.stringify(value);
-}
-
-function resolveAbsoluteSeoUrl(rawPath: string | undefined, baseUrl: string = window.location.origin): string | undefined {
-  if (!rawPath) {
-    return undefined;
-  }
-  try {
-    return new URL(rawPath, baseUrl).toString();
-  } catch {
-    return undefined;
-  }
-}
-
-function applySeoMetadata(input: {
-  title: string;
-  description: string;
-  keywords: string[];
-  canonicalUrl: string;
-  imageUrl: string;
-  imageAlt: string;
-  jsonLd?: Record<string, unknown>;
-}): void {
-  document.title = input.title;
-  setMetaTagByName('description', input.description);
-  setMetaTagByName('keywords', input.keywords.join(', '));
-  setMetaTagByProperty('og:title', input.title);
-  setMetaTagByProperty('og:description', input.description);
-  setMetaTagByProperty('og:url', input.canonicalUrl);
-  setMetaTagByProperty('og:image', input.imageUrl);
-  setMetaTagByProperty('og:image:alt', input.imageAlt);
-  setMetaTagByName('twitter:title', input.title);
-  setMetaTagByName('twitter:description', input.description);
-  setMetaTagByName('twitter:image', input.imageUrl);
-  setMetaTagByName('twitter:image:alt', input.imageAlt);
-  setCanonicalUrl(input.canonicalUrl);
-  setDynamicJsonLd(input.jsonLd);
-}
 
 function resolveStartGateSessionKey(gameId: string): string {
   return `${START_GATE_SESSION_PREFIX}${gameId}`;
@@ -1058,31 +782,7 @@ function markStartGateSession(sessionKey: string): void {
   }
 }
 
-async function copyTextToClipboard(text: string): Promise<boolean> {
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    // Fall back to the temporary textarea path below.
-  }
 
-  const textarea = document.createElement('textarea');
-  textarea.value = text;
-  textarea.readOnly = true;
-  textarea.style.position = 'fixed';
-  textarea.style.left = '-9999px';
-  document.body.appendChild(textarea);
-  textarea.select();
-  const copied = document.execCommand('copy');
-  textarea.remove();
-  return copied;
-}
-
-function buildGameSourceUrl(repositoryUrl: string, gameId: string): string {
-  return `${repositoryUrl}/tree/main/public/game-list/${encodeURIComponent(gameId)}`;
-}
 
 function normalizeAssetLookupKey(path: string): string {
   return path.replace(/\\/g, '/').replace(/^(\.\/|\/)+/, '');
@@ -1136,103 +836,11 @@ function resolveStartGateAssetUrl(assetPath: string | undefined, baseUrl: string
   }
 }
 
-function normalizeChapterCount(value: unknown): number | undefined {
-  if (typeof value !== 'number' || !Number.isFinite(value)) {
-    return undefined;
-  }
-  const normalized = Math.max(0, Math.floor(value));
-  return normalized;
-}
 
-function normalizeGameListEntry(value: unknown, index: number): GameListManifestEntry | undefined {
-  if (!isObjectRecord(value)) {
-    return undefined;
-  }
-  const rawPath = normalizeText(value.path);
-  const rawId = normalizeText(value.id);
-  const id = rawId ?? (rawPath ? parseGameIdFromPath(rawPath) : undefined) ?? `game-${index + 1}`;
-  const path = rawPath ?? gameContentPath(id);
-  const name = normalizeText(value.name) ?? id;
-  const seo = normalizeGameListSeoEntry(value.seo, name);
-  return {
-    id,
-    name,
-    path,
-    author: normalizeText(value.author),
-    version: normalizeText(value.version),
-    summary: normalizeText(value.summary),
-    summaryEn: normalizeText(value.summaryEn),
-    thumbnail: normalizeText(value.thumbnail),
-    tags: normalizeTags(value.tags),
-    tagLabels: normalizeTagLabels(value.tagLabels),
-    languages: normalizeGameLanguages(value.languages),
-    showcase: normalizeLauncherShowcase(value.showcase),
-    legalNotices: normalizeLegalNotices(value.legalNotices),
-    chapterCount: normalizeChapterCount(value.chapterCount),
-    endingCount: normalizeChapterCount(value.endingCount),
-    seo,
-  };
-}
 
-function normalizeTagLabels(value: unknown): Record<string, string> | undefined {
-  if (!isObjectRecord(value)) return undefined;
-  const labels = Object.fromEntries(
-    Object.entries(value)
-      .map(([tag, label]) => [tag, normalizeText(label)] as const)
-      .filter((pair): pair is readonly [string, string] => Boolean(pair[1])),
-  );
-  return Object.keys(labels).length ? labels : undefined;
-}
 
-// Tags are stable IDs such as "political-thriller". Korean screens use the game's own label when it
-// provides one; otherwise both languages read the ID as words ("Political thriller").
-export function launcherTagLabel(tag: string, labels: Record<string, string> | undefined, uiLanguage: string): string {
-  const own = uiLanguage === 'en' ? undefined : labels?.[tag];
-  if (own) return own;
-  const words = tag.replace(/[-_]+/g, ' ').trim();
-  return /^[a-z0-9 ]+$/.test(words) ? words.charAt(0).toUpperCase() + words.slice(1) : tag;
-}
 
-function parseGameListManifest(raw: unknown): GameListManifest {
-  if (!isObjectRecord(raw)) {
-    return { games: [] };
-  }
-  const games = Array.isArray(raw.games)
-    ? raw.games
-      // An unlisted entry is a fixture, not a work: it ships, it opens by its own address,
-      // and the update check still finds its version here, but the library does not offer it.
-      .filter((entry) => !(isObjectRecord(entry) && entry.unlisted === true))
-      .map((entry, index) => normalizeGameListEntry(entry, index))
-      .filter((entry): entry is GameListManifestEntry => Boolean(entry))
-    : [];
-  return {
-    schemaVersion: typeof raw.schemaVersion === 'number' && Number.isFinite(raw.schemaVersion) ? raw.schemaVersion : undefined,
-    generatedAt: normalizeText(raw.generatedAt),
-    games,
-    seo: normalizeGameListManifestSeo(raw.seo),
-  };
-}
 
-function buildLauncherJsonLd(games: GameListManifestEntry[]): Record<string, unknown> | undefined {
-  if (games.length === 0) {
-    return undefined;
-  }
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: '야븐엔진 (YAVN) 게임 목록',
-    numberOfItems: games.length,
-    itemListOrder: 'https://schema.org/ItemListOrderAscending',
-    itemListElement: games.slice(0, 100).map((entry, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: entry.name,
-      url: resolveAbsoluteSeoUrl(entry.path),
-      ...(entry.seo?.description ? { description: entry.seo.description } : {}),
-    })),
-  };
-}
 
 function buildGameJsonLd(
   title: string,
@@ -1284,47 +892,7 @@ function resolveEndingProgressStorageKey(gameTitle?: string): string | undefined
   return `${ENDING_PROGRESS_STORAGE_PREFIX}${gameKey}`;
 }
 
-// Library cards show what this browser already holds for a game: a resumable save and found endings.
-function readLauncherProgress(
-  entry: GameListManifestEntry,
-  stored: ReturnType<typeof describeStoredProgressForGame>,
-  showResumeLabel = true,
-): string[] {
-  const labels: string[] = [];
-  // Mirrors the loader: the newest save is what 이어하기 opens, so an older-version save says so.
-  if (stored.status === 'resume' && showResumeLabel) {
-    labels.push(t("이어서 읽을 수 있음"));
-  } else if (stored.status === 'older-version') {
-    labels.push(uiLanguage === 'en' ? `Save from v${stored.slot?.savedVersion}` : `v${stored.slot?.savedVersion} 기록 있음`);
-  }
-  if (entry.endingCount) {
-    let found = 0;
-    try {
-      found = parseEndingProgress(localStorage.getItem(`${ENDING_PROGRESS_STORAGE_PREFIX}${entry.id}`)).length;
-    } catch {
-      found = 0;
-    }
-    labels.push(uiLanguage === 'en'
-      ? `${Math.min(found, entry.endingCount)}/${entry.endingCount} endings found`
-      : `결말 ${Math.min(found, entry.endingCount)}/${entry.endingCount} 발견`);
-  }
-  return labels;
-}
 
-function parseEndingProgress(raw: string | null): string[] {
-  if (!raw) {
-    return [];
-  }
-  try {
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) {
-      return [];
-    }
-    return Array.from(new Set(parsed.filter((entry): entry is string => typeof entry === 'string' && entry.length > 0)));
-  } catch {
-    return [];
-  }
-}
 
 function normalizeAuthorCredit(author: string | AuthorMetaObject | undefined): {
   name?: string;
@@ -1360,47 +928,6 @@ function normalizeAuthorCredit(author: string | AuthorMetaObject | undefined): {
   return { name, contacts };
 }
 
-function LegalNoticeList({
-  notices,
-  className = '',
-  linkTabIndex,
-}: {
-  notices: LegalNotice[];
-  className?: string;
-  linkTabIndex?: number;
-}) {
-  if (notices.length === 0) {
-    return null;
-  }
-
-  return (
-    <div className={['legal-notice-list', className].filter(Boolean).join(' ')} aria-label={t("법적 고지")}>
-      {notices.map((notice) => (
-        <section className="legal-notice" key={notice.id}>
-          {/* The heading is a label, not the notice: translate the ones we know, leave the rest. */}
-          <h4>{t(notice.title)}</h4>
-          <p>{notice.text}</p>
-          {notice.copyright && <small>{notice.copyright}</small>}
-          {notice.links && notice.links.length > 0 && (
-            <nav aria-label={`${t(notice.title)} ${t("관련 링크")}`}>
-              {notice.links.map((link, index) => (
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  tabIndex={linkTabIndex}
-                  key={`${notice.id}-${link.href}-${index}`}
-                >
-                  {t(link.label)}
-                </a>
-              ))}
-            </nav>
-          )}
-        </section>
-      ))}
-    </div>
-  );
-}
 
 /** A short range reads as counted marks; a long one as a bar. Both say the number aloud. */
 function MeterGauge({ min, max, value }: { min: number; max: number; value: number }) {
@@ -1858,7 +1385,7 @@ function useUsageChoiceControl() {
   return { available, open };
 }
 
-export default function App() {
+export default function App({ initialZip }: { initialZip?: File } = {}) {
   const usageChoice = useUsageChoiceControl();
   const routeVars = useVNStore((state) => state.routeVars);
   const meterChange = useVNStore((state) => state.meterChange);
@@ -1999,23 +1526,13 @@ export default function App() {
     [game, playerName, routeVars],
   );
 
+  // The library page is its own module (Launcher); this player starts from a game address or a ZIP it handed over.
   const [bootMode, setBootMode] = useState<BootMode>(
-    () => resolveInitialBootPresentation(window.location.pathname).bootMode,
+    () => (initialZip ? 'uploaded' : resolveInitialBootPresentation(window.location.pathname).bootMode),
   );
   const [gameBootPending, setGameBootPending] = useState(
-    () => resolveInitialBootPresentation(window.location.pathname).gameBootPending,
+    () => Boolean(initialZip) || resolveInitialBootPresentation(window.location.pathname).gameBootPending,
   );
-  const [gameList, setGameList] = useState<GameListManifestEntry[]>([]);
-  const [carouselGames, setCarouselGames] = useState<GameListManifestEntry[]>([]);
-  const [gameListLoading, setGameListLoading] = useState(false);
-  const [gameListError, setGameListError] = useState<string | null>(null);
-  const [manifestSeo, setManifestSeo] = useState<GameListManifestSeo | null>(null);
-  const [selectedGameId, setSelectedGameId] = useState<string | null>(null);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [activeLanguage, setActiveLanguage] = useState('');
-  const [activeTag, setActiveTag] = useState(ALL_TAG_FILTER);
-  const [showAllLauncherTags, setShowAllLauncherTags] = useState(false);
-  const [launcherShareNotice, setLauncherShareNotice] = useState('');
   const [lockedChoiceNotice, setLockedChoiceNotice] = useState<{ key: string; text: string }>();
   const [uploading, setUploading] = useState(false);
   const [startGate, setStartGate] = useState<StartGateState | null>(null);
@@ -2054,10 +1571,6 @@ export default function App() {
   const resumeNotice = useVNStore((state) => state.resumeNotice);
   const updateGameId = readGameIdFromPath(window.location.pathname);
   const updateWatch = useUpdateWatch({ gameId: updateGameId, contentVersion: game?.meta.version });
-  // Offline: the launcher reads which games are saved and greys out the rest.
-  const siteReachable = useReachable();
-  const launcherGameIds = useMemo(() => (bootMode === 'launcher' ? gameList.map((entry) => entry.id) : []), [bootMode, gameList]);
-  const offlinePacks = useOfflinePacks(launcherGameIds, siteReachable);
   const reloadForUpdate = useCallback((intent?: 'fresh' | 'continue') => {
     setUpdateBusy(true);
     if (intent === 'continue') flushAutosave();
@@ -2097,12 +1610,6 @@ export default function App() {
   const stageContentFrameRef = useRef<HTMLDivElement | null>(null);
   const dialogBoxRef = useRef<HTMLDivElement | null>(null);
   const previousPresentedVisibleCharacterIdsRef = useRef<ReadonlySet<string>>(new Set());
-  const gameListRequestIdRef = useRef(0);
-  const [launcherCarouselRef, launcherCarouselApi] = useEmblaCarousel(LAUNCHER_CAROUSEL_OPTIONS);
-  const launcherTagFilterRef = useRef<HTMLDivElement | null>(null);
-  const launcherCarouselPositionedRef = useRef(false);
-  const launcherShareNoticeTimerRef = useRef<number | null>(null);
-  const launcherShareGameIdRef = useRef<string | null>(null);
   const uploadedGameFileRef = useRef<File | null>(null);
   const [endingCreditsOpen, setEndingCreditsOpen] = useState(false);
   const [gameOverRecoveryOpen, setGameOverRecoveryOpen] = useState(false);
@@ -2178,8 +1685,6 @@ export default function App() {
   const youtubePlayerId = 'vn-cutscene-youtube-player';
   // const sampleZipUrl = '/sample.zip';
   const repositoryUrl = 'https://github.com/uiwwsw/yavn';
-  const developmentGuideUrl = `${repositoryUrl}/blob/main/docs/DEVELOPMENT_GUIDE.${uiLanguage}.md`;
-  const shareByPrUrl = 'https://github.com/uiwwsw/yavn/compare';
   const isDialogHiddenBySystem = videoCutscene.active || chapterLoading || Boolean(gameOver) || isFinished || Boolean(attack) || !game;
   const isDialogHidden = isDialogHiddenBySystem || dialogUiHidden;
   const showDialogRestoreButton = Boolean(game) && dialogUiHidden && !isDialogHiddenBySystem;
@@ -2222,66 +1727,6 @@ export default function App() {
     void audio.play().catch(() => undefined);
   }, [bgmEnabled]);
 
-  const loadGameListManifest = useCallback(async () => {
-    const requestId = gameListRequestIdRef.current + 1;
-    gameListRequestIdRef.current = requestId;
-    setGameListLoading(true);
-    setGameListError(null);
-    try {
-      const response = await fetch('/game-list/index.json', { cache: 'no-store' });
-      if (!response.ok) {
-        throw new Error(`게임 목록을 불러오지 못했습니다. (HTTP ${response.status})`);
-      }
-      const rawManifest = (await response.json()) as unknown;
-      const parsed = parseGameListManifest(rawManifest);
-      if (requestId !== gameListRequestIdRef.current) {
-        return;
-      }
-      const shuffledGames = shuffleCarouselGames(parsed.games);
-      const carouselGameIds = shuffledGames.map((entry) => entry.id);
-      setGameList(parsed.games);
-      setCarouselGames(shuffledGames);
-      setManifestSeo(parsed.seo ?? null);
-      setGameListError(null);
-      setGameListLoading(false);
-      launcherCarouselPositionedRef.current = false;
-      const normalizedLocationPath = normalizeLauncherDemoLocationPath(
-        window.location.pathname,
-        window.location.search,
-        window.location.hash,
-        carouselGameIds,
-      );
-      if (normalizedLocationPath) {
-        window.history.replaceState(window.history.state, '', normalizedLocationPath);
-      }
-      setSelectedGameId((prev) =>
-        resolveInitialCarouselGameId(
-          carouselGameIds,
-          prev,
-          window.location.search,
-          window.location.hash,
-        ),
-      );
-    } catch (error) {
-      if (requestId !== gameListRequestIdRef.current) {
-        return;
-      }
-      setGameList([]);
-      setCarouselGames([]);
-      setManifestSeo(null);
-      setSelectedGameId(null);
-      launcherCarouselPositionedRef.current = false;
-      setGameListError(error instanceof Error ? error.message : t("게임 목록을 불러오지 못했습니다."));
-      setGameListLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (bootMode !== 'launcher') {
-      return;
-    }
-    void loadGameListManifest();
-  }, [bootMode, loadGameListManifest]);
 
   useEffect(() => {
     let cancelled = false;
@@ -2364,6 +1809,10 @@ export default function App() {
         return;
       }
 
+      if (initialZip) {
+        await openZipFile(initialZip);
+        return;
+      }
       setBootMode('launcher');
       setGameBootPending(false);
     };
@@ -2636,249 +2085,9 @@ export default function App() {
     }
   }, [game]);
 
-  const launcherTagLabels = useMemo(
-    () => Object.assign({}, ...gameList.map((entry) => entry.tagLabels ?? {})) as Record<string, string>,
-    [gameList],
-  );
-
-  const allLauncherTags = useMemo(() => {
-    const tagCounts = new Map<string, number>();
-    for (const entry of gameList) {
-      for (const tag of entry.tags) {
-        tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
-      }
-    }
-    return Array.from(tagCounts)
-      .sort(([tagA, countA], [tagB, countB]) => countB - countA || tagA.localeCompare(tagB, 'ko'))
-      .map(([tag]) => tag);
-  }, [gameList]);
 
   useEffect(() => {
-    if (activeTag === ALL_TAG_FILTER) {
-      return;
-    }
-    if (!allLauncherTags.includes(activeTag)) {
-      setActiveTag(ALL_TAG_FILTER);
-    }
-  }, [activeTag, allLauncherTags]);
 
-  const visibleLauncherTags = useMemo(() => {
-    if (showAllLauncherTags || allLauncherTags.length <= DEFAULT_VISIBLE_LAUNCHER_TAGS) {
-      return allLauncherTags;
-    }
-    const visible = allLauncherTags.slice(0, DEFAULT_VISIBLE_LAUNCHER_TAGS);
-    if (activeTag !== ALL_TAG_FILTER && !visible.includes(activeTag)) {
-      visible[visible.length - 1] = activeTag;
-    }
-    return visible;
-  }, [activeTag, allLauncherTags, showAllLauncherTags]);
-
-  const hiddenLauncherTagCount = Math.max(0, allLauncherTags.length - visibleLauncherTags.length);
-
-  const normalizedSearchTerm = searchTerm.normalize('NFKC').trim().toLowerCase();
-  const filteredGames = useMemo(() => {
-    return gameList.filter((entry) => {
-      if (activeLanguage && !entry.languages.includes(activeLanguage)) return false;
-      const matchesTag = activeTag === ALL_TAG_FILTER || entry.tags.includes(activeTag);
-      if (!matchesTag) {
-        return false;
-      }
-      if (!normalizedSearchTerm) {
-        return true;
-      }
-      return matchesStorySearch([
-        entry.id,
-        entry.name,
-        entry.path,
-        entry.author ?? '',
-        entry.summary ?? '',
-        entry.summaryEn ?? '',
-        entry.tags.join(' '),
-        Object.values(entry.tagLabels ?? {}).join(' '),
-        entry.languages.map(code => `${code} ${languageLabel(code)}`).join(' '),
-      ], normalizedSearchTerm);
-    });
-  }, [activeTag, activeLanguage, gameList, normalizedSearchTerm]);
-
-  const selectedGame =
-    carouselGames.find((entry) => entry.id === selectedGameId) ??
-    carouselGames[0] ??
-    null;
-  const selectedGameIndex = selectedGame
-    ? carouselGames.findIndex((entry) => entry.id === selectedGame.id)
-    : -1;
-
-  useEffect(() => {
-    const nextGameId = selectedGame?.id ?? null;
-    if (launcherShareGameIdRef.current && launcherShareGameIdRef.current !== nextGameId) {
-      setLauncherShareNotice('');
-      if (launcherShareNoticeTimerRef.current !== null) {
-        window.clearTimeout(launcherShareNoticeTimerRef.current);
-        launcherShareNoticeTimerRef.current = null;
-      }
-    }
-    launcherShareGameIdRef.current = nextGameId;
-  }, [selectedGame?.id]);
-
-  const clearLauncherDeepLinkFromAddress = useCallback(() => {
-    const hasQuerySelection = Boolean(parseLauncherDemoQuery(window.location.search));
-    const hasLegacyHashSelection = Boolean(parseLauncherDemoHash(window.location.hash));
-    if (!hasQuerySelection && !hasLegacyHashSelection) {
-      return;
-    }
-    const nextPath = clearLauncherDemoSharePath(window.location.pathname, window.location.search);
-    const preservedHash = hasLegacyHashSelection ? '' : window.location.hash;
-    window.history.replaceState(window.history.state, '', `${nextPath}${preservedHash}`);
-  }, []);
-
-  const copySelectedGameLink = useCallback(async () => {
-    if (!selectedGame) {
-      return;
-    }
-    const sharePath = buildLauncherDemoSharePath(
-      window.location.pathname,
-      window.location.search,
-      selectedGame.id,
-    );
-    const shareUrl = new URL(sharePath, window.location.origin).toString();
-    const copied = await copyTextToClipboard(shareUrl);
-    setLauncherShareNotice(copied ? t("링크를 복사했습니다.") : t("링크 복사에 실패했습니다."));
-    if (launcherShareNoticeTimerRef.current !== null) {
-      window.clearTimeout(launcherShareNoticeTimerRef.current);
-    }
-    launcherShareNoticeTimerRef.current = window.setTimeout(() => {
-      launcherShareNoticeTimerRef.current = null;
-      setLauncherShareNotice('');
-    }, 2400);
-  }, [selectedGame]);
-
-  const moveLauncherCarouselToIndex = useCallback((requestedIndex: number, jump = false) => {
-    const nextIndex = wrapCarouselIndex(requestedIndex, carouselGames.length);
-    if (nextIndex < 0 || !launcherCarouselApi) {
-      return;
-    }
-
-    clearLauncherDeepLinkFromAddress();
-    const jumpImmediately = jump || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    launcherCarouselApi.scrollTo(nextIndex, jumpImmediately);
-    // An instant jump has no running animation to emit a settle event.
-    if (jumpImmediately) {
-      setSelectedGameId(carouselGames[nextIndex]?.id ?? null);
-    }
-  }, [clearLauncherDeepLinkFromAddress, carouselGames, launcherCarouselApi]);
-
-  const moveLauncherCarousel = useCallback((direction: -1 | 1) => {
-    if (!launcherCarouselApi) {
-      return;
-    }
-    clearLauncherDeepLinkFromAddress();
-    const jumpImmediately = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (direction < 0) {
-      launcherCarouselApi.scrollPrev(jumpImmediately);
-    } else {
-      launcherCarouselApi.scrollNext(jumpImmediately);
-    }
-    if (jumpImmediately) {
-      setSelectedGameId(carouselGames[launcherCarouselApi.selectedScrollSnap()]?.id ?? null);
-    }
-  }, [clearLauncherDeepLinkFromAddress, carouselGames, launcherCarouselApi]);
-
-  const preserveLauncherControlFocus = useCallback((event: ReactPointerEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-    event.currentTarget.focus({ preventScroll: true });
-  }, []);
-
-  const onLauncherCarouselKeyDown = useCallback((event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.target !== event.currentTarget) {
-      return;
-    }
-    if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      moveLauncherCarousel(-1);
-    } else if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      moveLauncherCarousel(1);
-    } else if (event.key === 'Home') {
-      event.preventDefault();
-      moveLauncherCarouselToIndex(0);
-    } else if (event.key === 'End') {
-      event.preventDefault();
-      moveLauncherCarouselToIndex(carouselGames.length - 1);
-    }
-  }, [carouselGames.length, moveLauncherCarousel, moveLauncherCarouselToIndex]);
-
-  useEffect(() => {
-    if (!launcherCarouselApi) {
-      return;
-    }
-    const commitSettledSnap = () => {
-      const selectedIndex = wrapCarouselIndex(launcherCarouselApi.selectedScrollSnap(), carouselGames.length);
-      const nextGameId = selectedIndex >= 0 ? carouselGames[selectedIndex]?.id : undefined;
-      if (nextGameId) {
-        setSelectedGameId((currentGameId) => currentGameId === nextGameId ? currentGameId : nextGameId);
-      }
-    };
-    launcherCarouselApi.on('settle', commitSettledSnap);
-    return () => {
-      launcherCarouselApi.off('settle', commitSettledSnap);
-    };
-  }, [carouselGames, launcherCarouselApi]);
-
-  useLayoutEffect(() => {
-    if (
-      bootMode !== 'launcher' ||
-      launcherCarouselPositionedRef.current ||
-      selectedGameIndex < 0
-    ) {
-      return;
-    }
-
-    const frame = window.requestAnimationFrame(() => {
-      if (!launcherCarouselApi) {
-        return;
-      }
-      launcherCarouselApi.scrollTo(selectedGameIndex, true);
-      launcherCarouselPositionedRef.current = true;
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [bootMode, carouselGames, launcherCarouselApi, selectedGameIndex]);
-
-  useEffect(() => {
-    return () => {
-      if (launcherShareNoticeTimerRef.current !== null) {
-        window.clearTimeout(launcherShareNoticeTimerRef.current);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    const launcherTitles =
-      manifestSeo?.gameTitles && manifestSeo.gameTitles.length > 0 ? manifestSeo.gameTitles : gameList.map((entry) => entry.name);
-    const launcherKeywords = mergeUniqueTextList(DEFAULT_SEO_KEYWORDS, manifestSeo?.keywords ?? [], launcherTitles);
-    const launcherDescription =
-      manifestSeo?.description ??
-      (launcherTitles.length > 0
-        ? `야븐엔진(YAVN)에서 플레이 가능한 게임: ${launcherTitles.slice(0, 8).join(', ')}${launcherTitles.length > 8 ? ` 외 ${launcherTitles.length - 8}개` : ''}.`
-        : DEFAULT_SEO_DESCRIPTION);
-
-    if (bootMode === 'launcher') {
-      document.documentElement.lang = uiLanguage;
-      setMetaTagByProperty('og:locale', uiLanguage === 'en' ? 'en_US' : 'ko_KR');
-      const launcherImage =
-        resolveAbsoluteSeoUrl(selectedGame?.seo?.image ?? selectedGame?.thumbnail) ?? DEFAULT_SEO_IMAGE;
-      const launcherImageAlt =
-        selectedGame?.seo?.imageAlt ?? (selectedGame ? `${selectedGame.name} 대표 이미지` : DEFAULT_SEO_IMAGE_ALT);
-      applySeoMetadata({
-        title: DEFAULT_SEO_TITLE,
-        description: DEFAULT_SEO_DESCRIPTION,
-        keywords: launcherKeywords,
-        canonicalUrl: DEFAULT_CANONICAL_URL,
-        imageUrl: launcherImage,
-        imageAlt: launcherImageAlt,
-        jsonLd: buildLauncherJsonLd(gameList),
-      });
-      return;
-    }
 
     if (startGate) {
       const startGateTitle = startGate.gameTitle;
@@ -2939,17 +2148,7 @@ export default function App() {
       imageAlt: DEFAULT_SEO_IMAGE_ALT,
       jsonLd: undefined,
     });
-  }, [
-    bootMode,
-    game,
-    gameList,
-    manifestSeo,
-    startGate,
-    selectedGame?.id,
-    selectedGame?.thumbnail,
-    selectedGame?.seo?.image,
-    selectedGame?.seo?.imageAlt,
-  ]);
+  }, [game, startGate]);
 
   const effectClass = effect ? `effect-${effect}` : '';
   const moodClass = mood ? `mood mood-${mood.tone}` : '';
@@ -4351,12 +3550,7 @@ export default function App() {
     [startGate, stopStartGateMusic],
   );
 
-  const onUploadZip = async (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    event.target.value = '';
-    if (!file) {
-      return;
-    }
+  async function openZipFile(file: File) {
     if (!file.name.toLowerCase().endsWith('.zip')) {
       useVNStore.getState().setError({ message: t("ZIP 파일만 업로드할 수 있습니다.") });
       return;
@@ -4403,8 +3597,9 @@ export default function App() {
       await loadGameFromZip(file);
     } finally {
       setUploading(false);
+      setGameBootPending(false);
     }
-  };
+  }
 
   const onReturnToStartScreen = useCallback(
     async (event: MouseEvent<HTMLButtonElement>) => {
@@ -4653,476 +3848,6 @@ export default function App() {
     );
   }
 
-  if (bootMode === 'launcher') {
-    return (
-      <div className="launcher">
-        {updateBanner(false)}
-        <a className="launcher-skip-link" href="#launcher-library-title">{t("게임 목록으로 건너뛰기")}</a>
-        <header className="launcher-topbar">
-          <a className="launcher-brand" href={libraryHref()} aria-label={t("YAVN 홈")}>
-            <YavnLogo />
-            <span>{t("이야기가 플레이가 되는 곳")}</span>
-          </a>
-          <a className="launcher-language-switch" href={uiLanguage === 'en' ? '/' : '/en/'} hrefLang={uiLanguage === 'en' ? 'ko' : 'en'}>{uiLanguage === 'en' ? '한국어' : 'English'}</a>
-          <nav className="launcher-nav" aria-label={t("메인 메뉴")}>
-            <a className="launcher-nav-library" href="#launcher-library">{t("이야기 둘러보기")}</a>
-            <a className="launcher-nav-guide" href={developmentGuideUrl} target="_blank" rel="noreferrer">{t("만들기 가이드")}<span aria-hidden="true">↗</span>
-            </a>
-            <a className="launcher-nav-github" href={repositoryUrl} target="_blank" rel="noreferrer">GitHub ↗</a>
-            <label className={`launcher-upload${uploading ? ' is-loading' : ''}`}>
-              <span aria-hidden="true">＋</span>
-              <span>{uploading ? t("불러오는 중") : t("내 게임 열기")}</span>
-              <input
-                type="file"
-                accept=".zip,application/zip"
-                aria-label={t("YAVN 게임 ZIP 실행")}
-                disabled={uploading}
-                onChange={onUploadZip}
-              />
-            </label>
-          </nav>
-        </header>
-        {!siteReachable && <OfflineNote />}
-
-        <main className="launcher-console">
-          <section className="launcher-intro" aria-labelledby="launcher-intro-title">
-            <div>
-              <p className="launcher-eyebrow"><span aria-hidden="true" /> EVERY CHOICE, A NEW STORY</p>
-              <h1 id="launcher-intro-title">{t("이야기를 읽다.")}<br /><em>{t("세계를 바꾸다.")}</em></h1>
-            </div>
-            <div className="launcher-intro-note">
-              <p>{t("다음 장면을 결정하는 건, 당신.")}<br />{t("선택으로 완성하는 비주얼 노벨을 만나보세요.")}</p>
-              <a href="#launcher-library">{t("당신의 이야기 찾기")}<span aria-hidden="true">↘</span></a>
-              <span className="launcher-browser-note">{t("설치 없이, 브라우저에서 바로.")}</span>
-            </div>
-          </section>
-          <div className="launcher-section-label">
-            <span><b>01</b> SPOTLIGHT</span>
-            <span>{t("지금 펼쳐볼 이야기")}</span>
-          </div>
-          {carouselGames.length > 0 ? (
-            <section className="launcher-showcase" aria-label={t("플레이 가능한 데모")}>
-              <div
-                ref={launcherCarouselRef}
-                className="launcher-carousel"
-                role="region"
-                aria-roledescription="carousel"
-                aria-label={t("YAVN 데모 캐러셀")}
-                tabIndex={0}
-                onKeyDown={onLauncherCarouselKeyDown}
-                onPointerDown={(event) => {
-                  const target = event.target;
-                  if (!(target instanceof HTMLElement) || !target.closest('a, button, input, label')) {
-                    clearLauncherDeepLinkFromAddress();
-                  }
-                }}
-              >
-                <div className="launcher-carousel-track">
-                  {carouselGames.map((entry, index) => {
-                    const isSelected = selectedGame?.id === entry.id;
-                    const entryTags = entry.tags;
-                    const chapterLabel =
-                      typeof entry.chapterCount === 'number'
-                        ? uiLanguage === 'en' ? `${entry.chapterCount} chapters` : `${entry.chapterCount}개 챕터`
-                        : t("챕터 정보 없음");
-                    const showcaseStyle = buildLauncherShowcaseStyle(entry.showcase) as CSSProperties | undefined;
-                    const offlineState = offlinePacks.states[entry.id];
-                    const openable = !offlineState || canOpenGame(offlineState.status, siteReachable);
-                    const storedProgress = describeStoredProgressForGame(entry.id, entry.version);
-                    return (
-                      <article
-                        key={`showcase-${entry.id}`}
-                        className={`launcher-feature ${isSelected ? 'is-selected' : ''}${entry.legalNotices.length > 0 ? ' has-legal-notices' : ''}`}
-                        role="group"
-                        aria-roledescription="slide"
-                        aria-label={`${index + 1} / ${carouselGames.length}: ${entry.name}`}
-                        aria-hidden={!isSelected}
-                      >
-                        <div className="launcher-feature-media" style={showcaseStyle}>
-                          {entry.thumbnail ? (
-                            <img
-                              src={entry.thumbnail}
-                              alt={entry.seo?.imageAlt ?? `${entry.name} 대표 이미지`}
-                              loading="eager"
-                              decoding="async"
-                            />
-                          ) : (
-                            <div className="launcher-feature-fallback">YAVN</div>
-                          )}
-                          <span className="launcher-art-caption" aria-hidden="true">
-                            <YavnLogo compact />
-                            <span>THE YAVN COLLECTION<br /><b>STORY {String(index + 1).padStart(2, '0')}</b></span>
-                          </span>
-                        </div>
-
-                        <div className="launcher-feature-copy">
-                          <div className="launcher-feature-content">
-                            <p className="launcher-feature-kicker">
-                              {entry.showcase?.label ?? 'INTERACTIVE STORY'}
-                            </p>
-                            <h2 id={`launcher-feature-title-${entry.id}`}>{entry.name}</h2>
-                            <p className="launcher-feature-summary">{(uiLanguage === 'en' ? entry.summaryEn ?? entry.summary : entry.summary) ?? DEFAULT_LAUNCHER_SUMMARY}</p>
-                            {openable ? (
-                              <a className="launcher-command launcher-command-primary launcher-feature-play"
-                                href={gameHref(entry.path, entry.languages)}
-                                tabIndex={isSelected ? undefined : -1}>
-                                {storedProgress.status === 'resume' ? t("이어서 읽기") : t("이야기 시작하기")}<span aria-hidden="true">↗</span>
-                              </a>
-                            ) : (
-                              <span className="launcher-command launcher-command-primary launcher-feature-play is-unavailable" aria-disabled="true">
-                                {offlineCopy.unavailable}
-                              </span>
-                            )}
-
-                            <div className="inspector-tag-row">
-                              {entryTags.map((tag) => (
-                                <span key={`inspect-${entry.id}-${tag}`}>{launcherTagLabel(tag, entry.tagLabels, uiLanguage)}</span>
-                              ))}
-                            </div>
-
-                            <p className="launcher-game-languages">{uiLanguage === 'en' ? 'Game language: ' : '지원 언어: '}{entry.languages.length ? entry.languages.map(languageLabel).join(', ') : (uiLanguage === 'en' ? 'Not specified' : '미등록')}</p>
-                            <p className="launcher-feature-meta">
-                              <span>by {entry.author ?? 'YAVN creator'}</span><span>{chapterLabel}</span>
-                              {readLauncherProgress(entry, storedProgress, false).map((label) => <span key={label} className="launcher-progress">{label}</span>)}
-                            </p>
-
-                            {offlineState && (
-                              <OfflinePackControl
-                                state={offlineState}
-                                reachable={siteReachable}
-                                tabIndex={isSelected ? undefined : -1}
-                                onSave={() => void offlinePacks.save(entry.id)}
-                                onRemove={() => void offlinePacks.remove(entry.id)}
-                              />
-                            )}
-
-                            <div className="inspector-actions">
-                              <a
-                                className="launcher-command launcher-command-source"
-                                href={buildGameSourceUrl(repositoryUrl, entry.id)}
-                                target="_blank"
-                                rel="noreferrer"
-                                tabIndex={isSelected ? undefined : -1}
-                              >{t("작품 소스 ↗")}</a>
-                              <button
-                                type="button"
-                                className="launcher-command launcher-command-ghost"
-                                tabIndex={isSelected ? undefined : -1}
-                                onClick={() => void copySelectedGameLink()}
-                              >
-                                {launcherShareNotice ? t("링크 복사됨") : t("선택 링크 복사")}
-                              </button>
-                              {entry.version && <span className="launcher-feature-version">v{entry.version}</span>}
-                            </div>
-                            <p
-                              className="launcher-share-status"
-                              role={isSelected ? 'status' : undefined}
-                              aria-live={isSelected ? 'polite' : 'off'}
-                            >
-                              {isSelected ? launcherShareNotice : ''}
-                            </p>
-                            {entry.legalNotices.length > 0 && (
-                              <LegalNoticeList
-                                notices={entry.legalNotices}
-                                className="launcher-feature-legal-notices"
-                                linkTabIndex={isSelected ? undefined : -1}
-                              />
-                            )}
-                          </div>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="launcher-carousel-controls">
-                <button
-                  type="button"
-                  className="launcher-carousel-arrow launcher-carousel-arrow-prev"
-                  aria-label={t("이전 데모")}
-                  onPointerDown={preserveLauncherControlFocus}
-                  onClick={() => moveLauncherCarousel(-1)}
-                  disabled={carouselGames.length < 2}
-                >
-                  <span aria-hidden="true">←</span>
-                </button>
-
-                <div className="launcher-carousel-pagination">
-                  <div className="launcher-carousel-dots" role="group" aria-label={t("데모 선택")}>
-                    {carouselGames.map((entry, index) => {
-                      const isSelected = selectedGame?.id === entry.id;
-                      return (
-                        <button
-                          key={`carousel-dot-${entry.id}`}
-                          type="button"
-                          aria-label={`${entry.name} ${t("보기")}`}
-                          aria-current={isSelected ? 'true' : undefined}
-                          aria-pressed={isSelected}
-                          className={isSelected ? 'is-active' : ''}
-                          onPointerDown={preserveLauncherControlFocus}
-                          onClick={() => moveLauncherCarouselToIndex(index)}
-                        />
-                      );
-                    })}
-                  </div>
-                  <span aria-live="polite" aria-atomic="true">
-                    <b>{selectedGame?.name}</b>
-                    <small>
-                      {String(Math.max(1, selectedGameIndex + 1)).padStart(2, '0')}
-                      {' / '}
-                      {String(Math.max(1, carouselGames.length)).padStart(2, '0')}
-                    </small>
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  className="launcher-carousel-arrow launcher-carousel-arrow-next"
-                  aria-label={t("다음 데모")}
-                  onPointerDown={preserveLauncherControlFocus}
-                  onClick={() => moveLauncherCarousel(1)}
-                  disabled={carouselGames.length < 2}
-                >
-                  <span aria-hidden="true">→</span>
-                </button>
-              </div>
-            </section>
-          ) : (
-            <div
-              className={`launcher-diagnostic ${gameListLoading ? 'launcher-diagnostic-loading' : ''}`}
-              role={gameListError ? 'alert' : 'status'}
-              aria-live={gameListError ? 'assertive' : 'polite'}
-            >
-              <strong>
-                {gameListLoading ? t("이야기를 준비하고 있어요") : gameListError ? t("이야기를 불러오지 못했어요") : t("새로운 이야기를 기다리고 있어요")}
-              </strong>
-              <p>
-                {gameListLoading
-                  ? t("잠시만 기다려주세요. 곧 첫 장이 열립니다.")
-                  : gameListError ?? t("등록된 게임이 아직 없습니다.")}
-              </p>
-              {!gameListLoading && gameListError && (
-                <button type="button" onClick={() => void loadGameListManifest()}>{t("다시 불러오기")}</button>
-              )}
-            </div>
-          )}
-
-          {gameList.length > 0 && (
-            <>
-          <section id="launcher-library" className="launcher-library" aria-labelledby="launcher-library-title">
-            <div className="launcher-library-heading">
-              <div>
-                <p className="launcher-eyebrow">02 / THE COLLECTION</p>
-                <h2 id="launcher-library-title" tabIndex={-1}>{t("어떤 세계로 떠나볼까요?")}</h2>
-                <p className="launcher-section-description">{t("마음에 드는 이야기의 첫 장을 열어보세요.")}</p>
-              </div>
-              <span className="launcher-library-count" role="status">
-                <b>{String(filteredGames.length).padStart(2, '0')}</b> / {String(gameList.length).padStart(2, '0')} STORIES
-              </span>
-            </div>
-
-            <div className="launcher-library-controls">
-              <div className="launcher-search-box">
-                <label htmlFor="launcher-search-input">{t("게임 검색")}</label>
-                <div className="launcher-search-field">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
-                  <input
-                    id="launcher-search-input"
-                    type="search"
-                    placeholder={uiLanguage === 'en' ? 'Title, genre, author or language' : '제목, 장르, 작가, 언어로 찾기'}
-                    value={searchTerm}
-                    aria-controls="launcher-game-grid"
-                    onChange={(event) => setSearchTerm(event.target.value)}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Escape' && searchTerm) {
-                        event.preventDefault();
-                        setSearchTerm('');
-                      }
-                    }}
-                  />
-                  {searchTerm && (
-                    <button type="button" aria-label={t("게임 검색어 지우기")} onClick={() => setSearchTerm('')}>
-                      ×
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              <label className="launcher-language-filter">{uiLanguage === 'en' ? 'Game language' : '게임 지원 언어'}
-                <select value={activeLanguage} onChange={event => setActiveLanguage(event.target.value)} aria-controls="launcher-game-grid">
-                  <option value="">{uiLanguage === 'en' ? 'All languages' : '모든 언어'}</option>
-                  {[...new Set(gameList.flatMap(entry => entry.languages))].sort().map(code => <option key={code} value={code}>{languageLabel(code)}</option>)}
-                </select>
-              </label>
-              <div
-                ref={launcherTagFilterRef}
-                className="launcher-tag-filter"
-                role="group"
-                aria-label={t("게임 태그 필터")}
-              >
-                <button
-                  type="button"
-                  className={`launcher-tag-button ${activeTag === ALL_TAG_FILTER ? 'is-active' : ''}`}
-                  aria-pressed={activeTag === ALL_TAG_FILTER}
-                  onClick={() => setActiveTag(ALL_TAG_FILTER)}
-                >{t("전체")}</button>
-                {visibleLauncherTags.map((tag) => (
-                  <button
-                    key={tag}
-                    type="button"
-                    className={`launcher-tag-button ${activeTag === tag ? 'is-active' : ''}`}
-                    aria-pressed={activeTag === tag}
-                    onClick={() => setActiveTag(tag)}
-                  >
-                    {launcherTagLabel(tag, launcherTagLabels, uiLanguage)}
-                  </button>
-                ))}
-                {allLauncherTags.length > DEFAULT_VISIBLE_LAUNCHER_TAGS && (
-                  <button
-                    type="button"
-                    className="launcher-tag-button launcher-tag-toggle"
-                    aria-expanded={showAllLauncherTags}
-                    onClick={() => {
-                      setShowAllLauncherTags((current) => !current);
-                      window.requestAnimationFrame(() => {
-                        launcherTagFilterRef.current?.scrollTo({
-                          left: 0,
-                          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-                        });
-                      });
-                    }}
-                  >
-                    {showAllLauncherTags ? t("태그 접기") : `${uiLanguage === 'en' ? 'More' : '더보기'} +${hiddenLauncherTagCount}`}
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {filteredGames.length === 0 && (
-              <div className="launcher-diagnostic">
-                <strong>{t("아직 찾는 이야기가 없네요")}</strong>
-                <p>{t("검색 조건과 일치하는 게임이 없습니다.")}</p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchTerm('');
-                    setActiveLanguage('');
-                    setActiveTag(ALL_TAG_FILTER);
-                  }}
-                >{t("검색 조건 초기화")}</button>
-              </div>
-            )}
-
-            {filteredGames.length > 0 && (
-              <div id="launcher-game-grid" className="workspace-grid" aria-live="polite">
-                {filteredGames.map((entry) => {
-                  const buildNumber = Math.max(1, gameList.findIndex((gameEntry) => gameEntry.id === entry.id) + 1);
-                  const chapterLabel =
-                    typeof entry.chapterCount === 'number'
-                      ? uiLanguage === 'en' ? `${entry.chapterCount} chapters` : `${entry.chapterCount}개 챕터`
-                      : t("챕터 정보 없음");
-                  const offlineState = offlinePacks.states[entry.id];
-                  const openable = !offlineState || canOpenGame(offlineState.status, siteReachable);
-                  const savedOffline = offlineState?.status === 'saved' || offlineState?.status === 'outdated';
-                  const storedProgress = describeStoredProgressForGame(entry.id, entry.version);
-                  const hasResume = storedProgress.status === 'resume';
-                  return (
-                    <article
-                      key={entry.id}
-                      className={`workspace-game-card${openable ? '' : ' is-offline-unavailable'}`}
-                    >
-                      <a
-                        className="workspace-game-select"
-                        href={openable ? gameHref(entry.path, entry.languages) : undefined}
-                        aria-disabled={openable ? undefined : true}
-                        aria-label={openable ? `${entry.name} ${hasResume ? t("이어서 읽기") : t("플레이")}` : `${entry.name} · ${offlineCopy.unavailable}`}
-                      >
-                        <span className="workspace-game-cover">
-                          {entry.thumbnail ? (
-                            <img src={entry.thumbnail} alt="" loading="lazy" decoding="async" />
-                          ) : (
-                            <span className="workspace-game-cover-fallback">YAVN</span>
-                          )}
-                          <span className="workspace-cover-number">{String(buildNumber).padStart(2, '0')}</span>
-                          <span className="workspace-cover-play" aria-hidden="true">{hasResume ? `${t("이어서 읽기")} ↗` : t("이야기 시작 ↗")}</span>
-                        </span>
-                        <span className="workspace-game-body">
-                          <span className="workspace-game-category">{entry.tags.slice(0, 2).map((tag) => launcherTagLabel(tag, entry.tagLabels, uiLanguage)).join(' / ') || 'VISUAL NOVEL'}</span>
-                          <span className="workspace-game-header">
-                            <strong>{entry.name}</strong>
-                          </span>
-                          <span className="workspace-game-summary">{(uiLanguage === 'en' ? entry.summaryEn ?? entry.summary : entry.summary) ?? DEFAULT_LAUNCHER_SUMMARY}</span>
-                          {entry.legalNotices.length > 0 && (
-                            <span className="workspace-game-legal-badge">{entry.legalNotices[0].title}</span>
-                          )}
-                          <span className="launcher-game-languages">{uiLanguage === 'en' ? 'Game language: ' : '지원 언어: '}{entry.languages.length ? entry.languages.map(languageLabel).join(', ') : (uiLanguage === 'en' ? 'Not specified' : '미등록')}</span>
-                          <span className="workspace-game-meta">
-                            {entry.author ?? 'UNKNOWN'} · {chapterLabel}
-                            {readLauncherProgress(entry, storedProgress).map((label) => <b key={label} className="launcher-progress">{label}</b>)}
-                          </span>
-                          {!openable && <span className="workspace-game-offline is-unavailable">{offlineCopy.unavailable}</span>}
-                          {openable && savedOffline && <span className="workspace-game-offline">{offlineCopy.saved}</span>}
-                        </span>
-                        <span className="workspace-game-launch" aria-hidden="true">
-                          ↗
-                        </span>
-                      </a>
-                    </article>
-                  );
-                })}
-              </div>
-            )}
-          </section>
-          <section className="launcher-engine-overview" aria-labelledby="launcher-engine-overview-title">
-            <div className="launcher-engine-overview-copy">
-              <p className="launcher-eyebrow">03 / FOR THE STORYTELLERS</p>
-              <h2 id="launcher-engine-overview-title">{t("이번엔 당신의")}<br />{t("이야기를 들려주세요.")}</h2>
-              <p>{uiLanguage === 'en' ? 'Make a visual novel or story RPG for the web. Write YAML scenes, dialogue, branching choices and inventory; this is a narrative engine, not a 3D combat editor.' : '웹게임 만들기, 비주얼노벨 제작, 선택형 스토리 RPG 만들기를 시작하세요. YAML로 대사·분기·아이템을 구성하는 이야기 엔진입니다.'}</p>
-              <a href={uiLanguage === 'en' ? '/en/create/' : '/create/'}>{uiLanguage === 'en' ? 'How to make a web game →' : '웹게임·RPG 만들기 안내 →'}</a>
-              <p className="launcher-creator-lead">{t("코드보다 이야기에 집중하세요.")}</p>
-              <p>{t("장면과 대사, 선택과 결말.")}<br />{t("상상 속 이야기를 플레이할 수 있는 작품으로 만드세요.")}</p>
-              <div className="launcher-engine-overview-actions">
-                <a href={developmentGuideUrl} target="_blank" rel="noreferrer">{t("제작 가이드 시작")}<span aria-hidden="true">↗</span></a>
-                <a href={`${repositoryUrl}/blob/main/sample.yaml`} target="_blank" rel="noreferrer">{t("샘플 YAML 보기 ↗")}</a>
-              </div>
-            </div>
-            <div className="launcher-story-sheet" aria-hidden="true">
-              <div className="launcher-sheet-heading"><YavnLogo compact /><span>YOUR NEXT STORY</span><span>01 —</span></div>
-              <p className="launcher-sheet-chapter">CHAPTER 01</p>
-              <p className="launcher-sheet-title">{t("모든 이야기는")}<br />{t("작은 선택에서 시작된다.")}</p>
-              <p className="launcher-sheet-line">{t("낯선 편지 한 통이 도착했다.")}<br />{t("봉투에는 아직 쓰지 않은 내 이름이 적혀 있었다.")}</p>
-              <div className="launcher-sheet-choices"><span>{t("편지를 열어본다")}<b>↗</b></span><span>{t("보낸 사람을 찾아간다")}<b>↗</b></span></div>
-              <div className="launcher-sheet-ending"><span /> THE REST IS YOURS.</div>
-            </div>
-            <dl className="launcher-engine-capabilities">
-              <div><dt>01 / WRITE</dt><dd><strong>{t("이야기를 쓰고")}</strong><span>{t("YAML로 장면과 선택지 구성")}</span></dd></div>
-              <div><dt>02 / DIRECT</dt><dd><strong>{t("장면에 숨을 불어넣고")}</strong><span>{t("캐릭터·음악·영상으로 연출")}</span></dd></div>
-              <div><dt>03 / PLAY</dt><dd><strong>{t("하나의 세계로 완성")}</strong><span>{t("ZIP을 열어 브라우저에서 플레이")}</span></dd></div>
-            </dl>
-          </section>
-            </>
-          )}
-        </main>
-
-        <footer className="launcher-footer">
-          <div className="launcher-footer-brand">
-            <a href={libraryHref()} aria-label={t("YAVN 홈")}><YavnLogo /></a>
-            <p>Type your story. Play your novel.<br /><span>{t("당신의 선택이, 하나의 이야기가 되도록.")}</span></p>
-          </div>
-          <nav aria-label={t("프로젝트 및 법적 고지")}>
-            <a href={repositoryUrl} target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a href={shareByPrUrl} target="_blank" rel="noreferrer">{t("작품 기여하기 ↗")}</a>
-            <a href={thirdPartyNoticesUrl} target="_blank" rel="noreferrer">{t("제3자 고지")}</a>
-            <a href={suiteLicenseUrl} target="_blank" rel="noreferrer">{t("SUITE 라이선스")}</a>
-          </nav>
-          <p className="launcher-footer-colophon">MADE FOR STORIES. OPEN TO EVERYONE.<span>YAVN · VISUAL NOVEL ENGINE</span></p>
-        </footer>
-
-        {error && <div className="launcher-error">{error.message}</div>}
-      </div>
-    );
-  }
 
   const investigation = choiceGate.active ? choiceGate.investigation : undefined;
   const isApproach = choiceGate.presentation === 'approach';
@@ -6717,6 +5442,7 @@ export default function App() {
             </div>
           )}
           {error.details && <div className="error-details">{error.details}</div>}
+          {!game && !startGate && <a className="error-back" href={libraryHref()}>{t("게임 목록으로")}</a>}
         </div>
       )}
 

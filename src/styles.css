@@ -2936,6 +2936,16 @@ textarea,
   opacity: 0.85;
 }
 
+.error-back {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 0;
+  color: #ffd3da;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .chapter-loading {
   position: absolute;
   z-index: 11;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { launcherTagLabel } from './App';
+import { launcherTagLabel } from './gameListManifest';
 
 describe('launcher tag labels', () => {
   it('uses the game label on Korean screens and readable words elsewhere', () => {

@@ -7,7 +7,7 @@ const readSource = (relativePath: string) => readFileSync(resolve(process.cwd(),
 
 describe('data-driven legal notices', () => {
   it('routes generic notice data through the launcher and all game disclosure surfaces', () => {
-    const app = readSource('src/App.tsx');
+    const app = ['src/App.tsx', 'src/Launcher.tsx', 'src/gameListManifest.ts'].map(readSource).join('\n');
     const engine = readSource('src/engine.ts');
     const manifest = readSource('scripts/generate-game-list-manifest.mjs');
 
