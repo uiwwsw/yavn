@@ -43,8 +43,20 @@ export function resolveAutoCharacterPosition(
 /** Retain the last composition only during a fully empty exit, not a 3→2 cut. */
 export function resolveLayoutCharacterIds(
   previous: readonly string[], visible: readonly string[], staged: readonly string[],
+  previousVisible?: readonly string[],
 ): string[] {
-  return visible.length ? [...visible] : previous.filter(id => staged.includes(id));
+  if (!visible.length) return previous.filter(id => staged.includes(id));
+  if (previousVisible) {
+    // An actor who is still staged but left out of one line (a narrator line's
+    // `with`) is a beat away, not gone. The rest of the cast holds its marks for
+    // that beat instead of gliding to centre and straight back on the next line.
+    // If the narrower shot persists into a second line, the cast re-forms then.
+    const dropped = previousVisible.some(id => !visible.includes(id) && staged.includes(id));
+    const alreadyHolding = previous.some(id => !previousVisible.includes(id));
+    const onlyNarrowed = visible.every(id => previous.includes(id));
+    if (dropped && onlyNarrowed && !alreadyHolding) return previous.filter(id => staged.includes(id));
+  }
+  return [...visible];
 }
 
 function formatLayoutNumber(value: number): string {

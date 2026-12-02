@@ -1175,6 +1175,7 @@ function scheduleCinematic(callback: () => void, delay: number, presentationTime
 }
 
 function stopSoundEffects(): void {
+  stopVoice();
   for (const audio of activeSfx) {
     audio.pause();
     audio.onended = null;
@@ -2855,6 +2856,31 @@ export function getSeenPictureIds(): string[] {
   }
 }
 
+/** Heard tracks share the gallery record with pictures under this prefix. */
+export const HEARD_MUSIC_PREFIX = '♪';
+
+let galleryPreview: { audio: HTMLAudioElement; resume?: HTMLAudioElement } | undefined;
+/**
+ * Play a track from the gallery (or stop with undefined). The story's own music pauses
+ * meanwhile and picks up where it was once the preview stops.
+ */
+export function previewGalleryMusic(url?: string): void {
+  if (galleryPreview) {
+    galleryPreview.audio.pause();
+    const { resume } = galleryPreview;
+    galleryPreview = undefined;
+    if (resume && resume === bgmAudio) void resume.play().catch(() => undefined);
+  }
+  if (!url || typeof Audio === 'undefined') return;
+  const resume = bgmAudio && !bgmAudio.paused ? bgmAudio : undefined;
+  resume?.pause();
+  const audio = new Audio(url);
+  audio.loop = true;
+  audio.volume = runtimeGameSettings.bgmEnabled ? Math.max(0.2, runtimeGameSettings.bgmVolume) : 0.6;
+  galleryPreview = { audio, resume };
+  void audio.play().catch(() => previewGalleryMusic(undefined));
+}
+
 let seenPictureCache: { key: string; ids: Set<string> } | undefined;
 function recordSeenPicture(id: string): void {
   if (!currentAutosaveKey) return;
@@ -3123,6 +3149,26 @@ function playMusic(url?: string) {
   }).catch(() => {
     bgmNeedsUnlock = true;
   });
+}
+
+let activeVoice: HTMLAudioElement | undefined;
+
+function stopVoice(): void {
+  if (!activeVoice) return;
+  activeVoice.pause();
+  activeVoice.onended = null;
+  activeVoice = undefined;
+}
+
+/** One voice at a time: a new line, or moving on, cuts the previous clip off. */
+function playVoice(url: string) {
+  stopVoice();
+  if (runtimeGameSettings.sfxVolume <= 0 || typeof Audio === 'undefined') return;
+  const audio = new Audio(url);
+  audio.volume = runtimeGameSettings.sfxVolume;
+  activeVoice = audio;
+  audio.onended = () => { if (activeVoice === audio) activeVoice = undefined; };
+  void audio.play().catch(() => { if (activeVoice === audio) activeVoice = undefined; });
 }
 
 function playSound(url: string) {
@@ -4931,6 +4977,7 @@ function runActionsUntilPause(loopGuard: number): void {
   }
 
   if ('music' in action) {
+    if (action.music !== null) recordSeenPicture(`${HEARD_MUSIC_PREFIX}${action.music}`);
     const url = action.music === null ? undefined : resolveAsset(state.baseUrl, game.assets.music[action.music]);
     useVNStore.getState().setMusic(url);
     playMusic(url);
@@ -5358,6 +5405,11 @@ function runActionsUntilPause(loopGuard: number): void {
     if (action.say.sound && (!state.skipReadActive || currentLineUnread)) {
       playSound(resolveAsset(state.baseUrl, game.assets.sfx[action.say.sound]));
     }
+    if (action.say.voice && !state.skipReadActive) {
+      playVoice(resolveAsset(state.baseUrl, game.assets.sfx[action.say.voice]));
+    } else {
+      stopVoice();
+    }
     const presentation = resolveSayPresentation(
       action.say.char,
       action.say.with,
@@ -5662,6 +5714,48 @@ export async function loadZipStartScreenPreview(file: File): Promise<StartScreen
   };
 }
 
+/** Optional list of the folder's files, one path per line, so a screenplay folder needs no probing. */
+export const SCREENPLAY_FILE_LIST_NAMES = ['files.txt', '파일목록.txt'] as const;
+const SCREENPLAY_PROBE_CONCURRENCY = 6;
+
+/**
+ * Which of the files a screenplay could use exist in a hosted folder. A file list wins outright;
+ * otherwise each picture is probed one extension at a time (stopping at the first hit), a few
+ * pictures at once, instead of firing every name × extension request together.
+ */
+async function findScreenplayAssets(baseUrl: string, wanted: readonly string[]): Promise<string[]> {
+  for (const name of SCREENPLAY_FILE_LIST_NAMES) {
+    const list = await fetchYamlIfExists(new URL(encodeURIComponent(name), baseUrl).toString()).catch(() => undefined);
+    if (list !== undefined) {
+      return list.split(/\r?\n/).map((line) => line.trim().replace(/^\.?\//, '').normalize('NFC')).filter((line) => line && !line.startsWith('#'));
+    }
+  }
+  const groups = new Map<string, string[]>();
+  for (const path of wanted) {
+    const key = path.replace(/\.[^./]+$/, '');
+    groups.set(key, [...(groups.get(key) ?? []), path]);
+  }
+  const exists = async (path: string) => {
+    try {
+      const head = await fetch(new URL(path.split('/').map(encodeURIComponent).join('/'), baseUrl).toString(), { method: 'HEAD' });
+      return head.ok && !(head.headers.get('content-type') ?? '').toLowerCase().includes('text/html');
+    } catch {
+      return false;
+    }
+  };
+  const queue = [...groups.values()];
+  const found: string[] = [];
+  const worker = async () => {
+    for (let candidates = queue.shift(); candidates; candidates = queue.shift()) {
+      for (const path of candidates) {
+        if (await exists(path)) { found.push(path); break; }
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: SCREENPLAY_PROBE_CONCURRENCY }, worker));
+  return found;
+}
+
 /**
  * 대본 모드 for a hosted folder: when there is no config.yaml, look for a screenplay file and
  * compile it. Pictures and sounds are found by name, so the folder is probed for the files the
@@ -5679,15 +5773,7 @@ function loadUrlScreenplay(baseUrl: string): Promise<Map<string, string> | undef
     }
     if (source === undefined) return undefined;
     const { wanted } = compileScreenplay(source);
-    const found = await Promise.all(wanted.map(async (path) => {
-      try {
-        const head = await fetch(new URL(path.split('/').map(encodeURIComponent).join('/'), baseUrl).toString(), { method: 'HEAD' });
-        return head.ok && !(head.headers.get('content-type') ?? '').toLowerCase().includes('text/html') ? path : undefined;
-      } catch {
-        return undefined;
-      }
-    }));
-    const compiled = compileScreenplay(source, { assets: found.filter((path): path is string => Boolean(path)) });
+    const compiled = compileScreenplay(source, { assets: await findScreenplayAssets(baseUrl, wanted) });
     for (const warning of compiled.warnings) console.warn(`[대본] ${warning}`);
     return new Map(Object.entries(compiled.documents).map(([path, text]) => [normalizeChapterPathKey(path), text]));
   })();

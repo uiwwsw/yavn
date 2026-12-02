@@ -434,6 +434,7 @@ const actionBodySchema = z.union([
       at: scenePointSchema.optional(),
       when: conditionSchema.optional(),
       sound: z.string().trim().min(1).optional(),
+      voice: z.string().trim().min(1).optional(),
       text: z.string().optional(),
       delivery: dialogueDeliverySchema.optional(),
       promptHeight: promptHeightSchema.optional(),
@@ -749,6 +750,8 @@ const fullAssetsSchema = z.object({
   backgroundLabels: backgroundLabelsSchema.optional(),
   characters: characterAssetsSchema,
   music: z.record(z.string()),
+  /** Titles for the gallery's music list; keys are music ids. */
+  musicLabels: z.record(z.string().trim().min(1).max(60)).optional(),
   sfx: z.record(z.string()),
 });
 
@@ -758,6 +761,7 @@ export const layerAssetsSchema = z
     backgroundLabels: backgroundLabelsSchema.optional(),
     characters: characterAssetsSchema.optional(),
     music: z.record(z.string()).optional(),
+    musicLabels: z.record(z.string().trim().min(1).max(60)).optional(),
     sfx: z.record(z.string()).optional(),
   })
   .strict();

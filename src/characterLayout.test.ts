@@ -293,6 +293,15 @@ describe('automatic and fixed compositions', () => {
     expect(resolveLayoutCharacterIds(solo, [], [])).toEqual([]);
   });
 
+  it('holds the cast for a single narrowed line and re-forms if it persists', () => {
+    const staged = ['a', 'b'];
+    const held = resolveLayoutCharacterIds(['a', 'b'], ['a'], staged, ['a', 'b']);
+    expect(held).toEqual(['a', 'b']);
+    expect(resolveLayoutCharacterIds(held, ['a', 'b'], staged, ['a'])).toEqual(['a', 'b']);
+    expect(resolveLayoutCharacterIds(held, ['a'], staged, ['a'])).toEqual(['a']);
+    expect(resolveLayoutCharacterIds(['a', 'b'], ['a'], ['a'], ['a', 'b'])).toEqual(['a']);
+  });
+
   it('preserves literal left/centre slots and directed camera targets only when fixed is explicit', () => {
     const layout = resolveCharacterStageLayout([{ id: 'a', position: 'left' }, { id: 'b', position: 'center' }], undefined, 'fixed');
     expect(resolveMobileCharacterStageAnchor('left', layout)).toBe('25cqw');

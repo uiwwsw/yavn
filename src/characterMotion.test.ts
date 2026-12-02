@@ -71,7 +71,7 @@ describe('image character motion', () => {
     expect(enteringRule).toContain('--character-scale-duration: 0ms;');
     expect(appSource).toContain('const enteringCharacterSet = useMemo(');
     expect(appSource).toContain('const characterEntranceMotionActive = useTransientMotionWindow(');
-    expect(appSource).toContain('&& characterEntranceMotionActive');
+    expect(appSource).toMatch(/const isEntering = isCameraVisible\s*&& enteringCharacterSet.has\(slot.id\);/);
     expect(appSource).toContain('const entryClass = isEntering ? \'is-entering\' : \'\';');
     expect(appSource).toContain('data-character-enter-layout={characterEnterLayout}');
     expect(appSource).toMatch(/const stickerAvoidanceSettleMs = Math\.max\([\s\S]*?characterEnterMotionDurationMs,/);

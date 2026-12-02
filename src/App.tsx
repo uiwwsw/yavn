@@ -93,6 +93,8 @@ import {
   saveCurrentProgress,
   quickSave,
   getSeenPictureIds,
+  HEARD_MUSIC_PREFIX,
+  previewGalleryMusic,
   MANUAL_SAVE_SLOTS,
   type ManualSaveSlot,
   unlockAudioFromGesture,
@@ -2028,6 +2030,7 @@ export default function App() {
   const [caseFileTab, setCaseFileTab] = useState<'log' | 'inventory' | 'meters' | 'gallery' | 'system'>('log');
   const [seenPictureIds, setSeenPictureIds] = useState<string[]>([]);
   const [galleryPictureId, setGalleryPictureId] = useState<string>();
+  const [previewMusicId, setPreviewMusicId] = useState<string>();
   const [quickNotice, setQuickNotice] = useState('');
   const [selectedInventoryItemId, setSelectedInventoryItemId] = useState<string | null>(null);
   const [inventoryDetailOpen, setInventoryDetailOpen] = useState(false);
@@ -3031,6 +3034,26 @@ export default function App() {
       };
     });
   }, [assetOverrides, baseUrl, game, seenPictureIds]);
+  // Every track the game declares; a track unlocks once the story has played it.
+  const galleryMusic = useMemo(() => {
+    const seen = new Set(seenPictureIds);
+    const labels = game?.assets.musicLabels ?? {};
+    return Object.entries(game?.assets.music ?? {})
+      .filter(([, path]) => !/youtube\.com|youtu\.be/i.test(path))
+      .map(([id, path], index) => ({
+        id,
+        heard: seen.has(`${HEARD_MUSIC_PREFIX}${id}`),
+        url: resolveRuntimeAssetUrl(path, baseUrl, assetOverrides),
+        label: labels[id] ?? `${t("음악")} ${index + 1}`,
+      }));
+  }, [assetOverrides, baseUrl, game, seenPictureIds]);
+  const galleryOpen = settingsOpen && caseFileTab === 'gallery';
+  useEffect(() => {
+    if (galleryOpen || !previewMusicId) return;
+    previewGalleryMusic(undefined);
+    setPreviewMusicId(undefined);
+  }, [galleryOpen, previewMusicId]);
+  useEffect(() => () => previewGalleryMusic(undefined), []);
   const openGalleryPicture = galleryPictures.find((picture) => picture.seen && picture.id === galleryPictureId);
   const seenEndingTitles = seenEndingIdsInCurrentGame
     .map((endingId) => game?.endings?.[endingId]?.title ?? endingId)
@@ -3338,7 +3361,7 @@ export default function App() {
       previousLayoutCastKey.current = stageCastKey;
       previousLayoutMode.current = characterLayoutMode;
       setLayoutVisibleCharacterIds(previous => resolveLayoutCharacterIds(
-        previous, nextVisibleCharacterIds, [...stagedCharacterIds],
+        previous, nextVisibleCharacterIds, [...stagedCharacterIds], presentedVisibleCharacterIds,
       ));
       setPresentedVisibleCharacterIds(nextVisibleCharacterIds);
     });
@@ -4154,8 +4177,10 @@ export default function App() {
       return null;
     }
     const isCameraVisible = !messagePortrait && !retiredPlacement && visibleCharacterSet.has(slot.id);
+    // A newly shown actor always lands on its slot. Its parked (hidden) anchor is
+    // not a stage position, so it must never glide from there even when the
+    // entrance has no timed motion window (effect none, reduced motion).
     const isEntering = isCameraVisible
-      && characterEntranceMotionActive
       && enteringCharacterSet.has(slot.id);
     const isFocused = hasFocusedCharacter && focusCharacterId === slot.id;
     const placementReady = renderPlacement !== 'prompt-top' || promptTopBaselineReady;
@@ -5927,6 +5952,34 @@ export default function App() {
                       ))}
                     </ul>
                   </section>
+                  {galleryMusic.length > 0 && (
+                    <section className="gallery-section" aria-labelledby="gallery-music-title">
+                      <h3 id="gallery-music-title">{t("음악")}<span>{galleryMusic.filter((track) => track.heard).length}/{galleryMusic.length}</span></h3>
+                      <ul className="gallery-music">
+                        {galleryMusic.map((track) => (
+                          <li key={track.id}>
+                            {track.heard ? (
+                              <button
+                                type="button"
+                                className={`gallery-track${previewMusicId === track.id ? ' is-playing' : ''}`}
+                                aria-pressed={previewMusicId === track.id}
+                                onClick={() => {
+                                  const next = previewMusicId === track.id ? undefined : track.id;
+                                  previewGalleryMusic(next ? track.url : undefined);
+                                  setPreviewMusicId(next);
+                                }}
+                              >
+                                <GameIcon name={previewMusicId === track.id ? 'pause' : 'play'} />
+                                <span>{track.label}</span>
+                              </button>
+                            ) : (
+                              <span className="gallery-track is-locked"><GameIcon name="lock" /><span>{t("아직 듣지 못한 음악")}</span></span>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
                 </div>
                 {openGalleryPicture && (
                   <div className="gallery-viewer" role="dialog" aria-modal="true" aria-label={openGalleryPicture.label ?? t("그림")} onClick={() => setGalleryPictureId(undefined)}>

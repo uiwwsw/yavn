@@ -241,6 +241,8 @@ export type SayAction = {
     when?: ConditionNode;
     /** Plays an asset from sfx once when this line appears. */
     sound?: string;
+    /** A spoken clip (an sfx asset) for this line; it stops when the reader moves on. */
+    voice?: string;
     /** Optional only when the line carries `media`: a photo can be sent without a caption. */
     text?: string;
     delivery?: DialogueDelivery;
@@ -616,6 +618,8 @@ export type GameData = {
   assets: {
     backgrounds: Record<string, string>;
     backgroundLabels?: Record<string, BackgroundLabel>;
+    /** Titles for the gallery's music list; keys are music ids. */
+    musicLabels?: Record<string, string>;
     characters: Record<string, CharacterAssetDefinition>;
     music: Record<string, string>;
     sfx: Record<string, string>;
