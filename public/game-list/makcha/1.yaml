@@ -27,7 +27,7 @@ scenes:
       - bg: { id: crew_room, transition: cut }
       - music: rail
       - say: { channel: card, with: [], text: "23:52\n원주", autoAdvance: 1400 }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "원주 정시 출발했습니다. 23시 52분." }
+      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "기관실. 원주 정시 출발, 23시 52분." }
       - say: { channel: record, with: [], when: { var: lights, op: eq, value: 7 }, text: "4호차 천장. 형광등 일곱 개 중 일곱 개가 켜져 있다." }
       - say: { channel: record, with: [], when: { var: lights, op: eq, value: 6 }, text: "4호차 천장. 형광등 일곱 개 중 여섯 개가 켜져 있다." }
       - say: { channel: record, with: [], when: { var: lights, op: eq, value: 5 }, text: "4호차 천장. 형광등 일곱 개 중 다섯 개가 켜져 있다." }
@@ -69,17 +69,17 @@ scenes:
       - say: { channel: action, with: [], text: "생수를 바로 세워 주는 척하며 약국 이름표를 읽는다." }
       - say: { channel: record, with: [], text: "디곡신정 0.25mg · 1일 1회 · 30정 · 조제일 11월 13일" }
       - clearSticker: { id: c2_bottle, leave: fadeOut }
-      - say: { char: 지오, with: [백성호], text: "심장 약이에요?" }
-      - say: { char: 백성호, with: [지오], text: "그걸 왜 묻나." }
-      - say: { char: 지오, with: [백성호], text: "제가 응급 교육을 받아서요. 혹시 쓰러지시면." }
+      - say: { char: 지오, with: [백성호], text: "이거 심장약이세요?" }
+      - say: { char: 백성호, with: [지오], text: "그걸 와 묻노." }
+      - say: { char: 지오, with: [백성호], text: "승무원은 응급 교육을 받거든요. 혹시 쓰러지시면… 알아 둬야 해서요." }
       - say: { channel: action, with: [백성호], text: "노인이 나를 빤히 본다. 처음으로 내 얼굴을 보는 눈이다. 내가 먼저 눈을 피한다." }
-      - say: { char: 백성호, with: [지오], text: "안 쓰러진다. 걱정 마라." }
+      - say: { char: 백성호, with: [지오], text: "안 쓰러진다. 내 몸은 내가 안다. 걱정 마라." }
       - goto: c2_seat
 
   c2_bag:
     actions:
       - say: { channel: action, with: [백성호], text: "선반으로 손을 뻗자 노인이 내 손목을 잡는다. 생각보다 힘이 세다." }
-      - say: { char: 백성호, with: [지오], text: "그거는 손대지 마라." }
+      - say: { char: 백성호, with: [지오], text: "그거는 손대지 마라. 내 끼다." }
       - say: { char: 지오, with: [백성호], text: "…죄송합니다." }
       - say: { channel: thought, with: [], text: "봉투. 숨이 끊기기 직전에 한 말이 그거였다." }
       - goto: c2_seat
@@ -91,9 +91,9 @@ scenes:
       - char: { id: 강태우, position: right }
       - say: { channel: action, with: [], text: "00시 10분. 연결부 유리문 너머로 3호차의 넥타이가 노인 맞은편에 앉는 게 보인다. 명함을 내민다. 노인은 받지 않는다." }
       - say: { channel: action, with: [강태우], text: "넥타이가 웃으며 일어나 이쪽으로 걸어온다. 나를 지나치며 고개를 꾸벅한다." }
-      - say: { char: 강태우, with: [지오], text: "아버님이 까다로우시네요." }
+      - say: { char: 강태우, with: [지오], text: "하하, 아버님이 보통 아니시네. 명함도 안 받으세요." }
       - say: { char: 지오, with: [강태우], text: "아시는 분이에요?" }
-      - say: { char: 강태우, with: [지오], text: "아뇨. 옛날 사고 건으로 여쭐 게 있었는데. 보험 일이 그래요." }
+      - say: { char: 강태우, with: [지오], text: "아뇨, 아뇨. 옛날 사고 건으로 좀 여쭤볼 게 있었는데. 보험 일이 원래 이래요. 남의 옛날 얘기 캐는 거." }
       - goto: c2_grandma
 
   c2_grandma:
@@ -103,9 +103,9 @@ scenes:
       - char: { id: 할머니, position: left }
       - say: { channel: action, with: [할머니], text: "00시 14분. 노인이 화장실에 간다. 탁자에는 약통이 그대로 있다. 할머니 옆에 쪼그려 앉는다." }
       - say: { char: 지오, with: [할머니], text: "할머니, 아까 저 할아버지 앞에 앉았던 남자 보셨어요?" }
-      - say: { char: 할머니, with: [지오], text: "뭐?" }
+      - say: { char: 할머니, with: [지오], text: "응? 뭐라고?" }
       - say: { char: 지오, with: [할머니], delivery: shout, text: "넥타이 맨 남자요!" }
-      - say: { char: 할머니, with: [지오], text: "아, 넥타이. 봤지. 봤어. 그 사람이 영감 없을 때 또 왔었어. 방금." }
+      - say: { char: 할머니, with: [지오], text: "아, 그 넥타이? 봤지, 봤어. 그 양반이 영감 자리 비웠을 때 또 왔었어. 방금 막. 뭘 찾는가 탁자를 막 들여다보더만." }
       - say: { channel: thought, with: [], text: "방금. 노인이 화장실에 간 사이." }
       - char: { id: 백성호, position: right }
       - say: { channel: action, with: [백성호], text: "00시 18분. 노인이 돌아와 약을 한 알 삼킨다. 약통을 손바닥 위에서 흔들어 보고 고개를 갸웃한다." }
@@ -119,14 +119,14 @@ scenes:
       - bg: { id: cafe, transition: dissolve, duration: 400 }
       - char: { id: 미란, position: left }
       - char: { id: 강태우, position: right }
-      - say: { char: 강태우, with: [미란], text: "아메리카노 두 잔이요. 하나는 저기 아버님 드리려고요. 아까 무례했던 것 같아서." }
-      - say: { char: 미란, with: [강태우], text: "어머, 착하시네." }
+      - say: { char: 강태우, with: [미란], text: "사장님, 아메리카노 두 잔이요. 하나는 4호차 아버님 갖다 드리려고요. 아까 제가 좀 무례했던 것 같아서, 하하." }
+      - say: { char: 미란, with: [강태우], text: "어머어머, 요즘 그런 손님 없는데. 근데 저 사장 아니고 그냥 직원이에요, 호호." }
       - say: { channel: action, with: [미란, 강태우], text: "언니가 커피를 내린다. 넥타이는 설탕 스틱을 넉넉히 집는다. 카드로 계산한다. 영수증이 혀처럼 나오고 언니가 그걸 뜯어 통에 꽂는다." }
       - say: { channel: thought, with: [], text: "쓰러진 노인 곁의 컵. 커피를 탄 사람은 언니다. 그리고 첫 번째 밤, 언니는 무전으로 ‘백 기사님’이라고 했다." }
       - say: { char: 지오, with: [미란], text: "언니, 4호차 할아버지 아세요?" }
-      - say: { char: 미란.worried, with: [지오], text: "…누구?" }
+      - say: { char: 미란.worried, with: [지오], text: "…응? 누구?" }
       - say: { char: 지오, with: [미란], text: "백성호 씨요." }
-      - say: { char: 미란.worried, with: [지오], text: "모르는 사람이야. 왜?" }
+      - say: { char: 미란.worried, with: [지오], text: "모, 몰라. 내가 그 많은 손님을 어떻게 다 알아. 왜, 왜?" }
       - say: { channel: action, with: [미란], text: "언니가 다 닦인 컵을 다시 닦는다. 언니는 거짓말을 할 때 컵을 닦는다. 7년 동안 봤다." }
       - goto: c2_cafe_choice
 
@@ -152,7 +152,7 @@ scenes:
       - set: { c2_seen_receipt: true }
       - sticker: { id: c2_receipt, image: receipt_sticker, x: 50, y: 32, width: "clamp(140px, 20%, 240px)", enter: fadeIn }
       - say: { channel: record, with: [], text: "00:21 아메리카노 2 · 카드 · 강*우" }
-      - say: { char: 미란, with: [지오], text: "그건 왜 가져가?" }
+      - say: { char: 미란, with: [지오], text: "야, 그건 또 왜 가져가?" }
       - say: { char: 지오, with: [미란], text: "분실물이에요." }
       - clearSticker: { id: c2_receipt, leave: fadeOut }
       - get: k_receipt
@@ -163,8 +163,8 @@ scenes:
     title: "잘못 짚은 이름"
     actions:
       - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "카페칸 판매원이 4호차 승객 음료에 뭔가 넣은 것 같습니다. 강릉역 경찰 요청합니다." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "…미란 선배를요? 확실해요?" }
-      - say: { char: 미란.tears, with: [지오], text: "지오야. 너 지금 무슨 소리를 하는 거야." }
+      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "…네? 미란 선배를요? 지오 씨, 그거 확실해요?" }
+      - say: { char: 미란.tears, with: [지오], text: "지오야… 너 지금 나한테 무슨 소리를 하는 거야. 응? 나를?" }
       - say: { channel: action, with: [미란], text: "언니는 카페칸에 앉아 아무 말도 하지 않는다. 울기만 한다." }
       - bg: { id: gangway, transition: cut }
       - music: pressure
@@ -183,7 +183,7 @@ scenes:
       - char: { id: 할머니, position: left }
       - char: { id: 강태우, position: right }
       - say: { channel: action, with: [강태우], text: "00시 24분. 넥타이가 커피 두 잔을 들고 노인 옆 통로에 선다. 허리를 숙이고 한 잔을 탁자에 놓는다. 노인은 마지못한 얼굴로 고개를 끄덕인다." }
-      - say: { char: 할머니, with: [지오], text: "두 잔이여. 넥타이가 두 잔 들고 와서 하나는 영감 줬어. 내가 봤어." }
+      - say: { char: 할머니, with: [지오], text: "두 잔이여, 두 잔. 넥타이가 커피를 두 잔 들고 와서 하나는 영감 줬어. 내가 다 봤어." }
       - get: k_two_cups
       - say: { channel: thought, with: [], text: "기다린다. 무엇을 기다리는지 안다. 마시는 순간을." }
       - char: { id: 백성호, position: right }
@@ -202,7 +202,7 @@ scenes:
 
   c2_watch:
     actions:
-      - say: { char: 백성호, with: [], text: "쓰네." }
+      - say: { char: 백성호, with: [], text: "와 이리 쓰노." }
       - say: { channel: action, with: [백성호], text: "00시 38분. 노인이 창에 이마를 댄다." }
       - say: { char: 백성호.pain, with: [], text: "불이 와 이리 노랗게 번지노." }
       - get: k_yellow
@@ -220,13 +220,13 @@ scenes:
     actions:
       - set: { l_spilled: true }
       - say: { channel: action, with: [백성호], sound: clack, text: "문을 밀고 들어가면서 수레 손잡이에 걸린 척 몸을 기울인다. 팔꿈치가 컵을 친다. 커피가 탁자를 넘어 노인의 바지로 쏟아진다." }
-      - say: { char: 백성호, with: [지오], delivery: shout, text: "아이고, 이기 뭐야!" }
+      - say: { char: 백성호, with: [지오], delivery: shout, text: "아이고, 이기 머꼬!" }
       - say: { char: 지오, with: [백성호], text: "죄송합니다! 죄송합니다, 손님." }
-      - say: { char: 백성호, with: [지오], text: "뜨겁다, 이 사람아!" }
+      - say: { char: 백성호, with: [지오], text: "아 뜨거라! 이 사람아, 눈을 어따 두고 댕기노!" }
       - char: { id: 강태우, position: left }
       - say: { channel: action, with: [강태우], text: "통로 건너편의 넥타이가 나를 본다. 웃고 있지 않다. 아주 잠깐. 다시 웃는다." }
-      - say: { char: 강태우, with: [백성호], text: "괜찮으세요, 아버님? 제가 한 잔 더 사다 드릴까요?" }
-      - say: { char: 백성호, with: [강태우], text: "됐소. 커피 안 묵는다. 원래." }
+      - say: { char: 강태우, with: [백성호], text: "아이고, 괜찮으세요, 아버님? 제가 금방 한 잔 더 사다 드릴게요." }
+      - say: { char: 백성호, with: [강태우], text: "됐소. 내는 원래 커피 안 묵는다." }
       - get: k_spill
       - goto: c2_solje
 
@@ -258,18 +258,18 @@ scenes:
       - bg: { id: car4, transition: dissolve, duration: 400 }
       - char: { id: 백성호, position: right, emotion: soft }
       - say: { channel: action, with: [백성호], text: "00시 47분. 아무도 쓰러지지 않는다. 00시 50분, 물수건을 하나 더 들고 가자 노인이 손을 내젓는다." }
-      - say: { char: 백성호.soft, with: [지오], text: "바지값은 됐다." }
+      - say: { char: 백성호.soft, with: [지오], text: "바지값은 됐다 마. 빨면 된다." }
       - sticker: { id: c2_candy, image: candy_sticker, x: 50, y: 36, width: "clamp(120px, 16%, 200px)", enter: fadeIn }
       - say: { char: 백성호.soft, with: [지오], text: "이거나 묵어라. 승무원 일 힘들제." }
       - say: { channel: action, with: [백성호], continueLabel: "받아서 입에 넣는다", text: "박하사탕." }
       - clearSticker: { id: c2_candy, leave: fadeOut }
       - say: { char: 지오, with: [백성호], text: "고맙습니다." }
-      - say: { char: 백성호.soft, with: [지오], text: "고맙긴. 내가 고맙지. 커피 맛없어서 버리려던 참이었다." }
+      - say: { char: 백성호.soft, with: [지오], text: "고맙긴 뭐가. 내가 고맙제. 그 커피 맛대가리 없어서 버릴라 캤다." }
       - say: { channel: thought, with: [], text: "살렸다. 끝났다고 생각했다." }
       - bg: { id: tunnel_mouth, transition: cut }
       - music: tunnel
       - say: { channel: action, with: [], text: "창이 까매진다. 레일 소리가 벽에 맞고 돌아온다." }
-      - say: { char: 백성호.pain, with: [], text: "고리굴이네." }
+      - say: { char: 백성호.pain, with: [], text: "…고리굴이네." }
       - say: { channel: thought, with: [], text: "그 말을 하는 노인의 얼굴이 이상하다. 무서워하는 얼굴이다." }
       - say: { channel: card, with: [], unskippable: true, wait: 1800, text: "박하사탕이\n반도 녹지 않았는데" }
       - add: { lights: -1 }
@@ -282,5 +282,5 @@ scenes:
       - say: { channel: record, with: [], text: "약통 30정, 오늘 조제, 가볍다. 할머니: 넥타이가 커피 두 잔." }
       - say: { channel: record, with: [], text: "커피를 쏟으면 안 쓰러진다. 그래도 터널." }
       - clearSticker: { id: c2_note, leave: fadeOut }
-      - say: { channel: thought, with: [], text: "살리는 걸로는 안 된다. 그럼 뭐가 돼야 하는가." }
+      - say: { channel: thought, with: [], text: "살리기만 해서는 안 된다. 그럼 뭘 더 해야 되는데." }
       - goto: /2.yaml

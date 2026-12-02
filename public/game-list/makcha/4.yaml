@@ -81,7 +81,7 @@ scenes:
       - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", sound: radio, text: "기관사님. 부탁 두 개만 할게요." }
       - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "강릉역에 철도경찰 대기 요청해 주세요. 4호차 승객 독극물 의심." }
       - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "그리고 오늘 고리굴 3번 신호기 기록, 지우지 말고 저장해 두세요." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "…알겠습니다." }
+      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "…기관실 수신. 경찰 요청, 3번 신호기 기록 보존. 알겠습니다." }
       - say: { channel: thought, with: [], text: "이유를 묻지 않는다. 정해진 일을 하는 사람의 목소리였다고, 나중에 그가 말했다." }
       - goto: c5_hub
 
@@ -100,7 +100,7 @@ scenes:
       - clearSticker: { id: c5_journal, leave: fadeOut }
       - say: { char: 지오, with: [백성호], text: "그리고 약통, 한번 세어 보실래요?" }
       - sticker: { id: c5_bottle, image: pill_bottle_sticker, x: 50, y: 32, width: "clamp(150px, 22%, 280px)", enter: fadeIn }
-      - say: { char: 백성호, with: [지오], text: "아홉 개. 오늘 서른 개 받았는데. 아직 한 알도 안 묵었다." }
+      - say: { char: 백성호, with: [지오], text: "…아홉 개. 오늘 서른 개 받아 왔는데. 내 아직 한 알도 안 묵었다." }
       - clearSticker: { id: c5_bottle, leave: fadeOut }
       - say: { char: 지오, with: [백성호], text: "오늘은 아무것도 마시지 마세요." }
       - say: { char: 백성호.soft, with: [지오], text: "커피 안 묵는다니까." }
@@ -115,7 +115,7 @@ scenes:
       - char: { id: 다인, position: right }
       - say: { char: 지오, with: [다인], text: "다인아. 표 없는 거 알아. 괜찮아. 강릉까지 모른 척할게." }
       - say: { char: 지오, with: [다인], text: "부탁 하나만. 12시 반부터 십 분, 창 계속 찍어 줘. 무슨 일이 있어도 끄지 말고." }
-      - say: { char: 다인.scared, with: [지오], text: "…언니 무당이에요?" }
+      - say: { char: 다인.scared, with: [지오], text: "…헐. 언니 무당이에요?" }
       - say: { char: 지오, with: [다인], text: "승무원이야." }
       - goto: c5_hub
 
@@ -130,7 +130,7 @@ scenes:
       - say: { char: 지오, with: [미란], text: "울 시간 없어요. 12시 21분에 넥타이 손님이 아메리카노 두 잔 사요. 영수증 버리지 말고 저 주세요." }
       - say: { char: 지오, with: [미란], text: "12시 32분에 4호차 12석 할아버지 커피, 식었다고 하고 새 걸로 바꿔 주세요. 바꾼 컵은 뚜껑 덮어서 언니가 갖고 있어요." }
       - say: { char: 지오, with: [미란], text: "12시 12분엔 그 손님 재킷 벗거든요. 창가로 좀 데려가 주세요." }
-      - say: { char: 미란.worried, with: [지오], text: "지오야, 무슨…" }
+      - say: { char: 미란.worried, with: [지오], text: "얘, 얘. 지오야, 너 무슨…" }
       - say: { char: 지오, with: [미란], text: "나중에 다 말할게요. 기사님 브레이크 잡던 손, 봤잖아요." }
       - say: { channel: action, with: [미란], text: "언니가 앞치마에 손을 닦는다. 두 번. 그리고 고개를 끄덕인다." }
       - goto: c5_hub
@@ -142,9 +142,9 @@ scenes:
       - bg: { id: car4, transition: dissolve, duration: 300 }
       - char: { id: 할머니, position: right }
       - say: { char: 지오, with: [할머니], delivery: shout, text: "할머니! 이따 넥타이 맨 남자가 커피 몇 잔 들고 가는지 꼭 봐 주세요!" }
-      - say: { char: 할머니, with: [지오], text: "뭐? 아, 넥타이. 커피. 내가 원래 다 봐. 아무도 안 물어봐서 그렇지." }
+      - say: { char: 할머니, with: [지오], text: "응? 아, 넥타이. 커피. 그려, 그려. 내가 원래 다 봐. 아무도 안 물어봐서 그렇지." }
       - say: { char: 지오, with: [할머니], delivery: shout, text: "그리고 그거, 이따 사람들 앞에서 크게 말해 주세요!" }
-      - say: { char: 할머니, with: [지오], text: "크게. 내가 원래 커." }
+      - say: { char: 할머니, with: [지오], text: "크게? 그건 자신 있지. 내 목소리가 원래 커." }
       - goto: c5_hub
 
   c5_jacket:
@@ -161,7 +161,7 @@ scenes:
     actions:
       - char: { id: 미란, position: left }
       - char: { id: 강태우, position: right }
-      - say: { char: 미란, with: [강태우], text: "손님, 창 좀 봐 주실래요? 바람이 들어와서." }
+      - say: { char: 미란, with: [강태우], text: "어머 손님, 창 좀 봐 주실래요? 아휴 바람이, 바람이." }
       - sticker: { id: c5_badge, image: badge_sticker, x: 50, y: 34, width: "clamp(170px, 24%, 300px)", enter: fadeIn }
       - say: { channel: action, with: [], text: "재킷 안주머니의 출입증을 휴대폰으로 찍는다. 이번이 마지막이어야 한다." }
       - clearSticker: { id: c5_badge, leave: fadeOut }
@@ -184,14 +184,14 @@ scenes:
 
   c5_jacket_caught:
     actions:
-      - say: { char: 강태우, with: [지오], text: "아, 제 거 떨어졌어요? 괜찮아요." }
+      - say: { char: 강태우, with: [지오], text: "어이쿠, 제 거 떨어졌어요? 아유, 괜찮아요, 괜찮아요." }
       - say: { channel: action, with: [강태우], text: "재킷이 그의 무릎으로 간다. 그날 밤 다시 의자에 걸리지 않는다." }
       - goto: c5_receipt_alone
 
   c5_receipt_alone:
     actions:
       - say: { channel: action, with: [], text: "00시 21분. 넥타이가 아메리카노 두 잔을 산다. 언니가 영수증을 통에 꽂자마자 뽑아 든다." }
-      - say: { char: 미란.worried, with: [지오], text: "그건 왜 가져가?" }
+      - say: { char: 미란.worried, with: [지오], text: "야, 그건 또 왜 가져가?" }
       - say: { char: 지오, with: [미란], text: "분실물이에요." }
       - set: { l_receipt: true }
       - goto: c5_cups
@@ -228,7 +228,7 @@ scenes:
     actions:
       - char: { id: 미란, position: left }
       - char: { id: 백성호, position: right }
-      - say: { char: 미란, with: [백성호], text: "할아버지, 커피 식었죠? 새 걸로 드릴게요. 서비스예요." }
+      - say: { char: 미란, with: [백성호], text: "할아버지, 커피 다 식었죠? 새 걸로 바꿔 드릴게요. 이건 서비스!" }
       - say: { char: 백성호, with: [미란], text: "안 묵는다니까는." }
       - say: { channel: action, with: [미란], text: "언니가 컵을 들어 뚜껑을 덮고 수레 아래 칸에 넣는다. 손이 떨리지 않는다. 통로 건너편의 넥타이가 그 컵을 따라 고개를 돌린다. 그리고 나를 본다. 웃지 않는다." }
       - set: { l_cup_kept: true, baek_alive: true }
@@ -303,12 +303,12 @@ scenes:
       - char: { id: 강태우, position: right }
       - say: { char: 지오.resolve, with: [강태우], text: "강태우 씨. 앉으세요." }
       - say: { channel: action, with: [강태우], text: "넥타이는 앉지 않는다. 카페칸 문에 사람들이 모인다." }
-      - say: { char: 강태우, with: [지오], text: "승무원님, 무슨 일이죠?" }
+      - say: { char: 강태우, with: [지오], text: "하하, 승무원님. 무슨 일이세요, 사람들 이렇게 다 모아 놓고?" }
       - goto: c5_r1
 
   c5_r1:
     actions:
-      - say: { char: 강태우, with: [지오], text: "심장약 드시는 분이죠. 연세도 있으시고. 혹시 무슨 일이 생겨도 그건—" }
+      - say: { char: 강태우, with: [지오], text: "아버님 심장약 드시잖아요. 연세도 있으시고. 솔직히 무슨 일이 생겨도 그건—" }
       - choice:
           key: c5_r1
           prompt: "“심장약 드시는 분이 심장이 멈춘 거죠.” 무엇을 내밀까?"
@@ -332,7 +332,7 @@ scenes:
   c5_r1_wrong:
     actions:
       - add: { credibility: -1 }
-      - say: { char: 강태우, with: [지오], text: "그게 심장이랑 무슨 상관이죠?" }
+      - say: { char: 강태우, with: [지오], text: "죄송한데, 그게 심장이랑 무슨 상관이죠?" }
       - branch:
           cases:
             - when: { var: credibility, op: lte, value: 0 }
@@ -342,7 +342,7 @@ scenes:
   c5_r1_none:
     actions:
       - add: { credibility: -1 }
-      - say: { char: 강태우, with: [지오], text: "노인이 심장이 멈춘 걸 누구 탓을 하시려고요." }
+      - say: { char: 강태우, with: [지오], text: "연세 드신 분 심장 멈춘 걸 지금 누구 탓을 하시려는 거예요?" }
       - branch:
           cases:
             - when: { var: credibility, op: lte, value: 0 }
@@ -360,12 +360,12 @@ scenes:
     actions:
       - add: { truth: 1 }
       - say: { char: 지오.resolve, with: [강태우], text: "그 약을 너무 많이 먹으면 불빛이 노랗게 번져 보인대요. 창밖에 불이 하나도 없는데." }
-      - say: { char: 강태우, with: [지오], text: "…무슨 말씀인지." }
+      - say: { char: 강태우, with: [지오], text: "…무슨 말씀인지 잘." }
       - goto: c5_r2
 
   c5_r2:
     actions:
-      - say: { char: 강태우, with: [지오], text: "그리고 커피는 저분이 타셨잖아요." }
+      - say: { char: 강태우, with: [지오], text: "그리고 커피는 저 사장님이 타셨잖아요. 저한테 이러실 게 아니라." }
       - choice:
           key: c5_r2
           prompt: "“커피는 저 판매원이 탔잖아요.” 무엇을 내밀까?"
@@ -389,7 +389,7 @@ scenes:
   c5_r2_wrong:
     actions:
       - add: { credibility: -1 }
-      - say: { char: 강태우, with: [지오], text: "제가 누군지는 지금 커피랑 상관없잖아요." }
+      - say: { char: 강태우, with: [지오], text: "제가 누군지가 지금 커피랑 무슨 상관이에요." }
       - branch:
           cases:
             - when: { var: credibility, op: lte, value: 0 }
@@ -399,7 +399,7 @@ scenes:
   c5_r2_none:
     actions:
       - add: { credibility: -1 }
-      - say: { char: 강태우, with: [지오], text: "그럼 판매원한테 물어보시죠." }
+      - say: { char: 강태우, with: [지오], text: "그럼 판매원분한테 물어보시면 되겠네." }
       - branch:
           cases:
             - when: { var: credibility, op: lte, value: 0 }
@@ -410,14 +410,14 @@ scenes:
     actions:
       - add: { truth: 1 }
       - char: { id: 미란, position: left }
-      - say: { char: 미란, with: [강태우], text: "00시 21분. 아메리카노 두 잔. 카드. 강, 별표, 우. 제가 탄 건 맞아요. 저는 아무것도 안 넣었고요." }
+      - say: { char: 미란, with: [강태우], text: "00시 21분, 아메리카노 두 잔, 카드. 강, 별표, 우. 내가 탄 거 맞아요. 근데 나는 아무것도 안 넣었어. 23년 이 일 하면서 커피에 장난친 적 한 번도 없어요." }
       - goto: c5_r3
 
   c5_r2_ok_cup:
     actions:
       - add: { truth: 1 }
       - char: { id: 미란, position: left }
-      - say: { char: 미란, with: [강태우], text: "이 컵, 할아버지 앞에서 제가 바꿔 온 거예요. 강릉에서 경찰이 가져가요." }
+      - say: { char: 미란, with: [강태우], text: "이 컵, 할아버지 앞에서 내가 바꿔 온 거예요. 뚜껑 한 번도 안 열었어. 강릉에서 경찰이 가져갈 거고." }
       - say: { channel: action, with: [강태우], text: "넥타이가 뚜껑 덮인 컵을 본다. 아주 짧게." }
       - goto: c5_r3
 
@@ -425,12 +425,12 @@ scenes:
     actions:
       - add: { truth: 1 }
       - char: { id: 할머니, position: left }
-      - say: { char: 할머니, with: [강태우], delivery: shout, text: "두 잔이여! 넥타이가 두 잔 들고 가서 하나는 영감 줬어. 내가 봤어. 봤다고." }
+      - say: { char: 할머니, with: [강태우], delivery: shout, text: "두 잔이여! 저 넥타이가 두 잔 들고 가서 하나는 영감 줬어! 내가 봤어, 봤다고! 귀는 어두워도 눈은 밝어!" }
       - goto: c5_r3
 
   c5_r3:
     actions:
-      - say: { char: 강태우, with: [지오], text: "제가 아버님께 사과의 뜻으로 커피 한 잔 드린 게 죄인가요? 거기 뭘 넣는 걸 보신 분 있어요?" }
+      - say: { char: 강태우, with: [지오], text: "아니, 제가 아버님께 죄송해서 커피 한 잔 드린 게 죄예요? 거기 뭘 넣는 걸 보신 분 있어요? 있으면 나와 보시라고요." }
       - choice:
           key: c5_r3
           prompt: "“제가 거기 뭘 넣는 걸 보신 분 있어요?” 무엇을 내밀까?"
@@ -461,7 +461,7 @@ scenes:
   c5_r3_none:
     actions:
       - add: { credibility: -1 }
-      - say: { char: 강태우, with: [지오], text: "본 사람이 없네요." }
+      - say: { char: 강태우, with: [지오], text: "봐요. 본 사람 없잖아요." }
       - branch:
           cases:
             - when: { var: credibility, op: lte, value: 0 }
@@ -473,14 +473,14 @@ scenes:
       - add: { truth: 1 }
       - char: { id: 다인, position: left }
       - sticker: { id: c5_frame, image: video_frame_sticker, x: 50, y: 34, width: "clamp(220px, 34%, 420px)", enter: fadeIn }
-      - say: { char: 다인.scared, with: [강태우], text: "00시 31분이요. 창에 비쳐요. 냅킨 터는 거." }
+      - say: { char: 다인.scared, with: [강태우], text: "저, 저 찍었어요. 00시 31분이요. 창에 비쳐요, 냅킨 탁탁 터는 거…" }
       - clearSticker: { id: c5_frame, leave: fadeOut }
       - say: { channel: action, with: [강태우], text: "넥타이가 화면을 본다. 웃음이 사라진 얼굴은 출입증 사진과 같다." }
       - goto: c5_r4
 
   c5_r4:
     actions:
-      - say: { char: 강태우.cold, with: [지오], text: "저는 손해사정사입니다. 저분이 누군지도 모르고요. 제가 왜 처음 보는 노인한테—" }
+      - say: { char: 강태우.cold, with: [지오], text: "저는 손해사정사예요. 저분이 누군지도 모르고요. 제가 뭐 하러 처음 보는 노인한테—" }
       - choice:
           key: c5_r4
           prompt: "“저는 손해사정사고, 저분을 모릅니다.” 무엇을 내밀까?"
@@ -501,7 +501,7 @@ scenes:
   c5_r4_wrong:
     actions:
       - add: { credibility: -1 }
-      - say: { char: 강태우, with: [지오], text: "그게 저랑 무슨 상관이죠?" }
+      - say: { char: 강태우, with: [지오], text: "그게 저랑 무슨 상관인데요?" }
       - branch:
           cases:
             - when: { var: credibility, op: lte, value: 0 }
@@ -511,7 +511,7 @@ scenes:
   c5_r4_none:
     actions:
       - add: { credibility: -1 }
-      - say: { char: 강태우, with: [지오], text: "그럼 이만 앉아 있겠습니다." }
+      - say: { char: 강태우, with: [지오], text: "자, 그럼 저는 이만 자리로 가겠습니다." }
       - branch:
           cases:
             - when: { var: credibility, op: lte, value: 0 }
@@ -532,12 +532,12 @@ scenes:
       - sticker: { id: c5_page, image: journal_page_sticker, x: 50, y: 32, width: "clamp(240px, 38%, 460px)", enter: fadeIn }
       - say: { char: 지오.resolve, with: [강태우], text: "2009년 11월 13일, 고리굴 3번 신호기 이상 없음. 점검자 강태우. 다음 날 00시 52분에 그 신호가 진입 직후 빨개졌어요." }
       - clearSticker: { id: c5_page, leave: fadeOut }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", when: { var: l_radio_police, op: eq, value: true }, text: "오늘 기록, 저장했습니다." }
+      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", when: { var: l_radio_police, op: eq, value: true }, text: "기관실입니다. 오늘 3번 신호기 기록, 저장해 놨습니다." }
       - goto: c5_end
 
   c5_collapse:
     actions:
-      - say: { char: 강태우, with: [지오], text: "증거가 그게 다예요? 승무원님, 피곤하신가 봐요." }
+      - say: { char: 강태우, with: [지오], text: "그게 다예요? 승무원님, 많이 피곤하신가 보네. 들어가 쉬세요." }
       - say: { channel: action, with: [강태우], text: "넥타이가 재킷을 걸치고 3호차로 돌아간다. 아무도 그를 붙잡지 않는다." }
       - branch:
           cases:
@@ -614,7 +614,7 @@ scenes:
       - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "고리굴 통과했습니다. 00시 53분." }
       - bg: { id: gangway, transition: dissolve, duration: 800 }
       - sticker: { id: c5_floor, image: candy_sticker, x: 30, y: 74, width: "clamp(90px, 12%, 150px)", enter: fadeIn }
-      - say: { channel: action, with: [], text: "연결부 바닥에 박하사탕이 흩어져 있다. 일지는 내 품에 있다. 형광등은 일곱 개가 다 켜져 있다. 그게 더 아프다." }
+      - say: { channel: action, with: [], text: "연결부 바닥에 박하사탕이 흩어져 있다. 일지는 내 품에 있다. 형광등은 일곱 개가 다 켜져 있다." }
       - clearSticker: { id: c5_floor, leave: fadeOut }
       - ending: late_terminus
 
@@ -631,14 +631,14 @@ scenes:
       - music: dawn
       - say: { channel: action, with: [], text: "01시 40분, 강릉역. 승강장에 철도경찰 둘이 서 있다. 넥타이는 순순히 따라간다. 뚜껑 덮인 컵과 영수증과 약통이 비닐봉투에 담긴다." }
       - char: { id: 미란, position: left }
-      - say: { char: 미란.tears, with: [지오], text: "그 애 운동화, 내가 주워 놨었어. 아직 사물함에 있다. 웃기지." }
+      - say: { char: 미란.tears, with: [지오], text: "그 애 운동화… 내가 주워 놨었어. 아직도 사물함에 있다? 웃기지. 십오 년을." }
       - char: { id: 백성호, position: right }
       - sticker: { id: c5_candy, image: candy_sticker, x: 50, y: 36, width: "clamp(120px, 16%, 200px)", enter: fadeIn }
-      - say: { char: 백성호.soft, with: [지오], text: "오전 10시에 기자 만난다. 같이 갈래." }
+      - say: { char: 백성호.soft, with: [지오], text: "오전 10시에 기자 만난다. 니도 같이 갈래?" }
       - clearSticker: { id: c5_candy, leave: fadeOut }
       - say: { char: 지오, with: [백성호], text: "근무 끝났어요." }
-      - say: { char: 백성호.soft, with: [지오], text: "그만둔다며." }
+      - say: { char: 백성호.soft, with: [지오], text: "그만둔다 캤나." }
       - say: { channel: action, with: [], text: "제복 안주머니를 만진다. 사직서가 일지 자리에 혼자 남아 있다. 반으로 접힌 채." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "지오 씨, 국밥 사야죠." }
+      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "지오 씨, 국밥 콜? 나가는 사람이 쏘는 거예요." }
       - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "다음 주 막차에서 살게요." }
       - ending: terminus
