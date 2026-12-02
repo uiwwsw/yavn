@@ -112,6 +112,11 @@ assets:
     tunnel: assets/music/tunnel.flac
     pressure: assets/music/pressure.flac
     dawn: assets/music/dawn.flac
+  musicLabels:
+    rail: 막차 선로
+    tunnel: 터널
+    pressure: 조여 오는 시간
+    dawn: 첫차
   sfx:
     clack: assets/sfx/clack.wav
     radio: assets/sfx/radio.wav

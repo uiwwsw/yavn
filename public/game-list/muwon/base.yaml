@@ -152,6 +152,11 @@ assets:
     inquest: assets/music/inquest.flac
     pressure: assets/music/pressure.flac
     dawn: assets/music/dawn.flac
+  musicLabels:
+    night_well: 밤 우물
+    inquest: 검안
+    pressure: 죄어 오는 밤
+    dawn: 새벽
   sfx:
     well_rope: assets/sfx/well_rope.wav
     paper: assets/sfx/paper.wav

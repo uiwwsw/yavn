@@ -12,6 +12,11 @@
  */
 import { dump, load } from 'js-yaml';
 
+/** Carries a jump into a scene of another chapter across the chapter load. */
+const ARRIVAL_VARIABLE = '__도착';
+/** The typed name: "{이름}" in the screenplay, {{playerName}} in the compiled YAML. */
+const PLAYER_NAME_TOKEN = '{이름}';
+const PLAYER_NAME_VARIABLE = 'playerName';
 export const SCREENPLAY_FILE_NAMES = ['story.txt', 'story.md', '대본.txt'] as const;
 
 export type ScreenplayResult = {
@@ -96,6 +101,8 @@ export function placeholderItem(name: string): string {
 
 type OptionNode = {
   text: string;
+  /** Spot on the picture, in percent, for a 둘러보기 question. */
+  at?: { x: number; y: number };
   target?: string;
   when?: string;
   requires?: string;
@@ -198,7 +205,11 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
   const available = new Set<string>();
   for (const path of options.assets ?? []) available.add(path.replace(/^\.?\//, '').normalize('NFC'));
   const wanted = new Set<string>();
-  const { header, files, names, endings, counters, meters, chapters } = parseHeaderAndChapters(source.normalize('NFC'), warnings);
+  // "{이름}" anywhere stands for the name the reader typed at "이름 입력:".
+  const normalized = source.normalize('NFC');
+  let usesPlayerName = normalized.includes(PLAYER_NAME_TOKEN);
+  let playerNameDefault: string | undefined;
+  const { header, files, names, endings, counters, meters, chapters } = parseHeaderAndChapters(normalized.split(PLAYER_NAME_TOKEN).join(`{{${PLAYER_NAME_VARIABLE}}}`), warnings);
 
   if (chapters.length === 0) {
     chapters.push({ title: header.get('제목') ?? '이야기', scenes: [{ name: '시작', lines: [{ text: '아직 쓴 장면이 없습니다.', indent: 0, line: 1 }] }] });
@@ -282,6 +293,16 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
 
   const chapterFile = (index: number) => `${index}.yaml`;
   const chapterDocuments: Record<string, unknown> = {};
+  // Chapters load as a whole, so a jump into a scene of another chapter carries the scene's
+  // number in ARRIVAL_VARIABLE and that chapter's opening hands it on to the scene.
+  const sceneChapters = new Map<string, number[]>();
+  chapters.forEach((chapter, index) => chapter.scenes.forEach((scene) => sceneChapters.set(scene.name, [...(sceneChapters.get(scene.name) ?? []), index])));
+  const arrivals: Array<{ chapter: number; scene: string }> = [];
+  const arrivalNumber = (chapter: number, scene: string): number => {
+    let index = arrivals.findIndex((entry) => entry.chapter === chapter && entry.scene === scene);
+    if (index < 0) index = arrivals.push({ chapter, scene }) - 1;
+    return index + 1;
+  };
 
   chapters.forEach((chapter, chapterIndex) => {
     const sceneNames = new Set(chapter.scenes.map((scene) => scene.name));
@@ -299,7 +320,21 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
       if (ending) return { ending: ending[1]?.trim() || '끝' };
       const chapterTarget = chapterTargets.get(target);
       if (chapterTarget !== undefined) return { goto: `/${chapterFile(chapterTarget)}` };
-      warnings.push(`${line}행: "${target}"(이)라는 장면이 이 장에 없습니다.`);
+      // "2장 / 장면" names the chapter; a bare scene name works when only one other chapter has it.
+      const qualified = /^(.+?)\s*\/\s*(.+)$/.exec(target);
+      const crossChapter = qualified ? chapterTargets.get(qualified[1].trim()) : undefined;
+      const crossScene = qualified ? qualified[2].trim() : target;
+      const homes = (sceneChapters.get(crossScene) ?? []).filter((index) => index !== chapterIndex);
+      const home = crossChapter ?? (homes.length === 1 ? homes[0] : undefined);
+      if (home !== undefined && chapters[home].scenes.some((scene) => scene.name === crossScene)) {
+        if (home === chapterIndex) return { goto: crossScene };
+        const number = arrivalNumber(home, crossScene);
+        const bridge = `__출발_${number}`;
+        scenes[bridge] ??= { actions: [{ set: { [ARRIVAL_VARIABLE]: number } }, { goto: `/${chapterFile(home)}` }] };
+        return { goto: bridge };
+      }
+      if (homes.length > 1) warnings.push(`${line}행: "${target}" 장면이 여러 장에 있습니다. "2장 / ${target}"처럼 장을 함께 적어 주세요.`);
+      else warnings.push(`${line}행: "${target}"(이)라는 장면이 이 장에 없습니다.`);
       return { goto: target };
     };
 
@@ -341,7 +376,9 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
         cast = [name, ...cast.filter((other) => other !== name)].slice(0, 2);
         return ref;
       };
+      let pendingVoice: string | undefined;
       const say = (fields: Record<string, unknown>) => {
+        if (pendingVoice) { fields.voice = pendingVoice; pendingVoice = undefined; }
         lastSay = fields;
         actions.push({ say: fields });
       };
@@ -391,7 +428,7 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
         const record = /^>\s*(.+)$/.exec(text);
         if (record) { say({ channel: 'record', with: [], text: record[1] }); continue; }
 
-        const directive = /^(음악|소리|그림|기억|표시|지움|점수|잠깐)[:：]\s*(.*)$/.exec(text);
+        const directive = /^(음악|소리|음성|그림|기억|표시|지움|점수|잠깐)[:：]\s*(.*)$/.exec(text);
         if (directive) {
           const [, kind, value] = directive;
           if (kind === '음악') {
@@ -400,6 +437,10 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
               const path = findAsset('music', fileStem(value), AUDIO_EXT);
               if (path) { music.set(value, path); actions.push({ music: value }); }
             }
+          } else if (kind === '음성') {
+            // The clip is spoken with the next line and cut off when the reader moves on.
+            const path = findAsset('voice', fileStem(value), AUDIO_EXT);
+            if (path) { sounds.set(`음성:${value}`, path); pendingVoice = `음성:${value}`; }
           } else if (kind === '소리') {
             const path = findAsset('sfx', fileStem(value), AUDIO_EXT);
             if (path) { sounds.set(value, path); actions.push({ sound: value }); }
@@ -435,6 +476,15 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
           continue;
         }
 
+        const nameInput = /^이름\s*입력[:：]\s*(.+)$/.exec(text);
+        if (nameInput) {
+          const [prompt, fallback] = nameInput[1].split('|').map((part) => part.trim());
+          if (fallback) playerNameDefault = fallback.slice(0, 40);
+          usesPlayerName = true;
+          actions.push({ input: { prompt: prompt || '이름을 적어 주세요.', saveAs: PLAYER_NAME_VARIABLE, maxLength: 12, ...(fallback ? { defaultValue: fallback.slice(0, 40) } : {}) } });
+          continue;
+        }
+
         const jump = /^(?:→|->)\s*(.+)$/.exec(text);
         if (jump) { closeSticker(); actions.push(resolveTarget(jump[1].trim(), line)); ended = true; break; }
         const finish = /^끝(?:[:：]\s*(.+))?$/.exec(text);
@@ -443,8 +493,9 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
         const question = /^\?\s*(.+)$/.exec(text);
         if (question) {
           closeSticker();
-          const timed = /^(.*?)\s*\((\d+)초\)$/.exec(question[1]);
-          const prompt = timed ? timed[1] : question[1];
+          const explore = /^(.*?)\s*\(둘러보기\)$/.exec(question[1]);
+          const timed = /^(.*?)\s*\((\d+)초\)$/.exec(explore ? explore[1] : question[1]);
+          const prompt = timed ? timed[1] : explore ? explore[1] : question[1];
           const optionNodes: OptionNode[] = [];
           const questionIndent = lines[index].indent;
           index += 1;
@@ -464,7 +515,10 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
               let target: string | undefined;
               const arrow = /^(.*?)\s*(?:→|->)\s*(.+)$/.exec(label);
               if (arrow) { label = arrow[1]; target = arrow[2].trim(); }
-              const node: OptionNode = { text: label, target, notYet: false, body: [], line: candidate.line };
+              const spot = /^(.*?)\s*@\s*(\d{1,3})\s*,\s*(\d{1,3})$/.exec(label);
+              let at: OptionNode['at'];
+              if (spot) { label = spot[1]; at = { x: Math.min(100, Number(spot[2])), y: Math.min(100, Number(spot[3])) }; }
+              const node: OptionNode = { text: label, target, notYet: false, body: [], line: candidate.line, ...(at ? { at } : {}) };
               const bracket = /^(.*?)\s*\[(.+)\]$/.exec(label);
               if (bracket) {
                 node.text = bracket[1];
@@ -489,7 +543,7 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
           const continuationId = `${id}~${generated}`;
           const continuation: Action = hasRest ? { goto: continuationId } : fallthrough;
           const options = optionNodes.map((node) => {
-            const option: Record<string, unknown> = { text: node.text };
+            const option: Record<string, unknown> = { text: node.text, ...(explore && node.at ? { at: node.at } : {}) };
             const targetAction = node.target ? resolveTarget(node.target, node.line) : continuation;
             if (node.notYet && node.target && sceneNames.has(node.target)) {
               const variable = seenFlag(chapterIndex, node.target);
@@ -518,6 +572,12 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
           });
           if (options.length === 0) { warnings.push(`${line}행: 선택지에 고를 것("- ...")이 없습니다.`); index -= 1; continue; }
           const choice: Record<string, unknown> = { key: `${chapterIndex + 1}:${id}:${line}`, prompt, with: cast, options };
+          if (explore) {
+            choice.presentation = 'explore';
+            // Spots the writer left out are spread along the middle of the picture.
+            const unplaced = options.filter((option) => !option.at);
+            unplaced.forEach((option, order) => { option.at = { x: Math.round(((order + 1) * 100) / (unplaced.length + 1)), y: 55 }; });
+          }
           if (timed) { choice.timeoutMs = Math.min(60, Math.max(1, Number(timed[2]))) * 1000; choice.timeoutOptionIndex = 0; }
           actions.push({ choice });
           if (hasRest) compileBlock(continuationId, undefined, rest, fallthrough);
@@ -571,6 +631,23 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
     }
   }
 
+  // Arrivals from other chapters: the chapter's opening scene first checks where the reader was headed.
+  if (arrivals.length > 0) {
+    counters.set(ARRIVAL_VARIABLE, 0);
+    arrivals.forEach(({ chapter, scene }, index) => {
+      const document = chapterDocuments[chapterFile(chapter)] as { script: Array<{ scene: string }>; scenes: Record<string, { actions: Action[] }> };
+      document.scenes[`__도착_${index + 1}`] = { actions: [{ set: { [ARRIVAL_VARIABLE]: 0 } }, { goto: scene }] };
+    });
+    chapters.forEach((_, chapterIndex) => {
+      const cases = arrivals.flatMap(({ chapter }, index) => (chapter === chapterIndex
+        ? [{ when: { var: ARRIVAL_VARIABLE, op: 'eq', value: index + 1 }, goto: `__도착_${index + 1}` }]
+        : []));
+      if (cases.length === 0) return;
+      const document = chapterDocuments[chapterFile(chapterIndex)] as { script: Array<{ scene: string }>; scenes: Record<string, { actions: Action[] }> };
+      document.scenes[document.script[0].scene].actions.unshift({ branch: { cases } });
+    });
+  }
+
   // Endings are whatever the compiled scenes actually reach.
   for (const document of Object.values(chapterDocuments) as Array<{ scenes: Record<string, { actions: Action[] }> }>) {
     for (const scene of Object.values(document.scenes)) for (const action of scene.actions) if (typeof action.ending === 'string') usedEndings.add(action.ending);
@@ -595,6 +672,7 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
   const state: Record<string, unknown> = {};
   for (const flag of flags) if (!inventory.has(flag)) state[flag] = false;
   for (const [name, start] of counters) state[name] = start;
+  if (usesPlayerName) state[PLAYER_NAME_VARIABLE] = playerNameDefault ?? (header.get('주인공')?.includes('{{') ? undefined : header.get('주인공')) ?? '나';
   const title = header.get('제목') ?? chapters[0].title;
   const titleImage = findAsset('bg', files.get('표지') ?? 'title', IMAGE_EXT) ?? placeholderBackground(title, false);
   const base: Record<string, unknown> = {

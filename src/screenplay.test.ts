@@ -75,6 +75,61 @@ describe('screenplay compiler', () => {
   });
 });
 
+describe('screenplay syntax additions', () => {
+  const two = [
+    '제목: 두 장',
+    '',
+    '# 첫째 장',
+    '## 시작',
+    '이름 입력: 네 이름은? | 하루',
+    '서연: {이름}, 어디로 갈래?',
+    '? 어디부터 볼까 (둘러보기)',
+    '- 창문 @ 20,40 → 창가',
+    '- 문 → 2장 / 뒷문',
+    '- 서랍 → 다락',
+    '## 창가',
+    '창밖이 어둡다.',
+    '',
+    '# 둘째 장',
+    '## 정문',
+    '정문이다.',
+    '## 뒷문',
+    '뒷문이다.',
+    '## 다락',
+    '다락이다.',
+  ].join('\n');
+
+  it('compiles explore spots, a name input and jumps into scenes of another chapter', () => {
+    const compiled = compileScreenplay(two);
+    expect(compiled.warnings).toEqual([]);
+    resolveAll(compiled.documents);
+    const first = compiled.documents['0.yaml'];
+    expect(first).toContain('presentation: explore');
+    expect(first).toMatch(/x: 20\s+'y': 40/);
+    expect(first).toContain('saveAs: playerName');
+    expect(first).toContain('{{playerName}}');
+    expect(first).toContain('goto: /1.yaml');
+    expect(compiled.documents['base.yaml']).toContain('playerName: 하루');
+    const second = compiled.documents['1.yaml'];
+    expect(second).toContain('branch:');
+    expect(second).toContain('goto: 뒷문');
+    expect(second).toContain('goto: 다락');
+  });
+
+  it('speaks a voice clip with the next line', () => {
+    const compiled = compileScreenplay('# 장\n## 가\n음성: s01\n서연: 안녕.\n서연: 둘째 줄.\n', { assets: ['assets/voice/s01.mp3'] });
+    expect(compiled.warnings).toEqual([]);
+    resolveAll(compiled.documents);
+    expect(compiled.documents['0.yaml'].match(/voice: 음성:s01/g)).toHaveLength(1);
+    expect(compiled.documents['base.yaml']).toContain('assets/voice/s01.mp3');
+  });
+
+  it('asks for the chapter when a scene name is in more than one other chapter', () => {
+    const compiled = compileScreenplay(['# 가', '## 하나', '→ 둘', '# 나', '## 둘', '끝', '# 다', '## 둘', '끝'].join('\n'));
+    expect(compiled.warnings.join(' ')).toContain('여러 장');
+  });
+});
+
 describe('screenplay playback', () => {
   let unsubscribe = () => {};
   const serve = (pathname: string): string | undefined => {

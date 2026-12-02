@@ -33,6 +33,7 @@ type LayerAssets = {
   backgroundLabels?: GameData['assets']['backgroundLabels'];
   characters?: GameData['assets']['characters'];
   music?: GameData['assets']['music'];
+  musicLabels?: GameData['assets']['musicLabels'];
   sfx?: GameData['assets']['sfx'];
 };
 
@@ -416,6 +417,7 @@ function canonicalizeLayerAssets(
   };
 
   if (assets.backgroundLabels) result.backgroundLabels = { ...assets.backgroundLabels };
+  if (assets.musicLabels) result.musicLabels = { ...assets.musicLabels };
 
   for (const [key, value] of Object.entries(assets.backgrounds ?? {})) {
     const normalized = canonicalizeDeclaredPath(value, sourceDir);
@@ -514,6 +516,7 @@ function canonicalizeLayerAssets(
 
   if (
     Object.keys(result.backgroundLabels ?? {}).length === 0 &&
+    Object.keys(result.musicLabels ?? {}).length === 0 &&
     Object.keys(result.backgrounds).length === 0 &&
     Object.keys(result.characters).length === 0 &&
     Object.keys(result.music).length === 0 &&
@@ -843,6 +846,7 @@ function mergeLayerAssets(target: GameData['assets'], source?: LayerAssets) {
   }
   Object.assign(target.characters, source.characters ?? {});
   Object.assign(target.music, source.music ?? {});
+  if (source.musicLabels) target.musicLabels = { ...target.musicLabels, ...source.musicLabels };
   Object.assign(target.sfx, source.sfx ?? {});
 }
 
@@ -950,6 +954,11 @@ export function validateGameData(data: GameData): { data?: GameData; error?: VNE
     for (const id of Object.keys(data.assets.backgroundLabels ?? {})) {
       if (!Object.prototype.hasOwnProperty.call(data.assets.backgrounds, id)) {
         return { error: { message: `assets.backgroundLabels references unknown background '${id}'` } };
+      }
+    }
+    for (const id of Object.keys(data.assets.musicLabels ?? {})) {
+      if (!Object.prototype.hasOwnProperty.call(data.assets.music, id)) {
+        return { error: { message: `assets.musicLabels references unknown music '${id}'` } };
       }
     }
     const defaults = data.state?.defaults ?? {};
@@ -1238,6 +1247,9 @@ export function validateGameData(data: GameData): { data?: GameData; error?: VNE
               message: `scene '${sceneId}' uses missing sfx '${sound}'`,
             },
           };
+        }
+        if ('say' in action && action.say.voice && !data.assets.sfx[action.say.voice]) {
+          return { error: { message: `scene '${sceneId}' uses missing voice '${action.say.voice}' (register it under assets.sfx)` } };
         }
         if ('camera' in action) {
           const error = validateCameraDirective(sceneId, 'camera.target', action.camera);

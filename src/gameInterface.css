@@ -290,7 +290,7 @@
 /* A chat bubble wraps the way a messenger does, wherever the line runs out. */
 .app .dialog-box.channel-message .text { word-break: normal; text-wrap: wrap; }
 .app .dialog-controls { transform: none; right: 0; top: -43px; gap: 4px; padding: 0; }
-.app .dialog-toggle-button, .app .dialog-restore-button { min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 13px; border: 1px solid #ffffff26; border-radius: 4px; color: #f5f4ee; background: #111819bd; font-size: 13px; font-weight: 700; letter-spacing: .04em; box-shadow: none; backdrop-filter: blur(12px); }
+.app .dialog-toggle-button, .app .dialog-restore-button { min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 13px; border: 1px solid #ffffff26; border-radius: 4px; color: #f5f4ee; background: #111819bd; font-size: 13px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; box-shadow: none; backdrop-filter: blur(12px); }
 .app .dialog-toggle-button .game-icon { width: 13px; height: 13px; }
 .app .dialog-auto-button.is-active, .app .dialog-skip-button.is-active { color: var(--game-accent-ink); background: var(--game-accent); border-color: var(--game-accent); }
 .app .dialog-restore-button { bottom: 24px; right: 28px; min-height: 44px; }
@@ -405,6 +405,15 @@
 .app .gallery-tile img { width: 100%; height: 100%; object-fit: contain; background: var(--game-sunk); }
 .app .gallery-tile span { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 8px 5px; background: linear-gradient(0deg, #000000b8, transparent); color: #f4f1ea; font-size: 12px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .app .gallery-tile.is-locked { border-style: dashed; }
+.app .gallery-music { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--game-line); }
+.app .gallery-music li { border-bottom: 1px solid var(--game-line); }
+.app .gallery-track { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; text-align: left; }
+.app button.gallery-track { cursor: pointer; }
+.app button.gallery-track:hover span { color: var(--game-accent); }
+.app button.gallery-track:focus-visible { outline: 2px solid var(--game-focus); outline-offset: -2px; }
+.app .gallery-track .game-icon { flex: none; width: 16px; height: 16px; }
+.app .gallery-track.is-playing { color: var(--game-accent); font-weight: 650; }
+.app .gallery-track.is-locked { color: var(--game-muted); }
 .app .gallery-viewer { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 16px; background: color-mix(in srgb, var(--game-paper) 94%, transparent); }
 .app .gallery-viewer img { max-width: 100%; max-height: 100%; object-fit: contain; border: 1px solid var(--game-line); background: var(--game-sunk); }
 .app .gallery-viewer .settings-close-button { position: absolute; top: 12px; right: 12px; }
@@ -651,7 +660,8 @@
   .app .dialog-box .text { font-size: calc(16px * var(--game-text-scale)); line-height: 1.75; }
   .app .dialog-content-scroll > .speaker { font-size: 13px; }
   .app .dialog-controls { top: -44px; right: 0; }
-  .app .dialog-toggle-button { min-height: 38px; padding: 0 12px; }
+  /* Five controls share a phone row; labels stay on one line and the padding gives way first. */
+  .app .dialog-toggle-button { min-height: 38px; padding: 0 9px; gap: 5px; letter-spacing: 0; }
   .app .choice-gate-option { min-height: 56px; padding: 12px; gap: 8px; }
   .app .choice-gate-option-text { font-size: 14px; }
   .app .choice-gate-option-index { min-width: 20px; width: 20px; }
