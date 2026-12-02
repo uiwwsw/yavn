@@ -1,3 +1,3 @@
 {
-  "description": "A YAML visual novel engine for browser games with dialogue, branching stories, inventory and Live2D characters."
+  "description": "A YAML visual novel engine for the browser: branching stories, a story map to rewind, gallery and saves, inventory, and a screenplay mode that runs a single story.txt as a game."
 }
