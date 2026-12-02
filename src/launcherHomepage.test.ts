@@ -2,8 +2,9 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-const localizedApp = readFileSync(fileURLToPath(new URL('./App.tsx', import.meta.url)), 'utf8');
+const localizedApp = readFileSync(fileURLToPath(new URL('./Launcher.tsx', import.meta.url)), 'utf8');
 const app = localizedApp.replace(/([\w-]+)=\{t\("([^"]+)"\)\}/g, '$1="$2"').replace(/\{t\("([^"]+)"\)\}/g, '$1').replace(/t\("([^"]+)"\)/g, "'$1'");
+const player = readFileSync(fileURLToPath(new URL('./App.tsx', import.meta.url)), 'utf8');
 const styles = readFileSync(fileURLToPath(new URL('./launcher.css', import.meta.url)), 'utf8');
 const packageJson = JSON.parse(readFileSync(fileURLToPath(new URL('../package.json', import.meta.url)), 'utf8')) as {
   dependencies?: Record<string, string>;
@@ -53,7 +54,8 @@ describe('launcher homepage experience', () => {
     expect(app).toContain('aria-label="YAVN 게임 ZIP 실행"');
     expect(app).toContain('visibleLauncherTags.map');
     expect(app).toContain('검색 조건 초기화');
-    expect(app).toContain("target?.closest('.app')");
+    // The player blocks the browser menu only inside the game, never on the library.
+    expect(player).toContain("target?.closest('.app')");
     expect(styles).toMatch(/\.launcher-upload input\s*\{[^}]*opacity: 0;[^}]*cursor: pointer;/);
     expect(styles).not.toMatch(/\.launcher-upload input\s*\{[^}]*display: none;/);
   });
