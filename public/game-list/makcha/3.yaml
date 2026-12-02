@@ -44,33 +44,33 @@ scenes:
       - char: { id: 백성호, position: right }
       - say: { channel: action, with: [백성호], text: "12석 옆 통로에 쪼그려 앉는다. 노인이 박하사탕 봉지를 뜯다 말고 나를 내려다본다." }
       - say: { char: 백성호, with: [지오], text: "검표는 아직 아이지?" }
-      - say: { char: 지오, with: [백성호], text: "2009년 11월 14일이요." }
+      - say: { char: 지오, with: [백성호], text: "할아버지. 2009년 11월 14일이요." }
       - say: { channel: action, with: [백성호], text: "노인의 손이 멈춘다." }
       - say: { char: 지오, with: [백성호], text: "4호차 12석에 여자애 하나 있었죠. 열두 살. 운동화 한 짝 잃어버린 애." }
       - say: { channel: action, with: [백성호], text: "노인이 사탕 봉지를 내려놓는다. 오래 찾던 걸 찾았는데 그게 맞는지 몰라서 자꾸 보는 눈이다." }
       - say: { char: 백성호.soft, with: [지오], text: "…니가?" }
       - say: { char: 지오, with: [백성호], text: "네." }
-      - say: { char: 백성호.soft, with: [지오], text: "오미란이가 업고 나온." }
+      - say: { char: 백성호.soft, with: [지오], text: "미란이가 업고 나온… 그 아가?" }
       - say: { char: 지오, with: [백성호], text: "네." }
       - say: { channel: action, with: [백성호], text: "노인이 손바닥으로 얼굴을 쓴다. 검버섯 앉은 손등이 떤다." }
-      - say: { char: 백성호.pain, with: [지오], text: "엄마가… 앞칸에 있었구나." }
+      - say: { char: 백성호.pain, with: [지오], text: "그라믄 엄마가… 앞칸에 있었나." }
       - get: k_kid
-      - say: { char: 백성호.pain, with: [지오], text: "내가 세웠어야 했다." }
-      - say: { char: 백성호, with: [지오], text: "68이었다. 신호가 파랬다. 들어가자마자 빨개졌다. 장비차가 서 있더라. 저 앞에." }
+      - say: { char: 백성호.pain, with: [지오], text: "내가 세웠어야 됐는데." }
+      - say: { char: 백성호, with: [지오], text: "68이었다. 신호 파랬다. 들어가자마자 빨개지데. 저 앞에 장비차가 서 있더라." }
       - say: { char: 백성호, with: [지오], text: "다 밟았다. 다 밟아도 안 서는 거는 안 선다." }
       - say: { char: 지오, with: [백성호], text: "과속이었다고 했잖아요. 다들." }
-      - say: { char: 백성호, with: [지오], text: "68이었다. 일지에 적었다. 내일 기자한테 준다. 열다섯 해 걸렸다." }
-      - say: { char: 백성호, with: [지오], text: "미란이는 탓하지 마라. 그 애도 막 들어온 애였다." }
+      - say: { char: 백성호, with: [지오], text: "68이다. 내 일지에 다 적어 놨다. 내일 아침에 기자한테 준다. 이거 하나 하는 데 열다섯 해 걸렸다." }
+      - say: { char: 백성호, with: [지오], text: "미란이는 탓하지 마래이. 그 아도 그때 막 들어온 아였다." }
       - say: { char: 지오, with: [백성호], text: "오늘 누가 그걸 막으려고 이 차에 탔어요." }
-      - say: { char: 백성호, with: [지오], text: "강태우. 그때 신호팀 막내. 점검표에 이름 쓴 놈. 어제 전화 왔더라. 만나서 얘기하자고." }
+      - say: { char: 백성호, with: [지오], text: "…강태우. 그때 신호팀 막내. 점검표에 이름 쓴 놈이다. 어제 전화가 왔더라. 만나서 좋게 얘기하자꼬." }
       - say: { char: 지오, with: [백성호], text: "그 사람이 00시 31분에 할아버지 커피에 약을 넣어요." }
       - say: { char: 백성호, with: [지오], text: "…니가 그걸 우째 아노." }
       - say: { char: 지오, with: [백성호], text: "네 번 봤어요." }
       - say: { channel: action, with: [백성호], text: "노인은 아무것도 묻지 않는다. 대신 박하사탕을 하나 내민다. 이번에는 받는다." }
-      - say: { char: 백성호.soft, with: [지오], text: "커피 안 마실게. 원래 안 묵는다." }
+      - say: { char: 백성호.soft, with: [지오], text: "커피 안 묵을게. 원래 안 묵는다 캤제." }
       - sticker: { id: c4_journal, image: journal_sticker, x: 50, y: 34, width: "clamp(200px, 30%, 380px)", enter: fadeIn }
       - say: { channel: action, with: [백성호], text: "노인이 선반에서 종이봉투를 내려 내게 건넨다." }
-      - say: { char: 백성호.soft, with: [지오], text: "니가 갖고 있어라. 그 아가 니면, 니 기다." }
+      - say: { char: 백성호.soft, with: [지오], text: "니가 갖고 있어라. 그 아가 니면… 이거는 니 끼다." }
       - clearSticker: { id: c4_journal, leave: fadeOut }
       - set: { l_journal: true }
       - goto: c4_miran
@@ -82,13 +82,13 @@ scenes:
       - char: { id: 미란, position: right }
       - say: { char: 지오, with: [미란], text: "언니. 2009년 고리굴 그 열차. 뒤칸에서 애 하나 업고 나왔죠." }
       - say: { channel: action, with: [미란], text: "언니가 컵을 떨어뜨린다. 종이컵이라 깨지지 않는다. 그래도 언니는 한참 그 컵을 내려다본다." }
-      - say: { char: 미란.worried, with: [지오], text: "…누가 그래." }
+      - say: { char: 미란.worried, with: [지오], text: "…누, 누가 그래. 누가 그런 소릴 해." }
       - say: { char: 지오, with: [미란], text: "그 애가 저예요." }
-      - say: { char: 미란.tears, with: [지오], text: "지오야." }
+      - say: { char: 미란.tears, with: [지오], text: "지오야… 아이고, 지오야." }
       - say: { char: 지오, with: [미란], text: "알아요. 진술서요." }
-      - say: { char: 미란.tears, with: [지오], text: "회사에서 종이를 줬어. 다 써 온 거. 기사님이 서두르는 걸 봤다고." }
-      - say: { char: 미란.tears, with: [지오], text: "나는 계약직이었고, 서명 안 하면 다음 달 계약 없다고." }
-      - say: { char: 미란.tears, with: [지오], text: "나 봤어. 기사님 끝까지 브레이크 잡고 있는 거. 다 끝나고도 손을 못 떼더라." }
+      - say: { char: 미란.tears, with: [지오], text: "회사에서 종이를 주더라. 다 써 온 거. 기사님이 서두르는 거 봤다고, 거기다 이름만 쓰래." }
+      - say: { char: 미란.tears, with: [지오], text: "나 그때 계약직이었잖아. 서명 안 하면 다음 달부터 나오지 말래. 내가 뭘 어떡해, 응?" }
+      - say: { char: 미란.tears, with: [지오], text: "근데 나 봤어. 기사님 끝까지 브레이크 잡고 있는 거. 다 서고 나서도 손을 못 떼더라, 그 양반." }
       - get: k_miran_2009
       - say: { char: 지오, with: [미란], text: "지금 말할 수 있어요? 사람들 앞에서." }
       - say: { channel: action, with: [미란], text: "언니가 숨을 들이쉰다. 대답 대신 고개를 끄덕인다. 두 번." }
@@ -131,18 +131,18 @@ scenes:
       - char: { id: 강태우, position: right }
       - say: { char: 지오.resolve, with: [강태우], text: "강태우 씨. 손해사정사 아니시죠. 안전본부 부장님." }
       - say: { channel: action, with: [강태우], text: "넥타이가 나를 본다. 그리고 내 손의 수첩을 본다. 웃는다." }
-      - say: { char: 강태우, with: [지오], text: "승무원님. 그거 어디서 나셨어요?" }
+      - say: { char: 강태우, with: [지오], text: "하하. 승무원님, 그 수첩은 어디서 나셨어요?" }
       - say: { char: 지오.resolve, with: [강태우], text: "2009년 고리굴 3번 신호기 점검표, 서명하셨죠." }
-      - say: { char: 강태우, with: [지오], delivery: shout, text: "그 수첩 4호차 아버님 거 아니에요? 다들 보셨죠? 승무원이 승객 짐을 뒤져서 들고 다니네요." }
+      - say: { char: 강태우, with: [지오], delivery: shout, text: "여러분, 이거 보세요! 저거 4호차 아버님 수첩 아니에요? 승무원이 승객 짐을 뒤져서 들고 다니네. 이거 회사에 민원 넣어야겠는데요?" }
       - say: { char: 지오, with: [강태우], text: "할아버지가 주셨어요." }
-      - say: { char: 강태우, with: [지오], text: "그래요? 그리고 무슨 얘긴지 모르겠지만, 제가 뭘 했다는 거죠? 증거 있어요?" }
+      - say: { char: 강태우, with: [지오], text: "받으셨다? 좋아요. 근데 무슨 얘긴지 모르겠는데, 제가 뭘 했다는 거죠? 근거 있으세요? 사람들 앞에서 이러시면 명예훼손이에요." }
       - say: { channel: thought, with: [], text: "영수증은 언니의 통에, 영상은 다인의 휴대폰에, 출입증은 저 재킷 속에 있다. 이번 회차에 나는 아무것도 손에 쥐지 않았다. 일지 하나뿐이다." }
-      - say: { char: 강태우.cold, with: [지오], text: "그거 제가 아버님께 돌려 드리죠." }
+      - say: { char: 강태우.cold, with: [지오], text: "그건 제가 아버님께 직접 돌려 드리죠." }
       - say: { channel: action, with: [강태우], text: "손이 빠르다. 일지가 내 손을 빠져나간다. 넥타이가 4호차 쪽으로 걷는다. 걸음이 빨라진다." }
       - bg: { id: gangway, transition: cut }
       - music: pressure
       - char: { id: 백성호, position: left }
-      - say: { char: 백성호, with: [강태우], delivery: shout, text: "그거 내 기다!" }
+      - say: { char: 백성호, with: [강태우], delivery: shout, text: "그거 내 끼다! 놔라!" }
       - say: { channel: action, with: [강태우], sound: alarm, text: "넥타이가 연결부 비상문 레버를 당긴다. 경보가 울린다. 문이 한 뼘 열린다." }
       - bg: { id: tunnel_mouth, transition: cut }
       - music: tunnel
