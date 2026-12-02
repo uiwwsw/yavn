@@ -79,6 +79,12 @@ SCORES = {
         Track("pressure", 105, 43, TENSE, (0, None, 2, 0, 7, None, 6, None, 0, 3, 5, None, 2, 0, None, None), "bow", "sub", "skin", level=.067, phrase=0),
         Track("dawn", 66, 48, DISTANT, (0, None, 2, None, 7, None, 9, None, 7, None, 4, None, 2, None, 0, None), "breath", "silk", level=.057),
     ),
+    "suseon": (
+        Track("steam", 76, 50, MAJOR, (4, None, 7, None, None, 9, None, 7, None, None, 4, None, 2, None, None, None), "felt", "pad", "brush", ambience="fan", level=.050),
+        Track("alley", 88, 48, MAJOR, (0, None, 4, 7, None, None, 9, 7, None, 4, None, 2, 4, None, None, None), "reed", "felt", "brush", level=.054),
+        Track("ledger", 62, 45, MINOR, (None, None, 7, None, 5, None, None, 3, None, None, 0, None, 2, None, None, None), "felt", "pad", level=.046),
+        Track("shutter", 56, 47, DISTANT, (0, None, None, None, 7, None, None, None, 4, None, None, 2, None, None, None, None), "glass", "pad", ambience="wind", level=.044),
+    ),
 }
 
 
@@ -224,6 +230,7 @@ class Soundstage:
 SOUNDSTAGES = {
     "makcha": Soundstage(6.0, 1.6, ((.37, .14, .31), (.74, .08, -.4)), .58, .88, .46, (.045, .10)),
     "muwon": Soundstage(7.1, 2.7, ((.31, .16, .27), (.79, .11, -.53)), .78, .85, .58, (.126, .17)),
+    "suseon": Soundstage(6.4, 2.0, ((.29, .10, .22), (.61, .06, -.3)), .52, .92, .40, (.032, .07)),
 }
 
 
@@ -317,6 +324,13 @@ FOLEY = {
         "well_rope": [Layer(0, .56, .36, 272, 144, .49, .10, .06), Layer(.17, .19, .24, 88, 44, .66, .18), Layer(.38, .55, .25, 164, 36, .82, .42, .024)],
         "paper": [Layer(0, .24, .55, noise=1, tone=.46, attack=.018), Layer(.19, .21, .32, noise=1, tone=.26, attack=.012)],
         "ice_movement": [Layer(0, .77, .52, 293, 105, .81, .34, .048), Layer(.31, .18, .22, 1460, 340, .52, .16), Layer(.53, .25, .37, 406, 123, .72, .45)],
+    },
+    "suseon": {
+        "bell": [Layer(0, .55, .42, 1568, 1568, .02, decay=4.5), Layer(.01, .40, .20, 2349, 2349, .01, decay=6), Layer(.16, .50, .30, 1568, 1560, .02, decay=5)],
+        "hiss": [Layer(0, .85, .46, noise=1, tone=.82, attack=.06, decay=2.6), Layer(.05, .30, .16, noise=1, tone=.4, attack=.02)],
+        "staple": [Layer(0, .05, .55, 620, 240, .55, .5, decay=8), Layer(.07, .09, .50, 180, 80, .30, .2, decay=7)],
+        "sewing": [Layer(i * .058, .04, .42 if i % 2 else .50, 300, 150, .55, .42, decay=8) for i in range(14)],
+        "shutter": [Layer(0, .95, .44, 210, 70, .78, .30, .05, decay=1.6), Layer(.12, .70, .20, noise=1, tone=.5, attack=.03, decay=2), Layer(.98, .22, .60, 95, 42, .25, .15, decay=6)],
     },
 }
 

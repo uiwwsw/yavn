@@ -8,9 +8,9 @@
   "symbol": "❧",
   "color": "#b8c8b0",
   "summary": "YAML로 비주얼노벨을 만들고 브라우저에서 플레이하는 엔진",
-  "description": "야븐은 장면과 대사, 선택지를 YAML로 써서 비주얼노벨을 만드는 웹 엔진입니다. 공개 서재에서 조선 검시 추리극 «무원»과 야간열차 시간 반복 추리극 «막차»를 바로 플레이할 수 있습니다. 두 작품은 한국어로 제공합니다. 지나온 갈림길은 챕터별 이야기 지도에 남고, 원하는 장면으로 돌아가 다시 고를 수 있습니다. 직접 만든 게임은 ZIP으로 올려 브라우저에서 실행하며, 대사집 형식의 story.txt 하나만 담아도 게임으로 열립니다.",
+  "description": "야븐은 장면과 대사, 선택지를 YAML로 써서 비주얼노벨을 만드는 웹 엔진입니다. 공개 서재에서 조선 검시 추리극 «무원», 야간열차 시간 반복 추리극 «막차», 문 닫는 세탁소의 사흘을 그린 생활극 «수선»을 바로 플레이할 수 있습니다. 세 작품은 한국어로 제공합니다. 지나온 갈림길은 챕터별 이야기 지도에 남고, 원하는 장면으로 돌아가 다시 고를 수 있습니다. 직접 만든 게임은 ZIP으로 올려 브라우저에서 실행하며, 대사집 형식의 story.txt 하나만 담아도 게임으로 열립니다.",
   "features": [
-    "서재에서 «무원»과 «막차» 플레이",
+    "서재에서 «무원», «막차», «수선» 플레이",
     "YAML로 장면과 대사, 선택지 작성",
     "직접 만든 게임 ZIP을 올려 브라우저에서 실행",
     "대사집 형식의 story.txt 하나로 게임 만들기 (이름 입력·둘러보기·목소리 포함)",
@@ -27,7 +27,7 @@
     "steps": [
       {
         "title": "서재에서 플레이하기",
-        "text": "«무원»과 «막차»를 골라 브라우저에서 바로 플레이합니다."
+        "text": "«무원», «막차», «수선» 가운데 골라 브라우저에서 바로 플레이합니다."
       },
       {
         "title": "갈림길 다시 고르기",
@@ -39,7 +39,7 @@
       }
     ],
     "notes": [
-      "엔진 화면의 언어와 작품의 언어는 따로입니다. 지금 서재의 두 작품은 한국어로 제공합니다."
+      "엔진 화면의 언어와 작품의 언어는 따로입니다. 지금 서재의 세 작품은 한국어로 제공합니다."
     ],
     "storyTitle": "코드 없이, 시놉시스를 쓰듯 게임을 만들기",
     "story": [
@@ -56,7 +56,7 @@
     }
   ],
   "evidence": {
-    "verifiedAt": "2026-12-02",
-    "note": "yavn.vercel.app and /en/ HTTP 200. Public game-list (generated 2026-12-01) has only 막차 and 무원, both Korean. Gallery, quick save, relationships, manual slots, skip read lines, locked choices and the story.txt screenplay mode found in the public bundle (main f175a06)."
+    "verifiedAt": "2026-12-03",
+    "note": "yavn.vercel.app and /en/ HTTP 200. Public game-list (generated 2026-12-01) has 막차 and 무원, both Korean; 수선 (Korean) is added in this change and appears after the next nightly deploy. Gallery, quick save, relationships, manual slots, skip read lines, locked choices and the story.txt screenplay mode found in the public bundle (main f175a06)."
   }
 }

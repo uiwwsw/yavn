@@ -1,6 +1,6 @@
 {
   "schemaVersion": 5,
-  "generatedAt": "2026-12-01T07:51:40.838Z",
+  "generatedAt": "2026-12-02T22:59:42.394Z",
   "games": [
     {
       "id": "makcha",
@@ -133,14 +133,84 @@
         "image": "/game-list/muwon/assets/share/og.png",
         "imageAlt": "기와지붕과 등잔이 보이는 밤의 우물가"
       }
+    },
+    {
+      "id": "suseon",
+      "name": "수선",
+      "path": "/game-list/suseon/",
+      "author": "uiwwsw",
+      "version": "1.0.0",
+      "summary": "엄마가 세상을 떠나고 세탁소는 일요일 저녁에 문을 닫는다. 십 년 만에 돌아온 자식이 찾아가지 않은 옷 여섯 벌의 주인을 찾아다닌다. 꼬리표에는 이름 대신 엄마가 붙인 별명만 적혀 있다. 살인도 범인도 없는 사흘짜리 생활극. 5장, 결말 여섯 가지.",
+      "summaryEn": "After their mother dies, her dry-cleaning shop must close by Sunday evening. Back after ten years, her child spends three days finding the owners of six unclaimed garments. The tags carry no names, only the nicknames she gave people. A neighborhood drama with no murder and no culprit. Five chapters, six endings.",
+      "thumbnail": "/game-list/suseon/assets/bg/title.svg",
+      "tags": [
+        "drama",
+        "family",
+        "modern",
+        "complete",
+        "neighborhood",
+        "consequential-choices"
+      ],
+      "tagLabels": {
+        "drama": "생활극",
+        "family": "가족",
+        "modern": "현대",
+        "complete": "완결",
+        "neighborhood": "동네 사람들",
+        "consequential-choices": "무거운 선택"
+      },
+      "languages": [
+        "ko"
+      ],
+      "showcase": {
+        "label": "THREE DAYS · 5 CHAPTERS",
+        "backgroundColor": "#2b2a33",
+        "image": {
+          "positionX": 60,
+          "positionY": 50,
+          "scale": 1,
+          "offsetX": 0,
+          "offsetY": 0
+        }
+      },
+      "legalNotices": [
+        {
+          "id": "content-warning",
+          "title": "내용 안내",
+          "text": "부모의 죽음과 치매를 앓는 노인이 나옵니다. 사람이 죽는 장면은 없습니다."
+        }
+      ],
+      "chapterCount": 5,
+      "endingCount": 6,
+      "seo": {
+        "title": "수선",
+        "description": "엄마가 세상을 떠나고 세탁소는 일요일 저녁에 문을 닫는다. 십 년 만에 돌아온 자식이 사흘 동안, 찾아가지 않은 옷의 주인을 찾아다닌다. 꼬리표에는 이름 대신 엄마가 붙인 별명만 적혀 있다. 5장 생활극, 결말은 여섯 가지입니다.",
+        "keywords": [
+          "세탁소",
+          "생활 드라마",
+          "가족 이야기",
+          "비주얼노벨",
+          "선택형 이야기",
+          "전라도 사투리",
+          "drama",
+          "family",
+          "modern",
+          "complete",
+          "neighborhood",
+          "consequential-choices"
+        ],
+        "image": "/game-list/suseon/assets/bg/title.svg",
+        "imageAlt": "해 질 녘 불 켜진 세탁소 유리문 안에 비닐 씌운 옷들이 걸려 있고, 맨 끝 옷에 분홍 꼬리표가 달려 있다"
+      }
     }
   ],
   "seo": {
     "title": "야븐엔진 (YAVN) 게임 목록",
-    "description": "야븐엔진(YAVN)에서 플레이 가능한 게임: 막차, 무원 — 한성 검안록.",
+    "description": "야븐엔진(YAVN)에서 플레이 가능한 게임: 막차, 무원 — 한성 검안록, 수선.",
     "keywords": [
       "막차",
       "무원 — 한성 검안록",
+      "수선",
       "mystery",
       "time-loop",
       "modern",
@@ -149,6 +219,9 @@
       "consequential-choices",
       "historical-fiction",
       "joseon",
+      "drama",
+      "family",
+      "neighborhood",
       "시간 반복",
       "타임루프 추리",
       "야간열차",
@@ -158,12 +231,17 @@
       "조선 추리",
       "검시",
       "무원록",
-      "역사 비주얼노벨"
+      "역사 비주얼노벨",
+      "세탁소",
+      "생활 드라마",
+      "가족 이야기",
+      "전라도 사투리"
     ],
     "gameTitles": [
       "막차",
-      "무원 — 한성 검안록"
+      "무원 — 한성 검안록",
+      "수선"
     ],
-    "gameCount": 2
+    "gameCount": 3
   }
 }
