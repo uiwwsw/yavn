@@ -1,6 +1,7 @@
 {
   "schema": 1,
   "id": "yavn",
+  "visibility": "public",
   "name": "야븐",
   "en": "YAVN",
   "category": "창작·콘텐츠",
