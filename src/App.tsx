@@ -29,7 +29,7 @@ import { isPromptVacant, resolveDialogueScroll, resolvePromptActorInset } from '
 import { formatClipLength, isEmojiOnly, leadsRun, phoneAvatarPath, phoneBubbleProfile, selectPhoneContact, selectPhoneConversation } from './phoneThread';
 import { navigateGameTabs, resolveReadingPerspective, trapGameDialogFocus } from './gameInterface';
 import { useRetainedCast } from './retainedCast';
-import { interpolateText, resolvePlayerCharacterId, resolvePlayerName } from './textVariables';
+import { attachParticle, interpolateText, resolvePlayerCharacterId, resolvePlayerName } from './textVariables';
 import { choiceSaveValue } from './history';
 import './characterPresentation.css';
 import './characterEmotes.css';
@@ -2167,7 +2167,18 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
   const seenEndingCount = seenEndingIdsInCurrentGame.length;
   const endingCompletionPercent = totalEndingCount > 0 ? Math.round((seenEndingCount / totalEndingCount) * 100) : 0;
   const endingCollectionDone = totalEndingCount > 0 && seenEndingCount >= totalEndingCount;
-  const inputSubmitLabel = inputAnswer.trim().length > 0 ? t("확인") : t("모르겠다");
+  // An empty answer to a puzzle gives up; an empty free-text answer takes the default, so the button names it.
+  const inputDefaultLabel = (() => {
+    const value = inputGate.defaultValue;
+    if (inputGate.correct !== undefined || !value) return undefined;
+    const template = t("{value}로 하기");
+    return template.includes("{value}로")
+      ? template.replace("{value}로", `‘${value}’${attachParticle(value, '으로').slice(value.length)}`)
+      : template.replace("{value}", `‘${value}’`);
+  })();
+  const inputSubmitLabel = inputAnswer.trim().length > 0 || (inputGate.correct === undefined && !inputGate.defaultValue)
+    ? t("확인")
+    : inputDefaultLabel ?? t("모르겠다");
   const saveSlotByKind = useMemo(
     () => new Map(saveSlots.map((slot) => [slot.slot, slot])),
     [saveSlots],

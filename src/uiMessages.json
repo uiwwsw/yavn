@@ -70,6 +70,7 @@
   "게임이 종료되었습니다.": "The game has ended.",
   "확인": "Confirm",
   "모르겠다": "I do not know",
+  "{value}로 하기": "Use {value}",
   "이 게임에는 등록된 단서가 없습니다.": "This game has no registered clues.",
   "아직 획득한 단서가 없습니다.": "No clues collected yet.",
   "검색 조건에 맞는 단서가 없습니다.": "No clues match your search.",
