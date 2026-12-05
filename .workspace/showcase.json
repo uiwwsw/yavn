@@ -13,7 +13,7 @@
     "서재에서 «무원», «막차», «수선» 플레이",
     "YAML로 장면과 대사, 선택지 작성",
     "직접 만든 게임 ZIP을 올려 브라우저에서 실행",
-    "대사집 형식의 story.txt 하나로 게임 만들기 (이름 입력·둘러보기·목소리 포함)",
+    "대사집 형식의 story.txt 하나로 게임 만들기",
     "이야기 지도에서 지나온 장면으로 돌아가기",
     "찾은 결말과 본 그림, 들은 음악을 갤러리에서 다시 보고 듣기",
     "빠른 저장과 수동 저장 3칸",
@@ -57,7 +57,7 @@
     }
   ],
   "evidence": {
-    "verifiedAt": "2026-12-03",
-    "note": "yavn.vercel.app and /en/ HTTP 200. Public game-list (generated 2026-12-01) has 막차 and 무원, both Korean; 수선 (Korean) is added in this change and appears after the next nightly deploy. Gallery, quick save, relationships, manual slots, skip read lines, locked choices and the story.txt screenplay mode found in the public bundle (main f175a06)."
+    "verifiedAt": "2026-12-05",
+    "note": "yavn.vercel.app HTTP 200. Public game-list (generated 2026-12-05) has 막차, 무원 and 수선; the home page names all three. README on main 5344cc7 describes the story.txt screenplay mode. The story.txt feature line was shortened to one thing per line (no middle-dot chain). Gallery, quick save, manual slots, skip read lines, locked choices and relationships unchanged since the 2026-12-03 bundle check."
   }
 }
