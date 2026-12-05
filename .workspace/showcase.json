@@ -23,6 +23,7 @@
   ],
   "status": "live",
   "page": {
+    "problem": "이야기를 바꿀 때마다 코드를 다시 짜야 한다",
     "label": "YAML로 만드는 브라우저 비주얼노벨 엔진",
     "steps": [
       {
