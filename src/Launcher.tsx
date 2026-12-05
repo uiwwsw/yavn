@@ -184,13 +184,6 @@ export default function Launcher({ onOpenZip }: { onOpenZip: (file: File) => voi
       onDismissContent={() => { updateWatch.dismissContent(); updateWatch.dismissBuild(); }} />
   );
 
-  useEffect(() => {
-    const screen = uiLanguage === 'en' ? 'launcher_en' : 'launcher';
-    const sync = () => { window.movvUsage?.screen(screen); };
-    sync(); window.addEventListener('movv-usage-ready', sync);
-    return () => window.removeEventListener('movv-usage-ready', sync);
-  }, []);
-
   const onUploadZip = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = '';
