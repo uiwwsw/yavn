@@ -759,12 +759,6 @@
   .app .choice-gate-option:hover:not(:disabled) { transform: none; }
 }
 
-/* Shared usage-analytics widget: keep the consent prompt above the title screen and game
-   overlays, and hide the floating preference button during play so it never covers the
-   dialogue box. Settings → legal notices reopens the same choice. */
-#movv-usage-choice:has(.usage-panel) { z-index: 2000; }
-body:has(.app) #movv-usage-choice:has(> .usage-preference) { display: none; }
-.app .legal-notice-usage { padding: 0; border: 0; background: none; color: var(--game-muted); font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .app .choice-gate-explore-hint { margin: 0 0 10px; color: var(--game-accent); font-size: 13px; letter-spacing: .02em; }
 
 /* Saves and versions. A save is shown the way the player remembers it: the chapter, the last

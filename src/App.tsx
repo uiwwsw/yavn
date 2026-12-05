@@ -1367,26 +1367,7 @@ const StickerView = memo(function StickerView({
   );
 });
 
-// The shared usage-analytics widget floats a preference button that would cover the dialogue
-// box during play. The game hides it with CSS and reopens the same choice from settings.
-function useUsageChoiceControl() {
-  const [available, setAvailable] = useState(
-    () => typeof document !== 'undefined' && Boolean(document.getElementById('movv-usage-choice')),
-  );
-  useEffect(() => {
-    const sync = () => setAvailable(Boolean(document.getElementById('movv-usage-choice')));
-    sync();
-    window.addEventListener('movv-usage-ready', sync);
-    return () => window.removeEventListener('movv-usage-ready', sync);
-  }, []);
-  const open = useCallback(() => {
-    document.querySelector<HTMLButtonElement>('#movv-usage-choice .usage-preference')?.click();
-  }, []);
-  return { available, open };
-}
-
 export default function App({ initialZip }: { initialZip?: File } = {}) {
-  const usageChoice = useUsageChoiceControl();
   const routeVars = useVNStore((state) => state.routeVars);
   const meterChange = useVNStore((state) => state.meterChange);
   const [meterNoticeRevision, setMeterNoticeRevision] = useState<number>();
@@ -1614,12 +1595,10 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
   const [endingCreditsOpen, setEndingCreditsOpen] = useState(false);
   const [gameOverRecoveryOpen, setGameOverRecoveryOpen] = useState(false);
   const [storyMapOpen, setStoryMapOpen] = useState(false);
-  const usageScreen = settingsOpen ? ({log:'history',inventory:'inventory',meters:'inventory',gallery:'gallery',system:'settings'} as const)[caseFileTab] : storyMapOpen ? 'story_map' : endingCreditsOpen ? 'ending' : startGate ? 'game_start' : game ? (isFinished ? 'ending' : 'play') : (uiLanguage === 'en' ? 'launcher_en' : 'launcher');
-  const lastUsageScreen = useRef(uiLanguage === 'en' ? 'launcher_en' : 'launcher');
   // While a story is playing, the HUD and dialogue controls recede after a short stillness so the
   // scene fills the screen. Any pointer, touch or key brings them straight back.
   const [hudIdle, setHudIdle] = useState(false);
-  const hudIdleActive = usageScreen === 'play';
+  const hudIdleActive = game !== null && !isFinished && !startGate && !storyMapOpen && !endingCreditsOpen && !settingsOpen;
   useEffect(() => {
     if (!hudIdleActive) {
       setHudIdle(false);
@@ -1638,11 +1617,6 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
       for (const name of events) window.removeEventListener(name, wake);
     };
   }, [hudIdleActive]);
-  useEffect(() => {
-    const sync = () => { if (lastUsageScreen.current !== usageScreen && window.movvUsage) { window.movvUsage.screen(usageScreen); lastUsageScreen.current = usageScreen; } };
-    sync(); window.addEventListener('movv-usage-ready', sync);
-    return () => window.removeEventListener('movv-usage-ready', sync);
-  }, [usageScreen]);
   const [seenEndingIds, setSeenEndingIds] = useState<string[]>([]);
   const [stickerSafeInset, setStickerSafeInset] = useState(0);
   const [characterPromptInset, setCharacterPromptInset] = useState(0);
@@ -5065,9 +5039,6 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
                       <a href={easyCl2dNoticeUrl} target="_blank" rel="noreferrer">easy-cl2d NOTICE</a>
                       <a href={easyCl2dLicenseUrl} target="_blank" rel="noreferrer">{t("Live2D Framework 조건")}</a>
                       <a href={live2dRedistributableFilesUrl} target="_blank" rel="noreferrer">{t("Live2D 재배포 파일")}</a>
-                      {usageChoice.available && (
-                        <button type="button" className="legal-notice-usage" onClick={usageChoice.open}>{t("이용 통계 설정")}</button>
-                      )}
                     </nav>
                   </section>
                 </div>
