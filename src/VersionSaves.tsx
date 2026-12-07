@@ -57,46 +57,31 @@ export function olderVersionMessage(savedVersion?: string): string {
 type BannerProps = {
   /** The running game's ui.template, so the notice wears the same tokens as the menu. */
   uiTemplate?: string;
-  buildChanged: boolean;
   contentChange?: ContentVersionChange;
   inGame: boolean;
   busy?: boolean;
-  onReloadNow: () => void;
   onRestartNewVersion: () => void;
   onContinueNewVersion: () => void;
-  onDismissBuild: () => void;
   onDismissContent: () => void;
 };
 
-/** Non-blocking notice. Nothing reloads unless the player presses a button. */
+/** Non-blocking notice for story content changes. Nothing reloads unless the player presses a button. */
 export function UpdateBanner(props: BannerProps) {
-  const { buildChanged, contentChange, inGame, busy } = props;
-  if (!buildChanged && !contentChange) return null;
-  const className = `vs-update-banner${inGame ? ' is-inline' : ''}`;
-  if (contentChange && inGame) {
-    return (
-      <aside className={className} data-ui-template={props.uiTemplate} role="status" aria-live="polite" onClick={(event) => event.stopPropagation()}>
-        <p>
-          <b>{en ? 'This story has been updated' : '이 작품 내용이 바뀌었어요'}</b>
-          <span className="vs-update-versions">v{contentChange.from} → v{contentChange.to}</span>
-        </p>
-        <div className="vs-update-actions">
-          <button type="button" className="is-primary" disabled={busy} onClick={props.onRestartNewVersion}>
-            {en ? 'Start over in the new version' : '처음부터 새 버전으로'}
-          </button>
-          <button type="button" disabled={busy} onClick={props.onContinueNewVersion}>{en ? 'Keep going' : '이어서 하기'}</button>
-          <button type="button" className="is-quiet" disabled={busy} onClick={props.onDismissContent}>{en ? 'Later' : '나중에'}</button>
-        </div>
-      </aside>
-    );
-  }
+  const { contentChange, inGame, busy } = props;
+  if (!contentChange || !inGame) return null;
+  const className = 'vs-update-banner is-inline';
   return (
     <aside className={className} data-ui-template={props.uiTemplate} role="status" aria-live="polite" onClick={(event) => event.stopPropagation()}>
-      <p><b>{en ? 'A new version is out. Update now?' : '새 버전이 나왔어요. 지금 반영할까요?'}</b>
-        {inGame && <span>{en ? 'You will pick up right where you are.' : '지금 장면에서 그대로 이어집니다.'}</span>}</p>
+      <p>
+        <b>{en ? 'This story has been updated' : '이 작품 내용이 바뀌었어요'}</b>
+        <span className="vs-update-versions">v{contentChange.from} → v{contentChange.to}</span>
+      </p>
       <div className="vs-update-actions">
-        <button type="button" className="is-primary" disabled={busy} onClick={props.onReloadNow}>{en ? 'Update now' : '지금 반영'}</button>
-        <button type="button" className="is-quiet" disabled={busy} onClick={props.onDismissBuild}>{en ? 'Later' : '나중에'}</button>
+        <button type="button" className="is-primary" disabled={busy} onClick={props.onRestartNewVersion}>
+          {en ? 'Start over in the new version' : '처음부터 새 버전으로'}
+        </button>
+        <button type="button" disabled={busy} onClick={props.onContinueNewVersion}>{en ? 'Keep going' : '이어서 하기'}</button>
+        <button type="button" className="is-quiet" disabled={busy} onClick={props.onDismissContent}>{en ? 'Later' : '나중에'}</button>
       </div>
     </aside>
   );

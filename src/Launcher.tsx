@@ -156,7 +156,11 @@ export default function Launcher({ onOpenZip }: { onOpenZip: (file: File) => voi
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string>();
   const [updateBusy, setUpdateBusy] = useState(false);
-  const updateWatch = useUpdateWatch({});
+  const autoApplyRef = useRef<() => void>(() => {});
+  const updateWatch = useUpdateWatch({
+    autoApply: () => autoApplyRef.current(),
+    gameKey: 'launcher',
+  });
   // Offline: the launcher reads which games are saved and greys out the rest.
   const siteReachable = useReachable();
   const launcherGameIds = useMemo(() => gameList.map((entry) => entry.id), [gameList]);
@@ -175,12 +179,11 @@ export default function Launcher({ onOpenZip }: { onOpenZip: (file: File) => voi
     setUpdateBusy(true);
     void reloadIntoNewBuild();
   }, []);
+  autoApplyRef.current = reloadForUpdate;
   const updateBanner = (_inGame: false) => (
-    <UpdateBanner buildChanged={updateWatch.buildChanged} inGame={false} busy={updateBusy}
-      onReloadNow={reloadForUpdate}
+    <UpdateBanner inGame={false} busy={updateBusy}
       onRestartNewVersion={reloadForUpdate}
       onContinueNewVersion={reloadForUpdate}
-      onDismissBuild={updateWatch.dismissBuild}
       onDismissContent={() => { updateWatch.dismissContent(); updateWatch.dismissBuild(); }} />
   );
 
