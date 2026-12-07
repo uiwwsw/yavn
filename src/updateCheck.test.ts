@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { detectContentVersionChange, findListedGameVersion, hasNewBuild, readGameIdFromPath } from './updateCheck';
+import { detectContentVersionChange, findListedGameVersion, hasNewBuild, readGameIdFromPath, shouldAutoApplyBuild } from './updateCheck';
 import { formatRelativeSaveTime, formatSaveChapter, needsOverwriteConfirm, resolveSlotIntent, truncateSaveLine } from './saveMeta';
 
 const current = { build: '0.2.0', commit: 'abc1234', builtAt: '2026-11-13T00:00:00.000Z' };
@@ -34,6 +34,31 @@ describe('update detection', () => {
     expect(findListedGameVersion({}, 'muwon')).toBeUndefined();
     expect(readGameIdFromPath('/game-list/8bit-heart/')).toBe('8bit-heart');
     expect(readGameIdFromPath('/')).toBeUndefined();
+  });
+});
+
+describe('shouldAutoApplyBuild', () => {
+  const baseState = { buildReady: true, hidden: false, interacted: false, online: true, busy: false, contentChoicePending: false };
+  it('applies when visible and not interacted', () => {
+    expect(shouldAutoApplyBuild(baseState)).toBe(true);
+  });
+  it('applies when hidden and interacted', () => {
+    expect(shouldAutoApplyBuild({ ...baseState, hidden: true, interacted: true })).toBe(true);
+  });
+  it('does not apply when visible and interacted', () => {
+    expect(shouldAutoApplyBuild({ ...baseState, interacted: true })).toBe(false);
+  });
+  it('does not apply when offline', () => {
+    expect(shouldAutoApplyBuild({ ...baseState, online: false })).toBe(false);
+  });
+  it('does not apply when busy', () => {
+    expect(shouldAutoApplyBuild({ ...baseState, busy: true })).toBe(false);
+  });
+  it('does not apply when content choice is pending', () => {
+    expect(shouldAutoApplyBuild({ ...baseState, contentChoicePending: true })).toBe(false);
+  });
+  it('does not apply when buildReady is false', () => {
+    expect(shouldAutoApplyBuild({ ...baseState, buildReady: false })).toBe(false);
   });
 });
 

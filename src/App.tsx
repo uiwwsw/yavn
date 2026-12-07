@@ -1551,7 +1551,13 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
   const [updateBusy, setUpdateBusy] = useState(false);
   const resumeNotice = useVNStore((state) => state.resumeNotice);
   const updateGameId = readGameIdFromPath(window.location.pathname);
-  const updateWatch = useUpdateWatch({ gameId: updateGameId, contentVersion: game?.meta.version });
+  const autoApplyRef = useRef<() => void>(() => {});
+  const updateWatch = useUpdateWatch({
+    gameId: updateGameId,
+    contentVersion: game?.meta.version,
+    autoApply: () => autoApplyRef.current(),
+    gameKey: updateGameId,
+  });
   const reloadForUpdate = useCallback((intent?: 'fresh' | 'continue') => {
     setUpdateBusy(true);
     if (intent === 'continue') flushAutosave();
@@ -1559,13 +1565,12 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
     // A waiting service worker takes over first, so the reload boots the new build.
     void reloadIntoNewBuild();
   }, [updateGameId]);
+  // In a game the reload saves first and resumes the same scene; at the start gate it just reloads.
+  autoApplyRef.current = () => reloadForUpdate(game && !startGate ? 'continue' : undefined);
   const updateBanner = (inGame: boolean, template?: UiTemplateId) => (
-    <UpdateBanner uiTemplate={template} buildChanged={updateWatch.buildChanged}
-      contentChange={inGame ? updateWatch.contentChange : undefined} inGame={inGame} busy={updateBusy}
-      onReloadNow={() => reloadForUpdate(inGame ? 'continue' : undefined)}
+    <UpdateBanner uiTemplate={template} contentChange={inGame ? updateWatch.contentChange : undefined} inGame={inGame} busy={updateBusy}
       onRestartNewVersion={() => reloadForUpdate('fresh')}
       onContinueNewVersion={() => reloadForUpdate('continue')}
-      onDismissBuild={updateWatch.dismissBuild}
       onDismissContent={() => { updateWatch.dismissContent(); updateWatch.dismissBuild(); }} />
   );
   const [playerExperience, setPlayerExperience] = useState<PlayerExperienceSettings>(

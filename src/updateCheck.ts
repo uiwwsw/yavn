@@ -1,5 +1,5 @@
 import { parseGameRoute } from './gameRoute';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BUILD_INFO, type BuildIdentity } from './buildInfo';
 import { applyServiceWorkerUpdate, checkServiceWorkerUpdate, hasWaitingServiceWorker, onServiceWorkerWaiting } from './pwa/register';
 
@@ -76,6 +76,22 @@ export type UpdateWatchState = {
 };
 
 /**
+ * Decides whether a build-only update should apply automatically without showing a banner.
+ * Safe moment: the tab is hidden OR the player hasn't interacted yet (no pointerdown/keydown),
+ * we are online, not already applying, and no story content change is waiting for a choice.
+ */
+export function shouldAutoApplyBuild(state: {
+  buildReady: boolean;
+  hidden: boolean;
+  interacted: boolean;
+  online: boolean;
+  busy: boolean;
+  contentChoicePending: boolean;
+}): boolean {
+  return state.buildReady && state.online && !state.busy && !state.contentChoicePending && (state.hidden || !state.interacted);
+}
+
+/**
  * One build prompt for both signals: `/version.json` names a newer deployment, or a
  * new service worker finished installing and waits. Either one shows the same banner.
  */
@@ -114,14 +130,43 @@ export async function reloadIntoNewBuild(reload: () => void = () => window.locat
 
 /**
  * Polls `/version.json` and the game index every five minutes and whenever the tab
- * becomes visible again. It only reports; reloading is always the player's choice.
+ * becomes visible again. Build-only updates apply automatically at a safe moment
+ * (hidden tab or before first interaction). Story content changes still show the
+ * choice banner because that is a real player decision.
  */
-export function useUpdateWatch(options: { gameId?: string; contentVersion?: string; enabled?: boolean }) {
-  const { gameId, contentVersion, enabled = true } = options;
+export function useUpdateWatch(options: {
+  gameId?: string;
+  contentVersion?: string;
+  enabled?: boolean;
+  autoApply?: () => void;
+  gameKey?: string;
+}) {
+  const { gameId, contentVersion, enabled = true, autoApply, gameKey } = options;
   const [state, setState] = useState<UpdateWatchState>({ buildChanged: false });
   const [swWaiting, setSwWaiting] = useState(() => hasWaitingServiceWorker());
   const [dismissed, setDismissed] = useState<{ build?: string; content?: string }>({});
   useEffect(() => onServiceWorkerWaiting(setSwWaiting), []);
+
+  // Refs to read latest callbacks without re-registering listeners
+  const autoApplyRef = useRef(autoApply);
+  autoApplyRef.current = autoApply;
+  const gameKeyRef = useRef(gameKey);
+  gameKeyRef.current = gameKey;
+
+  // Track user interaction (first pointerdown or keydown, capture phase)
+  const interactedRef = useRef(false);
+  // Track whether autoApply has been called (never call twice)
+  const busyRef = useRef(false);
+
+  useEffect(() => {
+    const onInteract = () => { interactedRef.current = true; };
+    window.addEventListener('pointerdown', onInteract, { capture: true });
+    window.addEventListener('keydown', onInteract, { capture: true });
+    return () => {
+      window.removeEventListener('pointerdown', onInteract, { capture: true });
+      window.removeEventListener('keydown', onInteract, { capture: true });
+    };
+  }, []);
 
   useEffect(() => {
     if (!enabled) return;
@@ -155,10 +200,35 @@ export function useUpdateWatch(options: { gameId?: string; contentVersion?: stri
     };
   }, [enabled, gameId, contentVersion]);
 
+  // Build-only updates apply themselves at a safe moment: right after opening, or in the background.
+  const evaluateRef = useRef(() => {});
+  evaluateRef.current = () => {
+    const prompt = resolveBuildPrompt(state, swWaiting);
+    const contentKey = state.contentChange ? `${state.contentChange.from}>${state.contentChange.to}` : undefined;
+    const apply = autoApplyRef.current;
+    if (!apply || !shouldAutoApplyBuild({
+      buildReady: prompt.show && prompt.key !== dismissed.build,
+      hidden: document.visibilityState === 'hidden',
+      interacted: interactedRef.current,
+      online: navigator.onLine !== false,
+      busy: busyRef.current,
+      // A changed story waits for the player's own choice (start over or keep going).
+      contentChoicePending: Boolean(state.contentChange && gameKeyRef.current && contentKey !== dismissed.content),
+    })) return;
+    busyRef.current = true;
+    apply();
+  };
+  useEffect(() => { evaluateRef.current(); }, [state, swWaiting, dismissed]);
+  useEffect(() => {
+    const onVisibility = () => evaluateRef.current();
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, []);
+
   const prompt = resolveBuildPrompt(state, swWaiting);
   const contentKey = state.contentChange ? `${state.contentChange.from}>${state.contentChange.to}` : undefined;
   return {
-    buildChanged: prompt.show && prompt.key !== dismissed.build,
+    buildChanged: false,
     contentChange: contentKey && contentKey !== dismissed.content ? state.contentChange : undefined,
     dismissBuild: () => setDismissed((value) => ({ ...value, build: prompt.key })),
     dismissContent: () => setDismissed((value) => ({ ...value, content: contentKey })),
