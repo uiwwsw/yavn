@@ -22,7 +22,8 @@
     "notes": [
       "엔진 화면 언어와 작품 언어는 따로다. 지금 서재의 세 작품은 한국어다."
     ],
-    "applicationCategory": "EntertainmentApplication"
+    "applicationCategory": "EntertainmentApplication",
+    "motion": "branch"
   },
   "links": [
     {
