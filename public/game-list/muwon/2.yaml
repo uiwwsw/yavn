@@ -195,7 +195,6 @@ scenes:
           channel: action
           with: []
           text: "강치수가 발끝으로 낫 아래 짚을 헤집는다. 입은 열지 않는다."
-      - get: deokgu_sickle
       - clearSticker: { id: c3_sickle, leave: fadeOut }
       - set: { c3_sickle: true }
       - goto: c3_look
@@ -450,8 +449,7 @@ scenes:
           text: "증좌 없는 고발은 무고죄요. 알겠소?"
       - say:
           channel: record
-          text: "포교의 말을 반박할 증거를 고른다. 세 차례 증좌를 대지 못하면 판관은 대질을 끝낸다."
-      - set: { credibility: 3 }
+          text: "포교의 말을 반박할 증거를 고른다. 맞지 않는 증좌를 내면 판관이 되묻는다."
       - goto: c3_r1
 
   c3_r1:
@@ -485,7 +483,6 @@ scenes:
 
   c3_r1_wrong:
     actions:
-      - add: { credibility: -1 }
       - say:
           char: 강치수
           with: [서연, 도원]
@@ -494,11 +491,7 @@ scenes:
           char: 도원.troubled
           with: [서연]
           text: "의녀. 지금은 낫 이야기요."
-      - branch:
-          cases:
-            - when: { var: credibility, op: lte, value: 0 }
-              goto: c3_collapse
-          default: c3_r1
+      - goto: c3_r1
 
   c3_r1_right:
     actions:
@@ -580,16 +573,11 @@ scenes:
 
   c3_r2_wrong:
     actions:
-      - add: { credibility: -1 }
       - say:
           char: 강치수
           with: [서연, 도원]
           text: "엉뚱한 소리. 불 얘기를 하랬더니."
-      - branch:
-          cases:
-            - when: { var: credibility, op: lte, value: 0 }
-              goto: c3_collapse
-          default: c3_r2
+      - goto: c3_r2
 
   c3_r2_right:
     actions:
@@ -631,16 +619,11 @@ scenes:
 
   c3_r3_wrong:
     actions:
-      - add: { credibility: -1 }
       - say:
           char: 도원.troubled
           with: [서연]
           text: "그 비녀는 독을 가려내지 못하지 않았소. 자복이 틀렸다는 증좌를 대시오."
-      - branch:
-          cases:
-            - when: { var: credibility, op: lte, value: 0 }
-              goto: c3_collapse
-          default: c3_r3
+      - goto: c3_r3
 
   c3_accuse_chisu:
     actions:
@@ -664,75 +647,6 @@ scenes:
           message: "도원은 증거로 말하라고 했다. 덕구가 왼손으로 낫을 들어 보이려던 일을 떠올린다."
           recoverToChoice: c3_r3
 
-  c3_collapse:
-    actions:
-      - say:
-          char: 도원.troubled
-          with: [서연]
-          text: "그만하시오. 의녀의 말은 더 들을 수 없소. 자복대로 처결하겠소."
-      - say:
-          channel: narration
-          text: "옥졸이 덕구를 다시 데려간다. 처결은 9월 26일, 새남터다."
-      - say:
-          channel: thought
-          with: []
-          text: "덕구는 끌려가다 오른손으로 풀어진 짚신 끈을 쥐었다."
-      - set: { deokgu_saved: false }
-      - goto: c3_closed_case
-
-  c3_closed_case:
-    title: "대질이 끝난 뒤"
-    actions:
-      - bg: { id: alley_night, transition: fade, duration: 800, place: "9월 26일 저녁 · 새남터 아래" }
-      - music: night_well
-      - say:
-          channel: narration
-          text: "처결이 끝난 시신을 거두는 건 오작인이다."
-      - char: { id: 서연, position: left }
-      - char: { id: 막쇠, position: right }
-      - say:
-          char: 막쇠
-          with: [서연]
-          text: "아가씨, 발 쪽 좀 들어요."
-      - say:
-          channel: action
-          with: []
-          text: "막쇠가 덕구를 거적에 눕힌다. 나는 물을 떠 와 몸을 씻긴다."
-      - say:
-          channel: action
-          with: []
-          text: "왼손 손가락을 펴서 모아 보려 해도 끝까지 모이지 않는다."
-      - say:
-          char: 막쇠
-          with: [서연]
-          text: "…"
-      - bg: { id: hanseongbu_yard, transition: fade, duration: 700 }
-      - say:
-          channel: action
-          with: []
-          text: "시장을 보여 달랬더니 관아 서리가 접힌 공초만 내민다. 아랫줄에 덕구 이름과 손도장이 있다."
-      - say:
-          channel: action
-          with: []
-          text: "오른손 엄지다."
-      - music: null
-      - say: { channel: card, with: [], text: "그날 밤", autoAdvance: 1300 }
-      - say:
-          channel: action
-          with: []
-          continueLabel: "빈칸에 적는다"
-          text: "언해 앞쪽 빈칸에 처음으로 붓을 댄다."
-      - say:
-          channel: record
-          wait: 1600
-          unskippable: true
-          text: "짐꾼 덕구. 왼손으로는 낫을 쥐지 못함."
-      - say:
-          channel: action
-          with: []
-          text: "덕구의 짚신 한 켤레는 찾으러 오는 사람이 없어 내가 들고 나왔다."
-      - ending: forced_confession
-
   c3_r3_right:
     actions:
       - say:
@@ -755,24 +669,10 @@ scenes:
           char: 강치수.angry
           with: [서연, 도원]
           text: "…판관 나리가 후회하실 거요."
-      - branch:
-          cases:
-            - when: { var: credibility, op: gte, value: 3 }
-              goto: c3_clean_confront
-          default: c3_release
-
-  c3_clean_confront:
-    actions:
-      - add: { trust_dowon: 1 }
-      - say:
-          channel: action
-          with: [도원]
-          text: "도원이 공초 끝에 ‘의녀 검안과 대조함’이라고 적는다. 내 쪽을 한 번 본다."
       - goto: c3_release
 
   c3_release:
     actions:
-      - set: { deokgu_saved: true }
       - char: { id: 덕구, position: right }
       - effect: heal
       - say:

@@ -527,7 +527,6 @@ scenes:
           channel: action
           with: []
           text: "은비녀를 혀 밑에 넣고 한참 뒤 뺀다. 은빛 그대로다."
-      - get: silver_pin
       - clearSticker: { id: c2_pin, leave: fadeOut }
       - char: { id: 서연, position: left }
       - char: { id: 도원, position: center }
