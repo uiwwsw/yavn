@@ -309,7 +309,7 @@ scenes:
           with: [기찬]
           options:
             - text: "봉투를 뜯는다"
-              set: { env_a: true }
+              set: { env_a: true, who_a: true }
               goto: c1_env_open
             - text: "그대로 둔다"
               goto: c1_env_keep
@@ -319,7 +319,6 @@ scenes:
       - say: { channel: action, with: [], sound: staple, text: "심을 젖힌다. 사진 한 장이 나온다. 은색 재킷을 입은 키 큰 남자가 마이크를 쥐고 있고, 옆에 한복 입은 여자 가수가 서 있다." }
       - say: { channel: record, with: [], text: "사진 뒷면: 2009. 10. 달못 구민 노래자랑 인기상. 배동철." }
       - say: { channel: record, with: [], text: "쪽지: 동철 오빠 멋져요. — 가수 은하." }
-      - get: k_who_a
       - char: { id: 기찬, position: right }
       - say: { char: 기찬.sulk, with: [], text: "삼십 년 동안 한 번도 안 뜯은 건데요." }
       - say: { char: 나, with: [기찬], text: "이름이 나왔잖아요. 배동철." }
@@ -330,7 +329,6 @@ scenes:
 
   c1_env_keep:
     actions:
-      - add: { gichan: 1 }
       - say: { char: 나, with: [기찬], text: "됐어요. 다른 방법 찾죠." }
       - char: { id: 기찬, position: right }
       - say: { char: 기찬.soft, with: [], text: "어. 뜯을 줄 알았는데." }
@@ -380,8 +378,8 @@ scenes:
       - bg: { id: back_room, transition: dissolve, duration: 600 }
       - say: { channel: action, with: [], text: "가게 뒷방. 엄마 이불을 편다. 이불에서도 그 냄새가 난다. 창문을 열었다가 도로 닫는다." }
       - say: { channel: action, with: [], text: "장부를 들고 들어왔다. 맨 뒷장 빈 줄에 볼펜으로 적는다." }
-      - say: { channel: record, with: [], when: { var: k_who_a, op: eq, value: false }, text: "약국 뒤 키 큰 총각 — 반짝이 재킷. 누군지 모름." }
-      - say: { channel: record, with: [], when: { var: k_who_a, op: eq, value: true }, text: "약국 뒤 키 큰 총각 — 반짝이 재킷. 배동철. 주말에 달못초 운동장." }
+      - say: { channel: record, with: [], when: { var: who_a, op: eq, value: false }, text: "약국 뒤 키 큰 총각 — 반짝이 재킷. 누군지 모름." }
+      - say: { channel: record, with: [], when: { var: who_a, op: eq, value: true }, text: "약국 뒤 키 큰 총각 — 반짝이 재킷. 배동철. 주말에 달못초 운동장." }
       - say: { channel: record, with: [], text: "목련빌라 3층 새댁 — 한복. 여기는 주소가 있다." }
       - say: { channel: record, with: [], text: "치마 줄여 달라는 학생 — 교복 치마. 18년 전 학생. 누군지 모름." }
       - say: { channel: record, with: [], text: "과일 트럭 — 검정 양복. 기찬이 말을 아낀다." }

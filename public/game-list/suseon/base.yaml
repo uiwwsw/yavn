@@ -143,10 +143,6 @@ assets:
 state:
   player_name: "한솔"
   money: 0
-  gichan: 0
-  sat_left: 3
-  allies: 0
-  l1: 0
   c1_rack: false
   c1_rules: false
   c1_ledger: false
@@ -156,30 +152,23 @@ state:
   t_c: false
   t_d: false
   t_e: false
+  who_a: false
+  who_c: false
   env_a: false
   env_c: false
   env_e: false
   d_b: false
   d_a: false
   d_c: false
-  d_l: false
   a_ok: false
   b_ok: false
   c_ok: false
-  l_done: false
-  e_book: false
   e_proper: false
   told_truth: false
-  son_soft: false
-  opened_mine: false
-  mended: false
   g_a: false
   g_b: false
   g_c: false
   g_d: false
-  g_e: false
-  g_f: false
-  scrapped_left: false
 
 inventory:
   k_bill:
@@ -224,57 +213,21 @@ inventory:
     image: assets/items/tag_e.svg
     category: "꼬리표"
     order: 70
-  k_who_a:
-    name: "총각은 배동철"
-    description: "배동철. 2009년 구민 노래자랑에 반짝이를 입고 나가 인기상을 탔다. 지금은 주민자치위원장이고, 주말에는 달못초 운동장에서 공을 찬다."
-    image: assets/items/ledger.svg
-    category: "장부"
-    order: 80
-  k_who_c:
-    name: "학생은 서유나"
-    description: "서유나. 2008년에 달못고 2학년 3반이었다. 지금은 달못요양병원 간호사다."
-    image: assets/items/ledger.svg
-    category: "장부"
-    order: 90
   k_marks:
     name: "장부의 표시"
-    description: "동그라미는 외상. 별은 돈 안 받는 손님. 세모는 싸운 사람. 말일마다 적힌 ‘방 25’는 방앗간 집 빨래로 월세 25만 원을 깐 것. 1996년 3월부터 올해 1월까지 삼백오십아홉 줄이다. 2011년 줄: ‘보일러 내 돈 80. 영감 OK.’"
+    description: "동그라미는 외상. 별은 돈 안 받는 손님. 세모는 싸운 사람. 말일마다 적힌 ‘방 25’는 방앗간 집 빨래로 월세 25만 원을 깐 것. 1996년 3월부터 올해 1월까지 삼백오십아홉 줄이다."
     image: assets/items/ledger.svg
     category: "장부"
     order: 100
-  k_wed:
-    name: "수요일 빨래"
-    description: "서유나의 말. 엄마는 수요일 두 시마다 302호 오만복의 빨래를 걷어 가서 목요일에 다려다 놓았다. 돈은 안 받았다. ‘방앗간 세 까는 거요’라고 했다."
-    image: assets/items/ledger.svg
-    category: "장부"
-    order: 110
-  k_demolish:
-    name: "어차피 헐 건물"
-    description: "배동철의 말. 건물을 산 쪽이 5월에 통째로 헌다. 주민자치회에 철거 신고가 벌써 들어왔다. 부술 집을 원래대로 해 놓을 이유가 없다."
-    image: assets/items/ledger.svg
-    category: "장부"
-    order: 120
   k_book:
     name: "영감의 수첩"
     description: "오만복의 주머니 수첩. ‘세탁소 세 50. 25는 돈으로, 25는 우리 집 빨래로 침. 96년부터. 말로 한 약속.’ 달마다 받은 날이 적혀 있다."
     image: assets/items/pocketbook.svg
     category: "장부"
     order: 130
-  k_fold:
-    name: "자르지 않고 접는다"
-    description: "엄마의 수선법. 기장을 줄일 때 천을 자르지 않고 접어서 박는다. 그래야 도로 내릴 수 있다. ‘사람은 크고, 마음은 바뀌어.’"
-    image: assets/items/hem.svg
-    category: "장부"
-    order: 140
   k_mytag:
     name: "맨 끝 꼬리표"
     description: "엄마가 장부와 꼬리표에 이름으로 적은 손님은 하나뿐이다. 감색 정장. ‘바지 단 다시 내림. 본인이 와서 입어 봐야 함.’ 16.3부터 25.3까지 날짜가 열 개. 아홉 개에 줄이 그어져 있다."
     image: assets/items/tag_me.svg
     category: "꼬리표"
     order: 150
-  k_rule4:
-    name: "규칙 넷"
-    description: "달력 뒤에 한 줄이 더 있었다. ‘넷. 문 닫을 때 다리미 코드 뽑았나 본다.’"
-    image: assets/items/rule4.svg
-    category: "장부"
-    order: 160
