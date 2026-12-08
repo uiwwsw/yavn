@@ -1,6 +1,6 @@
 {
   "schemaVersion": 5,
-  "generatedAt": "2026-12-05T03:23:11.278Z",
+  "generatedAt": "2026-12-08T00:28:45.307Z",
   "games": [
     {
       "id": "makcha",
@@ -139,9 +139,9 @@
       "name": "수선",
       "path": "/game-list/suseon/",
       "author": "uiwwsw",
-      "version": "1.0.0",
-      "summary": "엄마가 세상을 떠나고 세탁소는 일요일 저녁에 문을 닫는다. 십 년 만에 돌아온 자식이 찾아가지 않은 옷 여섯 벌의 주인을 찾아다닌다. 꼬리표에는 이름 대신 엄마가 붙인 별명만 적혀 있다. 살인도 범인도 없는 사흘짜리 생활극. 5장, 결말 여섯 가지.",
-      "summaryEn": "After their mother dies, her dry-cleaning shop must close by Sunday evening. Back after ten years, her child spends three days finding the owners of six unclaimed garments. The tags carry no names, only the nicknames she gave people. A neighborhood drama with no murder and no culprit. Five chapters, six endings.",
+      "version": "1.1.0",
+      "summary": "엄마가 세상을 떠나고 세탁소는 일요일 저녁에 문을 닫는다. 십 년 만에 돌아온 자식이 찾아가지 않은 옷 여섯 벌의 주인을 찾아다닌다. 꼬리표에는 이름 대신 엄마가 붙인 별명만 적혀 있다. 살인도 범인도 없는 사흘짜리 생활극. 5장, 결말 네 가지.",
+      "summaryEn": "After their mother dies, her dry-cleaning shop must close by Sunday evening. Back after ten years, her child spends three days finding the owners of six unclaimed garments. The tags carry no names, only the nicknames she gave people. A neighborhood drama with no murder and no culprit. Five chapters, four endings.",
       "thumbnail": "/game-list/suseon/assets/bg/title.svg",
       "tags": [
         "drama",
@@ -181,10 +181,10 @@
         }
       ],
       "chapterCount": 5,
-      "endingCount": 6,
+      "endingCount": 4,
       "seo": {
         "title": "수선",
-        "description": "엄마가 세상을 떠나고 세탁소는 일요일 저녁에 문을 닫는다. 십 년 만에 돌아온 자식이 사흘 동안, 찾아가지 않은 옷의 주인을 찾아다닌다. 꼬리표에는 이름 대신 엄마가 붙인 별명만 적혀 있다. 5장 생활극, 결말은 여섯 가지입니다.",
+        "description": "엄마가 세상을 떠나고 세탁소는 일요일 저녁에 문을 닫는다. 십 년 만에 돌아온 자식이 사흘 동안, 찾아가지 않은 옷의 주인을 찾아다닌다. 꼬리표에는 이름 대신 엄마가 붙인 별명만 적혀 있다. 5장 생활극, 결말은 네 가지입니다.",
         "keywords": [
           "세탁소",
           "생활 드라마",

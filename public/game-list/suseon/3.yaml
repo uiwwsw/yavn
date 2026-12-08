@@ -20,7 +20,7 @@ scenes:
           with: []
           when:
             all:
-              - { var: e_book, op: eq, value: false }
+              - { var: e_proper, op: eq, value: false }
               - { var: env_e, op: eq, value: false }
           text: "수첩은요. 병원에서 받아 왔어요?"
       - say:
@@ -28,7 +28,7 @@ scenes:
           with: [기찬]
           when:
             all:
-              - { var: e_book, op: eq, value: false }
+              - { var: e_proper, op: eq, value: false }
               - { var: env_e, op: eq, value: false }
           text: "주머니에 도로 넣어 드렸어요. 물어볼 수가 없어서요."
       - say:
@@ -36,7 +36,7 @@ scenes:
           with: []
           when:
             all:
-              - { var: e_book, op: eq, value: false }
+              - { var: e_proper, op: eq, value: false }
               - { var: env_e, op: eq, value: false }
           text: "…사장님이면 그랬을 거예요. 손해는 손해고요."
       - say: { channel: action, with: [기찬], text: "벽을 치운다. 요금표, 영업신고증, 농협 달력. 달력은 2월에 멈춰 있다. 그 뒤로는 아무도 넘기지 않았다." }
@@ -44,7 +44,6 @@ scenes:
       - sticker: { id: c4_rule4, image: rule4_sticker, x: 50, y: 34, width: "clamp(220px, 34%, 420px)", enter: fadeIn }
       - say: { channel: record, with: [], text: "넷. 문 닫을 때 다리미 코드 뽑았나 본다." }
       - clearSticker: { id: c4_rule4, leave: fadeOut }
-      - get: k_rule4
       - say: { char: 기찬, with: [], text: "어. 넷이 있었네요." }
       - say: { char: 기찬, with: [], text: "이건 손님 보라고 쓴 게 아니네요. 본인 보라고 쓴 거지. 달력 넘길 때마다 보이게요." }
       - say: { channel: thought, with: [기찬], text: "엄마는 쓰러진 날 다리미를 켜 놓고 있었다. 코드를 뽑은 사람은 기찬이다. 규칙 넷은 그날 처음으로 엄마가 못 지켰다." }
@@ -82,8 +81,8 @@ scenes:
       - say: { char: 나, with: [기찬], text: "어깨는 일하면 도로 넓어져요. 그때 내면 되니까요." }
       - say: { channel: action, with: [기찬], sound: hiss, text: "다리미로 솔기를 누른다. 김이 오른다. 기찬이 다시 입는다. 어깨선이 어깨 끝에 걸린다." }
       - say: { char: 기찬.soft, with: [], text: "…맞네요." }
-      - set: { mended: true, g_d: true }
-      - add: { gichan: 1, money: 20 }
+      - set: { g_d: true }
+      - add: { money: 20 }
       - say: { char: 기찬.soft, with: [], text: "인수증 쓸게요. ‘과일 트럭 양복 한 벌, 주기찬 받음.’ 사장님 장부 식으로요." }
       - goto: c4_last
 
@@ -113,16 +112,8 @@ scenes:
       - music: null
       - say: { channel: action, with: [], text: "네 시. 레일 맨 끝. 지퍼 달린 옷 커버가 걸려 있다. 꼬리표는 글씨가 안으로 가게 뒤집혀 묶여 있다." }
       - char: { id: 기찬, position: right }
-      - say: { char: 기찬, with: [], text: "그건 사장님이 저한테도 못 만지게 한 거예요. 어떻게 할지는 간판 씨가 정해요." }
-      - choice:
-          key: c4_open
-          prompt: "꼬리표가 손끝에 닿는다."
-          with: [기찬]
-          options:
-            - text: "꼬리표를 뒤집는다"
-              goto: c4_turn
-            - text: "뒤집지 않고 기찬에게 맡긴다"
-              goto: c4_leave
+      - say: { char: 기찬, with: [], continueLabel: "꼬리표를 뒤집는다", text: "그건 사장님이 저한테도 못 만지게 한 거예요. 뒤집어 봐요. 그건 간판 씨만 뒤집을 수 있어요." }
+      - goto: c4_turn
 
   c4_turn:
     actions:
@@ -147,7 +138,6 @@ scenes:
       - sticker: { id: c4_hem, image: hem_sticker, x: 50, y: 34, width: "clamp(200px, 30%, 380px)", enter: fadeIn }
       - say: { char: 기찬, with: [], text: "잘랐으면 못 내려요. 접어서 줄인 거예요. 그날 바로 도로 내렸네요. 박은 실이 같은 타래예요." }
       - clearSticker: { id: c4_hem, leave: fadeOut }
-      - get: k_fold
       - say: { channel: thought, with: [기찬], text: "자르지 않고 접었다. 그래서 내릴 수 있었다. 엄마는 그날 아침에 내려 놓고, 내가 와서 입어 보기를 십 년 동안 기다렸다." }
       - choice:
           key: c4_try
@@ -169,7 +159,6 @@ scenes:
       - char: { id: 기찬, position: right }
       - say: { char: 기찬.soft, with: [], text: "단은 딱 맞네요. 어깨는 간판 씨가 컸고요. 내 드릴까요? 시접 남아 있을 텐데요." }
       - say: { char: 나, with: [기찬], text: "아뇨. 이건 이대로 입을게요." }
-      - set: { opened_mine: true, g_f: true }
       - add: { money: 20 }
       - goto: c4_end
 
@@ -178,19 +167,6 @@ scenes:
       - say: { channel: action, with: [기찬], text: "바지를 도로 접어 커버에 넣는다. 지퍼를 올린다. 꼬리표는 글씨가 밖으로 보이게 다시 묶는다." }
       - say: { char: 기찬, with: [], text: "안 입어 봐요? ‘본인이 와서 입어 봐야 함’인데요." }
       - say: { char: 나, with: [기찬], text: "왔잖아요. 입는 건 서울 가서 할게요." }
-      - set: { opened_mine: true, g_f: true }
-      - add: { money: 20 }
-      - goto: c4_end
-
-  c4_leave:
-    actions:
-      - say: { channel: action, with: [기찬], text: "손을 내린다. 꼬리표는 뒤집힌 채로 흔들리다 멈춘다." }
-      - say: { char: 나, with: [기찬], text: "이건 기찬 씨가 맡아 줘요. 저는 못 보겠어요." }
-      - say: { char: 기찬, with: [], text: "뭔지 알고 그러는 거예요?" }
-      - say: { char: 나, with: [기찬], text: "모르니까요." }
-      - say: { channel: action, with: [기찬], text: "기찬이 커버째 내려서 제 가방 옆에 세운다. 꼬리표는 건드리지 않는다." }
-      - say: { char: 기찬, with: [], text: "보관증 쓸게요. 사장님이 십 년을 건 옷이라 제가 버릴 수는 없어요. 찾으러 오세요. 언제든요." }
-      - set: { g_f: true }
       - add: { money: 20 }
       - goto: c4_end
 
