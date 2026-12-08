@@ -115,7 +115,7 @@ describe('막차 full playthrough', () => {
     const { state, picked, seen } = await play(best);
     expect(state.gameOver, picked.join('\n')).toBeUndefined();
     expect(state.resolvedEndingId, picked.join('\n')).toBe('terminus');
-    expect(state.routeVars).toMatchObject({ truth: 4, lights: 3, baek_alive: true, journal_safe: true });
+    expect(state.routeVars).toMatchObject({ truth: 4, lights: 3, journal_safe: true });
     // The light count falls by one each night and the notebook survives every rewind.
     const [first, saved, read, rule] = order(seen, '손바닥 밑에서', '살렸다. 끝났다고', '언니였다.', '한 번도 일지가 할아버지 손에도');
     expect(first).toBeGreaterThan(-1);
@@ -137,21 +137,20 @@ describe('막차 full playthrough', () => {
     expect(state.resolvedEndingId).toBe('got_off');
   }, 60000);
 
-  it('proves everything but loses him when the cup is watched and nobody swaps it', async () => {
+  it('still reaches the terminus without the seat visit', async () => {
     await start();
     const { state, picked } = await play({
       ...loops,
       c5_hub: ['기관실 무전 (3분)', '4호차 13석, 다인 (2분)', '4호차 11석, 할머니 (3분)', '00시 10분을 기다린다'],
       c5_jacket: '00시 21분 영수증을 기다린다',
-      c5_cup: '지켜본다',
       c5_shelf: '수하물칸에 먼저 가서 숨는다',
       c5_r1: '불이 노랗다',
       c5_r2: '00:21 영수증',
       c5_r3: '다인의 영상 00:31',
       c5_r4: '일지의 점검표',
     });
-    expect(state.resolvedEndingId, picked.join('\n')).toBe('late_terminus');
-    expect(state.routeVars).toMatchObject({ truth: 4, baek_alive: false });
+    expect(state.resolvedEndingId, picked.join('\n')).toBe('terminus');
+    expect(state.routeVars).toMatchObject({ truth: 4, journal_safe: true });
   }, 60000);
 
   it('goes dark when the wrong name is called until every light is out', async () => {
@@ -163,7 +162,7 @@ describe('막차 full playthrough', () => {
 
   it('rewinds the last night when the journal is left in the golf bag', async () => {
     await start();
-    const route: Route = { ...best, c5_hub: '00시 10분을 기다린다', c5_shelf: '카페칸에서 기다린다', c5_jacket: '00시 21분 영수증을 기다린다', c5_cup: '지켜본다', c5_r1: '할 말이 없다', c5_r2: '할 말이 없다', c5_r3: '할 말이 없다' };
+    const route: Route = { ...best, c5_hub: '00시 10분을 기다린다', c5_shelf: '카페칸에서 기다린다', c5_jacket: '00시 21분 영수증을 기다린다', c5_r1: '할 말이 없다', c5_r2: '할 말이 없다', c5_r3: '할 말이 없다', c5_r4: '할 말이 없다' };
     const { state, picked } = await play(route);
     // Every retry of the last night fails the same way until the lights run out.
     expect(state.resolvedEndingId, picked.join('\n')).toBe('endless');

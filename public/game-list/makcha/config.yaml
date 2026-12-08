@@ -2,9 +2,9 @@ title: "막차"
 pov: "승무원 한지오"
 author:
   name: "uiwwsw"
-version: "1.0.0"
+version: "1.1.0"
 seo:
-  description: "마지막 근무 날 밤, 야간열차 승무원 한지오는 열차가 고리굴에 들어갈 때마다 한 시간 전으로 돌아간다. 매번 죽는 승객은 지오가 평생 미워한 퇴직 기관사다. 수첩에 적은 것만 들고 같은 한 시간을 다시 살며 범인을 찾는 5장 시간 반복 추리극. 결말은 다섯 가지입니다."
+  description: "마지막 근무 날 밤, 야간열차 승무원 한지오는 열차가 고리굴에 들어갈 때마다 한 시간 전으로 돌아간다. 매번 죽는 승객은 지오가 평생 미워한 퇴직 기관사다. 수첩에 적은 것만 들고 같은 한 시간을 다시 살며 범인을 찾는 5장 시간 반복 추리극. 결말은 네 가지입니다."
   keywords:
     - "시간 반복"
     - "타임루프 추리"
@@ -34,7 +34,7 @@ startScreen:
   titleColor: "#f1ede2"
   startButtonText: "승무원실에서 깨어난다"
   buttonPosition: bottom-left
-  eyebrow: "23:52 원주 → 00:52 고리굴 · 5장 · 결말 5종"
+  eyebrow: "23:52 원주 → 00:52 고리굴 · 5장 · 결말 4종"
   subtitle: "고리굴에 들어가면 한 시간 전으로 돌아간다. 매번 죽는 사람은 엄마를 죽게 한 기관사다."
   scene:
     layout: split
@@ -54,13 +54,6 @@ endings:
     background: gangneung_dawn
     music: dawn
     tone: hopeful
-  late_terminus:
-    title: "늦은 종착"
-    message: "열차는 고리굴을 빠져나왔다. 강릉역에서 강태우는 경찰을 따라갔다. 그를 불러 세운 노인은 그 자리에 없었다."
-    epilogue: "일지 마지막 장에 지오가 오늘 날짜와 백성호의 이름을 적었다. 4호차 형광등은 일곱 개가 다 켜져 있었다."
-    background: gangneung_dawn
-    music: dawn
-    tone: tragic
   saved_one:
     title: "살린 사람"
     message: "백성호는 살았고 일지도 무사했다. 강태우는 강릉역에서 아무 일 없다는 듯 택시를 탔다."

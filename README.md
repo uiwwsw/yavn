@@ -1136,9 +1136,9 @@ scenes:
 
 - `/game-list/makcha/`(5장)는 시간 반복 추리극입니다. 마지막 근무 날 밤, 야간열차 승무원 한지오는 열차가 고리굴에 들어가는 00시 52분마다 23시 52분으로 돌아갑니다. 매번 죽는 승객은 지오가 15년 동안 엄마를 죽게 했다고 믿어 온 퇴직 기관사 백성호입니다. 회사·노선·역·터널은 모두 지어낸 것입니다.
 - 사람들은 매번 잊고 지오의 수첩만 남습니다. 수첩 항목은 소지품(`get`)으로 쌓이고, 다음 회차에서 `requires`·`lockedText`로 잠긴 질문과 지름길을 엽니다. 회차가 시작될 때마다, 그리고 틀린 사람을 지목할 때마다 4호차 형광등이 하나씩 꺼지고 다 꺼지면 「끝나지 않는 막차」에서 끝납니다.
-- 마지막 회차는 00시 10분까지 18분을 누구에게 쓸지 고르는 계획 퍼즐입니다. 다 할 수는 없어서, 지난 회차에서 얻은 지름길이 있어야 커피·일지·영수증·영상·출입증을 모아 카페칸에서 강태우의 네 반박에 답할 수 있습니다. 결말은 「종착」, 「늦은 종착」, 「살린 사람」, 「내린 사람」, 「끝나지 않는 막차」 다섯입니다.
+- 마지막 회차는 00시 10분까지 18분을 누구에게 쓸지 고르는 계획 퍼즐입니다. 다 할 수는 없어서, 지난 회차에서 얻은 지름길이 있어야 커피·일지·영수증·영상·출입증을 모아 카페칸에서 강태우의 네 반박에 답할 수 있습니다. 결말은 「종착」, 「살린 사람」, 「내린 사람」, 「끝나지 않는 막차」 넷입니다.
 - 배경 10장, 인물 6명(표정 포함 15장), 소품 11종은 `scripts/generate-makcha-art.py`로, 배경음 4곡과 효과음 4개는 `scripts/generate-game-audio.py --game makcha`로 만든 원본입니다.
-- 원작 소설은 [`docs/novels/makcha.ko.md`](docs/novels/makcha.ko.md), 기획·시간표·수첩 단서·결말 조건은 [`docs/MAKCHA_GAME_BIBLE.ko.md`](docs/MAKCHA_GAME_BIBLE.ko.md)에 있습니다. 구조와 에셋은 `src/makchaGame.test.ts`, 다섯 결말과 실패 회차는 `src/makchaPlaythrough.test.ts`가 실제 엔진으로 끝까지 플레이해 확인합니다.
+- 원작 소설은 [`docs/novels/makcha.ko.md`](docs/novels/makcha.ko.md), 기획·시간표·수첩 단서·결말 조건은 [`docs/MAKCHA_GAME_BIBLE.ko.md`](docs/MAKCHA_GAME_BIBLE.ko.md)에 있습니다. 구조와 에셋은 `src/makchaGame.test.ts`, 네 결말과 실패 회차는 `src/makchaPlaythrough.test.ts`가 실제 엔진으로 끝까지 플레이해 확인합니다.
 
 ## 수선
 

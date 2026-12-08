@@ -191,7 +191,6 @@ scenes:
       - char: { id: 강태우, position: right }
       - say: { channel: action, with: [강태우], text: "00시 24분. 넥타이가 커피 두 잔을 들고 노인 옆 통로에 선다. 허리를 깊이 숙이고 한 잔을 탁자에 놓는다. 노인은 귀찮다는 얼굴로 고개만 끄덕인다." }
       - say: { char: 할머니, with: [지오], text: "두 잔이여, 두 잔. 넥타이가 커피를 두 잔 들고 와서 하나는 영감 줬어. 내가 다 봤어. 자기 건 안 마시대? 이상혀." }
-      - get: k_two_cups
       - say: { channel: thought, with: [], text: "기다린다. 무엇을 기다리는지 안다. 저 컵이 입에 닿는 순간을." }
       - char: { id: 백성호, position: right }
       - say: { channel: action, with: [백성호], text: "00시 33분. 노인이 컵을 든다." }
@@ -236,7 +235,6 @@ scenes:
       - say: { channel: action, with: [강태우], text: "통로 건너편의 넥타이가 나를 본다. 웃고 있지 않다. 아주 잠깐. 그리고 다시 웃는다." }
       - say: { char: 강태우, with: [백성호], text: "아이고, 괜찮으세요, 아버님? 제가 금방 한 잔 더 사다 드릴게요." }
       - say: { char: 백성호, with: [강태우], text: "됐소. 내는 원래 커피 안 묵는다. 니가 자꾸 주니까 묵은 기지." }
-      - get: k_spill
       - goto: c2_solje
 
   c2_solje:
