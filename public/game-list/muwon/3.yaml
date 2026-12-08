@@ -358,7 +358,6 @@ scenes:
               set: { time_fixed: true }
               goto: c4_time_fixed
             - text: "오늘 낮, 오차를 함께 적는다"
-              add: { trust_dowon: 1 }
               goto: c4_time_honest
 
   c4_time_fixed:
@@ -536,7 +535,6 @@ scenes:
           with: [서연]
           text: "청심원에 들어갈 우황을 빼서 여기 쟁이고, 주머니엔 석회를 넣었군."
       - get: fake_pill
-      - get: seal_mark
       - set: { c4_box: true }
       - goto: c4_storeroom
 

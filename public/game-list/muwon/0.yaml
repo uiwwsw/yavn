@@ -494,7 +494,6 @@ scenes:
 
   c1_show_hands:
     actions:
-      - add: { trust_dowon: 1 }
       - say:
           char: 서연
           with: [강치수, 도원]

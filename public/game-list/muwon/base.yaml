@@ -164,15 +164,12 @@ assets:
 
 state:
   player_name: "서연"
-  trust_dowon: 0
   night_pouch: false
   night_first: false
   trust_yeogeum: 0
-  credibility: 4
-  truth: 0
+  order_proven: false
   makssoe_hurt: false
   makssoe_alive: true
-  deokgu_saved: false
   struck_deal: false
   ledger_whole: false
   servant_beaten: false
@@ -228,30 +225,18 @@ inventory:
     image: assets/items/ledger_page.svg
     category: "증거"
     order: 41
-  silver_pin:
-    name: "은비녀"
-    description: "박씨를 검안할 때 쓴 비녀. 검게 변하지 않았지만 그걸로 독이 없었다고 단정할 수는 없다."
-    image: assets/items/silver_pin.svg
-    category: "검안 도구"
-    order: 50
   poison_note:
     name: "닭 실험 기록"
-    description: "박씨 콧속에 그을음 없음. 입에 물렸던 밥을 먹은 닭이 반 식경 안에 쓰러짐. 불이 나기 전에 독을 먹었다."
+    description: "박씨 콧속에 그을음 없음. 입에 물렸던 밥을 먹은 닭이 반 식경 안에 쓰러짐. 불이 나기 전에 독을 먹었다. 은비녀는 변하지 않았지만 그걸로 독이 없다고는 못 한다."
     image: assets/items/poison_note.svg
     category: "검안 기록"
     order: 60
   wound_rubbing:
     name: "상처 탁본"
-    description: "박씨 목의 칼자국을 종이에 떠 둔 것. 숨이 끊어진 뒤에 그은 자국. 오른쪽 위에서 왼쪽 아래로 비스듬하고, 너비는 한 치다."
+    description: "박씨 목의 칼자국을 종이에 떠 둔 것. 숨이 끊어진 뒤에 그은 자국. 오른쪽 위에서 왼쪽 아래로 비스듬하고, 너비는 한 치다. 포도청이 내놓은 덕구의 낫은 날이 두 치를 넘는다."
     image: assets/items/wound_rubbing.svg
     category: "검안 기록"
     order: 70
-  deokgu_sickle:
-    name: "덕구의 낫"
-    description: "포도청이 흉기라고 내놓은 낫. 날 너비가 두 치를 넘고, 녹 사이에 피가 없다."
-    image: assets/items/sickle.svg
-    category: "증거"
-    order: 80
   child_pouch:
     name: "점순 어미의 주머니"
     description: "9월 24일 점순 어미가 장에서 산 감청 비단 주머니. 분이의 바늘땀. 약 냄새가 없고, 쪼갠 반 환은 속이 희다."
@@ -278,16 +263,10 @@ inventory:
     order: 100
   fake_pill:
     name: "가짜 청심원"
-    description: "전의감 빙실 상자의 감청 주머니에 든 환약. 쪼개 보니 속이 흰 석회다. 상자 밑 얼음 일곱 덩이 위엔 빼돌린 우황 단지."
+    description: "전의감 빙실 상자의 감청 주머니에 든 환약. 쪼개 보니 속이 흰 석회다. 상자 밑 얼음 일곱 덩이 위엔 빼돌린 우황 단지. 상자에 찍힌 도장은 얼음 출납부와 같고, 인장 대장에는 한명재 몫이다."
     image: assets/items/fake_pill.svg
     category: "증거"
     order: 110
-  seal_mark:
-    name: "전의감 도장"
-    description: "얼음 출납부와 청심원 상자에 같은 도장이 찍혀 있다. 오른쪽 아래 모서리가 깨진 자국까지 같다. 인장 대장에는 한명재 몫."
-    image: assets/items/seal_mark.svg
-    category: "증거"
-    order: 120
   eonhae_margin:
     name: "언해 맨 뒷장"
     description: "송 의녀가 정조 14년 동짓달에 적은 기록. 아이 둘, 옆 약방 청심원, 남빛 주머니, 약 냄새 없음. 주머니를 거둬 간 의관의 이름은 묻지 못함. 등잔 든 아이의 이름이 적혀 있다."

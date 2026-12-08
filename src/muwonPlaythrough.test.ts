@@ -38,13 +38,16 @@ const best: Route = {
   c4_ambush: '얼음 더미를 밀어 넘어뜨린다',
   c4_servant: '곤장은 안 된다고 한다',
   t2: '주머니 주문서',
+  t2_retry: '주머니 주문서',
   t3_doorway: '약재실 문간의 의관',
   t4_time: '윤길의 시장',
   t5_margin: '언해 맨 뒷장',
   margin_desk: ['언해 첫 장', '언해 맨 뒷장'],
 };
 
-async function play(route: Route, maxSteps = 5000) {
+// `firstTry` names an answer to give the first time a choice comes up; after that the route's answer is used.
+async function play(route: Route, firstTry: Record<string, string> = {}, maxSteps = 5000) {
+  const tried = new Set<string>();
   const picked: string[] = [];
   const seen = new Set<string>();
   for (let step = 0; step < maxSteps; step += 1) {
@@ -56,7 +59,8 @@ async function play(route: Route, maxSteps = 5000) {
     if (state.choiceGate.active && !state.busy) {
       const key = state.choiceGate.key ?? '';
       const options = state.choiceGate.options;
-      const plan = route[key];
+      const plan = firstTry[key] !== undefined && !tried.has(key) ? firstTry[key] : route[key];
+      tried.add(key);
       const wanted = Array.isArray(plan) ? plan.find((text) => options.some((option) => option.text === text)) : plan;
       // Investigation boards cycle through unexplored targets; take the first that is shown.
       const index = wanted === undefined ? 0 : options.findIndex((option) => option.text === wanted);
@@ -136,7 +140,7 @@ describe('무원 full playthrough', () => {
     expect(seen.some((text) => text.includes('의녀 송씨에게 씌운 죄는 지운다'))).toBe(true);
     expect(state.isFinished).toBe(true);
     expect(state.routeVars).toMatchObject({
-      truth: 4, trust_dowon: 3, deokgu_saved: true, makssoe_alive: true, servant_beaten: false, ledger_whole: false, player_name: '서연',
+      order_proven: true, makssoe_alive: true, servant_beaten: false, ledger_whole: false, player_name: '서연',
     });
     expect(state.resolvedEndingId).toBe('muwon');
   }, 90000);
@@ -153,7 +157,7 @@ describe('무원 full playthrough', () => {
     expect(seen.some((text) => text.includes('셈은 하고 왔어요'))).toBe(false);
     expect(seen.some((text) => text.includes('박씨는 그 도장에서 약을 받았구나'))).toBe(true);
     expect(seen.some((text) => text.includes('문설주에 기대는 사람은 없다'))).toBe(true);
-    expect(state.routeVars).toMatchObject({ truth: 4, makssoe_hurt: true, makssoe_alive: false, ledger_whole: true, trust_yeogeum: 0 });
+    expect(state.routeVars).toMatchObject({ order_proven: true, makssoe_hurt: true, makssoe_alive: false, ledger_whole: true, trust_yeogeum: 0 });
     expect(state.resolvedEndingId).toBe('late_muwon');
   }, 90000);
 
@@ -164,17 +168,16 @@ describe('무원 full playthrough', () => {
     expect(seen.some((text) => text.includes('여금이 문간에서 한 번 돌아본다'))).toBe(true);
     expect(seen.some((text) => text.includes('구월 열아흐레 받음'))).toBe(false);
     expect(seen.some((text) => text.includes('여금은 오지 않았다'))).toBe(true);
-    expect(state.routeVars).toMatchObject({ truth: 3, makssoe_alive: true, ledger_whole: false, trust_yeogeum: 0 });
+    expect(state.routeVars).toMatchObject({ order_proven: false, makssoe_alive: true, ledger_whole: false, trust_yeogeum: 0 });
     expect(state.resolvedEndingId).toBe('covered_ledger');
   }, 90000);
 
-  it('lets the judge sit back when trust was never earned', async () => {
+  it('has the judge vouch for her whatever was chosen, and lets the fixed hour be thrown back at her', async () => {
     await start();
     const { state, seen } = await play({ ...best, c1_accuse: '실의 출처를 조사한다', c4_time: '오늘 낮이라고 못 박는다' });
-    expect(seen.some((text) => text.includes('이름은 적었으나, 그 이상은 장담하지 못하겠소'))).toBe(true);
-    expect(seen.some((text) => text.includes('본 사람 입으로 듣는 것이 옳소'))).toBe(false);
+    expect(seen.some((text) => text.includes('본 사람 입으로 듣는 것이 옳소'))).toBe(true);
     expect(seen.some((text) => text.includes('얼음 속 송장을 시진까지 안다는 말은 쓰지 않는다'))).toBe(true);
-    expect(state.routeVars).toMatchObject({ trust_dowon: 1, time_fixed: true, credibility: 2, truth: 4 });
+    expect(state.routeVars).toMatchObject({ time_fixed: true, order_proven: true });
     expect(state.resolvedEndingId).toBe('muwon');
   }, 90000);
 
@@ -184,7 +187,7 @@ describe('무원 full playthrough', () => {
     expect(seen.some((text) => text.includes('반 환씩 먹인 두 집 아이는 살았다'))).toBe(true);
     expect(seen.some((text) => text.includes('곤장 아래 받은 자복이라 채택되지 않았다'))).toBe(true);
     expect(seen.some((text) => text.includes('하인, 이름 모름. 왼손잡이. 곤장 열 대에 자복'))).toBe(true);
-    expect(state.routeVars).toMatchObject({ servant_beaten: true, truth: 4 });
+    expect(state.routeVars).toMatchObject({ servant_beaten: true, order_proven: true });
     expect(state.resolvedEndingId).toBe('half_verdict');
   }, 90000);
 
@@ -212,32 +215,20 @@ describe('무원 full playthrough', () => {
     expect(chest).toBeGreaterThanOrEqual(0);
     expect(ledger).toBeGreaterThan(chest);
     expect(comparison).toBeGreaterThan(ledger);
-    // Without the brother's hands the judge still vouches: a clean confrontation and an honest time of death.
-    expect(state.routeVars.trust_dowon).toBe(2);
   }, 90000);
 
-  it('covers the ledger when the trial collapses', async () => {
+  it('answers a wrong exhibit with a retort and asks again, at the confrontation and at the trial', async () => {
     await start();
-    const { state } = await play({
-      ...best,
-      t2: '감청 실',
-      t2_retry: '가짜 청심원',
-      t3_doorway: '닭 실험 기록',
+    const { state, picked, seen } = await play(best, {
+      c3_r1: '은비녀', c3_r2: '분이의 시장', c3_r3: '은비녀',
+      t2: '감청 실', t2_retry: '가짜 청심원', t3_doorway: '닭 실험 기록', t4_time: '얼음 출납부', t5_margin: '가짜 청심원',
     });
-    expect(state.routeVars.credibility).toBe(0);
-    expect(state.resolvedEndingId).toBe('covered_ledger');
-  }, 90000);
-
-  it('closes the case before the icehouse investigation if the confrontation fails', async () => {
-    await start();
-    const { state, seen } = await play({ ...best, c3_r1: '은비녀' });
-    const scheduled = seen.findIndex((text) => text.includes('처결은 9월 26일'));
-    const after = seen.findIndex((text) => text.includes('처결이 끝난 시신을 거두는 건 오작인이다'));
-    expect(scheduled).toBeGreaterThanOrEqual(0);
-    expect(after).toBeGreaterThan(scheduled);
-    expect(seen.some((text) => text.includes('짐꾼 덕구. 왼손으로는 낫을 쥐지 못함'))).toBe(true);
-    expect(seen.some((text) => text.includes('서빙고지기가 한성부 문을 두드렸다'))).toBe(false);
-    expect(state).toMatchObject({ chapterIndex: 3, resolvedEndingId: 'forced_confession' });
+    expect(seen.some((text) => text.includes('지금은 낫 이야기요'))).toBe(true);
+    expect(seen.some((text) => text.includes('누가 주문했는지는 모르지 않습니까'))).toBe(true);
+    expect(picked.filter((choice) => choice.startsWith('c3_r1='))).toEqual(['c3_r1=은비녀', 'c3_r1=상처 탁본']);
+    expect(picked.filter((choice) => choice.startsWith('t2_retry='))).toEqual(['t2_retry=가짜 청심원', 't2_retry=주머니 주문서']);
+    expect(seen.some((text) => text.includes('덕구가 죽였다는 증좌는 부족하오'))).toBe(true);
+    expect(state.resolvedEndingId).toBe('muwon');
   }, 90000);
 
   it('ends in silence when the officer’s deal is accepted, with the margin folded shut again', async () => {
