@@ -125,10 +125,8 @@ assets:
 
 state:
   lights: 7
-  credibility: 3
   truth: 0
   clock: 0
-  baek_alive: false
   journal_safe: false
   l_dain_trust: false
   l_badge_seen: false
@@ -162,12 +160,6 @@ state:
   c2_accused_miran: false
 
 inventory:
-  k_coffee:
-    name: "마신 건 커피였다"
-    description: "00:47 연결부. 쓰러진 백성호 곁에 종이컵이 굴러다녔다. 커피 냄새. 숨이 끊기기 직전에 “봉투”라고 했다."
-    image: assets/items/notebook.svg
-    category: "수첩"
-    order: 10
   k_yellow:
     name: "불이 노랗다"
     description: "00:38 4호차. 백성호가 창에 이마를 대고 “불이 와 이리 노랗게 번지노” 했다. 창밖엔 불이 없었다."
@@ -186,30 +178,12 @@ inventory:
     image: assets/items/pill_bottle.svg
     category: "수첩"
     order: 40
-  k_two_cups:
-    name: "넥타이의 커피 두 잔"
-    description: "마정숙 할머니: “넥타이가 커피 두 잔 들고 가서 하나는 영감 줬어.” 00:24."
-    image: assets/items/notebook.svg
-    category: "수첩"
-    order: 50
   k_receipt:
     name: "00:21 영수증"
-    description: "카페칸 영수증. 아메리카노 2잔, 카드, 강*우. 미란 언니가 통에 꽂는다."
+    description: "카페칸 영수증. 아메리카노 2잔, 카드, 강*우. 미란 언니가 통에 꽂는다. 마정숙 할머니는 00:24에 넥타이가 두 잔을 들고 가 한 잔을 노인에게 주는 것을 봤다."
     image: assets/items/receipt.svg
     category: "수첩"
     order: 60
-  k_spill:
-    name: "쏟으면 산다"
-    description: "00:33 커피를 쏟으면 백성호는 쓰러지지 않는다. 그래도 00:52에 터널이 온다."
-    image: assets/items/notebook.svg
-    category: "수첩"
-    order: 70
-  k_2009:
-    name: "2009년 11월 14일"
-    description: "백성호는 해마다 오늘 막차 4호차 12석에 탄다. 2009년 고리굴 사고의 기관사. 3번 신호기는 지금도 가끔 깜박인다."
-    image: assets/items/notebook.svg
-    category: "수첩"
-    order: 80
   k_badge:
     name: "재킷 속 출입증"
     description: "강태우의 재킷 안주머니. “한빛철도 안전본부 부장 강태우.” 손해사정사가 아니다. 00:12 카페칸 의자."
@@ -230,7 +204,7 @@ inventory:
     order: 110
   k_journal:
     name: "백성호의 일지"
-    description: "2009년 11월 14일. 00:50 3번 신호 녹색. 00:52 진입 직후 적색, 비상제동. 4호차 12석 여아 무사, 오미란 승무원이 업고 나옴. 붙은 점검표: 3번 신호기 이상 없음, 점검자 강태우."
+    description: "백성호는 2009년 고리굴 사고의 기관사다. 해마다 오늘 막차 4호차 12석에 탄다. 일지: 2009년 11월 14일. 00:50 3번 신호 녹색. 00:52 진입 직후 적색, 비상제동. 4호차 12석 여아 무사, 오미란 승무원이 업고 나옴. 붙은 점검표: 3번 신호기 이상 없음, 점검자 강태우."
     image: assets/items/journal_page.svg
     category: "수첩"
     order: 120

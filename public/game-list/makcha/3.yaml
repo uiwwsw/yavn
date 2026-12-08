@@ -125,7 +125,7 @@ scenes:
       - say: { channel: action, with: [], text: "그리고 창밖에 불빛 하나가 지나간다. 터널 출구의 표지등이다." }
       - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "고리굴 통과했습니다. 00시 53분." }
       - say: { channel: thought, with: [], text: "53분. 처음 보는 숫자다." }
-      - set: { baek_alive: true, journal_safe: true }
+      - set: { journal_safe: true }
       - say: { channel: action, with: [], text: "강릉역. 넥타이는 골프 가방을 메고 승강장을 가로질러 택시 승강장으로 걸어간다. 한 번도 돌아보지 않는다. 붙잡을 증거가 없다. 내 손에는 일지 하나뿐이다." }
       - ending: saved_one
 

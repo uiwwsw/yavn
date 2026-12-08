@@ -50,7 +50,6 @@ scenes:
       - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "이건 무전으로 할 얘기는 아닌데. 고리굴 3번 신호기, 지금도 가끔 깜박여요. 녹색이었다가 한 박자 빨간색. 위에 올리면 맨날 이상 없대요." }
       - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "그때도 그랬어요?" }
       - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "그건 저도 몰라요. 선배님이 그 얘기만 나오면 입을 닫으셔서. …지오 씨, 오늘 왜 이래요? 마지막 날이라 궁금한 게 많아졌어요?" }
-      - get: k_2009
       - say: { channel: thought, with: [], text: "근무 일지 뒷장을 편다. 찢었는데도 앞의 두 밤에 쓴 줄이 그대로 있다. 이 종이도 나처럼 돌아오는 모양이다." }
       - say: { channel: thought, with: [], text: "과속이라고 했다. 신문도, 법원도, 회사도. 그런데 그 터널 신호기가 지금도 깜박인다." }
       - goto: c3_dain

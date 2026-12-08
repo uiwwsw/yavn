@@ -23,7 +23,7 @@ scenes:
 
   c5_wake_go:
     actions:
-      - set: { left_a: 18, credibility: 3, truth: 0, baek_alive: false, journal_safe: false, d_radio: false, d_baek: false, d_dain: false, d_miran: false, d_grandma: false, l_radio_police: false, l_journal: false, l_pills_counted: false, l_dain_trust: false, l_miran_ally: false, l_grandma: false, l_badge_photo: false, l_receipt: false, l_cup_kept: false, l_video: false, l_spilled: false }
+      - set: { left_a: 18, truth: 0, journal_safe: false, d_radio: false, d_baek: false, d_dain: false, d_miran: false, d_grandma: false, l_radio_police: false, l_journal: false, l_pills_counted: false, l_dain_trust: false, l_miran_ally: false, l_grandma: false, l_badge_photo: false, l_receipt: false, l_cup_kept: false, l_video: false, l_spilled: false }
       - bg: { id: crew_room, transition: cut }
       - music: rail
       - say: { channel: card, with: [], text: "23:52\n원주", autoAdvance: 1400 }
@@ -254,31 +254,21 @@ scenes:
       - say: { char: 미란, with: [백성호], text: "할아버지, 커피 다 식었죠? 새 걸로 바꿔 드릴게요. 이건 서비스! 막차 탄 사람 특혜." }
       - say: { char: 백성호, with: [미란], text: "안 묵는다니까는. 와 다들 내한테 커피를 못 믹이서 난리고." }
       - say: { channel: action, with: [미란], text: "언니가 컵을 들어 뚜껑을 덮고 수레 아래 칸에 넣는다. 손이 떨리지 않는다. 통로 건너편의 넥타이가 그 컵을 따라 고개를 돌린다. 그리고 나를 본다. 처음으로 웃지 않는다." }
-      - set: { l_cup_kept: true, baek_alive: true }
+      - set: { l_cup_kept: true }
       - goto: c5_shelf
 
   c5_promise:
     actions:
       - char: { id: 백성호, position: right }
       - say: { channel: action, with: [백성호], text: "00시 33분. 노인은 컵을 쳐다보지도 않는다. 팔짱을 끼고 창밖만 본다. 약속대로다. 고집이 이렇게 고마울 줄은 몰랐다." }
-      - set: { baek_alive: true }
       - goto: c5_shelf
 
   c5_cup_choice:
     actions:
       - char: { id: 백성호, position: right }
-      - choice:
-          key: c5_cup
-          prompt: "00시 33분. 노인이 컵을 든다. 아무도 말리지 않는다."
-          char: 백성호
-          timeoutMs: 8000
-          timeoutOptionIndex: 1
-          options:
-            - text: "수레에 걸린 척 컵을 친다"
-              set: { baek_alive: true, l_spilled: true }
-              goto: c5_shelf
-            - text: "지켜본다"
-              goto: c5_shelf
+      - say: { channel: action, with: [백성호], continueLabel: "수레에 걸린 척 컵을 친다", text: "00시 33분. 노인이 컵을 든다. 아무도 말리지 않는다." }
+      - set: { l_spilled: true }
+      - goto: c5_shelf
 
   c5_shelf:
     title: "00시 41분"
@@ -357,24 +347,14 @@ scenes:
 
   c5_r1_wrong:
     actions:
-      - add: { credibility: -1 }
       - say: { char: 강태우, with: [지오], text: "죄송한데요, 그게 심장이랑 무슨 상관이죠? 여러분, 제가 이상한 거예요?" }
       - say: { channel: action, with: [], text: "문가에서 누가 작게 웃는다. 내 쪽을 보는 웃음이다." }
-      - branch:
-          cases:
-            - when: { var: credibility, op: lte, value: 0 }
-              goto: c5_collapse
-          default: c5_r1
+      - goto: c5_r1
 
   c5_r1_none:
     actions:
-      - add: { credibility: -1 }
       - say: { char: 강태우, with: [지오], text: "연세 드신 분 심장 멈춘 걸 지금 누구 탓을 하시려는 거예요? 승무원님이 의사세요?" }
-      - branch:
-          cases:
-            - when: { var: credibility, op: lte, value: 0 }
-              goto: c5_collapse
-          default: c5_r2
+      - goto: c5_r2
 
   c5_r1_ok_pills:
     actions:
@@ -418,24 +398,14 @@ scenes:
 
   c5_r2_wrong:
     actions:
-      - add: { credibility: -1 }
       - say: { char: 강태우, with: [지오], text: "제가 누군지가 지금 커피랑 무슨 상관이에요. 남의 재킷은 또 언제 뒤지셨어요?" }
-      - branch:
-          cases:
-            - when: { var: credibility, op: lte, value: 0 }
-              goto: c5_collapse
-          default: c5_r2
+      - goto: c5_r2
 
   c5_r2_none:
     actions:
-      - add: { credibility: -1 }
       - say: { char: 강태우, with: [지오], text: "그럼 판매원분한테 물어보시면 되겠네. 커피는 저분 손에서 나왔으니까." }
       - say: { channel: action, with: [], text: "언니의 얼굴이 하얘진다. 2009년 그 겨울처럼." }
-      - branch:
-          cases:
-            - when: { var: credibility, op: lte, value: 0 }
-              goto: c5_collapse
-          default: c5_r3
+      - goto: c5_r3
 
   c5_r2_ok_receipt:
     actions:
@@ -483,24 +453,14 @@ scenes:
 
   c5_r3_wrong:
     actions:
-      - add: { credibility: -1 }
       - say: { char: 강태우, with: [지오], text: "그건 넣는 걸 본 게 아니잖아요. 질문을 잘 들으셔야지." }
-      - branch:
-          cases:
-            - when: { var: credibility, op: lte, value: 0 }
-              goto: c5_collapse
-          default: c5_r3
+      - goto: c5_r3
 
   c5_r3_none:
     actions:
-      - add: { credibility: -1 }
       - say: { char: 강태우, with: [지오], text: "봐요. 본 사람 없잖아요." }
       - say: { channel: action, with: [], text: "아무도 손을 들지 않는다. 13석 쪽은 처음부터 아무도 부르지 않았다." }
-      - branch:
-          cases:
-            - when: { var: credibility, op: lte, value: 0 }
-              goto: c5_collapse
-          default: c5_r4
+      - goto: c5_r4
 
   c5_r3_ok_video:
     actions:
@@ -536,23 +496,13 @@ scenes:
 
   c5_r4_wrong:
     actions:
-      - add: { credibility: -1 }
       - say: { char: 강태우, with: [지오], text: "그 영상이 제가 저분을 안다는 증거예요? 그게 저랑 무슨 상관인데요?" }
-      - branch:
-          cases:
-            - when: { var: credibility, op: lte, value: 0 }
-              goto: c5_collapse
-          default: c5_r4
+      - goto: c5_r4
 
   c5_r4_none:
     actions:
-      - add: { credibility: -1 }
       - say: { char: 강태우, with: [지오], text: "자, 그럼 저는 이만 자리로 가겠습니다. 다들 주무세요." }
-      - branch:
-          cases:
-            - when: { var: credibility, op: lte, value: 0 }
-              goto: c5_collapse
-          default: c5_end
+      - goto: c5_end
 
   c5_r4_ok_badge:
     actions:
@@ -573,22 +523,6 @@ scenes:
       - clearSticker: { id: c5_page, leave: fadeOut }
       - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", when: { var: l_radio_police, op: eq, value: true }, text: "기관실입니다. 오늘 3번 신호기 기록, 저장해 놨습니다. 지우라는 연락은 아직 없네요." }
       - goto: c5_end
-
-  c5_collapse:
-    actions:
-      - say: { char: 강태우, with: [지오], text: "그게 다예요? 승무원님, 많이 피곤하신가 보네. 막차 근무 힘들죠. 들어가 쉬세요." }
-      - say: { channel: action, with: [강태우], text: "넥타이가 재킷을 걸치고 3호차로 돌아간다. 아무도 그를 붙잡지 않는다. 사람들이 나를 피해 자리로 돌아간다." }
-      - branch:
-          cases:
-            - when: { var: l_journal, op: eq, value: true }
-              goto: c5_keep
-          default: c5_tunnel
-
-  c5_keep:
-    actions:
-      - say: { channel: action, with: [], text: "그래도 일지는 아직 내 제복 안에 있다. 단추를 끝까지 채운 채." }
-      - set: { journal_safe: true }
-      - goto: c5_tunnel
 
   c5_end:
     actions:
@@ -614,7 +548,6 @@ scenes:
       - bg: { id: tunnel_mouth, transition: cut }
       - music: tunnel
       - say: { channel: action, with: [], text: "창이 까매진다. 레일 소리가 터널 벽에 맞고 돌아온다. 덜컹, 덜컹." }
-      - say: { channel: action, with: [], when: { var: baek_alive, op: eq, value: false }, text: "연결부 쪽에서 누가 쓰러지는 소리가 났다. 00시 47분이었다." }
       - branch:
           cases:
             - when: { var: journal_safe, op: eq, value: false }
@@ -623,16 +556,8 @@ scenes:
                 all:
                   - { var: truth, op: gte, value: 4 }
                   - { var: l_radio_police, op: eq, value: true }
-                  - { var: baek_alive, op: eq, value: true }
               goto: c5_terminus
-            - when:
-                all:
-                  - { var: truth, op: gte, value: 4 }
-                  - { var: l_radio_police, op: eq, value: true }
-              goto: c5_late
-            - when: { var: baek_alive, op: eq, value: true }
-              goto: c5_saved
-          default: c5_again
+          default: c5_saved
 
   c5_again:
     actions:
@@ -648,17 +573,6 @@ scenes:
       - say: { channel: action, with: [], text: "강릉역. 넥타이는 승강장을 가로질러 택시 승강장으로 걸어간다. 한 번도 뒤돌아보지 않는다. 붙잡을 말이 모자랐다." }
       - say: { channel: thought, with: [], text: "할아버지는 살았다. 그걸로 됐다고, 오늘은 그렇게 말해 두기로 한다." }
       - ending: saved_one
-
-  c5_late:
-    actions:
-      - say: { channel: action, with: [], text: "창밖에 불빛 하나가 지나간다. 터널 출구의 표지등이다." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "고리굴 통과했습니다. 00시 53분." }
-      - bg: { id: gangway, transition: dissolve, duration: 800 }
-      - sticker: { id: c5_floor, image: candy_sticker, x: 30, y: 74, width: "clamp(90px, 12%, 150px)", enter: fadeIn }
-      - say: { channel: action, with: [], text: "연결부 바닥에 박하사탕이 흩어져 있다. 일지는 내 품에 있다. 형광등은 일곱 개가 다 켜져 있다." }
-      - say: { channel: thought, with: [], text: "진실은 지켰다. 그걸 십오 년 들고 다닌 사람은 못 지켰다." }
-      - clearSticker: { id: c5_floor, leave: fadeOut }
-      - ending: late_terminus
 
   c5_terminus:
     title: "00시 53분"

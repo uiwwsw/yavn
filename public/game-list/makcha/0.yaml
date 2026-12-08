@@ -273,7 +273,6 @@ scenes:
       - say: { char: 백성호.pain, with: [], text: "봉투… 내 봉투…" }
       - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "기관실, 승무원실! 4호차 연결부 응급환자, 의식 없음. 다음 역 정차 요청합니다!" }
       - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "다음 역 강릉이에요! 솔재 방금 지났고, 고리굴 들어갑니다!" }
-      - get: k_coffee
       - clearSticker: { id: c1_floor, leave: fadeOut }
       - bg: { id: tunnel_mouth, transition: cut }
       - music: tunnel
