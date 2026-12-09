@@ -157,12 +157,12 @@ describe('막차 full playthrough', () => {
 
   it('goes dark when the wrong name is called until every light is out', async () => {
     await start();
-    const { state, picked } = await play({ ...loops, c2_cafe: '기관실에 언니를 알린다' });
+    const { state, picked } = await play({ ...loops, c2_cafe: '언니를 기관실에 신고한다' });
     expect(state.resolvedEndingId, picked.join('\n')).toBe('endless');
     expect(state.routeVars.lights).toBe(0);
     // A failed night goes straight back to the choice that failed instead of replaying the whole hour.
     expect(picked.filter((entry) => entry.startsWith('c2_seat=')).length).toBe(2);
-    expect(picked.filter((entry) => entry === 'c2_cafe=기관실에 언니를 알린다').length).toBe(6);
+    expect(picked.filter((entry) => entry === 'c2_cafe=언니를 기관실에 신고한다').length).toBe(6);
   }, 60000);
 
   it('rewinds the last night when the journal is left in the golf bag', async () => {

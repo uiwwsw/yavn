@@ -204,7 +204,7 @@ scenes:
       - char: { id: 동철, position: right }
       - say: { char: 동철, with: [], text: "이것은 어디다 실어 줄까. 고물상?" }
       - say: { char: 나, with: [동철], text: "…화물로 부칠 수 있어요?" }
-      - say: { char: 동철, with: [], text: "니 이름인디 니가 갖고 가야제. 부쳐 줄게. 주소 적어." }
+      - say: { char: 동철, with: [], text: "니 이름인디 니가 갖고 가야제. 부쳐 주께. 주소 적어." }
       - bg: { id: shop_inside, transition: dissolve, duration: 400 }
       - char: { id: 현수, position: right }
       - say: { char: 현수, with: [], text: "확인했습니다. 30만 원을 돌려드립니다." }
