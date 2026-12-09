@@ -207,7 +207,33 @@ scenes:
       - music: tunnel
       - say: { channel: card, with: [], unskippable: true, wait: 1600, text: "봉투가 어디로 가는지\n보지 못했다." }
       - add: { lights: -1 }
-      - goto: c3_wake
+      - goto: c3_retry_shelf
+
+  c3_retry_shelf:
+    title: "23시 52분"
+    actions:
+      - branch:
+          cases:
+            - when: { var: lights, op: lte, value: 0 }
+              goto: c3_endless
+          default: c3_retry_shelf_go
+
+  c3_retry_shelf_go:
+    actions:
+      - bg: { id: crew_room, transition: cut }
+      - music: rail
+      - say: { channel: card, with: [], text: "23:52\n원주", autoAdvance: 1400 }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 7 }, text: "4호차 천장. 형광등 일곱 개 중 일곱 개가 켜져 있다." }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 6 }, text: "4호차 천장. 형광등 일곱 개 중 여섯 개가 켜져 있다." }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 5 }, text: "4호차 천장. 형광등 일곱 개 중 다섯 개가 켜져 있다." }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 4 }, text: "4호차 천장. 형광등 일곱 개 중 네 개가 켜져 있다." }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 3 }, text: "4호차 천장. 형광등 일곱 개 중 세 개가 켜져 있다." }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 2 }, text: "4호차 천장. 형광등 일곱 개 중 두 개가 켜져 있다." }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 1 }, text: "4호차 천장. 형광등 일곱 개 중 한 개가 켜져 있다." }
+      - say: { channel: thought, with: [], text: "같은 한 시간을 다시 걷는다. 무전, 13석, 재킷, 컵. 손이 먼저 간다. 선반을 지켜서는 아무것도 못 본다." }
+      - bg: { id: car4, transition: dissolve, duration: 400 }
+      - say: { channel: action, with: [], text: "00시 40분. 노인이 바지를 닦으러 일어선다. 선반에 봉투가 있다." }
+      - goto: c3_baggage
 
   c3_hide_baggage:
     actions:

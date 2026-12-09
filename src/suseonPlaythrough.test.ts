@@ -123,6 +123,10 @@ describe('수선 full playthrough', () => {
     expect(seen.some((text) => text.includes('연우 — 감색 정장'))).toBe(true);
     expect(seen.some((text) => text.includes('삼백오십아홉 줄이에요. 제가 다 셌어요.'))).toBe(true);
     expect(seen.some((text) => text.includes('제가 했는데요.'))).toBe(true);
+    // Chapter 1 walks the rail in one pass: the tags are read without a second menu or a 'done' button.
+    expect(picked.some((line) => line.startsWith('c1_tags='))).toBe(false);
+    expect(picked.filter((line) => line.startsWith('c1_look=')).length).toBe(4);
+    expect(seen.some((text) => text.includes('방앗간 영감 — 낙타 코트'))).toBe(true);
   }, 60000);
 
   it('sends everything to the scrap truck on the first night', async () => {
@@ -133,9 +137,20 @@ describe('수선 full playthrough', () => {
 
   it('loses the rent line when the skirt envelope was opened, and the savings club covers it', async () => {
     await start();
-    const { state, picked } = await play({ ...best, c2_hub: [HUB_ENV, HUB_B, HUB_C, HUB_A], c2_env: [ENV_C] });
+    const { state, picked, seen } = await play({ ...best, c2_hub: [HUB_ENV, HUB_B, HUB_C, HUB_A], c2_env: [ENV_C] });
     expect(state.resolvedEndingId, picked.join('\n')).toBe('tab');
+    expect(seen.some((text) => text.includes('350만 원에 삼백을 얹는다. 카드값이 된다.'))).toBe(true);
     expect(state.routeVars).toMatchObject({ money: 350, a_ok: true, b_ok: true, c_ok: false, e_proper: false });
+  }, 60000);
+
+  it('covers the card with the savings club even on the thinnest route, and gives the binned suit its weight', async () => {
+    await start();
+    const { state, picked, seen } = await play({ ...best, c2_hub: [HUB_B, '오늘은 그만 다닌다'], c4_mend: '헌옷 수거함에 넣자고 한다' });
+    expect(state.resolvedEndingId, picked.join('\n')).toBe('tab');
+    expect(state.routeVars).toMatchObject({ money: 80, b_ok: true, g_d: false });
+    expect(seen.some((text) => text.includes('달아 둘 옷이 없다'))).toBe(true);
+    expect(seen.some((text) => text.includes('면접은 점퍼 입고 갈게요'))).toBe(true);
+    expect(seen.some((text) => text.includes('80만 원에 삼백을 얹는다. 카드값이 된다.'))).toBe(true);
   }, 60000);
 
   it('gets only the debt when the jacket owner is asked for money first', async () => {

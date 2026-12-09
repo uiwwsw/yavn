@@ -102,6 +102,11 @@ scenes:
       - say: { channel: action, with: [기찬], text: "기찬이 재킷을 벗어 옷걸이에 도로 건다. 단추를 채우고 비닐을 씌운다." }
       - say: { char: 기찬.sulk, with: [], text: "수거함에는 제가 못 넣어요. 간판 씨가 넣어요." }
       - say: { channel: action, with: [], text: "주민센터까지 걸어서 3분이다. 수거함 투입구는 양복 한 벌이 들어가기에는 좁다. 접어서 민다. 바닥에 닿는 소리가 난다." }
+      - say: { channel: action, with: [], text: "꼬리표는 떼어서 들고 왔다. ‘영정 사진 찍고 온다 함. 돈 안 받음.’ 달아 둘 옷이 없다." }
+      - char: { id: 기찬, position: right }
+      - say: { char: 기찬.sulk, with: [], text: "사장님은 그 옷을 두 번 다렸어요. 두 번째는 입을 사람이 없는데도요." }
+      - say: { char: 기찬, with: [], text: "면접은 점퍼 입고 갈게요. 원래 그러려고 했으니까요." }
+      - say: { channel: thought, with: [], text: "한 번도 못 입은 옷을 내가 접어서 밀어 넣었다. 꼬리표를 장부 사이에 끼운다." }
       - goto: c4_last
 
   c4_last:

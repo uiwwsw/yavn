@@ -126,6 +126,12 @@ scenes:
       - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "고리굴 통과했습니다. 00시 53분." }
       - say: { channel: thought, with: [], text: "53분. 처음 보는 숫자다." }
       - set: { journal_safe: true }
+      - bg: { id: cafe, transition: dissolve, duration: 500 }
+      - char: { id: 미란, position: left }
+      - say: { channel: action, with: [미란], text: "카페칸을 지나간다. 언니가 앞치마를 쥐고 서 있다. 부르면 나올 얼굴이다. 나는 부르지 않았다." }
+      - say: { char: 미란.worried, with: [지오], text: "지오야… 나 말한다고 했잖아. 사람들 앞에서." }
+      - say: { char: 지오, with: [미란], text: "알아요. 오늘은 들을 사람을 못 모았어요. 저 사람 앞에 세울 것도 없고요." }
+      - say: { char: 미란.worried, with: [지오], text: "…그럼 기자 앞에서 할게. 기사님 가는 데, 나도 가." }
       - say: { channel: action, with: [], text: "강릉역. 넥타이는 골프 가방을 메고 승강장을 가로질러 택시 승강장으로 걸어간다. 한 번도 돌아보지 않는다. 붙잡을 증거가 없다. 내 손에는 일지 하나뿐이다." }
       - ending: saved_one
 

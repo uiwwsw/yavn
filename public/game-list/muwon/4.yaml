@@ -388,6 +388,21 @@ scenes:
           char: 한명재.cold
           with: [서연]
           text: "색이 같고 수가 같으면 다 제가 가져간 겁니까? 누가 주문했는지는 어느 줄에 있습니까?"
+      - add: { misses: 1 }
+      - say:
+          channel: dialogue
+          speakerName: "형조 참의"
+          when: { var: misses, op: eq, value: 2 }
+          text: "의녀. 형조의 낮은 길지 않다. 내밀 종이를 정하고 내밀라."
+      - say:
+          channel: record
+          when: { var: misses, op: eq, value: 4 }
+          text: "서리가 붓을 든다. 의녀가 증좌를 거듭 잘못 냄."
+      - say:
+          char: 도원.stern
+          when: { var: misses, op: eq, value: 4 }
+          with: [서연]
+          text: "저 줄은 판결문 뒤에 붙소. 물은 말을 듣고 고르시오."
       - goto: round2_retry
 
   round2_retry:
@@ -410,6 +425,21 @@ scenes:
           char: 한명재
           with: [서연]
           text: "약이 가짜라 해도 누가 주문했는지는 모르지 않습니까."
+      - add: { misses: 1 }
+      - say:
+          channel: dialogue
+          speakerName: "형조 참의"
+          when: { var: misses, op: eq, value: 2 }
+          text: "의녀. 형조의 낮은 길지 않다. 내밀 종이를 정하고 내밀라."
+      - say:
+          channel: record
+          when: { var: misses, op: eq, value: 4 }
+          text: "서리가 붓을 든다. 의녀가 증좌를 거듭 잘못 냄."
+      - say:
+          char: 도원.stern
+          when: { var: misses, op: eq, value: 4 }
+          with: [서연]
+          text: "저 줄은 판결문 뒤에 붙소. 물은 말을 듣고 고르시오."
       - goto: round2_retry
 
   round2_right:
@@ -512,6 +542,21 @@ scenes:
           char: 한명재.cold
           with: [서연]
           text: "그 종이가 제가 혜민서에 갔다는 말입니까?"
+      - add: { misses: 1 }
+      - say:
+          channel: dialogue
+          speakerName: "형조 참의"
+          when: { var: misses, op: eq, value: 2 }
+          text: "의녀. 형조의 낮은 길지 않다. 내밀 종이를 정하고 내밀라."
+      - say:
+          channel: record
+          when: { var: misses, op: eq, value: 4 }
+          text: "서리가 붓을 든다. 의녀가 증좌를 거듭 잘못 냄."
+      - say:
+          char: 도원.stern
+          when: { var: misses, op: eq, value: 4 }
+          with: [서연]
+          text: "저 줄은 판결문 뒤에 붙소. 물은 말을 듣고 고르시오."
       - goto: round3_choice
 
   round3_right:
@@ -707,6 +752,21 @@ scenes:
           char: 한명재.cold
           with: [서연]
           text: "그 종이가 서리가 죽은 날을 말해 줍니까?"
+      - add: { misses: 1 }
+      - say:
+          channel: dialogue
+          speakerName: "형조 참의"
+          when: { var: misses, op: eq, value: 2 }
+          text: "의녀. 형조의 낮은 길지 않다. 내밀 종이를 정하고 내밀라."
+      - say:
+          channel: record
+          when: { var: misses, op: eq, value: 4 }
+          text: "서리가 붓을 든다. 의녀가 증좌를 거듭 잘못 냄."
+      - say:
+          char: 도원.stern
+          when: { var: misses, op: eq, value: 4 }
+          with: [서연]
+          text: "저 줄은 판결문 뒤에 붙소. 물은 말을 듣고 고르시오."
       - goto: round4_choice
 
   round4_right:
@@ -892,6 +952,21 @@ scenes:
           char: 한명재.cold
           with: [서연]
           text: "그건 지난달 일 아닙니까. 저는 열두 해를 여쭈었습니다."
+      - add: { misses: 1 }
+      - say:
+          channel: dialogue
+          speakerName: "형조 참의"
+          when: { var: misses, op: eq, value: 2 }
+          text: "의녀. 형조의 낮은 길지 않다. 내밀 종이를 정하고 내밀라."
+      - say:
+          channel: record
+          when: { var: misses, op: eq, value: 4 }
+          text: "서리가 붓을 든다. 의녀가 증좌를 거듭 잘못 냄."
+      - say:
+          char: 도원.stern
+          when: { var: misses, op: eq, value: 4 }
+          with: [서연]
+          text: "저 줄은 판결문 뒤에 붙소. 물은 말을 듣고 고르시오."
       - goto: round5_choice
 
   round5_right:
@@ -1180,6 +1255,11 @@ scenes:
           when: { var: makssoe_alive, op: eq, value: true }
           with: [서연]
           text: "하인은 다음 달 새남터로 간답디다."
+      - say:
+          channel: action
+          when: { var: makssoe_alive, op: eq, value: false }
+          with: []
+          text: "선반 끝에 막쇠의 등잔이 있다. 하인이 새남터로 간다는 말을 전해 줄 사람이 없다."
       - say:
           channel: action
           with: []

@@ -77,15 +77,19 @@ scenes:
               at: { x: 60, y: 28 }
               when: { var: c1_rack, op: eq, value: false }
               goto: c1_rack_scene
-            - text: "다 봤다"
-              requires:
+
+  c1_look_next:
+    actions:
+      - branch:
+          cases:
+            - when:
                 all:
                   - { var: c1_rules, op: eq, value: true }
                   - { var: c1_ledger, op: eq, value: true }
                   - { var: c1_iron, op: eq, value: true }
                   - { var: c1_rack, op: eq, value: true }
-              lockedText: "아직 안 본 데가 있다."
               goto: c1_bill
+          default: c1_look
 
   c1_rules_scene:
     title: "규칙 셋"
@@ -101,7 +105,7 @@ scenes:
       - char: { id: 기찬, position: right }
       - say: { char: 기찬, with: [], text: "첫 출근 날 사장님이 저거 읽어 줬어요. 세 번. 네 번째에 제가 외웠다고 하니까 그럼 다리미 잡으래요." }
       - say: { channel: thought, with: [], text: "장사를 이렇게 하면 망한다. 삼십 년을 안 망한 게 이상하다." }
-      - goto: c1_look
+      - goto: c1_look_next
 
   c1_ledger_scene:
     title: "장부"
@@ -119,7 +123,7 @@ scenes:
       - say: { channel: action, with: [기찬], text: "줄마다 옆에 표시가 있다. 동그라미, 별, 세모. ‘방’이라는 글자도 있다." }
       - say: { char: 기찬, with: [], text: "동그라미가 외상인 건 알아요. 나머지는 사장님만 알았어요. 저도 다는 못 읽어요." }
       - say: { channel: thought, with: [], text: "동그라미가 한두 개가 아니다. 한 장에 열 개씩이다." }
-      - goto: c1_look
+      - goto: c1_look_next
 
   c1_iron_scene:
     title: "다리미대"
@@ -131,7 +135,7 @@ scenes:
       - say: { char: 나, with: [기찬], text: "그 와이셔츠는요." }
       - say: { char: 기찬, with: [], text: "제가 마저 다려서 내줬죠. 손님 옷인데." }
       - say: { channel: thought, with: [], text: "엄마는 하던 일을 중간에 놓은 적이 없다. 나하고 한 통화만 빼고. 그건 늘 3분이면 끊었다." }
-      - goto: c1_look
+      - goto: c1_look_next
 
   c1_rack_scene:
     title: "남은 옷"
@@ -141,50 +145,7 @@ scenes:
       - say: { channel: action, with: [], text: "천장 레일에 비닐 씌운 옷이 여섯 벌 걸려 있다. 옷마다 분홍 꼬리표가 달렸고, 꼬리표에 작은 봉투가 스테이플러로 찍혀 있다." }
       - char: { id: 기찬, position: right }
       - say: { char: 기찬, with: [], text: "봉투는 주머니에서 나온 거예요. 사장님은 안에 뭐가 들었는지 겉에만 적고 안 열어 봐요. 규칙 하나." }
-      - goto: c1_tags
-
-  c1_tags:
-    title: "꼬리표"
-    actions:
-      - choice:
-          key: c1_tags
-          presentation: explore
-          investigation: { width: 1600, height: 900 }
-          prompt: "꼬리표를 읽는다."
-          with: []
-          camera: wide
-          options:
-            - text: "은색 재킷"
-              at: { x: 10, y: 46 }
-              when: { var: t_a, op: eq, value: false }
-              goto: c1_tag_a
-            - text: "연분홍 한복"
-              at: { x: 26, y: 46 }
-              when: { var: t_b, op: eq, value: false }
-              goto: c1_tag_b
-            - text: "교복 치마"
-              at: { x: 42, y: 46 }
-              when: { var: t_c, op: eq, value: false }
-              goto: c1_tag_c
-            - text: "검정 양복"
-              at: { x: 58, y: 46 }
-              when: { var: t_d, op: eq, value: false }
-              goto: c1_tag_d
-            - text: "낙타색 코트"
-              at: { x: 74, y: 46 }
-              when: { var: t_e, op: eq, value: false }
-              goto: c1_tag_e
-            - text: "맨 끝 옷"
-              at: { x: 90, y: 46 }
-              requires:
-                all:
-                  - { var: t_a, op: eq, value: true }
-                  - { var: t_b, op: eq, value: true }
-                  - { var: t_c, op: eq, value: true }
-                  - { var: t_d, op: eq, value: true }
-                  - { var: t_e, op: eq, value: true }
-              lockedText: "앞의 다섯 벌부터 본다."
-              goto: c1_tag_last
+      - goto: c1_tag_a
 
   c1_tag_a:
     actions:
@@ -195,7 +156,7 @@ scenes:
       - clearSticker: { id: c1_ta, leave: fadeOut }
       - get: k_tag_a
       - say: { channel: thought, with: [], text: "은색 스팽글이 비닐 안에서 번쩍인다. 이걸 맡긴 총각은 지금 총각이 아닐 거다. 17년 전이다." }
-      - goto: c1_tags
+      - goto: c1_tag_b
 
   c1_tag_b:
     actions:
@@ -206,7 +167,7 @@ scenes:
       - clearSticker: { id: c1_tb, leave: fadeOut }
       - get: k_tag_b
       - say: { channel: thought, with: [], text: "혼주 한복을 입는 새댁은 없다. 엄마한테는 처음 본 날이 그 사람의 이름이다." }
-      - goto: c1_tags
+      - goto: c1_tag_c
 
   c1_tag_c:
     actions:
@@ -218,7 +179,7 @@ scenes:
       - clearSticker: { id: c1_tc, leave: fadeOut }
       - get: k_tag_c
       - say: { channel: thought, with: [], text: "안 된다고 돌려보내 놓고, 혼자 2센치를 줄여 놨다. 그러고 18년을 걸어 뒀다." }
-      - goto: c1_tags
+      - goto: c1_tag_d
 
   c1_tag_d:
     actions:
@@ -230,7 +191,7 @@ scenes:
       - get: k_tag_d
       - char: { id: 기찬, position: right }
       - say: { char: 기찬, with: [], text: "그건… 나중에 얘기해요." }
-      - goto: c1_tags
+      - goto: c1_tag_e
 
   c1_tag_e:
     actions:
@@ -241,7 +202,7 @@ scenes:
       - clearSticker: { id: c1_te, leave: fadeOut }
       - get: k_tag_e
       - say: { channel: thought, with: [], text: "겨울이 다 지났는데 코트가 그대로 있다. 추워져도 못 온 사람이다." }
-      - goto: c1_tags
+      - goto: c1_tag_last
 
   c1_tag_last:
     actions:
@@ -252,7 +213,7 @@ scenes:
       - say: { char: 기찬, with: [], text: "사장님이 저한테도 못 만지게 했어요. 일 년에 한 번, 봄에 꼬리표만 새로 써서 갈았어요. 혼자서, 문 닫고." }
       - say: { channel: thought, with: [], text: "나중에 본다. 어차피 일요일에는 전부 내려야 한다." }
       - bg: { id: shop_inside, transition: dissolve, duration: 300 }
-      - goto: c1_look
+      - goto: c1_look_next
 
   c1_bill:
     title: "정산서"
