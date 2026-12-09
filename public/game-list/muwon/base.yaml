@@ -168,6 +168,7 @@ state:
   night_first: false
   trust_yeogeum: 0
   order_proven: false
+  misses: 0
   makssoe_hurt: false
   makssoe_alive: true
   struck_deal: false

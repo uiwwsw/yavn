@@ -235,6 +235,10 @@ describe('무원 full playthrough', () => {
     expect(picked.filter((choice) => choice.startsWith('c3_r1='))).toEqual(['c3_r1=닭 실험 기록', 'c3_r1=상처 탁본']);
     expect(picked.filter((choice) => choice.startsWith('t2_retry='))).toEqual(['t2_retry=가짜 청심원', 't2_retry=주머니 주문서']);
     expect(seen.some((text) => text.includes('덕구가 죽였다는 증좌는 부족하오'))).toBe(true);
+    // Missing at the trial is noticed: the judge warns on the second miss and the clerk writes it down on the fourth.
+    expect(state.routeVars.misses).toBe(5);
+    expect(seen.some((text) => text.includes('형조의 낮은 길지 않다'))).toBe(true);
+    expect(seen.some((text) => text.includes('의녀가 증좌를 거듭 잘못 냄'))).toBe(true);
     expect(state.resolvedEndingId).toBe('muwon');
   }, 90000);
 
