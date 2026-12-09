@@ -462,6 +462,10 @@ scenes:
           char: 강치수.angry
           with: [서연, 도원]
           text: "흉기와 자복이 다 있는데 뭘 더 바라오?"
+      - goto: c3_r1_ask
+
+  c3_r1_ask:
+    actions:
       - choice:
           key: c3_r1
           prompt: "낫으로 그었다는 말과 맞지 않는 증좌는?"
@@ -471,8 +475,8 @@ scenes:
               saveText: "상처 탁본 — 폭이 한 치"
               when: { var: wound_rubbing, op: eq, value: true }
               goto: c3_r1_right
-            - text: "은비녀"
-              saveText: "은비녀 — 검게 변하지 않았다"
+            - text: "닭 실험 기록"
+              saveText: "닭 실험 기록 — 밥을 먹은 닭이 쓰러졌다"
               goto: c3_r1_wrong
             - text: "감청 실"
               saveText: "감청 실 — 비단전 물건"
@@ -491,7 +495,7 @@ scenes:
           char: 도원.troubled
           with: [서연]
           text: "의녀. 지금은 낫 이야기요."
-      - goto: c3_r1
+      - goto: c3_r1_ask
 
   c3_r1_right:
     actions:
@@ -613,8 +617,8 @@ scenes:
               saveText: "덕구는 왼손을 못 쓴다 — 상처는 왼손잡이의 것"
               when: { var: c3_hand, op: eq, value: true }
               goto: c3_r3_right
-            - text: "은비녀"
-              saveText: "은비녀 — 검게 변하지 않았다"
+            - text: "닭 실험 기록"
+              saveText: "닭 실험 기록 — 밥을 먹은 닭이 쓰러졌다"
               goto: c3_r3_wrong
 
   c3_r3_wrong:
@@ -622,7 +626,7 @@ scenes:
       - say:
           char: 도원.troubled
           with: [서연]
-          text: "그 비녀는 독을 가려내지 못하지 않았소. 자복이 틀렸다는 증좌를 대시오."
+          text: "독 이야기는 방금 들었소. 자복이 틀렸다는 증좌를 대시오."
       - goto: c3_r3
 
   c3_accuse_chisu:
@@ -675,6 +679,10 @@ scenes:
     actions:
       - char: { id: 덕구, position: right }
       - effect: heal
+      - say:
+          channel: action
+          with: []
+          text: "옥졸이 오라를 푼다. 덕구는 풀린 손목을 한참 내려다본다."
       - say:
           char: 덕구
           with: [서연, 도원]

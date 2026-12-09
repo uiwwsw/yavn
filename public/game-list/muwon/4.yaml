@@ -378,8 +378,8 @@ scenes:
             - text: "주머니 주문서"
               saveText: "주머니 주문서 — 붉은 표식"
               goto: round2_right
-            - text: "탄 장부 조각"
-              saveText: "약방에서 건진 장부 조각"
+            - text: "박씨 약방 장부"
+              saveText: "박씨 약방 장부 — 청심원 삼백 환"
               goto: round2_wrong
 
   round2_wrong:
@@ -600,6 +600,10 @@ scenes:
           with: []
           text: "대청 아래를 돌아본다. 여금은 오지 않았다."
       - say:
+          channel: thought
+          with: []
+          text: "타다 남은 장부에는 ‘한’ 자 하나뿐이다. 박씨와 의관을 이어 줄 사람은 여금뿐이었다."
+      - say:
           char: 한명재
           with: [서연]
           text: "의관이 혜민서 앞길을 지나간 게 죄입니까."
@@ -694,7 +698,7 @@ scenes:
               goto: round4_wrong
             - text: "윤길의 시장"
               goto: round4_right
-            - text: "전의감 도장"
+            - text: "가짜 청심원"
               goto: round4_wrong
 
   round4_wrong:
@@ -733,7 +737,7 @@ scenes:
           cases:
             - when: { var: time_fixed, op: eq, value: true }
               goto: round4_fixed
-          default: round4_book
+          default: round4_honest
 
   round4_fixed:
     actions:
@@ -750,6 +754,23 @@ scenes:
           speakerName: "형조 참의"
           with: [서연]
           text: "얼음 속 송장을 시진까지 안다는 말은 쓰지 않는다."
+      - goto: round4_book
+
+  round4_honest:
+    actions:
+      - say:
+          char: 한명재.cold
+          with: [서연]
+          text: "게다가 시장에 한두 시진은 틀릴 수 있다고 적으셨더군요. 스스로도 모른다는 말 아닙니까."
+      - say:
+          char: 서연
+          with: [한명재]
+          text: "틀릴 수 있는 만큼을 적었습니다. 그 안에서는 틀리지 않습니다."
+      - say:
+          channel: dialogue
+          speakerName: "형조 참의"
+          with: [서연]
+          text: "틀릴 폭을 적은 기록은 쓴다. 계속하라."
       - goto: round4_book
 
   round4_book:
@@ -1003,9 +1024,14 @@ scenes:
           channel: narration
           text: "참의는 같은 장을 몇 번이나 다시 읽었다. 옆자리 서리가 한동안 붓을 들지 못했다."
       - say:
+          channel: dialogue
+          speakerName: "형조 참의"
+          with: [서연]
+          text: "약방 주인이 의관에게서 약을 받았다는 증좌가 없다. 그 줄이 비면 나머지도 서지 않는다."
+      - say:
           channel: thought
           with: []
-          text: "내밀었던 종이 가운데 몇 장은 참의의 상 위에 올라가지도 못했다."
+          text: "장부는 불에 탔고, 그 줄을 말해 줄 사람은 오지 않았다."
       - say:
           char: 한명재
           with: [서연]

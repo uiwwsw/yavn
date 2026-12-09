@@ -138,6 +138,8 @@ describe('무원 full playthrough', () => {
     expect(seen.some((text) => text.includes('이 주머니는 그 아이 어미 것입니다'))).toBe(true);
     expect(seen.some((text) => text.includes('본 사람 입으로 듣는 것이 옳소'))).toBe(true);
     expect(seen.some((text) => text.includes('의녀 송씨에게 씌운 죄는 지운다'))).toBe(true);
+    // Writing the margin of error is attacked in court and upheld.
+    expect(seen.some((text) => text.includes('틀릴 폭을 적은 기록은 쓴다'))).toBe(true);
     expect(state.isFinished).toBe(true);
     expect(state.routeVars).toMatchObject({
       order_proven: true, makssoe_alive: true, servant_beaten: false, ledger_whole: false, player_name: '서연',
@@ -168,6 +170,8 @@ describe('무원 full playthrough', () => {
     expect(seen.some((text) => text.includes('여금이 문간에서 한 번 돌아본다'))).toBe(true);
     expect(seen.some((text) => text.includes('구월 열아흐레 받음'))).toBe(false);
     expect(seen.some((text) => text.includes('여금은 오지 않았다'))).toBe(true);
+    // The verdict says in so many words which link was missing.
+    expect(seen.some((text) => text.includes('약방 주인이 의관에게서 약을 받았다는 증좌가 없다'))).toBe(true);
     expect(state.routeVars).toMatchObject({ order_proven: false, makssoe_alive: true, ledger_whole: false, trust_yeogeum: 0 });
     expect(state.resolvedEndingId).toBe('covered_ledger');
   }, 90000);
@@ -220,12 +224,12 @@ describe('무원 full playthrough', () => {
   it('answers a wrong exhibit with a retort and asks again, at the confrontation and at the trial', async () => {
     await start();
     const { state, picked, seen } = await play(best, {
-      c3_r1: '은비녀', c3_r2: '분이의 시장', c3_r3: '은비녀',
+      c3_r1: '닭 실험 기록', c3_r2: '분이의 시장', c3_r3: '닭 실험 기록',
       t2: '감청 실', t2_retry: '가짜 청심원', t3_doorway: '닭 실험 기록', t4_time: '얼음 출납부', t5_margin: '가짜 청심원',
     });
     expect(seen.some((text) => text.includes('지금은 낫 이야기요'))).toBe(true);
     expect(seen.some((text) => text.includes('누가 주문했는지는 모르지 않습니까'))).toBe(true);
-    expect(picked.filter((choice) => choice.startsWith('c3_r1='))).toEqual(['c3_r1=은비녀', 'c3_r1=상처 탁본']);
+    expect(picked.filter((choice) => choice.startsWith('c3_r1='))).toEqual(['c3_r1=닭 실험 기록', 'c3_r1=상처 탁본']);
     expect(picked.filter((choice) => choice.startsWith('t2_retry='))).toEqual(['t2_retry=가짜 청심원', 't2_retry=주머니 주문서']);
     expect(seen.some((text) => text.includes('덕구가 죽였다는 증좌는 부족하오'))).toBe(true);
     expect(state.resolvedEndingId).toBe('muwon');
