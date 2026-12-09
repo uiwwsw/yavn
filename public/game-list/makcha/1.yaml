@@ -98,7 +98,7 @@ scenes:
       - say: { char: 강태우, with: [지오], text: "하하, 아버님이 보통 아니시네. 명함도 안 받으세요." }
       - say: { char: 지오, with: [강태우], text: "아시는 분이에요?" }
       - say: { char: 강태우, with: [지오], text: "아뇨, 아뇨. 옛날 사고 건으로 좀 여쭤볼 게 있었는데. 보험 일이 원래 이래요. 남의 옛날 얘기 캐는 거. 욕먹는 직업이죠." }
-      - say: { channel: thought, with: [], text: "아까는 아침에 미팅이 있다고 했다. 강릉에 골프 치러 간다고 했다. 그런데 이 시간에, 이 칸에서, 옛날 사고 얘기를 하고 있다." }
+      - say: { channel: thought, with: [], text: "손해사정사라고 했다. 강릉에 새벽 골프를 치러 간다고 했다. 그런데 이 시간에, 이 칸에서, 옛날 사고 얘기를 하고 있다." }
       - goto: c2_grandma
 
   c2_grandma:
@@ -256,7 +256,7 @@ scenes:
 
   c2_got_off:
     actions:
-      - say: { channel: action, with: [], text: "승강장에 내린다. 열차의 불빛이 산모퉁이로 휘어 사라진다. 커피를 쏟아 놓고 도망친 셈이다." }
+      - say: { channel: action, with: [], text: "승강장에 내린다. 열차의 불빛이 산모퉁이로 휘어 사라진다. 커피 한 잔을 쏟아 놓고 도망친 셈이다. 넥타이는 한 잔 더 사다 드리겠다고 했었다." }
       - ending: got_off
 
   c2_alive:
