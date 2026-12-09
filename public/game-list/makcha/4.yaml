@@ -145,7 +145,8 @@ scenes:
       - say: { char: 지오, with: [미란], text: "알아요. 그 얘기 강릉 가서 해요. 지금은 울 시간 없어요." }
       - say: { char: 지오, with: [미란], text: "12시 12분에 3호차 넥타이 손님이 재킷 벗어요. 창가로 좀 데려가 주세요. 바람 들어온다고." }
       - say: { char: 지오, with: [미란], text: "12시 21분에 그 손님이 아메리카노 두 잔 사요. 영수증 통에 꽂지 말고 저 주세요." }
-      - say: { char: 지오, with: [미란], text: "12시 32분에 4호차 12석 할아버지 커피, 식었다고 하고 새 걸로 바꿔 주세요. 바꾼 컵은 뚜껑 덮어서 언니가 갖고 있어요. 절대 버리지 말고." }
+      - say: { char: 지오, with: [미란], text: "12시 32분에 4호차 12석 할아버지 커피, 식었다고 하고 새 걸로 바꿔 주세요." }
+      - say: { char: 지오, with: [미란], text: "바꾼 컵은 뚜껑 덮어서 언니가 갖고 있어요. 절대 버리지 말고." }
       - say: { char: 미란.worried, with: [지오], text: "얘, 얘. 지오야, 너 지금 무슨 소리를…" }
       - say: { char: 지오, with: [미란], text: "나중에 다 말할게요. 언니, 그날 기사님 브레이크 잡던 손 봤잖아요. 이번엔 그 사람 편 한번 들어 줘요." }
       - say: { channel: action, with: [미란], text: "언니가 앞치마에 손을 닦는다. 두 번. 그리고 컵을 하나 꺼내 뚜껑을 미리 옆에 둔다." }
@@ -158,7 +159,7 @@ scenes:
       - add: { left_a: -3 }
       - bg: { id: car4, transition: dissolve, duration: 300 }
       - char: { id: 할머니, position: right }
-      - say: { char: 할머니, with: [지오], text: "아이고, 아가씨 왔네. 김밥 하나 묵을텨?" }
+      - say: { char: 할머니, with: [지오], text: "아이고, 아가씨 왔네. 김밥 하나 먹을텨?" }
       - say: { char: 지오, with: [할머니], delivery: shout, text: "할머니! 이따 3호차 넥타이 남자가 커피 몇 잔 들고 오는지, 누구 주는지 꼭 봐 주세요!" }
       - say: { char: 할머니, with: [지오], text: "넥타이? 아, 그 화장실 두 번 간 양반. 그려, 그려. 내가 원래 다 봐. 아무도 안 물어봐서 그렇지." }
       - say: { char: 지오, with: [할머니], delivery: shout, text: "그리고 그거, 이따 사람들 앞에서 크게 말해 주세요!" }
@@ -253,7 +254,8 @@ scenes:
       - char: { id: 백성호, position: right }
       - say: { char: 미란, with: [백성호], text: "할아버지, 커피 다 식었죠? 새 걸로 바꿔 드릴게요. 이건 서비스! 막차 탄 사람 특혜." }
       - say: { char: 백성호, with: [미란], text: "안 묵는다니까는. 와 다들 내한테 커피를 못 믹이서 난리고." }
-      - say: { channel: action, with: [미란], text: "언니가 컵을 들어 뚜껑을 덮고 수레 아래 칸에 넣는다. 손이 떨리지 않는다. 통로 건너편의 넥타이가 그 컵을 따라 고개를 돌린다. 그리고 나를 본다. 처음으로 웃지 않는다." }
+      - say: { channel: action, with: [미란], text: "언니가 컵을 들어 뚜껑을 덮고 수레 아래 칸에 넣는다. 손이 떨리지 않는다." }
+      - say: { channel: action, with: [미란], text: "통로 건너편의 넥타이가 그 컵을 따라 고개를 돌린다. 그리고 나를 본다. 처음으로 웃지 않는다." }
       - set: { l_cup_kept: true }
       - goto: c5_shelf
 

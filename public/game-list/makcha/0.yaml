@@ -163,7 +163,8 @@ scenes:
       - set: { c1_baek: true }
       - bg: { id: car4, transition: dissolve, duration: 400 }
       - char: { id: 백성호, position: right }
-      - say: { channel: action, with: [백성호], text: "4호차 12석. 회색 점퍼. 접이식 탁자 위에 약국 봉지와 생수, 박하사탕 한 봉지. 선반에 누런 종이봉투 하나를 올려 두고, 노인은 자꾸 그걸 올려다본다." }
+      - say: { channel: action, with: [백성호], text: "4호차 12석. 회색 점퍼. 접이식 탁자 위에 약국 봉지와 생수, 박하사탕 한 봉지." }
+      - say: { channel: action, with: [백성호], text: "선반에 누런 종이봉투 하나를 올려 두고, 노인은 자꾸 그걸 올려다본다." }
       - say: { char: 백성호, with: [지오], text: "욕보네. 표 여 있다." }
       - say: { channel: thought, with: [], text: "표를 보지 못했다. 얼굴을 봤다." }
       - say: { channel: thought, with: [], text: "열다섯 해 전 신문에서 본 얼굴이다. 사고 다음 날 아침 1면에서. 법원 앞에서 기자들한테 둘러싸여 고개를 숙이던 얼굴." }

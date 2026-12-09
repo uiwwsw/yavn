@@ -75,7 +75,8 @@ scenes:
       - say: { char: 지오, with: [백성호], text: "이거 심장약이세요?" }
       - say: { char: 백성호, with: [지오], text: "그걸 와 묻노." }
       - say: { char: 지오, with: [백성호], text: "승무원은 응급 교육을 받거든요. 혹시 쓰러지시면… 뭘 드시는지 알아 둬야 해서요." }
-      - say: { channel: action, with: [백성호], text: "노인이 나를 빤히 본다. 처음으로 내 얼굴을 제대로 보는 눈이다. 내가 먼저 피한다. 15년을 미워한 얼굴인데, 가까이서 보니 그냥 늙은 얼굴이다." }
+      - say: { channel: action, with: [백성호], text: "노인이 나를 빤히 본다. 처음으로 내 얼굴을 제대로 보는 눈이다." }
+      - say: { channel: action, with: [백성호], text: "내가 먼저 피한다. 15년을 미워한 얼굴인데, 가까이서 보니 그냥 늙은 얼굴이다." }
       - say: { char: 백성호, with: [지오], text: "안 쓰러진다. 내 몸은 내가 안다. 의사 놈들이 겁을 주는 기지." }
       - goto: c2_seat
 
@@ -147,7 +148,7 @@ scenes:
             - text: "영수증 통을 본다"
               when: { var: c2_seen_receipt, op: eq, value: false }
               goto: c2_receipt
-            - text: "기관실에 언니를 알린다"
+            - text: "언니를 기관실에 신고한다"
               goto: c2_accuse_miran
             - text: "4호차로 간다"
               requires: { var: c2_seen_receipt, op: eq, value: true }
@@ -244,7 +245,8 @@ scenes:
       - bg: { id: car4, transition: dissolve, duration: 400 }
       - char: { id: 할머니, position: left }
       - char: { id: 강태우, position: right }
-      - say: { channel: action, with: [강태우], text: "00시 24분. 넥타이가 커피 두 잔을 들고 노인 옆 통로에 선다. 허리를 깊이 숙이고 한 잔을 탁자에 놓는다. 노인은 귀찮다는 얼굴로 고개만 끄덕인다." }
+      - say: { channel: action, with: [강태우], text: "00시 24분. 넥타이가 커피 두 잔을 들고 노인 옆 통로에 선다." }
+      - say: { channel: action, with: [강태우], text: "허리를 깊이 숙이고 한 잔을 탁자에 놓는다. 노인은 귀찮다는 얼굴로 고개만 끄덕인다." }
       - say: { char: 할머니, with: [지오], text: "두 잔이여, 두 잔. 넥타이가 커피를 두 잔 들고 와서 하나는 영감 줬어. 내가 다 봤어. 자기 건 안 마시대? 이상혀." }
       - say: { channel: thought, with: [], text: "기다린다. 무엇을 기다리는지 안다. 저 컵이 입에 닿는 순간을." }
       - char: { id: 백성호, position: right }
