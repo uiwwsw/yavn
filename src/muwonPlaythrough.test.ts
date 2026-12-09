@@ -159,6 +159,9 @@ describe('무원 full playthrough', () => {
     expect(seen.some((text) => text.includes('셈은 하고 왔어요'))).toBe(false);
     expect(seen.some((text) => text.includes('박씨는 그 도장에서 약을 받았구나'))).toBe(true);
     expect(seen.some((text) => text.includes('문설주에 기대는 사람은 없다'))).toBe(true);
+    // The judge no longer promises the coroner's name right before the verdict leaves it out.
+    expect(seen.some((text) => text.includes('산 사람에 한한다'))).toBe(true);
+    expect(seen.some((text) => text.includes('함께 적는다. 오작인도.'))).toBe(false);
     expect(state.routeVars).toMatchObject({ order_proven: true, makssoe_hurt: true, makssoe_alive: false, ledger_whole: true, trust_yeogeum: 0 });
     expect(state.resolvedEndingId).toBe('late_muwon');
   }, 90000);

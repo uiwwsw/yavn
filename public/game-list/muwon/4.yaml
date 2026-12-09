@@ -1100,7 +1100,12 @@ scenes:
           text: "정조 십사 년 동짓달 혜민서 검험 기록은 다시 적고, 의녀 송씨에게 씌운 죄는 지운다."
       - say:
           channel: record
+          when: { var: makssoe_alive, op: eq, value: true }
           text: "검안에 입회한 자의 이름을 판결문에 함께 적는다. 오작인도."
+      - say:
+          channel: record
+          when: { var: makssoe_alive, op: eq, value: false }
+          text: "검안에 입회한 자의 이름을 판결문에 함께 적는다. 산 사람에 한한다."
       - say:
           char: 한명재.cold
           with: [서연]
