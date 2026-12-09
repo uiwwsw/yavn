@@ -1,13 +1,13 @@
 {
   "schemaVersion": 5,
-  "generatedAt": "2026-12-09T10:56:55.828Z",
+  "generatedAt": "2026-12-09T11:01:06.199Z",
   "games": [
     {
       "id": "makcha",
       "name": "막차",
       "path": "/game-list/makcha/",
       "author": "uiwwsw",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "summary": "마지막 근무 날 밤, 야간열차 승무원 한지오는 열차가 고리굴에 들어갈 때마다 23시 52분으로 돌아간다. 매번 죽는 승객은 지오가 평생 미워한 퇴직 기관사. 사람들은 매번 잊고 지오의 수첩만 남는다. 같은 한 시간을 다시 살며 범인을 찾는 시간 반복 추리극. 5장, 결말 네 가지.",
       "summaryEn": "On her last shift, night-train attendant Jio is thrown back to 23:52 every time the train enters the spiral tunnel. The passenger who dies each time is the retired driver she has blamed for her mother's death. Only her notebook remembers. A time-loop mystery in five chapters with four endings.",
       "thumbnail": "/game-list/makcha/assets/bg/title.svg",

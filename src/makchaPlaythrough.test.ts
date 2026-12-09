@@ -127,8 +127,10 @@ describe('막차 full playthrough', () => {
 
   it('lets her keep the journal in chapter 4 and save him without proof', async () => {
     await start();
-    const { state, picked } = await play({ ...loops, c4_decide: '일지를 품에 안고 터널을 기다린다' });
+    const { state, picked, seen } = await play({ ...loops, c4_decide: '일지를 품에 안고 터널을 기다린다' });
     expect(state.resolvedEndingId, picked.join('\n')).toBe('saved_one');
+    // Miran nodded to speaking up; the quiet ending no longer drops that promise.
+    expect(seen.some((text) => text.includes('그럼 기자 앞에서 할게'))).toBe(true);
   }, 60000);
 
   it('lets her step off at Solje on the first night', async () => {
@@ -158,6 +160,9 @@ describe('막차 full playthrough', () => {
     const { state, picked } = await play({ ...loops, c2_cafe: '기관실에 언니를 알린다' });
     expect(state.resolvedEndingId, picked.join('\n')).toBe('endless');
     expect(state.routeVars.lights).toBe(0);
+    // A failed night goes straight back to the choice that failed instead of replaying the whole hour.
+    expect(picked.filter((entry) => entry.startsWith('c2_seat=')).length).toBe(2);
+    expect(picked.filter((entry) => entry === 'c2_cafe=기관실에 언니를 알린다').length).toBe(6);
   }, 60000);
 
   it('rewinds the last night when the journal is left in the golf bag', async () => {

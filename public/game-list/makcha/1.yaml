@@ -181,7 +181,62 @@ scenes:
       - say: { channel: card, with: [], unskippable: true, wait: 1600, text: "언니는 아니었다." }
       - add: { lights: -1 }
       - set: { c2_accused_miran: true }
-      - goto: c2_wake
+      - goto: c2_retry_cafe
+
+  c2_retry_cup:
+    title: "23시 52분"
+    actions:
+      - branch:
+          cases:
+            - when: { var: lights, op: lte, value: 0 }
+              goto: c2_endless
+          default: c2_retry_cup_go
+
+  c2_retry_cup_go:
+    actions:
+      - bg: { id: crew_room, transition: cut }
+      - music: rail
+      - say: { channel: card, with: [], text: "23:52\n원주", autoAdvance: 1400 }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 7 }, text: "4호차 천장. 형광등 일곱 개 중 일곱 개가 켜져 있다." }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 6 }, text: "4호차 천장. 형광등 일곱 개 중 여섯 개가 켜져 있다." }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 5 }, text: "4호차 천장. 형광등 일곱 개 중 다섯 개가 켜져 있다." }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 4 }, text: "4호차 천장. 형광등 일곱 개 중 네 개가 켜져 있다." }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 3 }, text: "4호차 천장. 형광등 일곱 개 중 세 개가 켜져 있다." }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 2 }, text: "4호차 천장. 형광등 일곱 개 중 두 개가 켜져 있다." }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 1 }, text: "4호차 천장. 형광등 일곱 개 중 한 개가 켜져 있다." }
+      - say: { channel: thought, with: [], text: "같은 한 시간을 다시 걷는다. 약통, 넥타이, 할머니, 영수증. 본 그대로다. 이번에는 컵만 본다." }
+      - bg: { id: car4, transition: dissolve, duration: 400 }
+      - char: { id: 할머니, position: left }
+      - char: { id: 백성호, position: right }
+      - say: { channel: action, with: [], text: "00시 33분. 넥타이가 놓고 간 컵을 노인이 다시 든다." }
+      - goto: c2_cup_pick
+
+  c2_retry_cafe:
+    title: "23시 52분"
+    actions:
+      - branch:
+          cases:
+            - when: { var: lights, op: lte, value: 0 }
+              goto: c2_endless
+          default: c2_retry_cafe_go
+
+  c2_retry_cafe_go:
+    actions:
+      - bg: { id: crew_room, transition: cut }
+      - music: rail
+      - say: { channel: card, with: [], text: "23:52\n원주", autoAdvance: 1400 }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 7 }, text: "4호차 천장. 형광등 일곱 개 중 일곱 개가 켜져 있다." }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 6 }, text: "4호차 천장. 형광등 일곱 개 중 여섯 개가 켜져 있다." }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 5 }, text: "4호차 천장. 형광등 일곱 개 중 다섯 개가 켜져 있다." }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 4 }, text: "4호차 천장. 형광등 일곱 개 중 네 개가 켜져 있다." }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 3 }, text: "4호차 천장. 형광등 일곱 개 중 세 개가 켜져 있다." }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 2 }, text: "4호차 천장. 형광등 일곱 개 중 두 개가 켜져 있다." }
+      - say: { channel: record, with: [], when: { var: lights, op: eq, value: 1 }, text: "4호차 천장. 형광등 일곱 개 중 한 개가 켜져 있다." }
+      - say: { channel: thought, with: [], text: "같은 한 시간을 다시 걷는다. 약통도, 넥타이도, 할머니 말도 그대로다. 언니한테는 사과할 수가 없다. 언니는 아무것도 모른다." }
+      - bg: { id: cafe, transition: dissolve, duration: 400 }
+      - char: { id: 미란, position: left }
+      - say: { channel: action, with: [], text: "00시 21분, 카페칸. 넥타이가 커피 두 잔을 들고 나간다. 언니가 다 닦인 컵을 다시 닦는다." }
+      - goto: c2_cafe_choice
 
   c2_two_cups:
     title: "00시 24분"
@@ -194,6 +249,10 @@ scenes:
       - say: { channel: thought, with: [], text: "기다린다. 무엇을 기다리는지 안다. 저 컵이 입에 닿는 순간을." }
       - char: { id: 백성호, position: right }
       - say: { channel: action, with: [백성호], text: "00시 33분. 노인이 컵을 든다." }
+      - goto: c2_cup_pick
+
+  c2_cup_pick:
+    actions:
       - choice:
           key: c2_cup
           prompt: "노인이 컵을 입으로 가져간다."
@@ -220,7 +279,7 @@ scenes:
       - music: tunnel
       - say: { channel: card, with: [], unskippable: true, wait: 1600, text: "마시게 두면\n똑같다." }
       - add: { lights: -1 }
-      - goto: c2_wake
+      - goto: c2_retry_cup
 
   c2_spill:
     title: "00시 33분"
