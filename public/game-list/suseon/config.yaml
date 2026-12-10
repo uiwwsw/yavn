@@ -2,7 +2,7 @@ title: "수선"
 pov: "{{player_name}}"
 author:
   name: "uiwwsw"
-version: "1.1.3"
+version: "1.1.4"
 seo:
   description: "엄마가 세상을 떠나고 세탁소는 일요일 저녁에 문을 닫는다. 십 년 만에 돌아온 자식이 사흘 동안, 찾아가지 않은 옷의 주인을 찾아다닌다. 꼬리표에는 이름 대신 엄마가 붙인 별명만 적혀 있다. 5장 생활극, 결말은 네 가지입니다."
   keywords:
@@ -13,7 +13,7 @@ seo:
     - "선택형 이야기"
     - "전라도 사투리"
   image: "assets/bg/title.svg"
-  imageAlt: "해 질 녘 불 켜진 세탁소 유리문 안에 비닐 씌운 옷들이 걸려 있고, 맨 끝 옷에 분홍 꼬리표가 달려 있다"
+  imageAlt: "해 질 녘 불 켜진 세탁소 유리문 안에 비닐 씌운 옷들이 걸려 있고, 맨 끝 옷에 분홍 꼬리표가 달려 있다. 유리문 앞에 외투를 입은 사람이 등을 보이고 서 있다"
 textSpeed: 30
 autoSave: true
 clickToInstant: true

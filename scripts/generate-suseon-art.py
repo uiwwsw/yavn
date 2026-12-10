@@ -331,6 +331,24 @@ PAL = {
     'night': dict(sky='#2b2a33', wall='#4a4750', wall2='#3b3941', sign='#5c6f7a', glass='#f1d896', road='#2f2d33', lamp='#ffe9b0', dark=0.3),
 }
 
+def lead_from_behind(cx):
+    """The lead has no face in this story: a figure seen from behind, back after ten years, tag in hand."""
+    coat, dark = '#2c2a33', '#1d1b22'
+    out = [E(cx, 806, 120, 12, '#15131a', None, 0, 'opacity="0.5"')]
+    out.append(R(cx + 62, 668, 78, 128, '#6b4a3a', INK, 4, 8) + R(cx + 86, 640, 30, 30, 'none', INK, 5, 6) + L(cx + 62, 716, cx + 140, 716, INK, 3))
+    out.append(R(cx - 34, 700, 28, 100, dark) + R(cx + 6, 700, 28, 100, dark))
+    out.append(P(f'M{cx-42} 800 L{cx-4} 800 L{cx-4} 788 L{cx-36} 788 Z', '#15131a', INK, 3) + P(f'M{cx+4} 800 L{cx+42} 800 L{cx+36} 788 L{cx+4} 788 Z', '#15131a', INK, 3))
+    out.append(P(f'M{cx-66} 520 Q{cx-74} 500 {cx-40} 492 L{cx+40} 492 Q{cx+74} 500 {cx+66} 520 L{cx+74} 728 L{cx-74} 728 Z', coat))
+    out.append(L(cx, 560, cx, 728, dark, 4))
+    out.append(P(f'M{cx-66} 520 L{cx-88} 650 L{cx-70} 656 L{cx-52} 560 Z', coat) + P(f'M{cx+66} 520 L{cx+90} 668 L{cx+72} 672 L{cx+52} 560 Z', coat))
+    out.append(R(cx - 16, 470, 32, 30, '#d9b08c', INK, 3))
+    out.append(E(cx, 444, 42, 46, '#231f24'))
+    out.append(P(f'M{cx-58} 496 Q{cx} 520 {cx+58} 496 L{cx+50} 520 Q{cx} 540 {cx-50} 520 Z', '#8a3f4a'))
+    out.append(C(cx - 79, 660, 11, '#d9b08c', INK, 3))
+    out.append(f'<g transform="translate({cx-104} 664) rotate(12)">' + P('M0 0 L34 0 L34 40 L17 52 L0 40 Z', PINK, INK, 3) + C(17, 9, 4, PAPER, INK, 2) + '</g>')
+    # stand closer than the shop: larger, cut off at the shins, clear of the title text above
+    return f'<g transform="translate({cx} 508) scale(1.15) translate({-cx} -398)">' + ''.join(out) + '</g>'
+
 def shop_front(p, title=False):
     out = [R(0, 0, 1600, 900, p['sky'], None)]
     out.append(R(0, 80, 360, 640, p['wall2']) + R(60, 130, 240, 80, '#4f8f6a') + T(180, 186, '홍 약 국', 44, PAPER, 800))
@@ -358,6 +376,7 @@ def shop_front(p, title=False):
     if title:
         out.append(R(0, 0, 1600, 900, '#1a1820', None, 0, 0, 'opacity="0.38"'))
         out.append(R(440, 440, 840, 280, '#ffe9b0', None, 0, 0, 'opacity="0.3"'))
+        out.append(lead_from_behind(1010))
     return svg(1600, 900, ''.join(out))
 
 def shop_inside(night=False):
