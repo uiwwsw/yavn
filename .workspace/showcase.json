@@ -32,7 +32,7 @@
     }
   ],
   "evidence": {
-    "verifiedAt": "2026-12-05",
-    "note": "yavn.vercel.app HTTP 200. Public game-list (generated 2026-12-05) has 막차, 무원 and 수선; the home page names all three. README on main 5344cc7 describes the story.txt screenplay mode. The story.txt feature line was shortened to one thing per line (no middle-dot chain). Gallery, quick save, manual slots, skip read lines, locked choices and relationships unchanged since the 2026-12-03 bundle check."
+    "verifiedAt": "2026-12-10",
+    "note": "yavn.vercel.app HTTP 200 serving main ca662e7, deployed 2026-12-10. #366-#373 rewrote 수선, 막차 and 무원 (fewer endings, no hidden scores); the public game-list (generated 2026-12-10) still has the same three works. Engine features (YAML, story.txt, ZIP upload, story map) are unchanged."
   }
 }
