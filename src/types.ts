@@ -585,6 +585,8 @@ export type StartScreenConfig = {
   titleColor?: string;
   eyebrow?: string;
   subtitle?: string;
+  tagline?: string;
+  lead?: { label: string; image?: string };
   scene?: StartSceneConfig;
   startButtonText: string;
   buttonPosition: StartButtonPosition;

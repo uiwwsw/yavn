@@ -716,6 +716,8 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
       buttonPosition: 'bottom-left',
       ...(header.get('소개') ? { subtitle: header.get('소개')!.slice(0, 300) } : {}),
       ...(header.get('머리말') ? { eyebrow: header.get('머리말')!.slice(0, 120) } : {}),
+      ...(header.get('한 줄') ? { tagline: header.get('한 줄')!.slice(0, 60) } : {}),
+      ...(header.get('주인공') ? { lead: { label: header.get('주인공')!.slice(0, 60) } } : {}),
     },
     endings: endingEntries,
     defaultEnding: Object.keys(endingEntries)[0],

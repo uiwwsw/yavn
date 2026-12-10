@@ -648,6 +648,13 @@ const startScreenSchema = z
     titleColor: z.string().min(1).max(80).optional(),
     eyebrow: z.string().trim().min(1).max(120).optional(),
     subtitle: z.string().trim().min(1).max(300).optional(),
+    // One line that says what kind of story this is, shown large under the title.
+    tagline: z.string().trim().min(1).max(60).optional(),
+    // Who the player is, shown with an optional portrait before the story starts.
+    lead: z.object({
+      label: z.string().trim().min(1).max(60),
+      image: z.string().trim().min(1).optional(),
+    }).strict().optional(),
     scene: startSceneSchema.optional(),
     startButtonText: z.string().min(1).optional(),
     buttonPosition: startButtonPositionSchema.optional(),
@@ -668,6 +675,8 @@ const startScreenSchema = z
       titleColor: normalizeOptionalText(value.titleColor),
       eyebrow: value.eyebrow,
       subtitle: value.subtitle,
+      tagline: value.tagline,
+      lead: value.lead,
       scene: value.scene,
       startButtonText: value.startButtonText?.trim() || '시작하기',
       buttonPosition: value.buttonPosition ?? 'auto',
