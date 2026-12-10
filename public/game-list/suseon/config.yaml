@@ -2,7 +2,7 @@ title: "수선"
 pov: "{{player_name}}"
 author:
   name: "uiwwsw"
-version: "1.1.2"
+version: "1.1.3"
 seo:
   description: "엄마가 세상을 떠나고 세탁소는 일요일 저녁에 문을 닫는다. 십 년 만에 돌아온 자식이 사흘 동안, 찾아가지 않은 옷의 주인을 찾아다닌다. 꼬리표에는 이름 대신 엄마가 붙인 별명만 적혀 있다. 5장 생활극, 결말은 네 가지입니다."
   keywords:
@@ -36,6 +36,9 @@ startScreen:
   buttonPosition: bottom-left
   eyebrow: "금요일 오후 4시 → 일요일 저녁 6시 · 5장 · 결말 4종"
   subtitle: "찾아가지 않은 옷이 여섯 벌 남았다. 꼬리표에는 이름 대신 엄마가 붙인 별명만 있다."
+  tagline: "엄마가 남긴 세탁소를 닫기까지, 사흘 동안의 동네 생활극"
+  lead:
+    label: "십 년 만에 돌아온 세탁소집 자식"
   scene:
     layout: split
     motion: drift

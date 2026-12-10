@@ -98,7 +98,7 @@ config.yaml
   title, author: { name }, version: "1.0.0", textSpeed(25~40), clickToInstant: true
   ui: { template: cinematic-noir | neon-grid | paper-stage }   # 어두운 영화톤 / 레트로 게임 / 밝은 종이·현실
   legalNotices: [{ id, title, text }]   # 민감한 소재 안내
-  startScreen: { enabled: true, image, music, showTitle: true, eyebrow, subtitle }
+  startScreen: { enabled: true, image, music, showTitle: true, eyebrow, subtitle, tagline, lead: { label, image } }
   endings: { <id>: { title, message, epilogue, background?, music?, tone: hopeful|tragic|mystery } }
   defaultEnding: <id>
 base.yaml

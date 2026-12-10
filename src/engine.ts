@@ -5344,7 +5344,7 @@ export async function loadZipStartScreenPreview(file: File): Promise<StartScreen
     return URL.createObjectURL(blob);
   };
   // Own every preview Blob URL as one set, including optional scene layers/video.
-  const paths = [...new Set([startScreen.image, startScreen.music, ...collectStartSceneAssets(startScreen.scene)]
+  const paths = [...new Set([startScreen.image, startScreen.music, startScreen.lead?.image, ...collectStartSceneAssets(startScreen.scene)]
     .filter((path): path is string => Boolean(path)))];
   const resolved = new Map<string, string>();
   try {
@@ -5364,6 +5364,7 @@ export async function loadZipStartScreenPreview(file: File): Promise<StartScreen
       ...startScreen,
       image: startScreen.image ? resolve(startScreen.image) : undefined,
       music: startScreen.music ? resolve(startScreen.music) : undefined,
+      lead: startScreen.lead ? { ...startScreen.lead, image: startScreen.lead.image ? resolve(startScreen.lead.image) : undefined } : undefined,
       scene: mapStartSceneAssets(startScreen.scene, resolve),
     },
     seo: parsedConfig.seo,

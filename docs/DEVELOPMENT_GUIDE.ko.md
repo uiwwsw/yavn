@@ -738,7 +738,7 @@ assets:
 | `layers[].mobile` | 768px 이하의 `x/y/width/height/opacity`만 덮어쓰기; 미지정 항목은 데스크톱 값 |
 | `transition` | `type: fade/iris/curtain`, `duration: 200..2400ms`, 기본 `fade/1000`; 닫기/열기에 절반씩 사용하며 실제 로딩 대기는 별도 |
 
-`startScreen.eyebrow`(최대 120자), `subtitle`(최대 300자)로 제목 위아래 문구를 지정합니다. `showTitle: false`는 문구 블록 전체를 숨깁니다. `buttonPosition`과 `titleColor`는 계속 사용할 수 있습니다. 모든 자동 배경 움직임을 끄려면 `scene: { motion: none, parallax: 0, particles: none, fog: false, light: none }`을 사용하고 영상과 레이어 모션도 생략합니다.
+`startScreen.eyebrow`(최대 120자), `subtitle`(최대 300자)로 제목 위아래 문구를 지정합니다. `startScreen.tagline`(최대 60자)은 어떤 이야기인지 알리는 한 줄로, 제목 바로 아래에 크게 나옵니다. `startScreen.lead`는 플레이어가 누구인지 알립니다: `label`(최대 60자, 필수)과 `image`(선택, 인물 그림을 얼굴 위주로 잘라 보여 줌). 각본 형식에서는 머리말의 `한 줄:`, `주인공:`으로 적습니다. `showTitle: false`는 문구 블록 전체를 숨깁니다. `buttonPosition`과 `titleColor`는 계속 사용할 수 있습니다. 모든 자동 배경 움직임을 끄려면 `scene: { motion: none, parallax: 0, particles: none, fog: false, light: none }`을 사용하고 영상과 레이어 모션도 생략합니다.
 
 ## 8-10) UI 템플릿 동작
 
@@ -1800,6 +1800,8 @@ public/game-list/my-story/
 기존 작품의 대사마다 반복된 `camera: close/reaction`은 대화 시작의 `medium`으로 정리하고, 중요한 순간에만 명시 대상 컷을 남깁니다. `with`로 노출 인원이 바뀌면 기본 자동 구도가 적용됩니다. 예전처럼 빈자리를 유지할 장면에만 `layout: fixed`를 추가하고, 나레이션에서 확대를 풀려면 `camera: medium`을 지정합니다. 예전 전신 구도가 필요한 게임은 첫 장면에 `camera: wide`를 명시합니다. 덕만의 2026-09-09 콘텐츠 개편은 기존 scene/action 주소를 보존하고 새 조사 장면을 추가합니다. 인물 기본 배치는 `base.yaml`의 `placement: prompt-top`으로 맞춥니다. 이전 저장도 열리며, 이미 지나간 새 수집 구간은 해당 장을 다시 시작해 볼 수 있습니다. Live2D는 공통 화자·모바일 UI 개선을 자동 적용받습니다.
 
 ## 14) 문서 변경 로그
+
+- 2026-12-11: 시작 화면에 `startScreen.tagline`(어떤 이야기인지 한 줄)과 `startScreen.lead`(플레이어가 누구인지, 인물 그림 선택)를 추가하고 소개 문구 글자를 키웠습니다. 세로가 짧은 휴대폰에서는 시작 버튼이 가려지지 않게 장식과 소개 문구 순으로 접습니다. 수선·막차·무원에 적용했습니다. 장면·저장 형식 변경은 없습니다.
 
 - 2026-11-24: 무대 엔진 두 가지를 고쳤습니다. 두 명 이상이 서 있고 카메라가 한 인물로 옮겨 가지 않을 때 확대 배율을 1.3(`GROUP_SHOT_SCALE_LIMIT`)으로 묶어, 좁은 데스크톱 화면에서 바깥 인물이 화면 밖으로 밀리던 문제를 없앴습니다. `--prompt-top-fit-inset`을 `@property`로 등록해 대화창 전환 뒤 인물 크기가 한 번에 튀지 않고 따라가게 했습니다. 또 `move: exit`로 퇴장한 인물을 `char`로 다시 세우면 퇴장 자세가 남아 화면 밖에 서 있던 버그를 고쳤습니다.
 - 2026-11-24: 「오버플로」와 「튜토리얼」을 지웠습니다. 작품 폴더, 바이블, 서사 자료, 원작 소설, 음악 생성 스크립트, 사이트맵 항목과 작품별 테스트를 함께 정리했습니다. 엔진 DSL은 바뀌지 않습니다.

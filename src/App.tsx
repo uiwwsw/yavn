@@ -633,6 +633,9 @@ type StartGateState =
     titleColor?: string;
     eyebrow?: string;
     subtitle?: string;
+    tagline?: string;
+    leadLabel?: string;
+    leadImageUrl?: string;
     scene?: StartSceneConfig;
     showLoadButton: boolean;
     saveStatus?: StoredProgressStatus;
@@ -657,6 +660,9 @@ type StartGateState =
     titleColor?: string;
     eyebrow?: string;
     subtitle?: string;
+    tagline?: string;
+    leadLabel?: string;
+    leadImageUrl?: string;
     scene?: StartSceneConfig;
     showLoadButton: false;
     saveStatus?: StoredProgressStatus;
@@ -1754,6 +1760,9 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
                 titleColor: preview.startScreen.titleColor,
                 eyebrow: preview.startScreen.eyebrow,
                 subtitle: preview.startScreen.subtitle,
+                tagline: preview.startScreen.tagline,
+                leadLabel: preview.startScreen.lead?.label,
+                leadImageUrl: resolveStartGateAssetUrl(preview.startScreen.lead?.image, baseUrl),
                 scene: mapStartSceneAssets(preview.startScreen.scene, (path) => resolveStartGateAssetUrl(path, baseUrl) ?? path),
                 showLoadButton: preview.hasLoadableSave,
                 saveStatus: preview.saveStatus,
@@ -3577,6 +3586,9 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
           titleColor: preview.startScreen.titleColor,
           eyebrow: preview.startScreen.eyebrow,
           subtitle: preview.startScreen.subtitle,
+          tagline: preview.startScreen.tagline,
+          leadLabel: preview.startScreen.lead?.label,
+          leadImageUrl: preview.startScreen.lead?.image,
           scene: preview.startScreen.scene,
           showLoadButton: false,
           legalNotices: preview.legalNotices,
@@ -3632,6 +3644,9 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
               titleColor: preview.startScreen.titleColor,
               eyebrow: preview.startScreen.eyebrow,
               subtitle: preview.startScreen.subtitle,
+              tagline: preview.startScreen.tagline,
+              leadLabel: preview.startScreen.lead?.label,
+              leadImageUrl: resolveStartGateAssetUrl(preview.startScreen.lead?.image, baseUrl),
               scene: mapStartSceneAssets(preview.startScreen.scene, (path) => resolveStartGateAssetUrl(path, baseUrl) ?? path),
               showLoadButton: preview.hasLoadableSave,
               saveStatus: preview.saveStatus,
@@ -3667,6 +3682,9 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
               titleColor: preview.startScreen.titleColor,
               eyebrow: preview.startScreen.eyebrow,
               subtitle: preview.startScreen.subtitle,
+              tagline: preview.startScreen.tagline,
+              leadLabel: preview.startScreen.lead?.label,
+              leadImageUrl: preview.startScreen.lead?.image,
               scene: preview.startScreen.scene,
               showLoadButton: false,
               legalNotices: preview.legalNotices,
@@ -3759,7 +3777,16 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
               <div className="start-gate-title-ornament" aria-hidden="true"><span /></div>
               <p className="start-gate-eyebrow">{startGate.eyebrow ?? 'YAVN · INTERACTIVE STORY'}</p>
               <h1>{startGate.gameTitle}</h1>
+              {startGate.tagline && <p className="start-gate-tagline">{startGate.tagline}</p>}
               <p className="start-gate-prologue">{startGate.subtitle ?? t("당신의 선택으로 이야기가 시작됩니다")}</p>
+              {startGate.leadLabel && (
+                <div className={`start-gate-lead${startGate.leadImageUrl ? ' has-portrait' : ''}`}>
+                  {startGate.leadImageUrl && (
+                    <span className="start-gate-lead-portrait" aria-hidden="true"><img src={startGate.leadImageUrl} alt="" draggable={false} /></span>
+                  )}
+                  <p><span>{t("당신은")}</span><strong>{startGate.leadLabel}</strong></p>
+                </div>
+              )}
             </div>
           )}
           <div className={actionClass}>
