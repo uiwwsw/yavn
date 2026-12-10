@@ -428,6 +428,13 @@ def bg_gangneung():
     b.append(P('M60 200 L760 200 L740 230 L80 230 Z', '#4a4e52'))
     return svg(W, H, ''.join(b), defs)
 
+def lead_figure(key, x, y, scale):
+    """A character bust placed inside a background, as a nested drawing with its own defs."""
+    inner = build_character(key, 'base').split('>', 1)[1].rsplit('</svg>', 1)[0]
+    # the portrait's full-frame texture would show as a box on a background
+    inner = inner.replace(R(0, 0, 800, 1000, 'url(#h)', None), '')
+    return f'<svg x="{x}" y="{y}" width="{800 * scale:g}" height="{1000 * scale:g}" viewBox="0 0 800 1000">{inner}</svg>'
+
 def bg_title():
     defs = '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b10"/><stop offset="1" stop-color="#18222b"/></linearGradient>'
     b = [R(0, 0, W, H, 'url(#sky)', None)]
@@ -446,6 +453,8 @@ def bg_title():
             wy = y + (ny - y) * (0.12 + k * 0.22) + 12
             b.append(R(wx, wy, (nx - x) * 0.14, 22, '#f2e7b8', None, 0, 2))
     b.append(R(0, 800, W, 100, '#05080b', None))
+    # the lead in the foreground, so the poster says whose night this is
+    b.append(lead_figure('jio', 770, 430, 0.52))
     return svg(W, H, ''.join(b), defs)
 
 save('bg/title.svg', bg_title())

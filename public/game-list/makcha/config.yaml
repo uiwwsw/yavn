@@ -2,7 +2,7 @@ title: "막차"
 pov: "승무원 한지오"
 author:
   name: "uiwwsw"
-version: "1.1.4"
+version: "1.1.5"
 seo:
   description: "마지막 근무 날 밤, 야간열차 승무원 한지오는 열차가 고리굴에 들어갈 때마다 한 시간 전으로 돌아간다. 매번 죽는 승객은 지오가 평생 미워한 퇴직 기관사다. 수첩에 적은 것만 들고 같은 한 시간을 다시 살며 범인을 찾는 5장 시간 반복 추리극. 결말은 네 가지입니다."
   keywords:
@@ -13,7 +13,7 @@ seo:
     - "비주얼노벨"
     - "선택형 이야기"
   image: "assets/bg/title.svg"
-  imageAlt: "밤 산길을 달리는 열차의 불 켜진 창"
+  imageAlt: "밤 산길을 달리는 열차의 불 켜진 창 앞에 승무원 제복을 입은 한지오가 서 있다"
 textSpeed: 30
 autoSave: true
 clickToInstant: true
