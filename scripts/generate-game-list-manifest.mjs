@@ -295,6 +295,9 @@ async function resolveGameMetadata(gameDirPath, gameId, chapterYamlPaths, screen
     version: normalizeText(config?.version),
     summary: normalizeText(launcher?.summary),
     summaryEn: normalizeText(launcher?.translations?.en?.summary),
+    // The one line that says what kind of story this is; the start screen shows the same line.
+    tagline: normalizeText(startScreen?.tagline),
+    taglineEn: normalizeText(launcher?.translations?.en?.tagline),
     thumbnail: toGameAssetPath(gameId, launcherThumbnail ?? startScreenImage),
     tags: normalizeTagList(launcher?.tags),
     tagLabels: normalizeTagLabels(launcher?.tagLabels, normalizeTagList(launcher?.tags)),
@@ -362,6 +365,8 @@ async function collectGameFolders() {
       version: metadata.version,
       summary: metadata.summary,
       summaryEn: metadata.summaryEn,
+      ...(metadata.tagline ? { tagline: metadata.tagline } : {}),
+      ...(metadata.taglineEn ? { taglineEn: metadata.taglineEn } : {}),
       thumbnail: metadata.thumbnail,
       tags: metadata.tags,
       ...(metadata.tagLabels ? { tagLabels: metadata.tagLabels } : {}),

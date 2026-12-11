@@ -1119,7 +1119,7 @@ scenes:
 | `layers[].mobile` | 768px 이하의 `x/y/width/height/opacity`만 덮어쓰기; 미지정 항목은 데스크톱 값 |
 | `transition` | `type: fade/iris/curtain`, `duration: 200..2400ms`, 기본 `fade/1000`; 닫기/열기에 절반씩 사용하며 실제 로딩 대기는 별도 |
 
-`startScreen.eyebrow`(최대 120자), `subtitle`(최대 300자)로 제목 위아래 문구를 지정합니다. `startScreen.tagline`(최대 60자)은 어떤 이야기인지 알리는 한 줄로, 제목 바로 아래에 크게 나옵니다. `startScreen.lead`는 플레이어가 누구인지 알립니다: `label`(최대 60자, 필수)과 `image`(선택, 인물 그림을 얼굴 위주로 잘라 보여 줌). 각본 형식에서는 머리말의 `한 줄:`, `주인공:`으로 적습니다. `showTitle: false`는 문구 블록 전체를 숨깁니다. `buttonPosition`과 `titleColor`는 계속 사용할 수 있습니다. 모든 자동 배경 움직임을 끄려면 `scene: { motion: none, parallax: 0, particles: none, fog: false, light: none }`을 사용하고 영상과 레이어 모션도 생략합니다.
+`startScreen.eyebrow`(최대 120자), `subtitle`(최대 300자)로 제목 위아래 문구를 지정합니다. `startScreen.tagline`(최대 60자)은 어떤 이야기인지 알리는 한 줄로, 제목 바로 아래에 크게 나옵니다. `startScreen.lead`는 플레이어가 누구인지 알립니다: `label`(최대 60자, 필수)과 `image`(선택, 인물 그림을 얼굴 위주로 잘라 보여 줌). 각본 형식에서는 머리말의 `한 줄:`이 `tagline`이 되고, `시점:`이 `lead.label`이 됩니다. `showTitle: false`는 문구 블록 전체를 숨깁니다. `buttonPosition`과 `titleColor`는 계속 사용할 수 있습니다. 모든 자동 배경 움직임을 끄려면 `scene: { motion: none, parallax: 0, particles: none, fog: false, light: none }`을 사용하고 영상과 레이어 모션도 생략합니다.
 
 ## 무원 — 한성 검안록
 
