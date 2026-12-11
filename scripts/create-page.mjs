@@ -69,10 +69,10 @@ const COPY = {
 const LOGO = `<svg class="mark" viewBox="0 0 180 42" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 5 18 13v24L3 29V5Zm19 8L37 5v24l-15 8V13Z"/><path class="spark" d="m20 0 4 4-4 4-4-4 4-4Z"/><path d="m51 9 8 13 8-13h8L63 29v8h-8v-8L43 9h8Z"/><path fill-rule="evenodd" d="m86 9 12 28h-8l-2-5H77l-2 5h-8L79 9h7Zm-3.5 8-3.5 9h7l-3.5-9Z"/><path d="m103 9 8 19 8-19h8l-12 28h-8L95 9h8Zm27 0h7l16 17V9h8v28h-7l-16-17v17h-8V9Z"/><circle class="spark" cx="172" cy="33" r="4"/></svg>`;
 
 function styles(fontUrl) {
-  return `${fontUrl ? `@font-face{font-family:'SUITE Variable';src:url(${fontUrl}) format('woff2');font-weight:100 900;font-display:swap}` : ''}
+  return `${fontUrl ? `@font-face{font-family:'YAVN Sans';src:url(${fontUrl}) format('woff2');font-weight:100 900;font-display:swap}` : ''}
 :root{color-scheme:light;--ink:#193c34;--paper:#f7f5ee;--muted:#69746c;--line:#d7dcd2;--accent:#ae492f;--gutter:clamp(20px,5.5vw,88px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'SUITE Variable',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'YAVN Sans',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 .wrap{width:min(1600px,100%);margin:0 auto;padding-inline:var(--gutter)}

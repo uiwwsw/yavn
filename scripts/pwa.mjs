@@ -227,7 +227,8 @@ export function collectOfflinePacks(publicDir, { maxBytes = OFFLINE_MAX_BYTES } 
 
 const PRECACHE_EXTENSIONS = /\.(?:js|css|woff2?|wav|flac|mp3|ogg|svg|png|webp|jpe?g)$/i;
 // Cache the Live2D runtime when an imported game first loads it.
-const PRECACHE_EXCLUDE = /live2d|cubism/i;
+// The rare-character font loads only when a story shows one (scripts/split-font.py).
+const PRECACHE_EXCLUDE = /live2d|cubism|YavnSans-Rest/i;
 
 /** URLs a cold offline start needs: the shell, every app chunk except Live2D, icons. */
 export function collectPrecache(bundleFileNames, extra = []) {

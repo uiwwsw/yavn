@@ -23,7 +23,7 @@
   --game-radius-lg: 4px;
   --game-display-weight: 650;
   --game-display-tracking: -.03em;
-  --game-figure-font: 'SUITE Variable', sans-serif;
+  --game-figure-font: 'YAVN Sans', sans-serif;
   --game-new-rotate: 0deg;
   --game-new-bg: var(--game-mark);
   --game-new-ink: var(--game-mark-ink);
@@ -41,8 +41,8 @@
   --ui-text-color: var(--game-text);
   --ui-speaker-color: var(--game-accent);
   --ui-status-color: var(--game-muted);
-  --ui-heading-font: 'SUITE Variable', sans-serif;
-  --ui-body-font: 'SUITE Variable', sans-serif;
+  --ui-heading-font: 'YAVN Sans', sans-serif;
+  --ui-body-font: 'YAVN Sans', sans-serif;
   --ui-choice-color: var(--game-text);
   --ui-choice-bg: var(--game-surface);
   --ui-choice-border: var(--game-line);
@@ -849,7 +849,7 @@
 
 /* Overlays outside the game frame: update notice, resume notice and the version gate. They carry
    data-ui-template, so the tokens above apply; without it they fall back to the noir set. */
-.vs-update-banner, .vs-resume-notice, .vs-version-gate { --game-accent: #d2c09b; --game-accent-ink: #23261f; --game-paper: #171c20; --game-surface: #20262b; --game-sunk: #111518; --game-text: #ece9e2; --game-muted: #a9aca7; --game-line: #ffffff1f; --game-line-strong: #ffffff42; --game-mark: #93cfd6; --game-mark-ink: #0e2225; --game-radius: 2px; --game-radius-lg: 4px; --game-focus: var(--game-accent); --game-figure-font: 'SUITE Variable', sans-serif; font-family: 'SUITE Variable', 'Noto Sans KR', sans-serif; }
+.vs-update-banner, .vs-resume-notice, .vs-version-gate { --game-accent: #d2c09b; --game-accent-ink: #23261f; --game-paper: #171c20; --game-surface: #20262b; --game-sunk: #111518; --game-text: #ece9e2; --game-muted: #a9aca7; --game-line: #ffffff1f; --game-line-strong: #ffffff42; --game-mark: #93cfd6; --game-mark-ink: #0e2225; --game-radius: 2px; --game-radius-lg: 4px; --game-focus: var(--game-accent); --game-figure-font: 'YAVN Sans', sans-serif; font-family: 'YAVN Sans', 'Noto Sans KR', sans-serif; }
 .vs-update-banner[data-ui-template='neon-grid'], .vs-resume-notice[data-ui-template='neon-grid'], .vs-version-gate[data-ui-template='neon-grid'] { --game-accent: #8fe3cc; --game-accent-ink: #07211c; --game-paper: #0c1a20; --game-surface: #12262d; --game-sunk: #08141a; --game-text: #e3f4ef; --game-muted: #98b9b4; --game-line: #8fe3cc29; --game-line-strong: #8fe3cc66; --game-mark: #ffcf5c; --game-mark-ink: #2b1d00; --game-radius: 0; --game-radius-lg: 0; --game-figure-font: ui-monospace, 'SFMono-Regular', Menlo, monospace; }
 .vs-update-banner[data-ui-template='paper-stage'], .vs-resume-notice[data-ui-template='paper-stage'], .vs-version-gate[data-ui-template='paper-stage'] { --game-accent: #5c4831; --game-accent-ink: #fbf7ee; --game-paper: #f1ebdf; --game-surface: #faf6ee; --game-sunk: #e6decd; --game-text: #2a251e; --game-muted: #675e50; --game-line: #4a3c2630; --game-line-strong: #4a3c2670; --game-mark: #a8352b; --game-mark-ink: #fff6ee; --game-radius: 1px; --game-radius-lg: 2px; --game-focus: #8c2c22; }
 :is(.vs-update-banner, .vs-resume-notice, .vs-version-gate) :is(button, a):focus-visible { outline: 2px solid var(--game-focus); outline-offset: 2px; }

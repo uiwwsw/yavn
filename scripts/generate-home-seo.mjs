@@ -5,7 +5,7 @@ import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 const origin = 'https://yavn.vercel.app';
 const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const template = await readFile('dist/index.html','utf8');
-const fontUrl = '/assets/' + (await readdir('dist/assets')).find(f=>/^SUITE-Variable.*\.woff2$/.test(f));
+const fontUrl = '/assets/' + (await readdir('dist/assets')).find(f=>/^YavnSans-Core.*\.woff2$/.test(f));
 const games = selectStories(JSON.parse(await readFile('dist/game-list/index.json','utf8')).games ?? []);
 for (const en of [false,true]) {
  const lang=en?'en':'ko', base=en?'/en/':'/';

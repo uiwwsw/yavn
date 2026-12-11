@@ -55,7 +55,8 @@ const bundleFileNames = [
   'assets/StoryAtlas-DDDD.js',
   'assets/Live2DCharacter-EEEE.js',
   'assets/live2dcubismcore.min-FFFF.js',
-  'assets/SUITE-Variable-GGGG.woff2',
+  'assets/YavnSans-Core-GGGG.woff2',
+  'assets/YavnSans-Rest-HHHH.woff2',
   'assets/LICENSE-HHHH.',
   'assets/THIRD_PARTY_NOTICES-IIII.md',
 ];
@@ -85,7 +86,8 @@ describe('service worker config', () => {
     expect(precache[0]).toBe('/');
     expect(precache).toContain('/assets/index-AAAA.js');
     expect(precache).toContain('/assets/parser-CCCC.js');
-    expect(precache).toContain('/assets/SUITE-Variable-GGGG.woff2');
+    expect(precache).toContain('/assets/YavnSans-Core-GGGG.woff2');
+    expect(precache).not.toContain('/assets/YavnSans-Rest-HHHH.woff2');
     expect(precache).toContain('/manifest.webmanifest');
     expect(precache).toContain('/icons/icon-192.png');
     expect(precache.some((url) => /live2d/i.test(url))).toBe(false);
