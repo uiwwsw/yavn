@@ -15,7 +15,7 @@ const esc = (text) => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt
 
 async function readFontUrl(distDir) {
   try {
-    const file = (await readdir(`${distDir}/assets`)).find((name) => /^SUITE-Variable.*\.woff2$/.test(name));
+    const file = (await readdir(`${distDir}/assets`)).find((name) => /^YavnSans-Core.*\.woff2$/.test(name));
     return file ? `/assets/${file}` : '';
   } catch {
     return '';
@@ -44,11 +44,11 @@ export function renderNotFoundHtml({ games = [], fontUrl = '' } = {}) {
 <meta property="og:title" content="없는 쪽입니다 · 야븐 YAVN">
 <meta property="og:url" content="${ORIGIN}/">
 <style>
-${fontUrl ? `@font-face{font-family:'SUITE Variable';src:url(${fontUrl}) format('woff2');font-weight:100 900;font-display:swap}` : ''}
+${fontUrl ? `@font-face{font-family:'YAVN Sans';src:url(${fontUrl}) format('woff2');font-weight:100 900;font-display:swap}` : ''}
 :root{color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px 16px;
-  font:16px/1.7 'SUITE Variable',system-ui,-apple-system,sans-serif;color:#183e36;background:#faf8f1}
+  font:16px/1.7 'YAVN Sans',system-ui,-apple-system,sans-serif;color:#183e36;background:#faf8f1}
 main{width:100%;max-width:560px}
 p.code{margin:0 0 10px;font-size:13px;letter-spacing:.14em;color:#6d7f74}
 h1{margin:0 0 12px;font-size:clamp(26px,6vw,34px);font-weight:800;line-height:1.3}

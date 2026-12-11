@@ -78,14 +78,14 @@ describe('404 page', () => {
   it('lists the games that are still playable and escapes their text', () => {
     const html = renderNotFoundHtml({
       games: [{ id: 'a', name: '무원 & "한성"', path: '/game-list/muwon/', summary: '<b>검시</b>' }],
-      fontUrl: '/assets/SUITE-Variable-abc.woff2',
+      fontUrl: '/assets/YavnSans-Core-abc.woff2',
     });
     expect(html).toContain('href="/game-list/muwon/"');
     expect(html).toContain('무원 &amp; &quot;한성&quot;');
     // Escaping '<' is what keeps a summary from opening a tag.
     expect(html).toContain('&lt;b&gt;검시&lt;/b&gt;'.replaceAll('&gt;', '>'));
     expect(html).not.toContain('<b>검시');
-    expect(html).toContain('/assets/SUITE-Variable-abc.woff2');
+    expect(html).toContain('/assets/YavnSans-Core-abc.woff2');
   });
 
   it('writes 404.html from the built manifest and leaves out the Live2D sample', async () => {
