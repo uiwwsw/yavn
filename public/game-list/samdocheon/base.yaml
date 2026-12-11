@@ -1,0 +1,147 @@
+assets:
+  backgrounds:
+    title: assets/bg/title.svg
+    hall: assets/bg/hall.svg
+    counter: assets/bg/counter.svg
+    counter_night: assets/bg/counter_night.svg
+    rules_sticker: assets/items/rules.svg
+    ledger_bong_sticker: assets/items/ledger_bong.svg
+    ledger_cha_sticker: assets/items/ledger_cha.svg
+    ledger_han_sticker: assets/items/ledger_han.svg
+    ledger_ok_sticker: assets/items/ledger_ok.svg
+    ledger_ma_sticker: assets/items/ledger_ma.svg
+    ledger_choco_sticker: assets/items/ledger_choco.svg
+    stamp_pass_sticker: assets/items/stamp_pass.svg
+    stamp_deny_sticker: assets/items/stamp_deny.svg
+    ticket_sticker: assets/items/ticket.svg
+  backgroundLabels:
+    title: false
+    hall: "삼도천 입국 심사대 대기실"
+    counter: "3번 창구"
+    counter_night: "3번 창구"
+  characters:
+    나:
+      name: "{{player_name}}"
+      placement: offstage
+      base: assets/char/me.svg
+      defaultDelivery: calm
+    육주임:
+      name: "육 주임"
+      placement: prompt-top
+      base: assets/char/yuk.svg
+      facing: front
+      defaultFraming: portrait
+      framings:
+        portrait: { scale: 1, cropBottom: 0.3 }
+        full: { scale: 1 }
+      defaultDelivery: neutral
+      emotions:
+        sigh: assets/char/yuk-sigh.svg
+        grin: assets/char/yuk-grin.svg
+    봉달수:
+      name: "봉달수"
+      placement: prompt-top
+      base: assets/char/bong.svg
+      facing: front
+      defaultFraming: portrait
+      framings:
+        portrait: { scale: 1, cropBottom: 0.3 }
+        full: { scale: 1 }
+      defaultDelivery: neutral
+      emotions:
+        laugh: assets/char/bong-laugh.svg
+    차미경:
+      name: "차미경"
+      placement: prompt-top
+      base: assets/char/cha.svg
+      facing: front
+      defaultFraming: portrait
+      framings:
+        portrait: { scale: 1, cropBottom: 0.3 }
+        full: { scale: 1 }
+      defaultDelivery: neutral
+      emotions:
+        caught: assets/char/cha-caught.svg
+    한도훈:
+      name: "한도훈"
+      placement: prompt-top
+      base: assets/char/han.svg
+      facing: front
+      defaultFraming: portrait
+      framings:
+        portrait: { scale: 1, cropBottom: 0.3 }
+        full: { scale: 1 }
+      defaultDelivery: neutral
+      emotions:
+        caught: assets/char/han-caught.svg
+    오복녀:
+      name: "오복녀"
+      placement: prompt-top
+      base: assets/char/ok.svg
+      facing: front
+      defaultFraming: portrait
+      framings:
+        portrait: { scale: 1, cropBottom: 0.3 }
+        full: { scale: 1 }
+      defaultDelivery: calm
+      emotions:
+        firm: assets/char/ok-firm.svg
+    마진국:
+      name: "마진국"
+      placement: prompt-top
+      base: assets/char/ma.svg
+      facing: front
+      defaultFraming: portrait
+      framings:
+        portrait: { scale: 1, cropBottom: 0.3 }
+        full: { scale: 1 }
+      defaultDelivery: neutral
+      emotions:
+        fume: assets/char/ma-fume.svg
+    초코:
+      name: "초코"
+      placement: prompt-top
+      base: assets/char/choco.svg
+      facing: front
+      defaultFraming: portrait
+      framings:
+        portrait: { scale: 1, cropBottom: 0.3 }
+        full: { scale: 1 }
+      defaultDelivery: calm
+      emotions:
+        happy: assets/char/choco-happy.svg
+  music:
+    window: assets/music/window.flac
+    afterhours: assets/music/afterhours.flac
+  musicLabels:
+    window: 3번 창구
+    afterhours: 불 꺼진 대기실
+  sfx:
+    ding: assets/sfx/ding.wav
+    stamp: assets/sfx/stamp.wav
+    paper: assets/sfx/paper.wav
+
+state:
+  player_name: "신입"
+  chances: 3
+  mercy: 0
+  a1_n: false
+  a1_d: false
+  a2_n: false
+  a2_d: false
+  a3_n: false
+  a3_d: false
+  a4_n: false
+  a4_d: false
+  a5_n: false
+  a5_d: false
+  a6_n: false
+  a6_d: false
+
+inventory:
+  k_rules:
+    name: "심사 규정 1조"
+    description: "명부의 이름과 사망일을 본인이 직접 말해야 한다. 명부와 같으면 통과, 다르면 반려. 오늘은 10월 4일이다."
+    image: assets/items/rules.svg
+    category: "규정"
+    order: 10

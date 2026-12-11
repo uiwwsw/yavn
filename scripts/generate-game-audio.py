@@ -85,6 +85,10 @@ SCORES = {
         Track("ledger", 62, 45, MINOR, (None, None, 7, None, 5, None, None, 3, None, None, 0, None, 2, None, None, None), "felt", "pad", level=.046),
         Track("shutter", 56, 47, DISTANT, (0, None, None, None, 7, None, None, None, 4, None, None, 2, None, None, None, None), "glass", "pad", ambience="wind", level=.044),
     ),
+    "samdocheon": (
+        Track("window", 98, 53, MAJOR, (0, None, 4, None, 7, None, 4, None, 9, None, 7, None, 4, 2, None, None), "reed", "felt", "brush", ambience="fan", level=.048),
+        Track("afterhours", 58, 46, DISTANT, (0, None, None, None, 7, None, None, 4, None, None, None, 2, None, None, None, None), "glass", "pad", ambience="fan", level=.042),
+    ),
 }
 
 
@@ -231,6 +235,7 @@ SOUNDSTAGES = {
     "makcha": Soundstage(6.0, 1.6, ((.37, .14, .31), (.74, .08, -.4)), .58, .88, .46, (.045, .10)),
     "muwon": Soundstage(7.1, 2.7, ((.31, .16, .27), (.79, .11, -.53)), .78, .85, .58, (.126, .17)),
     "suseon": Soundstage(6.4, 2.0, ((.29, .10, .22), (.61, .06, -.3)), .52, .92, .40, (.032, .07)),
+    "samdocheon": Soundstage(6.6, 2.2, ((.33, .12, .26), (.68, .07, -.35)), .60, .90, .46, (.060, .12)),
 }
 
 
@@ -331,6 +336,11 @@ FOLEY = {
         "staple": [Layer(0, .05, .55, 620, 240, .55, .5, decay=8), Layer(.07, .09, .50, 180, 80, .30, .2, decay=7)],
         "sewing": [Layer(i * .058, .04, .42 if i % 2 else .50, 300, 150, .55, .42, decay=8) for i in range(14)],
         "shutter": [Layer(0, .95, .44, 210, 70, .78, .30, .05, decay=1.6), Layer(.12, .70, .20, noise=1, tone=.5, attack=.03, decay=2), Layer(.98, .22, .60, 95, 42, .25, .15, decay=6)],
+    },
+    "samdocheon": {
+        "ding": [Layer(0, .50, .40, 1318, 1318, .01, decay=5), Layer(.30, .70, .40, 1046, 1046, .01, decay=4)],
+        "stamp": [Layer(0, .06, .62, 190, 70, .30, .20, decay=9), Layer(.01, .05, .30, noise=1, tone=.35, attack=.002), Layer(.09, .14, .18, 120, 60, .20, .10, decay=7)],
+        "paper": [Layer(0, .20, .50, noise=1, tone=.5, attack=.016), Layer(.15, .16, .28, noise=1, tone=.3, attack=.010)],
     },
 }
 

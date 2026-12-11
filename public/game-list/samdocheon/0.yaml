@@ -1,0 +1,564 @@
+chapterTitle: "첫 출근"
+
+script:
+  - scene: d1_open
+
+scenes:
+  d1_open:
+    title: "삼도천 입국 심사대"
+    time: "10월 4일 금요일"
+    actions:
+      - bg: { id: hall, transition: cut }
+      - music: window
+      - say: { channel: card, with: [], text: "삼도천 입국 심사대\n10월 4일 금요일", autoAdvance: 1800 }
+      - say: { channel: action, with: [], sound: paper, text: "눈을 뜨니 대기실이다. 번호표 기계가 쉬지 않고 종이를 뱉는다." }
+      - say: { channel: action, with: [], text: "전광판 숫자는 4,912. 줄은 창문 밖 강가까지 이어져 있다." }
+      - say: { channel: thought, with: [], text: "가슴에 명찰이 달려 있다. ‘수습’. 언제 달았는지 기억이 없다." }
+      - char: { id: 육주임, position: right }
+      - say: { char: 육주임, speakerName: "팔토시를 낀 사내", with: [], text: "신입? 늦었어. 3번 창구." }
+      - say: { char: 나, with: [육주임], text: "저… 여기가 어딥니까?" }
+      - say: { char: 육주임, speakerName: "팔토시를 낀 사내", with: [], text: "저승. 정확히는 입구. 너는 도장 찍는 사람이고." }
+      - say: { char: 육주임, with: [], text: "2번 창구 육 주임이야. 명찰에 이름부터 써. 민원 들어오면 이름을 찾으니까." }
+      - input:
+          prompt: "명찰에 이름을 적는다."
+          saveAs: player_name
+          defaultValue: "신입"
+          maxLength: 6
+      - say: { char: 육주임.sigh, with: [], text: "{{player_name}}. 글씨 봐라. 됐어, 앉아." }
+      - goto: d1_seat
+
+  d1_seat:
+    title: "3번 창구"
+    actions:
+      - bg: { id: counter, transition: dissolve, duration: 400 }
+      - say: { channel: action, with: [], text: "3번 창구. 유리 너머로 줄이 보인다. 책상에는 인주, 도장 둘, 탁상 달력." }
+      - char: { id: 육주임, position: right }
+      - say: { char: 육주임, with: [], text: "일은 쉬워. 명부가 창구 밑으로 들어와." }
+      - sticker: { id: rules, image: rules_sticker, x: 22, y: 36, width: "clamp(150px, 24%, 330px)", enter: fadeIn }
+      - say: { char: 육주임, with: [], text: "이름하고 죽은 날을 본인 입으로 말하게 해. 명부랑 같으면 통과, 다르면 반려." }
+      - get: k_rules
+      - say: { char: 나, with: [육주임], text: "틀리게 찍으면요?" }
+      - say: { char: 육주임, with: [], text: "하루에 세 번 틀리면 네가 저 줄 맨 뒤에 가서 서." }
+      - say: { char: 나, with: [육주임], text: "…농담이시죠?" }
+      - say: { char: 육주임.grin, with: [], text: "삼백 년 일했는데 내가 농담하는 걸 봤다는 사람이 없어." }
+      - clearSticker: { id: rules, leave: fadeOut }
+      - say: { channel: action, with: [], continueLabel: "종을 친다", text: "육 주임이 2번 창구로 돌아간다. 달력은 10월 4일이다." }
+      - goto: a1
+
+  a1:
+    title: "번호표 1번"
+    actions:
+      - say: { channel: action, with: [], sound: ding, text: "번호표 1번. 등산복 차림의 노인이 지팡이를 짚고 창구 앞에 선다." }
+      - char: { id: 봉달수, position: center }
+      - sticker: { id: doc1, image: ledger_bong_sticker, x: 22, y: 36, width: "clamp(150px, 24%, 330px)", enter: fadeIn }
+      - say: { char: 봉달수, speakerName: "등산복 노인", with: [], text: "봉달수요! 그저께 갔지. 10월 2일. 정상을 다 가서." }
+      - say: { char: 봉달수.laugh, with: [], text: "내려오는 길이 없으니 무릎이 편하더구먼. 하하." }
+      - goto: a1_menu
+
+  a1_menu:
+    title: "번호표 1번"
+    actions:
+      - choice:
+          key: a1
+          evidence: k_rules
+          prompt: "명부와 말을 맞춰 본다. 어떻게 할까?"
+          with: [봉달수]
+          options:
+            - text: "이름을 다시 묻는다"
+              when: { var: a1_n, op: eq, value: false }
+              goto: a1_n
+            - text: "죽은 날을 다시 묻는다"
+              when: { var: a1_d, op: eq, value: false }
+              goto: a1_d
+            - text: "통과 도장을 찍는다"
+              goto: a1_pass
+            - text: "반려 도장을 찍는다"
+              goto: a1_deny
+
+  a1_n:
+    title: "번호표 1번"
+    actions:
+      - set: { a1_n: true }
+      - say: { char: 봉달수, with: [], text: "봉, 달, 수. 봉우리 봉 자요. 산에서 죽을 이름이지." }
+      - goto: a1_menu
+
+  a1_d:
+    title: "번호표 1번"
+    actions:
+      - set: { a1_d: true }
+      - say: { char: 봉달수, with: [], text: "10월 2일. 일출 보고 내려오다 갔소. 그걸 내가 모를 리가 있나." }
+      - goto: a1_menu
+
+  a1_pass:
+    title: "번호표 1번"
+    actions:
+      - sticker: { id: stamp1, image: stamp_pass_sticker, x: 22, y: 40, width: "clamp(130px, 20%, 280px)", rotate: -6, enter: fadeIn }
+      - say: { channel: action, with: [봉달수], sound: stamp, text: "쾅. 통과." }
+      - say: { char: 봉달수.laugh, with: [], text: "고맙소! 그런데 저쪽에도 산이 있소?" }
+      - say: { char: 나, with: [봉달수], text: "…모르겠습니다." }
+      - say: { char: 봉달수, with: [], text: "없으면 내가 하나 쌓지 뭐." }
+      - say: { channel: action, with: [], text: "노인이 문으로 들어간다. 지팡이 소리가 한참 들린다." }
+      - clearSticker: { id: stamp1, leave: fadeOut }
+      - clearSticker: { id: doc1, leave: fadeOut }
+      - goto: a2
+
+  a1_deny:
+    title: "번호표 1번"
+    actions:
+      - sticker: { id: stamp1, image: stamp_deny_sticker, x: 22, y: 40, width: "clamp(130px, 20%, 280px)", rotate: -6, enter: fadeIn }
+      - say: { channel: action, with: [봉달수], sound: stamp, text: "쾅. 반려." }
+      - add: { chances: -1 }
+      - say: { char: 봉달수, with: [], text: "허. 죽는 것도 재수를 하네." }
+      - say: { char: 육주임, with: [봉달수], text: "야. 이름 같고 날짜 같은데 왜 반려야." }
+      - say: { char: 육주임.sigh, with: [봉달수], text: "오판 하나. 저 양반은 내가 다시 받을게." }
+      - clearSticker: { id: stamp1, leave: fadeOut }
+      - clearSticker: { id: doc1, leave: fadeOut }
+      - goto: a1_next
+
+  a1_next:
+    title: "번호표 1번"
+    actions:
+      - branch:
+          cases:
+            - when: { var: chances, op: lte, value: 0 }
+              goto: d1_fired
+          default: a2
+
+  a2:
+    title: "번호표 2번"
+    actions:
+      - say: { channel: action, with: [], sound: ding, text: "번호표 2번. 정장 차림의 여자가 손목시계를 보며 걸어온다." }
+      - char: { id: 차미경, position: center }
+      - sticker: { id: doc2, image: ledger_cha_sticker, x: 22, y: 36, width: "clamp(150px, 24%, 330px)", enter: fadeIn }
+      - say: { char: 차미경, speakerName: "정장 차림의 여자", with: [], text: "차미경이요. 빨리 부탁드려요. 뒤에 일정이 있어서." }
+      - say: { char: 나, with: [차미경], text: "돌아가신 날을 말씀해 주세요." }
+      - say: { char: 차미경, with: [], text: "10월 5일이요." }
+      - goto: a2_menu
+
+  a2_menu:
+    title: "번호표 2번"
+    actions:
+      - choice:
+          key: a2
+          evidence: k_rules
+          prompt: "명부와 말을 맞춰 본다. 어떻게 할까?"
+          with: [차미경]
+          options:
+            - text: "이름을 다시 묻는다"
+              when: { var: a2_n, op: eq, value: false }
+              goto: a2_n
+            - text: "죽은 날을 다시 묻는다"
+              when: { var: a2_d, op: eq, value: false }
+              goto: a2_d
+            - text: "통과 도장을 찍는다"
+              goto: a2_pass
+            - text: "반려 도장을 찍는다"
+              goto: a2_deny
+
+  a2_n:
+    title: "번호표 2번"
+    actions:
+      - set: { a2_n: true }
+      - say: { char: 차미경, with: [], text: "차, 미, 경. 명부에 그렇게 돼 있잖아요. 다음 질문요." }
+      - goto: a2_menu
+
+  a2_d:
+    title: "번호표 2번"
+    actions:
+      - set: { a2_d: true }
+      - say: { char: 나, with: [차미경], text: "10월 5일이면 내일인데요." }
+      - say: { char: 차미경.caught, with: [], text: "…네. 내일이에요." }
+      - say: { char: 차미경, with: [], text: "내일 아침 일곱 시 반, 회사 앞 횡단보도. 일정표에 적어 놨어요." }
+      - say: { char: 차미경, with: [], text: "줄이 길다길래 미리 왔죠. 전 뭐든 하루 먼저 해 둬요." }
+      - goto: a2_menu
+
+  a2_pass:
+    title: "번호표 2번"
+    actions:
+      - sticker: { id: stamp2, image: stamp_pass_sticker, x: 22, y: 40, width: "clamp(130px, 20%, 280px)", rotate: -6, enter: fadeIn }
+      - say: { channel: action, with: [차미경], sound: stamp, text: "쾅. 통과." }
+      - add: { chances: -1 }
+      - say: { char: 육주임, with: [차미경], text: "달력 봐. 오늘이 4일이야. 5일에 죽을 사람을 4일에 들이면 하루가 비잖아." }
+      - say: { char: 육주임.sigh, with: [차미경], text: "그 하루를 누가 메워. 내가 메워. 오판 하나." }
+      - say: { channel: action, with: [], text: "육 주임이 문턱에서 여자를 불러 세운다. 여자는 시계부터 본다." }
+      - clearSticker: { id: stamp2, leave: fadeOut }
+      - clearSticker: { id: doc2, leave: fadeOut }
+      - goto: a2_next
+
+  a2_deny:
+    title: "번호표 2번"
+    actions:
+      - sticker: { id: stamp2, image: stamp_deny_sticker, x: 22, y: 40, width: "clamp(130px, 20%, 280px)", rotate: -6, enter: fadeIn }
+      - say: { channel: action, with: [차미경], sound: stamp, text: "쾅. 반려." }
+      - say: { char: 차미경, with: [], text: "하루 차이잖아요. 융통성이 없으시네." }
+      - say: { char: 육주임.grin, with: [차미경], text: "아직 안 죽은 사람은 민원인이 아니야. 구경꾼이지." }
+      - say: { char: 차미경, with: [], text: "…내일은 몇 시에 여세요?" }
+      - say: { channel: action, with: [], sound: paper, text: "여자가 번호표를 새로 뽑아 간다. 내일 날짜로." }
+      - clearSticker: { id: stamp2, leave: fadeOut }
+      - clearSticker: { id: doc2, leave: fadeOut }
+      - goto: a3
+
+  a2_next:
+    title: "번호표 2번"
+    actions:
+      - branch:
+          cases:
+            - when: { var: chances, op: lte, value: 0 }
+              goto: d1_fired
+          default: a3
+
+  a3:
+    title: "번호표 3번"
+    actions:
+      - say: { channel: action, with: [], sound: ding, text: "번호표 3번. 후드를 쓴 청년이 명부를 두 손으로 밀어 넣는다." }
+      - char: { id: 한도훈, position: center }
+      - sticker: { id: doc3, image: ledger_han_sticker, x: 22, y: 36, width: "clamp(150px, 24%, 330px)", enter: fadeIn }
+      - say: { char: 한도훈, speakerName: "후드를 쓴 청년", with: [], text: "한도훈입니다. 어제요. 10월 3일." }
+      - goto: a3_menu
+
+  a3_menu:
+    title: "번호표 3번"
+    actions:
+      - choice:
+          key: a3
+          evidence: k_rules
+          prompt: "명부와 말을 맞춰 본다. 어떻게 할까?"
+          with: [한도훈]
+          options:
+            - text: "이름을 다시 묻는다"
+              when: { var: a3_n, op: eq, value: false }
+              goto: a3_n
+            - text: "죽은 날을 다시 묻는다"
+              when: { var: a3_d, op: eq, value: false }
+              goto: a3_d
+            - text: "통과 도장을 찍는다"
+              goto: a3_pass
+            - text: "반려 도장을 찍는다"
+              goto: a3_deny
+
+  a3_n:
+    title: "번호표 3번"
+    actions:
+      - set: { a3_n: true }
+      - say: { char: 나, with: [한도훈], text: "명부에는 한도윤으로 돼 있는데요." }
+      - say: { char: 한도훈.caught, with: [], text: "아… 그게 형이에요. 쌍둥이 형." }
+      - say: { char: 한도훈, with: [], text: "형이 줄 서는 걸 못 해요. 놀이공원에서도 제가 대신 섰어요." }
+      - say: { char: 한도훈, with: [], text: "저는 멀쩡히 살아 있어요. 자다가 형 꿈에 불려 왔고요." }
+      - goto: a3_menu
+
+  a3_d:
+    title: "번호표 3번"
+    actions:
+      - set: { a3_d: true }
+      - say: { char: 한도훈, with: [], text: "10월 3일 맞아요. 형이… 아니, 제가요." }
+      - goto: a3_menu
+
+  a3_pass:
+    title: "번호표 3번"
+    actions:
+      - sticker: { id: stamp3, image: stamp_pass_sticker, x: 22, y: 40, width: "clamp(130px, 20%, 280px)", rotate: -6, enter: fadeIn }
+      - say: { channel: action, with: [한도훈], sound: stamp, text: "쾅. 통과." }
+      - add: { chances: -1 }
+      - say: { char: 육주임, with: [한도훈], text: "산 사람을 들였어? 이름 한 글자가 달랐잖아." }
+      - say: { channel: action, with: [], text: "육 주임이 문 쪽으로 뛰어간다. 청년은 문턱에서 붙잡혀 돌아온다." }
+      - say: { char: 육주임.sigh, with: [], text: "오판 하나. 쟤는 꿈에서 깨면 그만이지만 너는 기록에 남아." }
+      - clearSticker: { id: stamp3, leave: fadeOut }
+      - clearSticker: { id: doc3, leave: fadeOut }
+      - goto: a3_next
+
+  a3_deny:
+    title: "번호표 3번"
+    actions:
+      - sticker: { id: stamp3, image: stamp_deny_sticker, x: 22, y: 40, width: "clamp(130px, 20%, 280px)", rotate: -6, enter: fadeIn }
+      - say: { channel: action, with: [한도훈], sound: stamp, text: "쾅. 반려." }
+      - say: { char: 한도훈, with: [], text: "그럼 형이 직접 서야 돼요? 형은 지금 자판기 뒤에 숨었는데." }
+      - say: { char: 육주임, with: [한도훈], text: "대리 접수는 안 받아. 죽는 건 본인이 해." }
+      - say: { channel: action, with: [한도훈], text: "청년이 자판기 쪽으로 손을 흔든다. 똑같이 생긴 얼굴 하나가 고개를 내민다." }
+      - clearSticker: { id: stamp3, leave: fadeOut }
+      - clearSticker: { id: doc3, leave: fadeOut }
+      - goto: a4
+
+  a3_next:
+    title: "번호표 3번"
+    actions:
+      - branch:
+          cases:
+            - when: { var: chances, op: lte, value: 0 }
+              goto: d1_fired
+          default: a4
+
+  a4:
+    title: "번호표 4번"
+    actions:
+      - say: { channel: action, with: [], sound: ding, text: "번호표 4번. 누빔 조끼를 입은 할머니가 의자부터 찾는다." }
+      - char: { id: 오복녀, position: center }
+      - sticker: { id: doc4, image: ledger_ok_sticker, x: 22, y: 36, width: "clamp(150px, 24%, 330px)", enter: fadeIn }
+      - say: { char: 오복녀, speakerName: "누빔 조끼 할머니", with: [], text: "오복녀. 10월 1일. 사흘 됐어." }
+      - say: { char: 오복녀, with: [], text: "근데 젊은이, 나는 통과 말고 그거 찍어 줘. 빨간 거." }
+      - goto: a4_menu
+
+  a4_menu:
+    title: "번호표 4번"
+    actions:
+      - choice:
+          key: a4
+          evidence: k_rules
+          prompt: "명부와 말을 맞춰 본다. 어떻게 할까?"
+          with: [오복녀]
+          options:
+            - text: "이름을 다시 묻는다"
+              when: { var: a4_n, op: eq, value: false }
+              goto: a4_n
+            - text: "죽은 날을 다시 묻는다"
+              when: { var: a4_d, op: eq, value: false }
+              goto: a4_d
+            - text: "통과 도장을 찍는다"
+              goto: a4_pass
+            - text: "반려 도장을 찍는다"
+              goto: a4_deny
+
+  a4_n:
+    title: "번호표 4번"
+    actions:
+      - set: { a4_n: true }
+      - say: { char: 오복녀, with: [], text: "오복녀. 복 복 자야. 복은 영감이 다 가져갔지만." }
+      - goto: a4_menu
+
+  a4_d:
+    title: "번호표 4번"
+    actions:
+      - set: { a4_d: true }
+      - say: { char: 오복녀, with: [], text: "10월 1일. 영감은 아직이야. 병원에서 줄을 주렁주렁 달고 있어." }
+      - say: { char: 오복녀.firm, with: [], text: "같이 들어가려고. 혼자 보내면 그 양반은 길을 못 찾아." }
+      - goto: a4_menu
+
+  a4_pass:
+    title: "번호표 4번"
+    actions:
+      - sticker: { id: stamp4, image: stamp_pass_sticker, x: 22, y: 40, width: "clamp(130px, 20%, 280px)", rotate: -6, enter: fadeIn }
+      - say: { channel: action, with: [오복녀], sound: stamp, text: "쾅. 통과." }
+      - say: { char: 오복녀.firm, with: [], text: "찍었으면 됐지. 들어가는 건 내 맘이야." }
+      - say: { channel: action, with: [], text: "할머니는 명부를 접어 주머니에 넣고, 문 앞 의자에 가서 앉는다." }
+      - say: { char: 육주임, with: [], text: "저 양반 사흘째야. 규정에 ‘통과한 자는 들어가야 한다’가 없어." }
+      - clearSticker: { id: stamp4, leave: fadeOut }
+      - clearSticker: { id: doc4, leave: fadeOut }
+      - goto: a5
+
+  a4_deny:
+    title: "번호표 4번"
+    actions:
+      - sticker: { id: stamp4, image: stamp_deny_sticker, x: 22, y: 40, width: "clamp(130px, 20%, 280px)", rotate: -6, enter: fadeIn }
+      - say: { channel: action, with: [오복녀], sound: stamp, text: "쾅. 반려." }
+      - add: { chances: -1 }
+      - add: { mercy: 1 }
+      - say: { char: 오복녀, with: [], text: "아이고, 고마워. 내일 또 올게." }
+      - say: { char: 육주임, with: [오복녀], text: "이름 같고 날짜 같았어. 오판 하나." }
+      - say: { char: 육주임.sigh, with: [오복녀], text: "…내일 또 온다잖아. 내일도 봐줄 거야?" }
+      - say: { channel: action, with: [], text: "할머니는 문 앞 의자에 가서 앉는다. 사흘째 같은 자리라고 한다." }
+      - clearSticker: { id: stamp4, leave: fadeOut }
+      - clearSticker: { id: doc4, leave: fadeOut }
+      - goto: a4_next
+
+  a4_next:
+    title: "번호표 4번"
+    actions:
+      - branch:
+          cases:
+            - when: { var: chances, op: lte, value: 0 }
+              goto: d1_fired
+          default: a5
+
+  a5:
+    title: "번호표 5번"
+    actions:
+      - say: { channel: action, with: [], sound: ding, text: "번호표 5번. 줄무늬 양복의 사내가 번호표를 창구에 던진다." }
+      - char: { id: 마진국, position: center }
+      - sticker: { id: doc5, image: ledger_ma_sticker, x: 22, y: 36, width: "clamp(150px, 24%, 330px)", enter: fadeIn }
+      - say: { char: 마진국, speakerName: "줄무늬 양복의 사내", with: [], text: "마진국. 10월 3일. 여기 책임자 나오라 그래." }
+      - say: { char: 마진국.fume, with: [], text: "내가 누군지 알아? 우수 고객 창구는 없어?" }
+      - goto: a5_menu
+
+  a5_menu:
+    title: "번호표 5번"
+    actions:
+      - choice:
+          key: a5
+          evidence: k_rules
+          prompt: "명부와 말을 맞춰 본다. 어떻게 할까?"
+          with: [마진국]
+          options:
+            - text: "이름을 다시 묻는다"
+              when: { var: a5_n, op: eq, value: false }
+              goto: a5_n
+            - text: "죽은 날을 다시 묻는다"
+              when: { var: a5_d, op: eq, value: false }
+              goto: a5_d
+            - text: "통과 도장을 찍는다"
+              goto: a5_pass
+            - text: "반려 도장을 찍는다"
+              goto: a5_deny
+
+  a5_n:
+    title: "번호표 5번"
+    actions:
+      - set: { a5_n: true }
+      - say: { char: 마진국.fume, with: [], text: "마진국! 마진건설 회장! 명부에 직함은 왜 없어!" }
+      - goto: a5_menu
+
+  a5_d:
+    title: "번호표 5번"
+    actions:
+      - set: { a5_d: true }
+      - say: { char: 마진국, with: [], text: "10월 3일, 골프장 14번 홀. 버디 치고 갔어. 그건 적어 놔." }
+      - goto: a5_menu
+
+  a5_pass:
+    title: "번호표 5번"
+    actions:
+      - sticker: { id: stamp5, image: stamp_pass_sticker, x: 22, y: 40, width: "clamp(130px, 20%, 280px)", rotate: -6, enter: fadeIn }
+      - say: { channel: action, with: [마진국], sound: stamp, text: "쾅. 통과." }
+      - say: { char: 마진국, with: [], text: "거 봐. 진작 찍지." }
+      - say: { channel: action, with: [], text: "사내가 문으로 들어간다. 문 안쪽에도 줄이 있다는 걸 아직 모른다." }
+      - say: { char: 육주임.grin, with: [], text: "싫은 놈도 서류가 맞으면 통과야. 이 일은 그게 제일 어려워." }
+      - clearSticker: { id: stamp5, leave: fadeOut }
+      - clearSticker: { id: doc5, leave: fadeOut }
+      - goto: a6
+
+  a5_deny:
+    title: "번호표 5번"
+    actions:
+      - sticker: { id: stamp5, image: stamp_deny_sticker, x: 22, y: 40, width: "clamp(130px, 20%, 280px)", rotate: -6, enter: fadeIn }
+      - say: { channel: action, with: [마진국], sound: stamp, text: "쾅. 반려." }
+      - add: { chances: -1 }
+      - say: { char: 마진국.fume, with: [], text: "이거 봐! 민원 넣을 거야! 명찰, {{player_name}}!" }
+      - say: { char: 육주임, with: [마진국], text: "이름 같고 날짜 같아. 기분으로 찍었지?" }
+      - say: { char: 육주임.sigh, with: [마진국], text: "오판 하나. 민원 답변서도 네가 써." }
+      - clearSticker: { id: stamp5, leave: fadeOut }
+      - clearSticker: { id: doc5, leave: fadeOut }
+      - goto: a5_next
+
+  a5_next:
+    title: "번호표 5번"
+    actions:
+      - branch:
+          cases:
+            - when: { var: chances, op: lte, value: 0 }
+              goto: d1_fired
+          default: a6
+
+  a6:
+    title: "번호표 6번"
+    actions:
+      - say: { channel: action, with: [], sound: ding, text: "번호표 6번. 창구 앞에 아무도 없다. 아래를 보니 개가 앉아 있다." }
+      - char: { id: 초코, position: center }
+      - sticker: { id: doc6, image: ledger_choco_sticker, x: 22, y: 36, width: "clamp(150px, 24%, 330px)", enter: fadeIn }
+      - say: { channel: action, with: [초코], sound: paper, text: "명부는 입에 물려 왔다. 이름 초코. 사망일 10월 4일. 지장 자리에는 발도장." }
+      - say: { char: 나, with: [초코], text: "…성함이?" }
+      - say: { channel: action, with: [초코], text: "개가 꼬리로 바닥을 한 번 친다." }
+      - goto: a6_menu
+
+  a6_menu:
+    title: "번호표 6번"
+    actions:
+      - choice:
+          key: a6
+          evidence: k_rules
+          prompt: "명부와 말을 맞춰 본다. 어떻게 할까?"
+          with: [초코]
+          options:
+            - text: "이름을 다시 묻는다"
+              when: { var: a6_n, op: eq, value: false }
+              goto: a6_n
+            - text: "죽은 날을 다시 묻는다"
+              when: { var: a6_d, op: eq, value: false }
+              goto: a6_d
+            - text: "통과 도장을 찍는다"
+              goto: a6_pass
+            - text: "반려 도장을 찍는다"
+              goto: a6_deny
+
+  a6_n:
+    title: "번호표 6번"
+    actions:
+      - set: { a6_n: true }
+      - say: { char: 나, with: [초코], text: "초코?" }
+      - say: { channel: action, with: [초코], text: "개가 한 번 짖는다. 그게 대답인지는 규정으로 알 수 없다." }
+      - goto: a6_menu
+
+  a6_d:
+    title: "번호표 6번"
+    actions:
+      - set: { a6_d: true }
+      - say: { channel: action, with: [초코], text: "개는 유리에 코를 대고 대기실을 본다. 문 앞 의자, 누빔 조끼 쪽이다." }
+      - goto: a6_menu
+
+  a6_pass:
+    title: "번호표 6번"
+    actions:
+      - sticker: { id: stamp6, image: stamp_pass_sticker, x: 22, y: 40, width: "clamp(130px, 20%, 280px)", rotate: -6, enter: fadeIn }
+      - say: { channel: action, with: [초코], sound: stamp, text: "쾅. 통과." }
+      - add: { chances: -1 }
+      - add: { mercy: 1 }
+      - say: { char: 육주임.sigh, with: [초코], text: "개가 이름을 말했어? 안 했지. 오판 하나." }
+      - say: { channel: action, with: [], text: "개는 문으로 가지 않는다. 문 앞 의자로 달려가 할머니 무릎에 턱을 올린다." }
+      - say: { char: 오복녀, with: [], text: "초코야. 아이고, 너는 왜 벌써 왔어." }
+      - say: { char: 육주임, with: [오복녀], text: "…통과를 찍어 줘도 안 들어가는 게 오늘만 둘이야." }
+      - clearSticker: { id: stamp6, leave: fadeOut }
+      - clearSticker: { id: doc6, leave: fadeOut }
+      - goto: a6_next
+
+  a6_deny:
+    title: "번호표 6번"
+    actions:
+      - sticker: { id: stamp6, image: stamp_deny_sticker, x: 22, y: 40, width: "clamp(130px, 20%, 280px)", rotate: -6, enter: fadeIn }
+      - say: { channel: action, with: [초코], sound: stamp, text: "쾅. 반려." }
+      - say: { char: 육주임, with: [초코], text: "1조. 본인이 말해야 돼. 개는 말을 못 해. 반려 맞아." }
+      - say: { channel: action, with: [], text: "개가 창구에서 물러나 대기실을 가로지른다. 문 앞 의자 밑에 엎드린다." }
+      - say: { char: 오복녀, with: [], text: "초코야? …너도 왔어?" }
+      - say: { channel: action, with: [오복녀], text: "할머니가 의자에서 내려와 바닥에 앉는다. 둘은 문 앞에서 같이 기다린다." }
+      - clearSticker: { id: stamp6, leave: fadeOut }
+      - clearSticker: { id: doc6, leave: fadeOut }
+      - goto: d1_close
+
+  a6_next:
+    title: "번호표 6번"
+    actions:
+      - branch:
+          cases:
+            - when: { var: chances, op: lte, value: 0 }
+              goto: d1_fired
+          default: d1_close
+
+  d1_close:
+    title: "퇴근"
+    actions:
+      - bg: { id: counter_night, transition: dissolve, duration: 600 }
+      - music: afterhours
+      - say: { channel: action, with: [], text: "전광판이 4,906으로 바뀐다. 여섯을 보는 데 하루가 갔다." }
+      - char: { id: 육주임, position: right }
+      - say: { char: 육주임, with: [], when: { var: chances, op: eq, value: 3 }, text: "첫날에 오판이 없어. 재수 없게 잘하네." }
+      - say: { char: 육주임, with: [], when: { var: chances, op: eq, value: 2 }, text: "하나 틀렸어. 수습치고는 양반이야." }
+      - say: { char: 육주임.sigh, with: [], when: { var: chances, op: eq, value: 1 }, text: "둘 틀렸어. 하나만 더 틀렸으면 지금 줄 서 있을 거야." }
+      - say: { char: 육주임, with: [], text: "내일부터는 죽은 까닭도 봐. 물에 빠져 죽었다는 놈 옷이 말라 있으면 그게 뭐겠어." }
+      - say: { char: 나, with: [육주임], text: "주임님, 저는 언제 여기 지원했습니까?" }
+      - say: { char: 육주임.sigh, with: [], text: "…지원? 여기는 지원해서 오는 데가 아니야." }
+      - say: { channel: action, with: [], text: "육 주임이 불을 끄고 나간다. 책상 서랍을 여니 번호표가 한 장 들어 있다." }
+      - sticker: { id: ticket, image: ticket_sticker, x: 50, y: 36, width: "clamp(180px, 28%, 360px)", enter: fadeIn }
+      - say: { channel: thought, with: [], text: "4,913번. 줄 맨 끝 번호다. 이름 칸에는 물음표가 적혀 있다." }
+      - say: { channel: thought, with: [], text: "내 글씨다. 언제 썼는지 기억이 없다." }
+      - clearSticker: { id: ticket, leave: fadeOut }
+      - ending: clockout
+
+  d1_fired:
+    title: "줄 맨 뒤"
+    actions:
+      - bg: { id: counter_night, transition: dissolve, duration: 600 }
+      - music: afterhours
+      - char: { id: 육주임, position: right }
+      - say: { char: 육주임, with: [], text: "셋. 약속대로야. 명찰 내놔." }
+      - say: { channel: action, with: [육주임], text: "명찰을 떼자 손에 번호표가 쥐여 있다." }
+      - sticker: { id: ticket, image: ticket_sticker, x: 50, y: 36, width: "clamp(180px, 28%, 360px)", enter: fadeIn }
+      - say: { channel: thought, with: [], text: "4,913번. 이름 칸에는 물음표가 적혀 있다. 내 글씨다." }
+      - clearSticker: { id: ticket, leave: fadeOut }
+      - say: { channel: action, with: [], text: "줄 맨 뒤는 창문 밖 강가다. 배가 한 척 들어오고 있다." }
+      - ending: fired

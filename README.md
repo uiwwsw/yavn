@@ -1148,6 +1148,13 @@ scenes:
 - 배경 11장, 인물 6명(표정 포함 15장), 소품 20종은 `scripts/generate-suseon-art.py`로, 배경음 4곡과 효과음 5개는 `scripts/generate-game-audio.py --game suseon`으로 만든 원본입니다.
 - 기획·규칙·정산서·결말 조건은 [`docs/SUSEON_GAME_BIBLE.ko.md`](docs/SUSEON_GAME_BIBLE.ko.md)에 있습니다. 구조와 에셋은 `src/suseonGame.test.ts`, 네 결말은 `src/suseonPlaythrough.test.ts`가 실제 엔진으로 끝까지 플레이해 확인합니다.
 
+## 삼도천 3번 창구
+
+- `/game-list/samdocheon/`은 서류 심사 게임입니다. 저승 입국 심사대에 첫 출근한 수습 심사관이 망자의 명부를 받아, 이름과 사망일을 본인 입으로 말하게 하고 통과나 반려 도장을 찍습니다. 지금은 1일째(여섯 명)까지 있습니다.
+- 한 사람이 한 장면 묶음입니다. 명부는 `sticker`로 띄우고, 같은 `choice`로 돌아오는 질문 두 개는 `when`으로 한 번씩만 보입니다. 도장을 틀리게 찍으면 `chances`(`meters`의 “남은 오판”)가 하나 줄고, 0이 되면 그날 바로 `fired` 결말입니다.
+- 배경 4장, 인물 7명(표정 포함 16장), 명부·규정·도장 10종은 `scripts/generate-samdocheon-art.py`로, 배경음 2곡과 효과음 3개는 `scripts/generate-game-audio.py --game samdocheon`으로 다시 만들 수 있습니다. 그림 도우미는 수선 스크립트의 것을 불러 씁니다.
+- 여섯 명의 정답, 오판 하나의 값, 세 번 틀린 날의 결말은 `src/samdocheonPlaythrough.test.ts`가 실제 엔진으로 처음부터 끝까지 진행해 확인합니다.
+
 ## 샘플
 
 - `public/game-list/muwon/config.yaml`
