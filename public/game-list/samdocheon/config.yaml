@@ -1,0 +1,73 @@
+title: "삼도천 3번 창구"
+pov: "수습 심사관 {{player_name}}"
+author:
+  name: "uiwwsw"
+version: "0.1.0"
+seo:
+  description: "저승 입국 심사대 3번 창구에 앉아, 명부와 말이 다른 망자를 가려내 통과와 반려 도장을 찍는 심사 게임. 1일째 공개."
+  keywords:
+    - "심사 게임"
+    - "저승"
+    - "관공서 코미디"
+    - "서류 검사"
+    - "비주얼노벨"
+    - "선택형 이야기"
+  image: "assets/bg/title.svg"
+  imageAlt: "유리 칸막이가 있는 3번 창구 안쪽에 수습 명찰을 단 심사관이 등을 보이고 앉아 있고, 유리 너머로 긴 줄과 대기 인원 전광판이 보인다"
+textSpeed: 30
+autoSave: true
+clickToInstant: true
+chapters: 1
+ui:
+  template: paper-stage
+legalNotices:
+  - id: content-warning
+    title: "내용 안내"
+    text: "죽은 사람과 죽은 개가 민원인으로 나옵니다. 죽는 장면은 없습니다."
+startScreen:
+  enabled: true
+  music: assets/music/window.flac
+  image: assets/bg/title.svg
+  imagePosition: "50% 50%"
+  mobileImagePosition: "68% 50%"
+  showTitle: true
+  titleColor: "#f6efe2"
+  startButtonText: "창구를 연다"
+  buttonPosition: bottom-left
+  eyebrow: "저승 입국 심사대 · 1일째 공개 · 하루 여섯 명"
+  tagline: "명부와 말이 다른 망자를 가려내는 저승 창구 심사극"
+  subtitle: "이름과 죽은 날이 맞으면 통과, 다르면 반려. 하루에 세 번 틀리면 당신이 줄을 선다."
+  lead:
+    label: "오늘 첫 출근한 3번 창구 수습 심사관"
+  scene:
+    layout: split
+    motion: drift
+    duration: 26000
+    parallax: 8
+    particles: none
+    intensity: 0.35
+    fog: false
+    light: breathe
+    accent: "#c8402f"
+endings:
+  clockout:
+    title: "첫 퇴근"
+    message: "여섯 명을 보고 첫날 창구를 닫았다. 전광판은 4,906. 서랍에는 이름 칸이 빈 번호표가 한 장 있었다."
+    epilogue: "2일째부터는 죽은 까닭도 따진다. 다음 날 근무는 준비 중이다."
+    background: counter_night
+    music: afterhours
+    tone: hopeful
+  fired:
+    title: "줄 맨 뒤"
+    message: "하루에 세 번 틀렸다. 명찰을 반납하고 4,913번 번호표를 받았다. 줄 맨 뒤는 창문 밖 강가였다."
+    epilogue: "육 주임이 3번 창구에 ‘수습 구함’ 팻말을 다시 세웠다."
+    background: counter_night
+    music: afterhours
+    tone: tragic
+defaultEnding: clockout
+meters:
+  chances:
+    name: "남은 오판"
+    char: 육주임
+    max: 3
+    note: "틀린 도장을 찍을 때마다 하나씩 준다. 하루에 셋을 다 쓰면 창구에서 내려와 줄을 선다."

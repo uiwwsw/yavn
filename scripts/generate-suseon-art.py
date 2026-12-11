@@ -485,4 +485,5 @@ def main():
     save('bg/hospital_hall.svg', hospital())
     save('bg/hospital_room.svg', hospital(True))
 
-main()
+if __name__ == '__main__':
+    main()

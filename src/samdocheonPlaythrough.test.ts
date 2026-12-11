@@ -1,0 +1,118 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { handleAdvance, loadGameFromUrl, setScenePresentationPaused, setSkipReadActive, submitChoiceOption, submitInputAnswer } from './engine';
+import { useVNStore } from './store';
+import './parser';
+
+// Plays day 1 of 삼도천 3번 창구 through the real engine. Each applicant is one choice key
+// (a1…a6); a route says which stamp to press, optionally after asking both questions.
+const publicRoot = fileURLToPath(new URL('../public/', import.meta.url));
+const serve = (path: string): string | undefined => {
+  try {
+    const source = readFileSync(`${publicRoot}${path.replace(/^\//, '')}`, 'utf8');
+    return path.endsWith('.yaml') ? source.replace(/- bg: \{ id: ([a-z0-9_]+)[^}]*\}/g, '- bg: $1') : source;
+  } catch {
+    return undefined;
+  }
+};
+
+const PASS = '통과 도장을 찍는다';
+const DENY = '반려 도장을 찍는다';
+// What the rulebook says about each of the six.
+const correct: Record<string, string> = { a1: PASS, a2: DENY, a3: DENY, a4: PASS, a5: PASS, a6: DENY };
+const flip = (stamp: string): string => (stamp === PASS ? DENY : PASS);
+
+async function play(stamps: Record<string, string>, askFirst = false) {
+  const seen: string[] = [];
+  const asked = new Set<string>();
+  for (let step = 0; step < 2000; step += 1) {
+    const state = useVNStore.getState();
+    if (state.error) throw new Error(`engine error: ${state.error.message}`);
+    if (state.isFinished || state.gameOver) break;
+    if (state.dialog.fullText && seen[seen.length - 1] !== state.dialog.fullText) seen.push(state.dialog.fullText);
+    if (state.inputGate.active && !state.busy) {
+      submitInputAnswer('하루');
+    } else if (state.choiceGate.active && !state.busy) {
+      const key = state.choiceGate.key ?? '';
+      const options = state.choiceGate.options.map((option) => option.text);
+      const question = askFirst ? options.find((text) => text.endsWith('다시 묻는다') && !asked.has(`${key}:${text}`)) : undefined;
+      const wanted = question ?? stamps[key];
+      if (question) asked.add(`${key}:${question}`);
+      const index = options.indexOf(wanted);
+      if (index < 0) throw new Error(`option "${wanted}" not offered at ${key}: ${options.join(' | ')}`);
+      submitChoiceOption(index, true);
+    } else {
+      handleAdvance(true);
+    }
+    await vi.advanceTimersByTimeAsync(400);
+  }
+  return { state: useVNStore.getState(), seen };
+}
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  const values = new Map<string, string>();
+  vi.stubGlobal('localStorage', { getItem: (k: string) => values.get(k) ?? null, setItem: (k: string, v: string) => values.set(k, v), removeItem: (k: string) => values.delete(k) });
+  vi.stubGlobal('window', globalThis);
+  vi.stubGlobal('location', { origin: 'http://test', href: 'http://test/game-list/samdocheon/' });
+  vi.stubGlobal('document', { querySelectorAll: () => [], visibilityState: 'visible' });
+  vi.stubGlobal('navigator', { hardwareConcurrency: 2, connection: { saveData: true } });
+  vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => setTimeout(() => callback(performance.now()), 16));
+  vi.stubGlobal('cancelAnimationFrame', (timer: number) => clearTimeout(timer));
+  vi.stubGlobal('Audio', class { volume = 0; play() { return Promise.resolve(); } pause() {} addEventListener() {} });
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+    const body = serve(new URL(url).pathname);
+    return new Response(body ?? '', { status: body === undefined ? 404 : 200 });
+  }));
+  setScenePresentationPaused(false);
+});
+
+afterEach(() => {
+  setSkipReadActive(false);
+  vi.clearAllTimers();
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+async function start() {
+  void loadGameFromUrl('http://test/game-list/samdocheon/');
+  await vi.advanceTimersByTimeAsync(3000);
+}
+
+describe('삼도천 3번 창구 day 1', () => {
+  it('clocks out with every chance left when all six stamps follow the rulebook', async () => {
+    await start();
+    const { state, seen } = await play(correct, true);
+    expect(state.resolvedEndingId).toBe('clockout');
+    expect(state.routeVars.chances).toBe(3);
+    expect(state.routeVars.player_name).toBe('하루');
+    // Asking is what exposes the two frauds.
+    expect(seen).toContain('10월 5일이면 내일인데요.');
+    expect(seen).toContain('명부에는 한도윤으로 돼 있는데요.');
+    expect(seen).toContain('첫날에 오판이 없어. 재수 없게 잘하네.');
+  });
+
+  it.each(Object.keys(correct))('costs exactly one chance when only %s is stamped wrong', async (key) => {
+    await start();
+    const { state } = await play({ ...correct, [key]: flip(correct[key]) });
+    expect(state.resolvedEndingId).toBe('clockout');
+    expect(state.routeVars.chances).toBe(2);
+  });
+
+  it('sends the clerk to the back of the line on the third wrong stamp', async () => {
+    await start();
+    const { state, seen } = await play({ ...correct, a1: DENY, a2: PASS, a3: PASS });
+    expect(state.resolvedEndingId).toBe('fired');
+    expect(state.routeVars.chances).toBe(0);
+    expect(seen.some((text) => text.includes('번호표 4번'))).toBe(false);
+  });
+
+  it('remembers the two times the rulebook was bent out of kindness', async () => {
+    await start();
+    const { state } = await play({ ...correct, a4: DENY, a6: PASS });
+    expect(state.resolvedEndingId).toBe('clockout');
+    expect(state.routeVars.mercy).toBe(2);
+    expect(state.routeVars.chances).toBe(1);
+  });
+});
