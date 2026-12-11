@@ -35,7 +35,6 @@ startScreen:
   tagline: "시신에 남은 흔적으로 세 죽음을 푸는 조선 검시 추리극"
   lead:
     label: "혜민서 의녀, 일한 지 한 달째"
-    image: assets/char/seoyeon.svg
   scene:
     layout: split
     motion: drift

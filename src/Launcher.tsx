@@ -317,6 +317,8 @@ export default function Launcher({ onOpenZip }: { onOpenZip: (file: File) => voi
         entry.author ?? '',
         entry.summary ?? '',
         entry.summaryEn ?? '',
+        entry.tagline ?? '',
+        entry.taglineEn ?? '',
         entry.tags.join(' '),
         Object.values(entry.tagLabels ?? {}).join(' '),
         entry.languages.map(code => `${code} ${languageLabel(code)}`).join(' '),
@@ -614,6 +616,7 @@ export default function Launcher({ onOpenZip }: { onOpenZip: (file: File) => voi
                             {entry.showcase?.label ?? 'INTERACTIVE STORY'}
                           </p>
                           <h2 id={`launcher-feature-title-${entry.id}`}>{entry.name}</h2>
+                          {entry.tagline && <p className="launcher-feature-tagline">{uiLanguage === 'en' ? entry.taglineEn ?? entry.tagline : entry.tagline}</p>}
                           <p className="launcher-feature-summary">{(uiLanguage === 'en' ? entry.summaryEn ?? entry.summary : entry.summary) ?? DEFAULT_LAUNCHER_SUMMARY}</p>
                           {openable ? (
                             <a className="launcher-command launcher-command-primary launcher-feature-play"
@@ -905,6 +908,7 @@ export default function Launcher({ onOpenZip }: { onOpenZip: (file: File) => voi
                         <span className="workspace-game-header">
                           <strong>{entry.name}</strong>
                         </span>
+                        {entry.tagline && <span className="workspace-game-tagline">{uiLanguage === 'en' ? entry.taglineEn ?? entry.tagline : entry.tagline}</span>}
                         <span className="workspace-game-summary">{(uiLanguage === 'en' ? entry.summaryEn ?? entry.summary : entry.summary) ?? DEFAULT_LAUNCHER_SUMMARY}</span>
                         {entry.legalNotices.length > 0 && (
                           <span className="workspace-game-legal-badge">{entry.legalNotices[0].title}</span>

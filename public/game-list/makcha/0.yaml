@@ -10,10 +10,11 @@ scenes:
       - bg: { id: crew_room, transition: cut }
       - music: rail
       - say: { channel: card, with: [], text: "23:52\n원주", autoAdvance: 1600 }
-      - say: { channel: action, with: [], sound: clack, text: "눈을 떴을 때 열차는 이미 움직이고 있었다." }
-      - say: { channel: action, with: [], text: "승무원실 접이식 의자. 무릎에 근무 일지가 엎어져 있고, 제복 안주머니에서 봉투 모서리가 갈비뼈를 찌른다." }
-      - say: { channel: thought, with: [], text: "사직서. 강릉 사무소 팀장 책상에 올려놓고 나오면 끝이다. 인사는 안 할 거다." }
-      - say: { channel: thought, with: [], text: "7년 동안 근무 중에 한 번도 안 졸았는데. 하필 오늘." }
+      - char: { id: 지오, position: left }
+      - say: { channel: action, with: [지오], sound: clack, text: "눈을 떴을 때 열차는 이미 움직이고 있었다." }
+      - say: { channel: action, with: [지오], text: "승무원실 접이식 의자. 무릎에 근무 일지가 엎어져 있고, 제복 안주머니에서 봉투 모서리가 갈비뼈를 찌른다." }
+      - say: { channel: thought, with: [지오], text: "사직서. 강릉 사무소 팀장 책상에 올려놓고 나오면 끝이다. 인사는 안 할 거다." }
+      - say: { channel: thought, with: [지오], text: "7년 동안 근무 중에 한 번도 안 졸았는데. 하필 오늘." }
       - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "기관실. 원주 정시 출발, 23시 52분." }
       - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "승무원실 수신. 객실 이상 없습니다." }
       - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "근데 지오 씨, 오늘이 그날이죠? 마지막." }
@@ -21,9 +22,9 @@ scenes:
       - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "마지막 날까지 그러네. 강릉 내리면 국밥 콜? 순대 많이 주는 데로." }
       - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "제가 사요?" }
       - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "원래 나가는 사람이 쏘는 거예요. 규정이에요, 규정." }
-      - say: { channel: action, with: [], text: "창밖은 검다. 레일 이음매를 넘을 때마다 바닥이 덜컹, 덜컹 박자를 센다." }
-      - say: { channel: thought, with: [], text: "이 소리를 처음 들은 건 열두 살 때였다. 엄마 무릎을 베고 누워서. 그날 이후로 이 소리가 싫다. 그런데 7년을 들었다." }
-      - say: { channel: action, with: [], continueLabel: "검표를 나간다", text: "00시 5분. 검표 시간이다. 손님은 넷. 금요일도 아닌 밤 막차는 늘 이렇다." }
+      - say: { channel: action, with: [지오], text: "창밖은 검다. 레일 이음매를 넘을 때마다 바닥이 덜컹, 덜컹 박자를 센다." }
+      - say: { channel: thought, with: [지오], text: "이 소리를 처음 들은 건 열두 살 때였다. 엄마 무릎을 베고 누워서. 그날 이후로 이 소리가 싫다. 그런데 7년을 들었다." }
+      - say: { channel: action, with: [지오], continueLabel: "검표를 나간다", text: "00시 5분. 검표 시간이다. 손님은 넷. 금요일도 아닌 밤 막차는 늘 이렇다." }
       - goto: c1_round
 
   c1_round:

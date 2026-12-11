@@ -29,6 +29,8 @@ export type GameListManifestEntry = {
   version?: string;
   summary?: string;
   summaryEn?: string;
+  tagline?: string;
+  taglineEn?: string;
   thumbnail?: string;
   tags: string[];
   tagLabels?: Record<string, string>;
@@ -186,6 +188,8 @@ export function normalizeGameListEntry(value: unknown, index: number): GameListM
     version: normalizeText(value.version),
     summary: normalizeText(value.summary),
     summaryEn: normalizeText(value.summaryEn),
+    tagline: normalizeText(value.tagline),
+    taglineEn: normalizeText(value.taglineEn),
     thumbnail: normalizeText(value.thumbnail),
     tags: normalizeTags(value.tags),
     tagLabels: normalizeTagLabels(value.tagLabels),

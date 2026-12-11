@@ -156,7 +156,8 @@ pnpm dev
 
 선택 메타 파일:
 - `public/game-list/<gameId>/launcher.yaml` (선택)
-- 허용 키: `summary`, `thumbnail`, `tags`, `languages`, `translations.en.summary`, `showcase`
+- 허용 키: `summary`, `thumbnail`, `tags`, `languages`, `translations.en.summary`, `translations.en.tagline`, `showcase`
+- 목록 카드의 한 줄 소개는 `config.yaml.startScreen.tagline`을 그대로 쓰고, 영어 문구만 `launcher.yaml.translations.en.tagline`에 적습니다.
 - 이 파일은 런처 전용이며 엔진 DSL 스키마(`config/base/chapter`)와 분리됩니다.
 - `launcher.yaml.thumbnail`이 없고 `config.yaml.startScreen.image`가 있으면 manifest 생성 시 해당 이미지를 기본 썸네일로 사용합니다.
 - `showcase.label`은 캐러셀 상단 라벨, `backgroundColor`는 3/4/6/8자리 hex 배경색입니다.
@@ -738,7 +739,7 @@ assets:
 | `layers[].mobile` | 768px 이하의 `x/y/width/height/opacity`만 덮어쓰기; 미지정 항목은 데스크톱 값 |
 | `transition` | `type: fade/iris/curtain`, `duration: 200..2400ms`, 기본 `fade/1000`; 닫기/열기에 절반씩 사용하며 실제 로딩 대기는 별도 |
 
-`startScreen.eyebrow`(최대 120자), `subtitle`(최대 300자)로 제목 위아래 문구를 지정합니다. `startScreen.tagline`(최대 60자)은 어떤 이야기인지 알리는 한 줄로, 제목 바로 아래에 크게 나옵니다. `startScreen.lead`는 플레이어가 누구인지 알립니다: `label`(최대 60자, 필수)과 `image`(선택, 인물 그림을 얼굴 위주로 잘라 보여 줌). 각본 형식에서는 머리말의 `한 줄:`, `주인공:`으로 적습니다. `showTitle: false`는 문구 블록 전체를 숨깁니다. `buttonPosition`과 `titleColor`는 계속 사용할 수 있습니다. 모든 자동 배경 움직임을 끄려면 `scene: { motion: none, parallax: 0, particles: none, fog: false, light: none }`을 사용하고 영상과 레이어 모션도 생략합니다.
+`startScreen.eyebrow`(최대 120자), `subtitle`(최대 300자)로 제목 위아래 문구를 지정합니다. `startScreen.tagline`(최대 60자)은 어떤 이야기인지 알리는 한 줄로, 제목 바로 아래에 크게 나옵니다. `startScreen.lead`는 플레이어가 누구인지 알립니다: `label`(최대 60자, 필수)과 `image`(선택, 인물 그림을 얼굴 위주로 잘라 보여 줌). 각본 형식에서는 머리말의 `한 줄:`이 `tagline`이 되고, `시점:`이 `lead.label`이 됩니다. `showTitle: false`는 문구 블록 전체를 숨깁니다. `buttonPosition`과 `titleColor`는 계속 사용할 수 있습니다. 모든 자동 배경 움직임을 끄려면 `scene: { motion: none, parallax: 0, particles: none, fog: false, light: none }`을 사용하고 영상과 레이어 모션도 생략합니다.
 
 ## 8-10) UI 템플릿 동작
 

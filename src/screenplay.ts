@@ -717,7 +717,8 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
       ...(header.get('소개') ? { subtitle: header.get('소개')!.slice(0, 300) } : {}),
       ...(header.get('머리말') ? { eyebrow: header.get('머리말')!.slice(0, 120) } : {}),
       ...(header.get('한 줄') ? { tagline: header.get('한 줄')!.slice(0, 60) } : {}),
-      ...(header.get('주인공') ? { lead: { label: header.get('주인공')!.slice(0, 60) } } : {}),
+      // 주인공 already names the lead character; 시점 is the line that says who the player is.
+      ...(header.get('시점') && !header.get('시점')!.includes('{{') ? { lead: { label: header.get('시점')!.slice(0, 60) } } : {}),
     },
     endings: endingEntries,
     defaultEnding: Object.keys(endingEntries)[0],
