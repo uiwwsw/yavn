@@ -267,6 +267,7 @@ scenes:
       - say: { channel: action, with: [기찬], text: "기찬이 입을 닫는다. 은색 재킷 꼬리표에 봉투가 찍혀 있다. ‘사진 1, 쪽지 1.’ 사진이면 얼굴이 있다." }
       - choice:
           key: c1_env
+          desk: { kind: laundry, title: "반짝이 재킷 · 약국 뒤 키 큰 총각", notes: ["심 두 개로 봉해 둔 봉투. 한 번 뜯으면 흔적이 남는다."] }
           prompt: "스테이플러 심 두 개다. 뜯으면 주인이 누군지 바로 알 수도 있다."
           with: [기찬]
           options:

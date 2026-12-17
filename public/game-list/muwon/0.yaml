@@ -369,6 +369,7 @@ scenes:
           text: "말해 보시오. 이 여인은 어찌 죽었소."
       - choice:
           key: c1_cause
+          desk: { kind: verdict, title: "첫 검안 · 분이", notes: ["입과 코｜물기는 있으나 거품이 없다.", "오른손｜손톱 둘이 깨지고 남빛 실이 끼었다.", "목｜엄지 자국이 남아 있다."] }
           evidence: first_sijang
           prompt: "분이의 죽음을 시장에 어떻게 적을까?"
           char: 도원

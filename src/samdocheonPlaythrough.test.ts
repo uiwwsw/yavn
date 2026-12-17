@@ -35,6 +35,11 @@ async function play(stamps: Record<string, string>, askFirst = false) {
       submitInputAnswer('하루');
     } else if (state.choiceGate.active && !state.busy) {
       const key = state.choiceGate.key ?? '';
+      expect(state.choiceGate.desk?.kind).toBe('registry');
+      expect(state.choiceGate.desk?.notes).toHaveLength(4);
+      expect(state.choiceGate.options.slice(-2).map(o => o.deskLabel)).toEqual(['통과', '반려']);
+      if (key === 'a3') expect(state.choiceGate.desk?.notes).toMatchObject(['한도윤', '10월 3일', '한도훈입니다.', '어제요. 10월 3일.']);
+      if (key === 'a6') expect(state.choiceGate.desk?.notes[3]).toBe('대답 없음');
       const options = state.choiceGate.options.map((option) => option.text);
       const question = askFirst ? options.find((text) => text.endsWith('다시 묻는다') && !asked.has(`${key}:${text}`)) : undefined;
       const wanted = question ?? stamps[key];

@@ -58,6 +58,7 @@ async function play(route: Route, name = '연우', maxSteps = 6000) {
       submitInputAnswer(name);
     } else if (state.choiceGate.active && !state.busy) {
       const key = state.choiceGate.key ?? '';
+      if (['c1_env', 'c2_hub', 'c2_env', 'c2_env_e', 'c4_mend', 'c4_try'].includes(key)) expect(state.choiceGate.desk?.kind).toBe('laundry');
       const options = state.choiceGate.options;
       const locked = state.choiceGate.lockedOptionIndexes;
       const plan = route[key];

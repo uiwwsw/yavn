@@ -28,18 +28,25 @@ scenes:
       - music: steam
       - choice:
           key: c2_hub
+          desk: { kind: laundry, title: "달못세탁소 · 배달할 옷", notes: ["옷을 골라 꼬리표와 갈 곳을 확인한다."], slots: ["한복", "반짝이 재킷", "교복 치마"] }
           prompt: "어디로 갈까?"
           with: []
           options:
             - text: "목련빌라 3층 — 한복"
+              deskLabel: "한복"
+              deskDetail: "목련빌라 3층 새댁"
               when: { var: d_b, op: eq, value: false }
               goto: c2_b
             - text: "달못초 운동장 — 반짝이 재킷"
+              deskLabel: "반짝이 재킷"
+              deskDetail: "약국 뒤 키 큰 총각"
               when: { var: d_a, op: eq, value: false }
               requires: { var: who_a, op: eq, value: true }
               lockedText: "별명만으로는 누군지 모른다."
               goto: c2_a
             - text: "달못요양병원 — 교복 치마"
+              deskLabel: "교복 치마"
+              deskDetail: "치마 줄여 달라는 학생"
               when: { var: d_c, op: eq, value: false }
               requires: { var: who_c, op: eq, value: true }
               lockedText: "별명만으로는 누군지 모른다."
@@ -81,16 +88,21 @@ scenes:
       - say: { channel: action, with: [기찬], text: "레일 앞에 선다. 꼬리표마다 봉투가 스테이플러 심 두 개로 찍혀 있다. 기찬이 다리미를 내려놓고 이쪽을 본다." }
       - choice:
           key: c2_env
+          desk: { kind: laundry, title: "엄마가 남긴 봉투", notes: ["주인이 먼저 읽을 수도 있다."] }
           prompt: "어느 봉투를 뜯을까?"
           with: [기찬]
           options:
             - text: "재킷 봉투 — 사진 1, 쪽지 1"
+              deskLabel: "재킷 봉투"
+              deskDetail: "뜯은 자국이 남는다."
               when:
                 all:
                   - { var: who_a, op: eq, value: false }
                   - { var: env_a, op: eq, value: false }
               goto: c2_env_a
             - text: "치마 봉투 — 매점 빵 쿠폰 1, 쪽지 1"
+              deskLabel: "치마 봉투"
+              deskDetail: "뜯은 자국이 남는다."
               when:
                 all:
                   - { var: who_c, op: eq, value: false }
@@ -435,6 +447,7 @@ scenes:
       - say: { channel: thought, with: [기찬], text: "건물주의 수첩이다. 세 받은 날을 적는 사람이면 거기 적었을 것이다. 봉투는 심 두 개다." }
       - choice:
           key: c2_env_e
+          desk: { kind: laundry, title: "코트 안쪽 · 봉투", notes: ["수첩 한 권이 만져진다."] }
           prompt: "코트 봉투에 손이 간다."
           with: [기찬]
           options:

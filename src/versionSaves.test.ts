@@ -26,6 +26,7 @@ scenes:
       - say: {char: mina, text: Pick a door.}
       - choice:
           key: first
+          desk: {kind: rail, title: Station, notes: [First stop]}
           prompt: Which door?
           options:
             - {text: Left, goto: hall, add: {trust: 1}}
@@ -182,6 +183,19 @@ describe('death return', () => {
 });
 
 describe('save slots', () => {
+  it('restores the interactive desk without leaking it into a plain choice', async () => {
+    await reachFirstChoice();
+    const gate = () => useVNStore.getState().choiceGate;
+    expect(gate().desk).toEqual({ kind: 'rail', title: 'Station', notes: ['First stop'] });
+    saveCurrentProgress('manual2');
+    submitChoiceOption(0);
+    expect(gate().desk).toBeUndefined();
+    expect(await settle(loadSaveSlot('manual2'))).toBe(true);
+    expect(gate()).toMatchObject({ key: 'first', desk: { kind: 'rail', title: 'Station' } });
+    submitChoiceOption(0);
+    expect(useVNStore.getState().routeVars.trust).toBe(1);
+  });
+
   it('records chapter title, speaker and last line, and deletes a manual slot', async () => {
     await reachFirstChoice();
     const saved = saveCurrentProgress('manual2');

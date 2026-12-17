@@ -468,6 +468,7 @@ scenes:
     actions:
       - choice:
           key: c3_r1
+          desk: { kind: verdict, title: "신문 · 흉기", notes: ["진술｜낫으로 그었다."] }
           prompt: "낫으로 그었다는 말과 맞지 않는 증좌는?"
           char: 강치수
           options:
@@ -558,6 +559,7 @@ scenes:
     actions:
       - choice:
           key: c3_r2
+          desk: { kind: verdict, title: "신문 · 사인", notes: ["진술｜불 속에서 죽었다."] }
           prompt: "불 속에서 죽었다는 말과 맞지 않는 증좌는?"
           char: 강치수
           options:
@@ -607,6 +609,7 @@ scenes:
     actions:
       - choice:
           key: c3_r3
+          desk: { kind: verdict, title: "신문 · 자백", notes: ["직접 확인한 사실을 골라 내민다."] }
           prompt: "자백을 뒤집을 마지막 한 가지는?"
           char: 강치수
           options:

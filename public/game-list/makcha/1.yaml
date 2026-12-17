@@ -46,13 +46,18 @@ scenes:
       - say: { channel: thought, with: [], text: "검표는 00시 05분. 그땐 이미 늦었을지도 모른다. 이번엔 무전이 끝나자마자 나간다." }
       - choice:
           key: c2_dispatch
+          desk: { kind: rail, title: "23:52 원주 · 순찰 경로", notes: ["직행 23:56 도착 · 12석 앞 대화", "경유 00:02 도착 · 카페칸 주문"] }
           prompt: "23:52 · 백성호가 쓰러지기까지 55분\n커피를 준비하는 손과 12석의 손님. 한쪽만 지켜볼 수 있다."
           with: []
           options:
             - text: "4호차로 직행한다 (4분)"
+              deskLabel: "4호차 · 4분"
+              deskDetail: "23:56 도착. 카페칸의 주문은 놓친다."
               set: { patrol: "seat" }
               goto: c2_doorway
             - text: "카페칸을 거쳐 간다 (10분)"
+              deskLabel: "카페칸 → 4호차 · 10분"
+              deskDetail: "00:02 도착. 12석 앞 대화는 놓친다."
               set: { patrol: "cafe" }
               goto: c2_counter
 

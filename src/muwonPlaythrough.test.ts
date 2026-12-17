@@ -58,6 +58,7 @@ async function play(route: Route, firstTry: Record<string, string> = {}, maxStep
     if (state.dialog.fullText) seen.add(state.dialog.fullText);
     if (state.choiceGate.active && !state.busy) {
       const key = state.choiceGate.key ?? '';
+      if (['c1_cause', 'c2_poison', 'c3_r1', 'c3_r2', 'c3_r3', 'c4_match', 'c4_time', 't2', 't2_retry', 't3_doorway', 't4_time', 't5_margin'].includes(key)) expect(state.choiceGate.desk?.kind).toBe('verdict');
       const options = state.choiceGate.options;
       const plan = firstTry[key] !== undefined && !tried.has(key) ? firstTry[key] : route[key];
       tried.add(key);
