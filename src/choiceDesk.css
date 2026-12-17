@@ -52,3 +52,15 @@
   padding:5px; min-width:0; box-sizing:border-box; font-size:13px;
 }
 .choice-desk .desk-review img { object-fit:contain; }
+.choice-desk header { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.choice-desk .desk-progress { font-size:12px; color:var(--accent); white-space:nowrap; }
+.choice-desk .desk-review { flex-wrap:wrap; }
+.choice-desk .desk-review > img + div { flex:1; }
+.choice-desk .desk-controls { display:flex; gap:6px; margin-left:auto; }
+.choice-desk .desk-controls button:first-child { background:transparent; color:inherit; border-color:currentColor; }
+.choice-desk .trip-preview { width:100%; font-variant-numeric:tabular-nums; }
+.trip-preview > div:first-child { display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; }
+.trip-preview strong { color:var(--accent); }
+.trip-preview p { margin:8px 0 0; font-size:13px; }
+.trip-meter { margin-top:7px; height:7px; background:var(--accent); }
+.trip-meter i { display:block; height:100%; background:#55777c; }

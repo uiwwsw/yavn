@@ -414,6 +414,7 @@ export type ChoiceAction = {
       title: string;
       notes: string[];
       slots?: string[];
+      clock?: string;
     };
   };
 };
