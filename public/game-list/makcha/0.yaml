@@ -25,7 +25,31 @@ scenes:
       - say: { channel: action, with: [지오], text: "창밖은 검다. 레일 이음매를 넘을 때마다 바닥이 덜컹, 덜컹 박자를 센다." }
       - say: { channel: thought, with: [지오], text: "이 소리를 처음 들은 건 열두 살 때였다. 엄마 무릎을 베고 누워서. 그날 이후로 이 소리가 싫다. 그런데 7년을 들었다." }
       - say: { channel: action, with: [지오], continueLabel: "검표를 나간다", text: "00시 5분. 검표 시간이다. 손님은 넷. 금요일도 아닌 밤 막차는 늘 이렇다." }
-      - goto: c1_round
+      - goto: c1_depart
+
+  c1_depart:
+    title: "00:05 · 첫 검표"
+    actions:
+      - choice:
+          key: c1_round
+          prompt: "영동 야간선 1709열차. 객차는 넷뿐이다. 어디부터 돌까?"
+          with: []
+          options:
+            - text: "3호차 창가, 넥타이 맨 남자"
+              set: { first_check: "kang" }
+              goto: c1_kang
+            - text: "카페칸"
+              set: { first_check: "miran" }
+              goto: c1_miran
+            - text: "4호차 11석, 보따리 든 할머니"
+              set: { first_check: "grandma" }
+              goto: c1_grandma
+            - text: "4호차 13석, 휴대폰 든 아이"
+              set: { first_check: "dain" }
+              goto: c1_dain
+            - text: "4호차 12석, 창가의 노인"
+              set: { first_check: "baek" }
+              goto: c1_baek
 
   c1_round:
     title: "검표"
