@@ -7,29 +7,30 @@ scenes:
   c1_wake:
     title: "승무원실"
     actions:
-      - bg: { id: crew_room, transition: cut }
+      - bg: { id: ledger, transition: cut }
       - music: rail
       - say: { channel: card, with: [], text: "23:52\n원주", autoAdvance: 1600 }
-      - char: { id: 지오, position: left }
-      - say: { channel: action, with: [지오], sound: clack, text: "눈을 떴을 때 열차는 이미 움직이고 있었다." }
-      - say: { channel: action, with: [지오], text: "승무원실 접이식 의자. 무릎에 근무 일지가 엎어져 있고, 제복 안주머니에서 봉투 모서리가 갈비뼈를 찌른다." }
-      - say: { channel: thought, with: [지오], text: "사직서. 강릉 사무소 팀장 책상에 올려놓고 나오면 끝이다. 인사는 안 할 거다." }
-      - say: { channel: thought, with: [지오], text: "7년 동안 근무 중에 한 번도 안 졸았는데. 하필 오늘." }
+      - say: { channel: action, with: [], sound: clack, text: "덜컹. 무릎에서 볼펜이 굴러떨어진다." }
+      - say: { channel: action, with: [], text: "근무 일지에 길게 줄이 그어졌다. 원주의 ‘주’에서 종이 끝까지." }
+      - say: { channel: thought, with: [], text: "자다 그랬네. 칠 년 만에 처음이다." }
+      - say: { channel: thought, with: [], text: "안주머니가 따끔하다. 사직서 봉투 귀퉁이가 또 접혔다." }
+      - bg: { id: shift, transition: dissolve, duration: 360 }
       - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "기관실. 원주 정시 출발, 23시 52분." }
-      - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "승무원실 수신. 객실 이상 없습니다." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "근데 지오 씨, 오늘이 그날이죠? 마지막." }
-      - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "무전으로 사담하면 안 됩니다, 기관사님." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "마지막 날까지 그러네. 강릉 내리면 국밥 콜? 순대 많이 주는 데로." }
-      - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "제가 사요?" }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "원래 나가는 사람이 쏘는 거예요. 규정이에요, 규정." }
-      - say: { channel: action, with: [지오], text: "창밖은 검다. 레일 이음매를 넘을 때마다 바닥이 덜컹, 덜컹 박자를 센다." }
-      - say: { channel: thought, with: [지오], text: "이 소리를 처음 들은 건 열두 살 때였다. 엄마 무릎을 베고 누워서. 그날 이후로 이 소리가 싫다. 그런데 7년을 들었다." }
-      - say: { channel: action, with: [지오], continueLabel: "검표를 나간다", text: "00시 5분. 검표 시간이다. 손님은 넷. 금요일도 아닌 밤 막차는 늘 이렇다." }
+      - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "승무원실 수신. 원주, 23시 52분. 객실 이상 없습니다." }
+      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "한지오 씨. 강릉 도착하면 바로 가요?" }
+      - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "기관사님. 이거 녹음돼요." }
+      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "그럼 남겨 둬요. 한지오 씨 마지막 근무 기념으로, 역 앞 국밥 두 그릇." }
+      - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "…계산은요?" }
+      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "거기까지 녹음할 건 없고." }
+      - say: { channel: action, with: [], text: "무전이 끊긴다. 송신 버튼을 놓고 나서야 웃는다." }
+      - say: { channel: thought, with: [], text: "저 집 순대는 늘 내 뚝배기에 다 옮겨 주면서." }
+      - say: { channel: action, with: [], continueLabel: "검표를 나간다", text: "00시 05분. 단말기에 뜬 승객은 셋. 아까 창 너머로 센 머리는 넷이었다." }
       - goto: c1_depart
 
   c1_depart:
     title: "00:05 · 첫 검표"
     actions:
+      - bg: { id: aisle, transition: dissolve, duration: 360 }
       - choice:
           key: c1_round
           desk: { kind: rail, title: "1709열차 · 검표 노선", notes: ["00:05 검표 시작", "다음 검표 지점을 고른다."], slots: ["3호차", "카페칸", "4호차 · 11석", "4호차 · 12석", "4호차 · 13석"] }
@@ -65,6 +66,7 @@ scenes:
   c1_round:
     title: "검표"
     actions:
+      - bg: { id: aisle, transition: dissolve, duration: 360 }
       - choice:
           key: c1_round
           desk: { kind: rail, title: "1709열차 · 검표 노선", notes: ["00:05 검표 시작", "다음 검표 지점을 고른다."], slots: ["3호차", "카페칸", "4호차 · 11석", "4호차 · 12석", "4호차 · 13석"] }
@@ -110,79 +112,72 @@ scenes:
   c1_kang:
     actions:
       - set: { c1_kang: true }
-      - bg: { id: car3, transition: dissolve, duration: 400 }
-      - char: { id: 강태우, position: right }
-      - say: { channel: action, with: [강태우], text: "3호차 창가. 넥타이를 끝까지 조인 남자가 노트북을 덮으며 먼저 일어선다. 검표하러 온 사람한테 일어서는 손님은 처음 본다." }
-      - say: { char: 강태우, with: [지오], text: "아이고, 늦게까지 고생 많으십니다. 여기 표요. 앱으로 보여 드리면 되죠?" }
-      - say: { char: 지오, with: [강태우], text: "네, 확인됐습니다. 강릉까지 가시네요." }
-      - sticker: { id: c1_card, image: business_card_sticker, x: 50, y: 34, width: "clamp(180px, 26%, 320px)", enter: fadeIn }
-      - say: { char: 강태우, with: [지오], text: "강태우라고 합니다. 손해사정 일 해요. 사고 나면 보험금 따지는 사람. 하하, 표정 보니까 별로 안 반가우시구나." }
-      - say: { char: 지오, with: [강태우], text: "명함은 괜찮습니다." }
-      - say: { char: 강태우, with: [지오], text: "에이, 넣어 두세요. 혹시 사고 나면 연락 주시고요. 농담, 농담." }
-      - clearSticker: { id: c1_card, leave: fadeOut }
-      - say: { char: 강태우, with: [지오], text: "아, 그리고 제가 골프 가방을 하나 수하물칸에 실었거든요. 거기 잠그는 데 아니죠? 내릴 때 바로 빼 가도 되나 해서." }
-      - say: { char: 지오, with: [강태우], text: "안 잠깁니다. 4호차 끝이에요." }
-      - say: { char: 강태우, with: [지오], text: "4호차 끝. 감사합니다. 강릉 아침 라운딩이라. 미친 거죠, 이 시간에." }
-      - say: { channel: action, with: [강태우], text: "남자가 웃는다. 이가 고르고 하얗다. 노트북 옆에 휴대폰이 엎어져 있는데, 화면이 세 번 연달아 켜졌다 꺼진다. 받지 않는다." }
-      - say: { channel: thought, with: [], text: "11월에 새벽 골프. 손해사정사가 돈을 잘 버나 보다." }
+      - bg: { id: suit, transition: dissolve, duration: 400 }
+      - say: { channel: action, with: [], text: "3호차 창가. 내가 다가가자 남자가 노트북을 덮고 일어선다. 통로가 좁아 한 발 물러섰다." }
+      - say: { speakerName: 강태우, with: [], text: "아이고, 제가 길을 막았네. 이거 보이시죠? 밝기 좀 올릴까요?" }
+      - say: { speakerName: 지오, with: [], text: "됐습니다. 강릉까지 한 분." }
+      - say: { speakerName: 강태우, with: [], text: "강태웁니다. 손해사정 쪽에 있어요. 사고 나면 저 같은 사람 보셨을 텐데." }
+      - say: { speakerName: 지오, with: [], text: "승차권만 보여 주시면 됩니다." }
+      - say: { speakerName: 강태우, with: [], text: "그럼 제가 이걸 도로 가져가요? 벌써 두 손으로 드렸는데. 하하." }
+      - say: { speakerName: 강태우, with: [], text: "참, 제 골프 가방이요. 수하물칸에 뒀는데, 거기 중간에 잠그세요?" }
+      - say: { speakerName: 지오, with: [], text: "4호차 끝 말씀하시죠? 안 잠급니다." }
+      - say: { speakerName: 강태우, with: [], text: "강릉서 바로 쳐야 돼서요. 그럼 제가 아무 때나 빼도 되겠네요?" }
+      - say: { channel: action, with: [], text: "노트북 위에서 전화가 운다. 남자가 명함 한 장을 더 꺼내 화면 위에 덮는다." }
+      - say: { channel: thought, with: [], text: "세 번째다. 같은 번호." }
       - goto: c1_round
 
   c1_miran:
     actions:
       - set: { c1_miran: true }
-      - bg: { id: cafe, transition: dissolve, duration: 400 }
-      - char: { id: 미란, position: right }
-      - say: { channel: action, with: [미란], text: "카페칸. 미란 언니가 다 닦인 컵을 또 닦고 있다. 이 노선에서만 23년. 내게 커피 내리는 법보다 취객 다루는 법을 먼저 가르쳐 준 사람이다." }
-      - say: { char: 미란, with: [지오], text: "지오야아~ 이리 와 봐. 마지막 날인데 언니가 한 잔 내려 줄게. 샷 하나 더 넣어서." }
-      - say: { char: 지오, with: [미란], text: "언니, 나 검표 중이에요." }
-      - say: { char: 미란, with: [지오], text: "얘는. 검표하는 사람은 커피 마시면 안 되니? 누가 정했대, 그거? 팀장이? 팀장 그 양반은 근무 중에 라면도 먹어." }
-      - say: { channel: action, with: [미란], text: "언니가 컵을 내밀었다가, 내가 고개를 젓자 도로 가져가 제가 마신다. 뜨겁다고 혼자 펄쩍 뛴다." }
-      - say: { char: 미란, with: [지오], text: "근데 너 진짜야? 강릉 내리면 끝이야? 다음 주에 안 나와?" }
-      - say: { char: 지오, with: [미란], text: "안 나와요. 서류도 다 썼어요." }
-      - say: { char: 미란.worried, with: [지오], text: "아휴, 몰라 나는. 너 처음 왔을 때부터 이 차 싫어했잖아. 얼굴에 다 써 있었어. 근데 그걸 왜 7년이나 타니, 응?" }
-      - say: { channel: thought, with: [], text: "대답하지 않았다. 언니도 대답을 기다리지 않는다. 언니는 원래 묻고 혼자 답하는 사람이다." }
-      - say: { char: 미란, with: [지오], text: "그래, 가. 가서 낮에 일해. 사람이 밤에만 살면 얼굴이 이렇게 돼, 나처럼. …4호차는 손님 몇이야?" }
-      - say: { char: 지오, with: [미란], text: "셋이요. 왜요?" }
-      - say: { char: 미란.worried, with: [지오], text: "아니, 그냥. 오늘 같은 날은 손님이 좀 있어야 덜 허전하지." }
-      - say: { channel: thought, with: [], text: "오늘 같은 날. 내 마지막 날 말인가 보다." }
+      - bg: { id: counter, transition: dissolve, duration: 400 }
+      - say: { channel: action, with: [], text: "미란 언니가 컵을 닦는다. 손잡이에 파란 줄이 간 컵. 나 들어오던 해부터 내 거다." }
+      - say: { speakerName: 미란, with: [], text: "지오야아. 너 오늘 이거 가져가. 여기 두면 내일 아침에 누가 버린다." }
+      - say: { speakerName: 지오, with: [], text: "언니, 그거 들고 다니면 내 가방 안에서 또 깨져요." }
+      - say: { speakerName: 미란, with: [], text: "그럼 속에 양말을 채워. 자, 일단 한 잔 해. 오늘은 샷 두 개." }
+      - say: { channel: action, with: [], text: "고개를 저었더니 언니가 내 몫을 마신다. 혀를 데고도 한 모금 더." }
+      - say: { speakerName: 미란, with: [], text: "너 다음 주 수요일도 안 나와? 나 그날 너랑 바꿔 놨는데." }
+      - say: { speakerName: 지오, with: [], text: "그래서 바꾸지 말랬잖아요. 나 강릉 가면 사직서 낸다니까." }
+      - say: { speakerName: 미란, with: [], text: "그 말 너 첫 월급 타던 날에도 했어. 기억나? 여기 서서 울면서." }
+      - say: { channel: thought, with: [], text: "그날도 이 컵에 물을 받아 줬다. 손잡이는 멀쩡했는데." }
+      - say: { speakerName: 미란, with: [], text: "그럼 컵은 내가 갖고 있을게. …지오야, 4호차엔 몇이나 탔어?" }
+      - say: { speakerName: 지오, with: [], text: "셋이요. 누구 기다려요?" }
+      - say: { speakerName: 미란, with: [], text: "내가 이 밤에 누굴 기다려. 우유 몇 개 꺼내 놓나 해서." }
+      - say: { channel: thought, with: [], text: "언니는 냉장고를 열지 않았다. 행주 끝을 손잡이 안으로 밀어 넣고 또 닦았다." }
       - goto: c1_round
 
   c1_grandma:
     actions:
       - set: { c1_grandma: true }
-      - bg: { id: car4, transition: dissolve, duration: 400 }
-      - char: { id: 할머니, position: right }
-      - say: { channel: action, with: [할머니], text: "4호차 11석. 할머니가 자기 몸만 한 보따리를 무릎에 안고 있다. 보따리 매듭 사이로 빨간 통 뚜껑이 보인다." }
-      - say: { char: 할머니, with: [지오], text: "아가씨, 이것 좀 선반에 올려 줘 봐. 고추장이여. 우리 손주가 군대 가 있는디, 거기 밥이 싱겁다고 혀서." }
-      - say: { char: 지오, with: [할머니], text: "선반에서 떨어지면 다쳐요. 발밑에 두세요, 할머니." }
-      - say: { char: 할머니, with: [지오], text: "응? 뭐라고?" }
-      - say: { char: 지오, with: [할머니], delivery: shout, text: "발! 밑에! 두세요!" }
-      - say: { char: 할머니, with: [지오], text: "아아, 발밑에. 그려, 그려. 발밑에 두라고. 아가씨 목청 좋네." }
-      - say: { char: 할머니, with: [지오], text: "나는 마정숙이여. 강릉 사단에 면회 가. 내가 이쪽 귀가 어두워서 그려. 대신 눈은 밝어. 차 타면 잠을 안 자. 사람 구경혀." }
-      - say: { char: 할머니, with: [지오], text: "저 넥타이 양반은 원주서부터 화장실을 두 번 갔고, 저 영감은 사탕만 까먹고, 저 애기는 표가 없는 것 같고." }
-      - say: { char: 지오, with: [할머니], text: "…표가 없는 것 같다고요?" }
-      - say: { char: 할머니, with: [지오], text: "응? 뭐라고? 아유, 나 김밥 싸 왔는디 하나 먹어. 손주 줄 건 따로 있어." }
-      - say: { channel: thought, with: [], text: "못 들은 척인지 진짜 못 들은 건지 모르겠다." }
+      - bg: { id: witness, transition: dissolve, duration: 400 }
+      - say: { channel: action, with: [], text: "11석 할머니가 꽃보자기 매듭을 이로 당긴다. 벌어진 틈으로 빨간 뚜껑이 보인다." }
+      - say: { speakerName: 할머니, with: [], text: "아가씨, 요것 좀 올려 줘. 우리 손주 고추장이여. 군대 밥이 그렇게 싱겁대." }
+      - say: { speakerName: 지오, with: [], text: "위에 두시면 쏟아져요. 발밑에 놔 드릴게요." }
+      - say: { speakerName: 할머니, with: [], text: "어디다?" }
+      - say: { speakerName: 지오, with: [], delivery: shout, text: "발밑이요, 할머니. 발밑!" }
+      - say: { speakerName: 할머니, with: [], text: "그려, 발밑. 내 발밑. 근디 아가씨, 저 양반 또 가네." }
+      - say: { speakerName: 할머니, with: [], text: "나 마정숙이여. 강릉까지 가. 잠이 안 와서 이러고 사람 구경이나 혀." }
+      - say: { speakerName: 할머니, with: [], text: "넥타이는 벌써 화장실 두 번. 옆 영감은 사탕만 까먹고. 저 애기는 표가 없나 벼." }
+      - say: { speakerName: 지오, with: [], text: "표 없는 건 어떻게 아셨어요?" }
+      - say: { speakerName: 할머니, with: [], text: "뭐? 김밥? 그려, 먹어. 손주 줄 건 따로 쌌어." }
+      - say: { channel: thought, with: [], text: "김밥 얘기는 내가 꺼낸 적이 없다." }
       - goto: c1_round
 
   c1_dain:
     actions:
       - set: { c1_dain: true }
-      - bg: { id: car4, transition: dissolve, duration: 400 }
-      - char: { id: 다인, position: right }
-      - say: { channel: action, with: [다인], text: "4호차 13석. 앳된 아이가 이어폰을 낀 채 창에 휴대폰을 대고 있다. 창밖에는 찍을 게 없다. 까맣다." }
-      - say: { char: 지오, with: [다인], text: "승차권 확인하겠습니다." }
-      - say: { char: 다인, with: [지오], text: "아, 잠깐만요. 지금 찍는 중이라… 밤 기차 창문은 거울 같거든요. 안이 다 비쳐서 예뻐요." }
-      - say: { channel: action, with: [], text: "단말기에 13석을 찍는다. 판매 기록이 없다." }
-      - say: { char: 지오, with: [다인], text: "표요." }
-      - say: { char: 다인.scared, with: [지오], text: "아, 그… 엄마가 앱으로 끊어 줬는데…" }
-      - say: { char: 다인.scared, with: [지오], text: "잠깐만요, 아 왜 로그인이 풀려 있지…" }
-      - say: { channel: action, with: [다인], text: "손가락이 떨린다. 등에 학원 가방. 옆주머니에 모의고사 성적표가 접혀 꽂혀 있다. 국어 4등급, 수학 칸은 접혀서 안 보인다." }
+      - bg: { id: student, transition: dissolve, duration: 400 }
+      - say: { channel: action, with: [], text: "13석. 이어폰 한쪽이 가방 지퍼에 걸려 달랑거린다. 아이는 휴대폰을 창에 바짝 붙이고 있다." }
+      - say: { speakerName: 지오, with: [], text: "승차권 확인하겠습니다." }
+      - say: { speakerName: 다인, with: [], text: "잠깐만요. 언니, 지금 거기 서 계시면 얼굴 나와요. 창에. 밤엔 이게 거울이라." }
+      - say: { channel: action, with: [], text: "화면 속에 내가 서 있다. 한 발 비켜서 단말기를 본다. 13석, 미판매." }
+      - say: { speakerName: 지오, with: [], text: "제 얼굴은 지워 주시고요. 표 좀 볼게요." }
+      - say: { speakerName: 다인, with: [], text: "아, 표. 엄마가 끊어서 보내 줬는데…" }
+      - say: { speakerName: 다인, with: [], text: "왜 이래. 아까 됐는데. 잠깐만요, 로그인만…" }
+      - say: { channel: action, with: [], text: "학원 가방 옆구리에 접힌 성적표가 꽂혀 있다. 아이는 세 번이나 같은 숫자를 지운다." }
       - get: k_dain_secret
       - choice:
           key: c1_dain
           prompt: "열아홉쯤. 표가 없다."
-          char: 다인
           options:
             - text: "강릉 가기 전에 다시 오겠다고 한다"
               goto: c1_dain_later
@@ -192,41 +187,40 @@ scenes:
 
   c1_dain_later:
     actions:
-      - say: { char: 지오, with: [다인], text: "로그인 되면 보여 주세요. 강릉 가기 전에 다시 올게요." }
-      - say: { char: 다인, with: [지오], text: "아, 네… 네. 감사합니다." }
-      - say: { channel: thought, with: [], text: "다시 오지 않을 거다. 나는 오늘 끝이니까. 저 애 문제는 다음 사람 문제다." }
+      - say: { speakerName: 지오, with: [], text: "천천히 찾아요. 강릉 들어가기 전에 한 번 더 올게요." }
+      - say: { speakerName: 다인, with: [], text: "그때도… 언니가 오시는 거죠?" }
+      - say: { channel: thought, with: [], text: "고개부터 끄덕였다. 다시 올 생각은 없었는데." }
       - goto: c1_round
 
   c1_dain_now:
     actions:
-      - say: { char: 지오, with: [다인], text: "지금 같이 발권해요. 미성년자면 보호자 연락처도 필요하고요." }
-      - say: { char: 다인.scared, with: [지오], text: "…헐. 엄마한테 전화 가요? 진짜로요? 저 열아홉인데요. 내년이면 성인인데." }
-      - say: { char: 지오, with: [다인], text: "규정이에요." }
-      - say: { channel: action, with: [다인], text: "아이가 카드를 내민다. 손이 젖어 있다. 결제가 끝나자 이어폰을 귀에 꽂고 창 쪽으로 돌아앉는다. 다시는 나를 보지 않는다." }
+      - say: { speakerName: 지오, with: [], text: "제가 여기서 끊어 드릴게요. 보호자 연락처 있으세요?" }
+      - say: { speakerName: 다인, with: [], text: "전화해요? 지금요? 엄마 여섯 시에 일어나야 되는데." }
+      - say: { speakerName: 지오, with: [], text: "번호만요. 제가 전화할 일은 없어요." }
+      - say: { channel: action, with: [], text: "아이가 카드를 내민다. 내가 돌려줄 때까지 휴대폰 화면은 꺼진 채다." }
       - goto: c1_round
 
   c1_baek:
     actions:
       - set: { c1_baek: true }
-      - bg: { id: car4, transition: dissolve, duration: 400 }
-      - char: { id: 백성호, position: right }
-      - say: { channel: action, with: [백성호], text: "4호차 12석. 회색 점퍼. 접이식 탁자 위에 약국 봉지와 생수, 박하사탕 한 봉지." }
-      - say: { channel: action, with: [백성호], text: "선반에 누런 종이봉투 하나를 올려 두고, 노인은 자꾸 그걸 올려다본다." }
-      - say: { char: 백성호, with: [지오], text: "욕보네. 표 여 있다." }
-      - say: { channel: thought, with: [], text: "표를 보지 못했다. 얼굴을 봤다." }
-      - say: { channel: thought, with: [], text: "열다섯 해 전 신문에서 본 얼굴이다. 사고 다음 날 아침 1면에서. 법원 앞에서 기자들한테 둘러싸여 고개를 숙이던 얼굴." }
+      - bg: { id: mint, transition: dissolve, duration: 400 }
+      - say: { channel: action, with: [], text: "12석. 생수병 옆에 약국 봉지가 눌려 있다. 노인이 박하사탕 하나를 양손으로 비튼다." }
+      - say: { channel: action, with: [], text: "선반에 누런 봉투가 삐져나와 있다. 열차가 흔들릴 때마다 노인의 눈이 거기로 간다." }
+      - say: { speakerName: 백성호, with: [], text: "표는 여, 물병 밑에. 바람에 날아가서." }
+      - bg: { id: reply, transition: dissolve, duration: 360 }
+      - say: { channel: thought, with: [], text: "물병을 들었다. 표를 꺼내지 않고 다시 내려놨다." }
+      - say: { channel: thought, with: [], text: "열다섯 해 동안 접었다 편 신문 사진. 접힌 금이 늘 저 눈썹을 가로질렀다." }
       - say: { channel: record, with: [], text: "고리굴 열차 사고, 승객 3명 사망. 과속 의혹 기관사 백모 씨(49)." }
-      - say: { channel: thought, with: [], text: "그 셋 중 하나가 우리 엄마였다." }
-      - say: { char: 백성호, with: [지오], text: "와, 어디 아프나? 얼굴이 하얗네." }
-      - say: { char: 지오.shock, with: [백성호], text: "…아닙니다. 확인됐습니다." }
-      - say: { char: 백성호, with: [지오], text: "승무원 양반. 오늘 고리굴은 몇 시에 들어가노?" }
-      - say: { char: 지오, with: [백성호], text: "00시 52분입니다." }
-      - say: { char: 백성호, with: [], text: "…그래. 그 시간이제." }
-      - sticker: { id: c1_candy, image: candy_sticker, x: 50, y: 36, width: "clamp(120px, 16%, 200px)", enter: fadeIn }
+      - say: { channel: thought, with: [], text: "엄마 이름은 다음 장에 있었다. 맨 아래." }
+      - bg: { id: mint, transition: dissolve, duration: 360 }
+      - say: { speakerName: 백성호, with: [], text: "승무원 양반. 표 여기 있다니까." }
+      - say: { speakerName: 지오, with: [], text: "…네. 강릉까지 한 분. 확인됐습니다." }
+      - say: { speakerName: 백성호, with: [], text: "오늘 고리굴 몇 분에 드가나?" }
+      - say: { speakerName: 지오, with: [], text: "영 시 오십이 분입니다." }
+      - say: { speakerName: 백성호, with: [], text: "오십이 분. …맞네. 이거 하나 물고 가. 낯빛이 와 그래." }
       - choice:
           key: c1_candy
           prompt: "노인이 박하사탕을 하나 내민다."
-          char: 백성호
           options:
             - text: "받지 않는다"
               goto: c1_candy_no
@@ -236,24 +230,22 @@ scenes:
 
   c1_candy_no:
     actions:
-      - clearSticker: { id: c1_candy, leave: fadeOut }
-      - say: { channel: action, with: [백성호], text: "노인이 머쓱하게 사탕을 제 입에 넣는다. 와그작 깨무는 소리가 크다." }
+      - say: { channel: action, with: [], text: "손을 등 뒤로 뺐다. 노인이 사탕을 제 입에 넣고 한 번에 깨문다." }
       - goto: c1_round
 
   c1_candy_yes:
     actions:
-      - clearSticker: { id: c1_candy, leave: fadeOut }
-      - say: { channel: action, with: [백성호], text: "받아서 주머니에 넣었다. 먹을 생각은 없다. 버릴 생각도 못 했다. 손이 찼다." }
+      - say: { channel: action, with: [], text: "받았다. 안주머니에 넣자 사직서 봉투가 바스락거렸다." }
       - goto: c1_round
 
   c1_hide:
     title: "승무원실"
     actions:
-      - bg: { id: crew_room, transition: dissolve, duration: 500 }
-      - say: { channel: action, with: [], text: "승무원실 문을 잠갔다. 근무 일지에 ‘00:07 4호차 검표 이상 없음’이라고 적었다. 이상 없음의 ‘음’ 자가 삐뚤다." }
-      - say: { channel: thought, with: [], text: "백성호. 해고된 기관사가 왜 이 노선을. 이 시간에. 이 날짜에." }
-      - say: { channel: thought, with: [], text: "오늘이 11월 13일이다. 고리굴에 들어가는 건 자정을 넘긴 00시 52분. 그러니까 11월 14일 00시 52분. 15년 전 그 시각이다." }
-      - say: { channel: thought, with: [], text: "알고 탄 거다. 저 사람은. 몇 시에 들어가냐고 물어본 건 확인이었다." }
+      - bg: { id: ledger, transition: dissolve, duration: 500 }
+      - say: { channel: action, with: [], text: "문을 잠그고 일지를 편다. ‘4호차 검표 이상 없음.’ 마지막 받침이 칸을 벗어났다." }
+      - say: { channel: thought, with: [], text: "백성호. 해고된 지 십오 년인데, 아직도 분 단위로 외우고 있다." }
+      - say: { channel: thought, with: [], text: "일지 맨 위 날짜를 고친다. 자정을 넘겼으니까, 11월 14일." }
+      - say: { channel: thought, with: [], text: "엄마 기일이다. 그 사람도 날짜를 세고 있었나." }
       - say: { channel: action, with: [], text: "00시 38분. 호출등이 켜진다. 4호차 11석." }
       - choice:
           key: c1_call
@@ -268,23 +260,22 @@ scenes:
 
   c1_call_go:
     actions:
-      - bg: { id: car4, transition: dissolve, duration: 400 }
-      - char: { id: 할머니, position: left }
-      - char: { id: 백성호, position: right }
-      - say: { char: 할머니, with: [지오], text: "아이고, 와 줬네. 발이 시려서. 저 영감도 아까부터 안 좋아 뵈어." }
-      - say: { channel: action, with: [할머니], text: "할머니 무릎에 담요를 덮어 드리는 동안, 등 뒤에서 노인이 창에 이마를 대고 중얼거린다." }
-      - say: { char: 백성호.pain, with: [], text: "불이 와 이리 노랗게 번지노." }
-      - say: { channel: thought, with: [], text: "창밖에는 불이 없다. 산뿐이다. 노인이 손등으로 눈을 문지른다." }
-      - say: { channel: thought, with: [], text: "늙어서 눈이 침침한 거겠지. 내가 신경 쓸 일 아니다. 돌아보지 않았다." }
+      - bg: { id: witness, transition: dissolve, duration: 400 }
+      - say: { speakerName: 할머니, with: [], text: "발이 시려서, 발이. …아가씨, 저 영감한테도 하나 줘 봐." }
+      - bg: { id: aisle, transition: dissolve, duration: 360 }
+      - say: { channel: action, with: [], text: "담요 귀퉁이를 발밑에 넣어 드리는데, 등 뒤에서 유리에 이마 닿는 소리가 난다." }
+      - say: { speakerName: 백성호, with: [], text: "불이 와 이리 노랗게 번지노." }
+      - say: { channel: thought, with: [], text: "창밖엔 산뿐이다. 불빛 하나 없는데." }
+      - say: { channel: thought, with: [], text: "한 장 더 가져오면 된다. 승무원실까지 가는 동안 그 말을 세 번 했다." }
       - get: k_yellow
       - goto: c1_solje
 
   c1_solje:
     title: "솔재역"
     actions:
-      - bg: { id: solje_platform, transition: dissolve, duration: 600 }
-      - say: { channel: action, with: [], text: "00시 44분. 열차가 솔재역에 1분 선다. 불 꺼진 승강장에서 역무원 하나가 손전등을 흔든다. 타는 사람도, 내리는 사람도 없다." }
-      - say: { channel: thought, with: [], text: "저기서 내리면 첫차까지 네 시간. 사직서는 우편으로 부치면 된다. 저 사람이랑 같은 칸에서 터널을 지날 일도 없다." }
+      - bg: { id: platform, transition: dissolve, duration: 600 }
+      - say: { channel: action, with: [], text: "00시 44분. 솔재역. 문이 열리고 젖은 침목 냄새가 훅 끼친다. 역무원이 손전등을 흔든다." }
+      - say: { channel: thought, with: [], text: "한 발이면 된다. 사직서는 내일 부치고, 첫차까지 네 시간쯤은 여기서." }
       - choice:
           key: c1_solje
           prompt: "문이 열려 있다."
@@ -299,32 +290,30 @@ scenes:
 
   c1_got_off:
     actions:
-      - say: { channel: action, with: [], text: "승강장 바닥이 단단하다. 등 뒤에서 문이 닫힌다. 열차의 불빛이 산모퉁이로 휘어 사라진다. 역무원이 나를 보고 손전등을 내린다." }
+      - say: { channel: action, with: [], text: "발바닥이 더는 울리지 않는다. 막차가 산모퉁이를 돌아간 뒤에야 역무원이 손전등을 내린다." }
       - ending: got_off
 
   c1_collapse:
     title: "연결부"
     actions:
-      - bg: { id: crew_room, transition: cut }
-      - say: { channel: action, with: [], text: "문이 닫힌다. 열차가 다시 움직인다." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "미란 언니", sound: radio, text: "지오야! 지오야, 4호차 연결부! 백 기사님이— 사람이 쓰러졌어, 빨리 와 봐!" }
+      - bg: { id: ledger, transition: cut }
+      - say: { channel: action, with: [], text: "문이 맞물린다. 유리에 비친 내가 아직도 문 쪽을 보고 있다." }
+      - bg: { id: shift, transition: dissolve, duration: 360 }
+      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "미란 언니", sound: radio, text: "지오야, 4호차 연결부! 백 기사님이… 지오야, 사람 쓰러졌어!" }
       - music: pressure
-      - bg: { id: gangway, transition: cut }
-      - sticker: { id: c1_floor, image: candy_sticker, x: 30, y: 74, width: "clamp(90px, 12%, 150px)", enter: fadeIn }
-      - say: { channel: action, with: [], text: "연결부 바닥에 백성호가 모로 누워 있다. 종이컵 하나가 굴러다닌다. 커피 냄새. 터진 박하사탕 봉지에서 사탕이 흩어져 있다." }
-      - char: { id: 강태우, position: right }
-      - say: { char: 강태우, with: [지오], text: "제가 119 부르고 있어요! 승무원님, 심폐소생술 그런 거 하실 줄 아시죠? 저는 이런 거 진짜 못 봐서." }
-      - say: { channel: thought, with: [], continueLabel: "가슴 한가운데에 손을 포갠다", text: "배운 대로. 어깨를 두드리고, 숨을 보고. 이 사람인 건 지금 생각하지 않는다." }
-      - say: { channel: action, with: [], sound: clack, text: "하나, 둘, 셋. 갈비뼈가 손바닥 밑에서 휜다." }
-      - say: { char: 백성호.pain, with: [], text: "…봉투." }
-      - say: { char: 지오, with: [], text: "말씀하지 마세요. 스물하나, 스물둘." }
-      - say: { char: 백성호.pain, with: [], text: "봉투… 내 봉투…" }
+      - bg: { id: floor, transition: cut }
+      - say: { channel: action, with: [], text: "종이컵이 내 구두에 걸린다. 커피가 밑창으로 스민다. 흩어진 박하사탕 옆에 백성호의 손이 보인다." }
+      - say: { speakerName: 강태우, with: [], text: "119요? 예, 제가 걸고 있어요. 승무원님, 이분 좀… 저는, 저는 전화할게요." }
+      - say: { channel: thought, with: [], continueLabel: "가슴 한가운데에 손을 포갠다", text: "얼굴 보지 마. 손만 봐." }
+      - say: { channel: action, with: [], sound: clack, text: "하나, 둘, 셋. 손바닥 밑에서 뼈가 휜다." }
+      - say: { speakerName: 백성호, with: [], text: "…봉투." }
+      - say: { speakerName: 지오, with: [], text: "제가 들을게요. 스물하나, 스물둘." }
+      - say: { speakerName: 백성호, with: [], text: "봉투… 내 봉투…" }
       - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "기관실, 승무원실! 4호차 연결부 응급환자, 의식 없음. 다음 역 정차 요청합니다!" }
       - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "다음 역 강릉이에요! 솔재 방금 지났고, 고리굴 들어갑니다!" }
-      - clearSticker: { id: c1_floor, leave: fadeOut }
-      - bg: { id: tunnel_mouth, transition: cut }
+      - bg: { id: tunnel, transition: cut }
       - music: tunnel
-      - say: { channel: action, with: [], text: "창이 까매진다. 바깥이 벽이 되는 까만색. 레일 소리가 터널 벽에 맞고 몇 배로 돌아온다." }
+      - say: { channel: action, with: [], text: "터널 벽이 무전 소리를 삼킨다. 내 목소리만 두 번씩 돌아온다." }
       - say: { channel: action, with: [], continueLabel: "서른. 하나, 둘", text: "형광등이 깜빡인다." }
       - say: { channel: card, with: [], unskippable: true, wait: 1800, text: "손바닥 밑에서\n무언가 멈췄다." }
       - goto: c1_again
@@ -333,31 +322,31 @@ scenes:
     title: "다시, 승무원실"
     actions:
       - add: { lights: -1 }
-      - bg: { id: crew_room, transition: cut }
+      - bg: { id: ledger, transition: cut }
       - music: rail
       - say: { channel: card, with: [], text: "23:52\n원주", autoAdvance: 1600 }
-      - say: { channel: action, with: [], text: "눈을 떴을 때 열차는 이미 움직이고 있었다." }
+      - say: { channel: action, with: [], text: "덜컹. 무릎에서 볼펜이 굴러떨어진다." }
+      - bg: { id: shift, transition: dissolve, duration: 360 }
       - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "기관실. 원주 정시 출발, 23시 52분." }
-      - say: { channel: thought, with: [], text: "무전기를 한참 쳐다봤다. 손바닥이 아직 뜨겁다. 갈비뼈가 휘던 감촉이 그대로다." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "…지오 씨? 수신 안 돼요? 오늘 마지막이잖아요. 강릉 내리면 국밥 콜?" }
-      - say: { channel: thought, with: [], text: "토씨 하나 안 틀리고 똑같다." }
-      - say: { channel: action, with: [], continueLabel: "4호차로 달려간다", text: "승무원실 문을 박차고 나간다. 3호차의 넥타이가 노트북을 덮는다. 카페칸에서 언니가 부른다. ‘지오야아~ 이리 와 봐—’" }
-      - bg: { id: car4, transition: cut }
-      - char: { id: 백성호, position: right }
-      - say: { channel: action, with: [백성호], text: "12석에서 백성호가 박하사탕 봉지를 뜯고 있다. 이로 뜯다가 안 되니까 손톱으로." }
+      - say: { channel: thought, with: [], text: "몸을 숙여 볼펜을 줍는다. 두 손으로 잡아도 자꾸 미끄러진다." }
+      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "한지오 씨. 강릉 도착하면 바로 가요?" }
+      - say: { channel: thought, with: [], text: "다음 말은 안다. 국밥 두 그릇." }
+      - bg: { id: aisle, transition: dissolve, duration: 360 }
+      - say: { channel: action, with: [], continueLabel: "4호차로 달려간다", text: "3호차에서 노트북 닫히는 소리. 카페칸에서 “지오야아.” 대답할 틈이 없다." }
+      - bg: { id: mint, transition: cut }
+      - say: { channel: action, with: [], text: "12석. 양손으로 사탕 껍질을 비틀던 노인이 나를 올려다본다." }
       - say: { channel: thought, with: [], text: "살아 있다." }
+      - bg: { id: aisle, transition: dissolve, duration: 360 }
       - say: { channel: action, with: [], text: "천장을 올려다본다. 형광등이 여섯 개 켜져 있다. 맨 끝 하나가 꺼져 있다." }
-      - say: { channel: thought, with: [], text: "아까는 일곱 개였다. 분명히. 검표하면서 세었다. 세는 버릇이 있다." }
-      - bg: { id: crew_room, transition: dissolve, duration: 500 }
-      - sticker: { id: c1_note, image: notebook_sticker, x: 50, y: 34, width: "clamp(200px, 30%, 380px)", enter: fadeIn }
-      - say: { channel: action, with: [], sound: note, text: "근무 일지 맨 뒷장을 찢었다. 볼펜이 두 번 미끄러졌다. 아는 걸 전부 적는다. 다시 잊기 전에." }
+      - say: { channel: thought, with: [], text: "일곱 칸을 세고 나서야 맨 끝 등이 꺼진 걸 알았다." }
+      - bg: { id: ledger, transition: dissolve, duration: 500 }
+      - say: { channel: action, with: [], sound: note, text: "일지 앞장은 깨끗하다. ‘주’에서 시작한 줄도 없다. 맨 뒷장에 시간을 눌러 쓴다." }
       - say: { channel: record, with: [], text: "00:47 백성호 쓰러짐. 4호차 연결부. 커피. ‘봉투’라고 함. 00:52 고리굴. 되감김." }
       - say: { channel: record, with: [], text: "3호차 넥타이 — 손해사정사. 골프 가방, 수하물칸. 전화 안 받음." }
       - say: { channel: record, with: [], text: "카페칸 언니 — 무전에서 ‘백 기사님’이라고 불렀다. 아는 사람이다." }
       - say: { channel: record, with: [], text: "할머니 — 잠을 안 잔다. 누가 화장실 몇 번 갔는지까지 본다." }
       - say: { channel: record, with: [], text: "13석 아이 — 표 없음. 창을 찍고 있음. 창이 거울 같다고." }
       - say: { channel: record, with: [], text: "백성호 — 선반의 종이봉투. 고리굴 진입 시각을 물었다. 형광등 7 → 6." }
-      - clearSticker: { id: c1_note, leave: fadeOut }
-      - say: { channel: thought, with: [], text: "쓰러진 사람 곁에 커피가 있었다. 그 커피는 이 열차 안의 누군가가 줬다. 다섯 명 중 누군가가." }
-      - say: { channel: thought, with: [], text: "같은 한 시간이 다시 시작됐다. 00시 47분까지 55분. 이번엔 알고 시작한다." }
+      - say: { channel: thought, with: [], text: "컵은 하나였다. 누가 갖다 줬지?" }
+      - say: { channel: thought, with: [], text: "00시 47분까지 55분. 이번엔 검표 시간까지 기다리지 않는다." }
       - goto: /1.yaml

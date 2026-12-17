@@ -10,6 +10,19 @@ assets:
     solje_platform: assets/bg/solje_platform.svg
     tunnel_mouth: assets/bg/tunnel_mouth.svg
     gangneung_dawn: assets/bg/gangneung_dawn.svg
+    shift: assets/bg/shift.webp
+    mint: assets/bg/mint.webp
+    counter: assets/bg/counter.webp
+    student: assets/bg/student.webp
+    witness: assets/bg/witness.webp
+    suit: assets/bg/suit.webp
+    handover: assets/bg/handover.webp
+    floor: assets/bg/floor.webp
+    platform: assets/bg/platform.webp
+    ledger: assets/bg/ledger.webp
+    tunnel: assets/bg/tunnel.webp
+    aisle: assets/bg/aisle.webp
+    reply: assets/bg/reply.webp
     pill_bottle_sticker: assets/items/pill_bottle.svg
     receipt_sticker: assets/items/receipt.svg
     badge_sticker: assets/items/badge.svg
@@ -32,6 +45,19 @@ assets:
     solje_platform: "솔재역"
     tunnel_mouth: "고리굴"
     gangneung_dawn: "강릉역"
+    shift: false
+    mint: false
+    counter: false
+    student: false
+    witness: false
+    suit: false
+    handover: false
+    floor: false
+    platform: false
+    ledger: false
+    tunnel: false
+    aisle: false
+    reply: false
   characters:
     지오:
       name: "승무원 한지오"
