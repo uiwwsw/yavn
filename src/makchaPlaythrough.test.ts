@@ -146,6 +146,17 @@ describe('막차 full playthrough', () => {
   }, 60000);
 
   it.each([
+    ['강릉 가기 전에 다시 오겠다고 한다', '다시 올 생각은 없었는데', '엄마 여섯 시에 일어나야 되는데'],
+    ['지금 발권하자고 한다', '엄마 여섯 시에 일어나야 되는데', '다시 올 생각은 없었는데'],
+  ])('recalls the first ticket check in chapter three (%s)', async (choice, expected, absent) => {
+    await start();
+    const { state, seen } = await play({ ...best, c1_dain: choice });
+    expect(state.resolvedEndingId).toBe('terminus');
+    expect(seen.join(' ')).toContain(expected);
+    expect(seen.join(' ')).not.toContain(absent);
+  }, 60000);
+
+  it.each([
     ['받는다', '첫날엔 주머니에 넣었다', '첫날 등 뒤로'],
     ['받지 않는다', '첫날 등 뒤로', '첫날엔 주머니에 넣었다'],
   ])('remembers the first mint at the terminus (%s)', async (choice, expected, absent) => {
