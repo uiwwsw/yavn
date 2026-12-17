@@ -110,6 +110,25 @@ async function start() {
 describe('막차 full playthrough', () => {
   const order = (seen: string[], ...needles: string[]) => needles.map((needle) => seen.findIndex((text) => text.includes(needle)));
 
+  it.each([
+    ['카페칸', 'miran', '카페칸을 거쳐 간다 (10분)', '두 잔을 미리 주문한 시각을 묻는다', '00:02', '사과할 일을 미리', '사탕 얘기는 안 했는데'],
+    ['4호차 12석, 창가의 노인', 'baek', '4호차로 직행한다 (4분)', '12석에서 거절한 커피 얘기를 꺼낸다', '23:56', '사탕 얘기는 안 했는데', '사과할 일을 미리'],
+  ])('remembers the first check at %s and follows the chosen patrol', async (first, memory, patrol, question, time, found, missed) => {
+    await start();
+    const { state, seen } = await play({
+      ...best,
+      c1_round: [first, ...(loops.c1_round as string[])],
+      c2_dispatch: patrol,
+      c2_cafe: [question, '4호차로 간다'],
+    });
+    expect(state.routeVars.first_check).toBe(memory);
+    expect(seen.some(line => line.includes('승무 수첩 · 첫 검표'))).toBe(true);
+    expect(seen.some(line => line.includes(time + ' · 4호차 도착'))).toBe(true);
+    expect(seen.some(line => line.includes(found))).toBe(true);
+    expect(seen.some(line => line.includes(missed))).toBe(false);
+    expect(state.resolvedEndingId).toBe('terminus');
+  }, 60000);
+
   it('breaks the loop at 00:53 with the driver alive and every rebuttal answered', async () => {
     await start();
     const { state, picked, seen } = await play(best);

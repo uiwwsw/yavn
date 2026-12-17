@@ -2,9 +2,9 @@ title: "막차"
 pov: "승무원 한지오"
 author:
   name: "uiwwsw"
-version: "1.1.6"
+version: "1.2.0"
 seo:
-  description: "마지막 근무 날 밤, 야간열차 승무원 한지오는 열차가 고리굴에 들어갈 때마다 한 시간 전으로 돌아간다. 매번 죽는 승객은 지오가 평생 미워한 퇴직 기관사다. 수첩에 적은 것만 들고 같은 한 시간을 다시 살며 범인을 찾는 5장 시간 반복 추리극. 결말은 네 가지입니다."
+  description: "23시 52분, 원주 출발. 백성호가 쓰러지기까지 55분. 내 손 밑에서 죽은 승객이 다시 12석에 앉아 있다. 이번엔 검표 전에 움직인다. 카페칸에 들를까, 곧장 4호차로 갈까? 승무원 한지오의 마지막 근무를 그린 5장 시간 반복 추리극. 결말 네 가지."
   keywords:
     - "시간 반복"
     - "타임루프 추리"
@@ -32,11 +32,11 @@ startScreen:
   mobileImagePosition: "70% 50%"
   showTitle: true
   titleColor: "#f1ede2"
-  startButtonText: "승무원실에서 깨어난다"
+  startButtonText: "마지막 근무를 시작한다"
   buttonPosition: bottom-left
   eyebrow: "23:52 원주 → 00:52 고리굴 · 5장 · 결말 4종"
-  subtitle: "고리굴에 들어가면 한 시간 전으로 돌아간다. 매번 죽는 사람은 엄마를 죽게 한 기관사다."
-  tagline: "같은 한 시간을 되풀이하며 범인을 잡는 시간 반복 추리극"
+  subtitle: "승무 수첩 · 00:47 승객 쓰러짐. 00:52 고리굴 진입. 다시 23:52."
+  tagline: "백성호가 쓰러지기까지 55분. 순찰 경로를 바꾸는 시간 반복 추리극"
   lead:
     label: "야간열차 승무원 한지오, 마지막 근무 날"
   scene:

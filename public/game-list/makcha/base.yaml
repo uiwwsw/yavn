@@ -147,6 +147,8 @@ state:
   d_miran: false
   d_grandma: false
   c1_called: false
+  first_check: "none"
+  patrol: "none"
   c1_kang: false
   c1_miran: false
   c1_grandma: false
