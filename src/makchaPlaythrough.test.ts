@@ -145,6 +145,17 @@ describe('막차 full playthrough', () => {
     expect(seen.some((text) => text.includes('형광등 일곱 개가 다 켜져 있다'))).toBe(true);
   }, 60000);
 
+  it.each([
+    ['받는다', '첫날엔 주머니에 넣었다', '첫날 등 뒤로'],
+    ['받지 않는다', '첫날 등 뒤로', '첫날엔 주머니에 넣었다'],
+  ])('remembers the first mint at the terminus (%s)', async (choice, expected, absent) => {
+    await start();
+    const { state, seen } = await play({ ...best, c1_candy: choice });
+    expect(state.resolvedEndingId).toBe('terminus');
+    expect(seen.join(' ')).toContain(expected);
+    expect(seen.join(' ')).not.toContain(absent);
+  }, 60000);
+
   it('lets her keep the journal in chapter 4 and save him without proof', async () => {
     await start();
     const { state, picked, seen } = await play({ ...loops, c4_decide: '일지를 품에 안고 터널을 기다린다' });

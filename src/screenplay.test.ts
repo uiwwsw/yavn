@@ -179,7 +179,7 @@ describe('screenplay playback', () => {
   });
 
   // Picks by option text in order; stops at an ending, a game over or the chapter's last line.
-  const LAST_LINE = '같은 한 시간이 다시 시작됐다. 00시 47분까지 55분. 이번엔 알고 시작한다.';
+  const LAST_LINE = '00시 47분까지 55분. 이번엔 검표 시간까지 기다리지 않는다.';
   async function play(url: string, picks: string[]) {
     void loadGameFromUrl(url);
     await vi.advanceTimersByTimeAsync(3000);

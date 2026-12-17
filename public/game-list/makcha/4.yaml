@@ -42,7 +42,7 @@ scenes:
   c5_hub:
     title: "00시 10분 전"
     actions:
-      - bg: { id: crew_room, transition: dissolve, duration: 300 }
+      - bg: { id: aisle, transition: dissolve, duration: 300 }
       - choice:
           key: c5_hub
           desk: { kind: rail, clock: left_a, title: "1709열차 · 00:10까지", notes: ["행선지를 누르면 다녀온 뒤 남는 시간을 볼 수 있다."] }
@@ -100,29 +100,38 @@ scenes:
     actions:
       - set: { d_baek: true, l_journal: true, l_pills_counted: true }
       - add: { left_a: -8 }
-      - bg: { id: car4, transition: dissolve, duration: 300 }
-      - char: { id: 백성호, position: right }
-      - say: { char: 백성호, with: [지오], text: "검표는 아직 아이제? 와 벌써 오노." }
-      - say: { char: 지오, with: [백성호], text: "2009년 11월 14일, 4호차 12석. 운동화 한 짝 잃어버린 애요." }
-      - say: { channel: action, with: [백성호], text: "노인의 손이 무릎 위에서 멈춘다. 두 번째로 보는 표정인데 처음처럼 아프다." }
-      - say: { char: 백성호.soft, with: [지오], text: "…니가. 그 아가." }
-      - say: { char: 지오, with: [백성호], text: "네. 그 애가 승무원이 됐어요. 할아버지 미워하려고요. 근데 오늘은 그거 미뤘어요." }
-      - say: { char: 지오, with: [백성호], text: "할아버지 일지, 제가 갖고 있을게요. 강릉 도착할 때까지만. 오늘 밤에 그거 노리는 사람이 이 칸에 있어요." }
-      - say: { char: 백성호.soft, with: [지오], text: "…3호차 넥타이." }
-      - say: { char: 지오, with: [백성호], text: "알고 계셨어요?" }
-      - say: { char: 백성호, with: [지오], text: "얼굴은 십오 년이 지나도 안 잊힌다. 내가 저 사람 점검표 들고 다닌 지가 십오 년이다." }
-      - sticker: { id: c5_journal, image: journal_sticker, x: 50, y: 34, width: "clamp(200px, 30%, 380px)", enter: fadeIn }
-      - say: { channel: action, with: [백성호], text: "노인이 선반에서 봉투를 내린다. 한참 쥐고 있다가 건넨다. 제복 안, 사직서 옆에 넣고 단추를 끝까지 채운다." }
-      - clearSticker: { id: c5_journal, leave: fadeOut }
-      - say: { char: 백성호, with: [지오], text: "잃어버리믄 니 책임이다." }
-      - say: { char: 지오, with: [백성호], text: "그리고 약통, 한번 세어 보실래요?" }
-      - sticker: { id: c5_bottle, image: pill_bottle_sticker, x: 50, y: 32, width: "clamp(150px, 22%, 280px)", enter: fadeIn }
-      - say: { char: 백성호, with: [지오], text: "…아홉 개. 오늘 서른 개 받아 왔는데. 내 아직 한 알도 안 묵었다." }
-      - say: { char: 백성호, with: [지오], text: "아까 그 사람이 약통 한번 보자 카더라. 우리 아부지도 이거 드셨다믄서." }
-      - clearSticker: { id: c5_bottle, leave: fadeOut }
-      - say: { char: 지오, with: [백성호], text: "오늘은 아무것도 드시지 마세요. 누가 뭘 줘도요." }
-      - say: { char: 백성호.soft, with: [지오], text: "커피 안 묵는다니까. 몇 번을 말하노." }
-      - say: { channel: thought, with: [], text: "그 투덜거림을 밤마다 들었다. 이번엔 웃음이 난다." }
+      - bg: { id: mint, transition: dissolve, duration: 360 }
+      - say: { speakerName: 백성호, with: [], text: "아직 검표할 때 아닌데. 시계가 빠르나?" }
+      - bg: { id: reply, transition: dissolve, duration: 360 }
+      - say: { speakerName: 지오, with: [], text: "기사님. 저 이 자리에 타 본 적 있어요." }
+      - say: { speakerName: 지오, with: [], text: "2009년 11월 14일에요. 내릴 때 운동화가 한 짝밖에 없었어요." }
+      - bg: { id: mint, transition: cut }
+      - say: { channel: action, with: [], text: "바스락거리던 소리가 그친다. 사탕 껍질이 양쪽으로 팽팽하게 당겨져 있다." }
+      - say: { speakerName: 백성호, with: [], text: "…니가 그 아가?" }
+      - say: { speakerName: 지오, with: [], text: "네." }
+      - say: { speakerName: 백성호, with: [], text: "많이 컸네." }
+      - bg: { id: reply, transition: dissolve, duration: 450 }
+      - say: { channel: thought, with: [], text: "할 말을 순서대로 외워 왔다. 많이 컸다는 말은 거기 없었다." }
+      - say: { speakerName: 지오, with: [], text: "저, 기사님한테 할 말 되게 많거든요." }
+      - say: { speakerName: 지오, with: [], text: "강릉 가서 할게요. 그때까지 일지 좀 맡겨 주세요. 누가 가지러 와요." }
+      - say: { speakerName: 백성호, with: [], text: "3호차 그 넥타이?" }
+      - say: { speakerName: 지오, with: [], text: "어떻게 아셨어요?" }
+      - say: { speakerName: 백성호, with: [], text: "점검표 맨 밑에 그놈 이름 석 자. 십오 년을 봤다." }
+      - bg: { id: handover, transition: dissolve, duration: 480 }
+      - say: { channel: action, with: [], text: "선반에서 내려온 봉투를 두 손으로 받는다. 당겨도 따라오지 않는다." }
+      - say: { speakerName: 백성호, with: [], text: "강릉까지만이다." }
+      - say: { speakerName: 지오, with: [], text: "네. 제가 직접 갖다 드릴게요." }
+      - say: { channel: action, with: [], sound: note, text: "그제야 손을 놓는다. 사직서를 반으로 접어 자리를 만든다." }
+      - bg: { id: reply, transition: cut }
+      - say: { speakerName: 지오, with: [], text: "기사님. 약통에 몇 알 남았나 좀 봐 주세요." }
+      - say: { speakerName: 백성호, with: [], text: "서른 알이지. 오늘 받아서 한 알도 안 묵었는데." }
+      - say: { channel: action, with: [], text: "손바닥에 쏟은 알약을 세 알씩 밀어 놓는다. 빈 통을 거꾸로 들고 두 번 더 턴다." }
+      - say: { speakerName: 백성호, with: [], text: "아홉." }
+      - say: { speakerName: 백성호, with: [], text: "아까 그놈이 좀 보자 카더라. 지 아부지도 이거 드셨다고." }
+      - say: { speakerName: 지오, with: [], text: "커피 갖다 줘도 드시면 안 돼요. 저 올 때까지요." }
+      - say: { speakerName: 백성호, with: [], text: "안 묵으께. 근데 니, 강릉 가면 바로 퇴근하나?" }
+      - say: { channel: action, with: [], text: "고개를 끄덕인다." }
+      - say: { speakerName: 백성호, with: [], text: "그라믄 천천히 와. 내 개찰구 안 나가고 기다리께." }
       - goto: c5_hub
 
   c5_dain:
@@ -611,12 +620,13 @@ scenes:
       - say: { char: 지오, with: [미란], when: { var: l_miran_ally, op: eq, value: false }, text: "알아요. 국밥 먹으면서 해요. 운동화 얘기도요." }
       - char: { id: 백성호, position: right }
       - sticker: { id: c5_candy, image: candy_sticker, x: 50, y: 36, width: "clamp(120px, 16%, 200px)", enter: fadeIn }
-      - say: { channel: action, with: [백성호], text: "노인이 주머니에서 박하사탕을 하나 꺼내 내 손바닥에 놓는다. 첫 번째 밤처럼." }
+      - say: { channel: action, with: [백성호], when: { var: c1_candy, op: eq, value: false }, text: "노인이 사탕을 꺼낸다. 첫날 등 뒤로 숨겼던 손을 이번에는 먼저 내민다." }
+      - say: { channel: action, with: [백성호], when: { var: c1_candy, op: eq, value: true }, text: "노인이 또 사탕을 내민다. 첫날엔 주머니에 넣었다. 이번엔 그 자리에서 껍질을 깐다." }
       - say: { char: 백성호.soft, with: [지오], text: "오전 10시에 기자 만난다. 니도 같이 갈래?" }
       - clearSticker: { id: c5_candy, leave: fadeOut }
       - say: { char: 지오, with: [백성호], text: "근무 끝났어요." }
       - say: { char: 백성호.soft, with: [지오], text: "그만둔다 캤나." }
       - say: { channel: action, with: [], text: "제복 안주머니를 만진다. 사직서가 일지 자리에 혼자 남아 있다. 반으로 접힌 채." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "지오 씨, 국밥 콜? 나가는 사람이 쏘는 거예요." }
+      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "지오 씨. 국밥 두 그릇, 이거 계산은 누가 해요?" }
       - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "다음 주 막차에서 살게요." }
       - ending: terminus

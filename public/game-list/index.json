@@ -1,18 +1,18 @@
 {
   "schemaVersion": 5,
-  "generatedAt": "2026-12-17T05:27:49.773Z",
+  "generatedAt": "2026-12-17T11:38:21.673Z",
   "games": [
     {
       "id": "makcha",
       "name": "막차",
       "path": "/game-list/makcha/",
       "author": "uiwwsw",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "summary": "23시 52분, 원주 출발. 백성호가 쓰러지기까지 55분. 내 손 밑에서 죽은 승객이 다시 12석에 앉아 있다. 이번엔 검표 전에 움직인다. 카페칸에 들를까, 곧장 4호차로 갈까? 승무원 한지오의 마지막 근무를 그린 5장 시간 반복 추리극. 결말 네 가지.",
       "summaryEn": "On her last shift, night-train attendant Jio is thrown back to 23:52 every time the train enters the spiral tunnel. The passenger who dies each time is the retired driver she has blamed for her mother's death. Only her notebook remembers. A time-loop mystery in five chapters with four endings.",
       "tagline": "백성호가 쓰러지기까지 55분. 순찰 경로를 바꾸는 시간 반복 추리극",
       "taglineEn": "A time-loop mystery: relive the same hour until you catch the killer",
-      "thumbnail": "/game-list/makcha/assets/bg/title.svg",
+      "thumbnail": "/game-list/makcha/assets/bg/shift.webp",
       "tags": [
         "mystery",
         "time-loop",
@@ -69,8 +69,8 @@
           "investigation",
           "consequential-choices"
         ],
-        "image": "/game-list/makcha/assets/bg/title.svg",
-        "imageAlt": "밤 산길을 달리는 열차의 불 켜진 창 앞에 승무원 제복을 입은 한지오가 서 있다"
+        "image": "/game-list/makcha/assets/bg/shift.webp",
+        "imageAlt": "야간열차 승무원실에서 무전기를 든 한지오"
       }
     },
     {

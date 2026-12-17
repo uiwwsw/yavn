@@ -71,6 +71,8 @@ characters:
     age: 64
     assetIds:
       - 백성호
+    speakerNames:
+      - 백성호
     role: 2009년 고리굴 사고의 기관사. 과속으로 몰려 해고됐다.
     desire: 그날 일지를 세상에 내놓는 것. 4호차 12석의 아이가 잘 살았는지 아는 것.
     fear: 또 아무도 믿어 주지 않는 것.
@@ -83,6 +85,7 @@ characters:
     assetIds:
       - 미란
     speakerNames:
+      - 미란
       - 미란 언니
     role: 카페칸 판매원. 이 노선 23년 차, 지오의 선배.
     desire: 지오가 이 일을 덜 미워하는 것.
@@ -96,6 +99,7 @@ characters:
     assetIds:
       - 강태우
     speakerNames:
+      - 강태우
       - 문 너머
     role: 한빛철도 안전본부 부장. 손해사정사 명함을 들고 다닌다.
     desire: 내일 아침 10시 전에 그 일지가 없어지는 것.
@@ -108,6 +112,8 @@ characters:
     age: 19
     assetIds:
       - 다인
+    speakerNames:
+      - 다인
     role: 재수학원을 나와 표 없이 탄 수험생. 강릉 언니 집에 간다.
     desire: 부모에게 연락이 가지 않고 강릉까지 가는 것.
     fear: 검표에 걸리는 것. 아무도 자기 편을 들지 않는 것.
@@ -118,6 +124,8 @@ characters:
     name: 마정숙
     age: 72
     assetIds:
+      - 할머니
+    speakerNames:
       - 할머니
     role: 군대 간 손자 면회를 가는 할머니. 4호차 11석.
     desire: 고추장을 손자에게 무사히 건네는 것.
