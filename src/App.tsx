@@ -1,3 +1,4 @@
+import { ChoiceDesk } from './ChoiceDesk';
 import { t, uiLanguage, libraryHref, normalizeGameLanguages } from './uiLanguage';
 import {
   ChangeEvent,
@@ -5415,7 +5416,19 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
                   <p>{choiceEvidence.description}</p>
                 </details>
               )}
-              {listedChoices.length > 0 && (
+              {choiceGate.desk && !hasSpatialTargets ? (
+                <ChoiceDesk
+                  key={choiceGate.key}
+                  evidence={inventoryCatalogEntries}
+                  gate={choiceGate}
+                  desk={choiceGate.desk}
+                  busy={busy}
+                  fill={fillText}
+                  choose={chooseOption}
+                  refs={choiceOptionButtonRefs}
+                  previous={recoveredFailedChoiceIndex}
+                />
+              ) : listedChoices.length > 0 && (
                 <div className="choice-gate-options" data-choice-count={listedChoices.length}>
                   {listedChoices.map(({ option, index, isLocked }, position) => {
                   const lockedOption = choiceGate.options.find((opt, i) => i === index);

@@ -60,6 +60,7 @@ scenes:
       - say: { char: 기찬, with: [], text: "어깨가 커요. 이러고 가면 빌려 입은 줄 알아요." }
       - choice:
           key: c4_mend
+          desk: { kind: laundry, title: "마지막 수선 · 어깨", notes: ["엄마가 쓰던 미싱이 그대로 남아 있다."] }
           prompt: "엄마의 미싱이 카운터 옆에 있다. 덮개는 아직 안 씌웠다."
           with: [기찬]
           options:
@@ -146,6 +147,7 @@ scenes:
       - say: { channel: thought, with: [기찬], text: "자르지 않고 접었다. 그래서 내릴 수 있었다. 엄마는 그날 아침에 내려 놓고, 내가 와서 입어 보기를 십 년 동안 기다렸다." }
       - choice:
           key: c4_try
+          desk: { kind: laundry, title: "마지막 꼬리표", notes: ["본인이 와서 입어 봐야 함."] }
           prompt: "‘본인이 와서 입어 봐야 함.’"
           with: [기찬]
           options:

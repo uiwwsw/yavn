@@ -60,6 +60,7 @@ async function play(route: Route, maxSteps = 5000) {
     if (state.dialog.fullText) seen.add(state.dialog.fullText);
     if (state.choiceGate.active && !state.busy) {
       const key = state.choiceGate.key ?? '';
+      if (['c1_round', 'c2_dispatch', 'c5_hub'].includes(key)) expect(state.choiceGate.desk?.kind).toBe('rail');
       const options = state.choiceGate.options;
       const plan = route[key];
       const wanted = Array.isArray(plan) ? plan.find((text) => options.some((option) => option.text === text)) : plan;

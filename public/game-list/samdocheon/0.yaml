@@ -63,6 +63,7 @@ scenes:
           evidence: k_rules
           prompt: "명부와 말을 맞춰 본다. 어떻게 할까?"
           with: [봉달수]
+          desk: { kind: registry, title: "입국 명부 · 1번", notes: ["봉달수", "10월 2일", "봉달수요!", "그저께 갔지. 10월 2일."] }
           options:
             - text: "이름을 다시 묻는다"
               when: { var: a1_n, op: eq, value: false }
@@ -71,8 +72,10 @@ scenes:
               when: { var: a1_d, op: eq, value: false }
               goto: a1_d
             - text: "통과 도장을 찍는다"
+              deskLabel: "통과"
               goto: a1_pass
             - text: "반려 도장을 찍는다"
+              deskLabel: "반려"
               goto: a1_deny
 
   a1_n:
@@ -143,6 +146,7 @@ scenes:
           evidence: k_rules
           prompt: "명부와 말을 맞춰 본다. 어떻게 할까?"
           with: [차미경]
+          desk: { kind: registry, title: "입국 명부 · 2번", notes: ["차미경", "10월 5일", "차미경이요.", "10월 5일이요."] }
           options:
             - text: "이름을 다시 묻는다"
               when: { var: a2_n, op: eq, value: false }
@@ -151,8 +155,10 @@ scenes:
               when: { var: a2_d, op: eq, value: false }
               goto: a2_d
             - text: "통과 도장을 찍는다"
+              deskLabel: "통과"
               goto: a2_pass
             - text: "반려 도장을 찍는다"
+              deskLabel: "반려"
               goto: a2_deny
 
   a2_n:
@@ -224,6 +230,7 @@ scenes:
           evidence: k_rules
           prompt: "명부와 말을 맞춰 본다. 어떻게 할까?"
           with: [한도훈]
+          desk: { kind: registry, title: "입국 명부 · 3번", notes: ["한도윤", "10월 3일", "한도훈입니다.", "어제요. 10월 3일."] }
           options:
             - text: "이름을 다시 묻는다"
               when: { var: a3_n, op: eq, value: false }
@@ -232,8 +239,10 @@ scenes:
               when: { var: a3_d, op: eq, value: false }
               goto: a3_d
             - text: "통과 도장을 찍는다"
+              deskLabel: "통과"
               goto: a3_pass
             - text: "반려 도장을 찍는다"
+              deskLabel: "반려"
               goto: a3_deny
 
   a3_n:
@@ -305,6 +314,7 @@ scenes:
           evidence: k_rules
           prompt: "명부와 말을 맞춰 본다. 어떻게 할까?"
           with: [오복녀]
+          desk: { kind: registry, title: "입국 명부 · 4번", notes: ["오복녀", "10월 1일", "오복녀.", "10월 1일. 사흘 됐어."] }
           options:
             - text: "이름을 다시 묻는다"
               when: { var: a4_n, op: eq, value: false }
@@ -313,8 +323,10 @@ scenes:
               when: { var: a4_d, op: eq, value: false }
               goto: a4_d
             - text: "통과 도장을 찍는다"
+              deskLabel: "통과"
               goto: a4_pass
             - text: "반려 도장을 찍는다"
+              deskLabel: "반려"
               goto: a4_deny
 
   a4_n:
@@ -386,6 +398,7 @@ scenes:
           evidence: k_rules
           prompt: "명부와 말을 맞춰 본다. 어떻게 할까?"
           with: [마진국]
+          desk: { kind: registry, title: "입국 명부 · 5번", notes: ["마진국", "10월 3일", "마진국.", "10월 3일."] }
           options:
             - text: "이름을 다시 묻는다"
               when: { var: a5_n, op: eq, value: false }
@@ -394,8 +407,10 @@ scenes:
               when: { var: a5_d, op: eq, value: false }
               goto: a5_d
             - text: "통과 도장을 찍는다"
+              deskLabel: "통과"
               goto: a5_pass
             - text: "반려 도장을 찍는다"
+              deskLabel: "반려"
               goto: a5_deny
 
   a5_n:
@@ -465,6 +480,7 @@ scenes:
           evidence: k_rules
           prompt: "명부와 말을 맞춰 본다. 어떻게 할까?"
           with: [초코]
+          desk: { kind: registry, title: "입국 명부 · 6번", notes: ["초코", "10월 4일", "꼬리로 바닥을 한 번 친다", "대답 없음"] }
           options:
             - text: "이름을 다시 묻는다"
               when: { var: a6_n, op: eq, value: false }
@@ -473,8 +489,10 @@ scenes:
               when: { var: a6_d, op: eq, value: false }
               goto: a6_d
             - text: "통과 도장을 찍는다"
+              deskLabel: "통과"
               goto: a6_pass
             - text: "반려 도장을 찍는다"
+              deskLabel: "반려"
               goto: a6_deny
 
   a6_n:

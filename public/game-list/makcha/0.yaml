@@ -32,22 +32,33 @@ scenes:
     actions:
       - choice:
           key: c1_round
+          desk: { kind: rail, title: "1709열차 · 검표 노선", notes: ["00:05 검표 시작", "다음 검표 지점을 고른다."], slots: ["3호차", "카페칸", "4호차 · 11석", "4호차 · 12석", "4호차 · 13석"] }
           prompt: "영동 야간선 1709열차. 객차는 넷뿐이다. 어디부터 돌까?"
           with: []
           options:
             - text: "3호차 창가, 넥타이 맨 남자"
+              deskLabel: "3호차"
+              deskDetail: "창가의 남자"
               set: { first_check: "kang" }
               goto: c1_kang
             - text: "카페칸"
+              deskLabel: "카페칸"
+              deskDetail: "카운터"
               set: { first_check: "miran" }
               goto: c1_miran
             - text: "4호차 11석, 보따리 든 할머니"
+              deskLabel: "4호차 · 11석"
+              deskDetail: "보따리 든 할머니"
               set: { first_check: "grandma" }
               goto: c1_grandma
             - text: "4호차 13석, 휴대폰 든 아이"
+              deskLabel: "4호차 · 13석"
+              deskDetail: "휴대폰 든 아이"
               set: { first_check: "dain" }
               goto: c1_dain
             - text: "4호차 12석, 창가의 노인"
+              deskLabel: "4호차 · 12석"
+              deskDetail: "창가의 노인"
               set: { first_check: "baek" }
               goto: c1_baek
 
@@ -56,22 +67,33 @@ scenes:
     actions:
       - choice:
           key: c1_round
+          desk: { kind: rail, title: "1709열차 · 검표 노선", notes: ["00:05 검표 시작", "다음 검표 지점을 고른다."], slots: ["3호차", "카페칸", "4호차 · 11석", "4호차 · 12석", "4호차 · 13석"] }
           prompt: "영동 야간선 1709열차. 객차는 넷뿐이다. 어디부터 돌까?"
           with: []
           options:
             - text: "3호차 창가, 넥타이 맨 남자"
+              deskLabel: "3호차"
+              deskDetail: "창가의 남자"
               when: { var: c1_kang, op: eq, value: false }
               goto: c1_kang
             - text: "카페칸"
+              deskLabel: "카페칸"
+              deskDetail: "카운터"
               when: { var: c1_miran, op: eq, value: false }
               goto: c1_miran
             - text: "4호차 11석, 보따리 든 할머니"
+              deskLabel: "4호차 · 11석"
+              deskDetail: "보따리 든 할머니"
               when: { var: c1_grandma, op: eq, value: false }
               goto: c1_grandma
             - text: "4호차 13석, 휴대폰 든 아이"
+              deskLabel: "4호차 · 13석"
+              deskDetail: "휴대폰 든 아이"
               when: { var: c1_dain, op: eq, value: false }
               goto: c1_dain
             - text: "4호차 12석, 창가의 노인"
+              deskLabel: "4호차 · 12석"
+              deskDetail: "창가의 노인"
               when: { var: c1_baek, op: eq, value: false }
               goto: c1_baek
             - text: "승무원실로 돌아간다"

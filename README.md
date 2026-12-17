@@ -16,6 +16,16 @@ Type your story. Play your novel.
 
 [기여 가이드](CONTRIBUTING.md) · [게임 목록에 작품 추가하기](docs/ADDING_A_GAME.ko.md) · [English contribution guide](CONTRIBUTING.en.md)
 
+## 장면마다 다른 조작
+
+《막차》는 노선에서 다음 목적지를 고르고, 《무원》은 검안 기록을 펼쳐 증좌를 낸다. 《수선》은 옷걸이에서 배달할 옷을 고르고, 《삼도천 3번 창구》는 명부와 진술을 대조해 도장을 찍는다. 선택을 확정하기 전에는 다른 항목을 살펴볼 수 있다.
+
+일반 선택에 다음 한 줄을 넣으면 검토 화면을 쓸 수 있다.
+
+```yaml
+desk: { kind: verdict, title: "현장 기록", notes: ["출입문은 안에서 잠겨 있었다."] }
+```
+
 ## 이야기 지도
 
 - 플레이 중 HUD의 **이야기 지도** 또는 사망·엔딩 화면의 **이야기 지도 펼치기**로 진입합니다.

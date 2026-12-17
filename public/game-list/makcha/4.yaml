@@ -45,35 +45,42 @@ scenes:
       - bg: { id: crew_room, transition: dissolve, duration: 300 }
       - choice:
           key: c5_hub
+          desk: { kind: rail, title: "00:10까지 {{left_a}}분", notes: ["이동과 대화에 걸리는 시간까지 포함한다."] }
           prompt: "{{left_a}}분 남았다. 누구에게 먼저 갈까?"
           with: []
           options:
             - text: "기관실 무전 (3분)"
+              deskLabel: "기관실 · 3분"
               when: { var: d_radio, op: eq, value: false }
               requires: { var: left_a, op: gte, value: 3 }
               lockedText: "00시 10분 전에 끝낼 수 없다."
               goto: c5_radio
             - text: "4호차 12석, 할아버지 (8분)"
+              deskLabel: "12석 · 8분"
               when: { var: d_baek, op: eq, value: false }
               requires: { var: left_a, op: gte, value: 8 }
               lockedText: "00시 10분 전에 끝낼 수 없다."
               goto: c5_baek
             - text: "4호차 13석, 다인 (2분)"
+              deskLabel: "13석 · 2분"
               when: { var: d_dain, op: eq, value: false }
               requires: { var: left_a, op: gte, value: 2 }
               lockedText: "00시 10분 전에 끝낼 수 없다."
               goto: c5_dain
             - text: "카페칸, 미란 언니 (4분)"
+              deskLabel: "카페칸 · 4분"
               when: { var: d_miran, op: eq, value: false }
               requires: { var: left_a, op: gte, value: 4 }
               lockedText: "00시 10분 전에 끝낼 수 없다."
               goto: c5_miran
             - text: "4호차 11석, 할머니 (3분)"
+              deskLabel: "11석 · 3분"
               when: { var: d_grandma, op: eq, value: false }
               requires: { var: left_a, op: gte, value: 3 }
               lockedText: "00시 10분 전에 끝낼 수 없다."
               goto: c5_grandma
             - text: "00시 10분을 기다린다"
+              deskLabel: "00:10 대기"
               goto: c5_jacket
 
   c5_radio:

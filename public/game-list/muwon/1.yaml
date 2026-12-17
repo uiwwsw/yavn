@@ -548,6 +548,7 @@ scenes:
           text: "…허."
       - choice:
           key: c2_poison
+          desk: { kind: verdict, title: "검안 기록 · 은비녀", notes: ["은빛은 변하지 않았다.", "목에 난 상처도 함께 살핀다."] }
           prompt: "은비녀는 깨끗하다. 어떻게 할까?"
           with: [서연, 도원, 막쇠]
           options:

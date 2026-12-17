@@ -363,6 +363,8 @@ export type ChoiceOption = {
   text: string;
   /** Original option text used as the saved value after a published label changes. */
   saveText?: string;
+  deskLabel?: string;
+  deskDetail?: string;
   at?: { x: number; y: number };
   when?: ConditionNode;
   /** Condition that must be satisfied to unlock this option. When false, the option is visible but locked. */
@@ -407,6 +409,12 @@ export type ChoiceAction = {
     timeoutOptionIndex?: number;
     motion?: CharacterMotion;
     options: ChoiceOption[];
+    desk?: {
+      kind: 'rail' | 'verdict' | 'laundry' | 'registry';
+      title: string;
+      notes: string[];
+      slots?: string[];
+    };
   };
 };
 
@@ -779,6 +787,7 @@ export type ChoiceGateState = {
   lockedOptionIndexes: number[];
   /** Text to show when a locked option is clicked (in explore mode). */
   lockedNotice?: string;
+  desk?: ChoiceAction['choice']['desk'];
 };
 
 export type RouteHistoryEntry = {

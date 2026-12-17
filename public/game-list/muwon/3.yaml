@@ -282,6 +282,7 @@ scenes:
     actions:
       - choice:
           key: c4_match
+          desk: { kind: verdict, title: "인장 대조", notes: ["먹으로 뜬 자국과 문서의 표식을 비교한다."] }
           prompt: "먹으로 뜬 도장, 무엇과 대 볼까?"
           with: [서연, 도원]
           options:
@@ -350,6 +351,7 @@ scenes:
           text: "오늘 낮이라고 못 박아 줄 수 있소? 그래야 얼음지기 말이 깨지고 고발장이 서오."
       - choice:
           key: c4_time
+          desk: { kind: verdict, title: "윤길의 시장", notes: ["확인한 범위만 기록한다."] }
           prompt: "윤길이 죽은 때를 시장에 어떻게 적을까?"
           char: 도원
           with: [서연, 도원]

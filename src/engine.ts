@@ -4809,6 +4809,7 @@ function runActionsUntilPause(loopGuard: number): void {
       spatialOptions: action.choice.options.filter(option => option.at),
       clicks: action.choice.clicks,
       approachBaseMood: action.choice.presentation === 'approach' ? state.mood : undefined,
+      desk: action.choice.desk,
       evidence: action.choice.evidence,
       key: action.choice.key ?? `${state.currentSceneId}:${state.actionIndex}`,
       prompt: interpolateText(action.choice.prompt, state.routeVars),

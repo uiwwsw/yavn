@@ -369,6 +369,7 @@ scenes:
           text: "분이 손톱 밑에 감청 실이 있었다지요. 육의전 물건은 누구든 살 수 있습니다."
       - choice:
           key: t2
+          desk: { kind: verdict, title: "재판 · 주문의 주인", notes: ["기록을 펼쳐 본 뒤 내밀 증좌를 고른다."] }
           prompt: "누가 주머니를 주문했는가. 무엇을 펼칠까?"
           char: 한명재
           options:
@@ -409,6 +410,7 @@ scenes:
     actions:
       - choice:
           key: t2_retry
+          desk: { kind: verdict, title: "재판 · 주문의 주인", notes: ["기록을 펼쳐 본 뒤 내밀 증좌를 고른다."] }
           prompt: "다시. 주머니를 주문한 집은?"
           char: 한명재
           options:
@@ -526,6 +528,7 @@ scenes:
     actions:
       - choice:
           key: t3_doorway
+          desk: { kind: verdict, title: "재판 · 혜민서 출입", notes: ["기록을 펼쳐 본 뒤 내밀 증좌를 고른다."] }
           prompt: "혜민서에 온 적 없다고 한다. 무엇을 내밀까?"
           char: 한명재
           options:
@@ -736,6 +739,7 @@ scenes:
     actions:
       - choice:
           key: t4_time
+          desk: { kind: verdict, title: "재판 · 사망 시각", notes: ["기록을 펼쳐 본 뒤 내밀 증좌를 고른다."] }
           prompt: "윤길이 사흘 전에 죽었다고 한다. 무엇을 내밀까?"
           char: 한명재
           options:
@@ -936,6 +940,7 @@ scenes:
     actions:
       - choice:
           key: t5_margin
+          desk: { kind: verdict, title: "재판 · 열두 해의 기록", notes: ["기록을 펼쳐 본 뒤 내밀 증좌를 고른다."] }
           prompt: "열두 해 허물이 없었다고 한다. 무엇을 펼칠까?"
           char: 한명재
           options:

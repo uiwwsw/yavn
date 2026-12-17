@@ -112,6 +112,8 @@ const choiceOptionSchema = z
   .object({
     text: z.string().min(1),
     saveText: z.string().min(1).optional(),
+    deskLabel: z.string().trim().min(1).optional(),
+    deskDetail: z.string().trim().min(1).optional(),
     at: scenePointSchema.optional(),
     when: conditionSchema.optional(),
     requires: conditionSchema.optional(),
@@ -304,9 +306,21 @@ const actionBodySchema = z.union([
         timeoutOptionIndex: z.number().int().nonnegative().optional(),
         motion: characterMotionSchema.optional(),
         options: z.array(choiceOptionSchema).min(1),
+        desk: z.object({
+          kind: z.enum(['rail', 'verdict', 'laundry', 'registry']),
+          title: z.string().min(1),
+          notes: z.array(z.string().min(1)).min(1),
+          slots: z.array(z.string().trim().min(1)).max(12).optional(),
+        }).optional(),
       })
       .superRefine((choice, ctx) => {
         const spatial = choice.presentation === 'explore' || choice.presentation === 'approach';
+        if (choice.desk && (spatial || choice.timeoutMs !== undefined)) {
+          ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['desk'], message: 'Desk choices require untimed dialogue' });
+        }
+        if (choice.desk?.kind === 'registry' && (choice.desk.notes.length !== 4 || choice.options.length < 2)) {
+          ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['desk'], message: 'Registry needs four fields and two stamp options' });
+        }
         if (choice.investigation && !spatial) {
           ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['investigation'], message: 'Image coordinates require presentation: explore or approach' });
         }
