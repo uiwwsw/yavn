@@ -45,7 +45,7 @@ scenes:
       - bg: { id: crew_room, transition: dissolve, duration: 300 }
       - choice:
           key: c5_hub
-          desk: { kind: rail, title: "00:10까지 {{left_a}}분", notes: ["이동과 대화에 걸리는 시간까지 포함한다."] }
+          desk: { kind: rail, clock: left_a, title: "1709열차 · 00:10까지", notes: ["행선지를 누르면 다녀온 뒤 남는 시간을 볼 수 있다."] }
           prompt: "{{left_a}}분 남았다. 누구에게 먼저 갈까?"
           with: []
           options:

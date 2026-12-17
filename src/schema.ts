@@ -310,6 +310,7 @@ const actionBodySchema = z.union([
           kind: z.enum(['rail', 'verdict', 'laundry', 'registry']),
           title: z.string().min(1),
           notes: z.array(z.string().min(1)).min(1),
+          clock: z.string().trim().min(1).optional(),
           slots: z.array(z.string().trim().min(1)).max(12).optional(),
         }).optional(),
       })

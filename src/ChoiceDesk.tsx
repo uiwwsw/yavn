@@ -17,6 +17,26 @@ const revealReview = (node: HTMLDivElement | null) => node?.scrollIntoView({ blo
 
 const verbs = { rail: '경로 확정', registry: '도장 찍기', verdict: '기록 제출', laundry: '결정하기' };
 
+// A minimum requirement only represents travel time when the author explicitly
+// names the clock. Other numeric requirements may be trust or inventory counts.
+export function previewTrip(gate: ChoiceGateState, selected: number, minutes: number) {
+  const clock = gate.desk?.clock;
+  if (!clock || !Number.isSafeInteger(minutes) || minutes < 0 || gate.lockedOptionIndexes.includes(selected)) return;
+  const costs = gate.options.map(({ requires }) =>
+    requires && 'var' in requires && requires.var === clock && requires.op === 'gte'
+      && typeof requires.value === 'number' && Number.isSafeInteger(requires.value) && requires.value > 0
+      ? requires.value : undefined);
+  const cost = costs[selected];
+  if (!cost || cost > minutes) return;
+  const left = minutes - cost;
+  const missed = gate.options.filter((_, index) => {
+    const other = costs[index];
+    return index !== selected && !gate.lockedOptionIndexes.includes(index)
+      && other !== undefined && other <= minutes && other > left;
+  });
+  return { cost, left, missed };
+}
+
 export function ChoiceDesk({ evidence, gate, desk, fill, choose, refs, previous, busy }: Props) {
   // A restored choice can share the same key, but must never inherit a pending action.
   const [pending, setPending] = useState<{ options: ChoiceGateState['options']; index: number }>();
@@ -37,14 +57,31 @@ export function ChoiceDesk({ evidence, gate, desk, fill, choose, refs, previous,
     ...slots.map(label => visible.find(({ option }) => option.deskLabel === label) ?? { label }),
     ...visible.filter(({ option }) => !option.deskLabel || !slots.includes(option.deskLabel)),
   ];
+  const progress = slots.length && (kind === 'rail' || kind === 'laundry')
+    ? cells.filter(cell => 'label' in cell).length : undefined;
+  const trip = item && kind === 'rail' && desk.clock
+    ? previewTrip(gate, selected, Number(fill('{{' + desk.clock + '}}'))) : undefined;
+  const cancel = () => {
+    setPending(undefined);
+    refs.current[selected]?.focus();
+  };
   const confirm = () => {
     if (!item || busy || lockedOptionIndexes.includes(selected)) return;
     setPending(undefined);
     choose(selected);
   };
   return (
-    <section className="choice-desk" data-kind={kind} aria-label={fill(desk.title)}>
-      <header>{fill(desk.title)}</header>
+    <section className="choice-desk" data-kind={kind} aria-label={fill(desk.title)}
+      onKeyDown={event => {
+        if (item && event.key === 'Escape') {
+          event.preventDefault();
+          event.stopPropagation();
+          cancel();
+        }
+      }}>
+      <header>{fill(desk.title)}
+        {progress !== undefined && <span className="desk-progress">{kind === 'rail' ? '검표' : '배달'} {progress} / {slots.length}</span>}
+      </header>
       {registry ? (
         <table>
           <thead><tr><th>대조</th><th>명부</th><th>진술</th></tr></thead>
@@ -96,7 +133,17 @@ export function ChoiceDesk({ evidence, gate, desk, fill, choose, refs, previous,
           ref={revealReview}>
           {record?.imageUrl && <img width="52" height="62" src={record.imageUrl} alt="" />}
           <div>{fill(item.text)}{record?.description && <small>{fill(record.description)}</small>}{item.deskDetail && <small>{fill(item.deskDetail)}</small>}</div>
-          <button type="button" disabled={busy} onClick={confirm}>{verbs[kind]}</button>
+          {trip && <div className="trip-preview">
+            <div><span>이동과 대화 {trip.cost}분</span><strong>남은 시간 {trip.left}분</strong></div>
+            <div className="trip-meter" aria-hidden="true">
+              <i style={{ width: (100 * trip.cost / (trip.cost + trip.left)) + '%' }} />
+            </div>
+            {trip.missed.length > 0 && <p>이후 들를 수 없는 곳 · {trip.missed.map(o => fill(o.deskLabel ?? o.text)).join(', ')}</p>}
+          </div>}
+          <div className="desk-controls">
+            <button type="button" disabled={busy} onClick={cancel}>취소</button>
+            <button type="button" disabled={busy} onClick={confirm}>{verbs[kind]}</button>
+          </div>
         </div>
       )}
     </section>

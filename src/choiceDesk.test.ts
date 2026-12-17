@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { ChoiceDesk } from './ChoiceDesk';
+import { ChoiceDesk, previewTrip } from './ChoiceDesk';
 import { useVNStore } from './store';
 import type { ChoiceGateState } from './types';
 
@@ -33,5 +33,26 @@ describe('choice desk', () => {
   it('hides the observation under the finding title until expanded', () => {
     const html = render({ kind: 'verdict', title: '검안', notes: ['손｜실 한 올'] }, [{ text: '기록' }]);
     expect(html).toContain('<details><summary>손</summary>실 한 올</details>');
+  });
+});
+
+describe('patrol preview', () => {
+  const gate: ChoiceGateState = {
+    ...useVNStore.getState().choiceGate,
+    desk: { kind: 'rail', title: '순찰', notes: ['검표'], clock: 'time' },
+    lockedOptionIndexes: [3],
+    options: [8, 3, 1, 2].map(cost => ({
+      text: String(cost), requires: { var: 'time', op: 'gte', value: cost },
+    })),
+  };
+  it('includes only newly unavailable stops, keeping an exact fit', () => {
+    expect(previewTrip(gate, 0, 9)).toEqual({ cost: 8, left: 1, missed: [gate.options[1]] });
+    expect(previewTrip(gate, 1, 9)?.left).toBe(6);
+    expect(previewTrip(gate, 0, 8)?.left).toBe(0);
+  });
+  it('ignores locked, over-budget and unrelated requirements', () => {
+    expect(previewTrip(gate, 3, 9)).toBeUndefined();
+    expect(previewTrip(gate, 0, 7)).toBeUndefined();
+    expect(previewTrip({ ...gate, desk: undefined }, 0, 9)).toBeUndefined();
   });
 });
