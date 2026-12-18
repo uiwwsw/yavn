@@ -1,17 +1,17 @@
 {
   "schemaVersion": 5,
-  "generatedAt": "2026-12-18T09:34:53.669Z",
+  "generatedAt": "2026-12-18T11:42:16.083Z",
   "games": [
     {
       "id": "makcha",
       "name": "막차",
       "path": "/game-list/makcha/",
       "author": "uiwwsw",
-      "version": "1.4.0",
-      "summary": "23시 52분, 원주 출발. 백성호가 쓰러지기까지 55분. 내 손 밑에서 죽은 승객이 다시 12석에 앉아 있다. 이번엔 검표 전에 움직인다. 카페칸에 들를까, 곧장 4호차로 갈까? 승무원 한지오의 마지막 근무를 그린 5장 시간 반복 추리극. 결말 네 가지.",
-      "summaryEn": "On her last shift, night-train attendant Jio is thrown back to 23:52 every time the train enters the spiral tunnel. The passenger who dies each time is the retired driver she has blamed for her mother's death. Only her notebook remembers. A time-loop mystery in five chapters with four endings.",
-      "tagline": "커피를 거절한 12석 승객. 누가 그에게 커피를 줬을까? · 시간 반복 추리극",
-      "taglineEn": "A time-loop mystery: relive the same hour until you catch the killer",
+      "version": "2.0.0",
+      "summary": "“열네 살이에요. 걔가 키가 커서 어른처럼 보여요.” 막차에서 걸려 온 실종 신고. 아이 이름은 내 명찰에 적혀 있다. 15년 전 사고로 엄마를 잃은 승무원 한지오가 그날의 열차와 통화를 시작한다.",
+      "summaryEn": "On the last train through Gorigul, an attendant answers a call from her mother, who died in the tunnel fifteen years ago. Trace the call through old photographs and conflicting accounts before the tunnel floods. Five chapters, four endings.",
+      "tagline": "“우리 애 좀 찾아 주세요.” 막차에 걸려 온 전화 · 시간 반복 추리극",
+      "taglineEn": "The missing child has your name. A mystery across two trains, fifteen years apart.",
       "thumbnail": "/game-list/makcha/assets/bg/shift.webp",
       "tags": [
         "mystery",
@@ -47,14 +47,14 @@
         {
           "id": "content-warning",
           "title": "내용 안내",
-          "text": "약물에 의한 살인 시도와 열차 사고로 가족을 잃은 기억을 다룹니다. 약통에 남은 알약의 수가 단서로 등장합니다."
+          "text": "열차 사고와 침수, 가족을 잃은 기억을 다룹니다."
         }
       ],
       "chapterCount": 5,
       "endingCount": 4,
       "seo": {
         "title": "막차",
-        "description": "23시 52분, 원주 출발. 백성호가 쓰러지기까지 55분. 내 손 밑에서 죽은 승객이 다시 12석에 앉아 있다. 이번엔 검표 전에 움직인다. 카페칸에 들를까, 곧장 4호차로 갈까? 승무원 한지오의 마지막 근무를 그린 5장 시간 반복 추리극. 결말 네 가지.",
+        "description": "“열네 살이에요. 걔가 키가 커서 어른처럼 보여요.” 막차에서 걸려 온 실종 신고. 아이 이름은 내 명찰에 적혀 있다. 15년 전 사고로 엄마를 잃은 승무원 한지오가 그날의 열차와 통화를 시작한다.",
         "keywords": [
           "시간 반복",
           "타임루프 추리",
@@ -70,7 +70,7 @@
           "consequential-choices"
         ],
         "image": "/game-list/makcha/assets/bg/shift.webp",
-        "imageAlt": "야간열차 승무원실에서 무전기를 든 한지오"
+        "imageAlt": "원주를 떠난 막차의 승무원실"
       }
     },
     {

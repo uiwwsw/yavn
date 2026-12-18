@@ -2,9 +2,9 @@ title: "막차"
 pov: "승무원 한지오"
 author:
   name: "uiwwsw"
-version: "1.4.0"
+version: "2.0.0"
 seo:
-  description: "23시 52분, 원주 출발. 백성호가 쓰러지기까지 55분. 내 손 밑에서 죽은 승객이 다시 12석에 앉아 있다. 이번엔 검표 전에 움직인다. 카페칸에 들를까, 곧장 4호차로 갈까? 승무원 한지오의 마지막 근무를 그린 5장 시간 반복 추리극. 결말 네 가지."
+  description: "“열네 살이에요. 걔가 키가 커서 어른처럼 보여요.” 막차에서 걸려 온 실종 신고. 아이 이름은 내 명찰에 적혀 있다. 15년 전 사고로 엄마를 잃은 승무원 한지오가 그날의 열차와 통화를 시작한다."
   keywords:
     - "시간 반복"
     - "타임루프 추리"
@@ -13,7 +13,7 @@ seo:
     - "비주얼노벨"
     - "선택형 이야기"
   image: "assets/bg/shift.webp"
-  imageAlt: "야간열차 승무원실에서 무전기를 든 한지오"
+  imageAlt: "원주를 떠난 막차의 승무원실"
 textSpeed: 30
 autoSave: true
 clickToInstant: true
@@ -23,7 +23,7 @@ ui:
 legalNotices:
   - id: content-warning
     title: "내용 안내"
-    text: "약물에 의한 살인 시도와 열차 사고로 가족을 잃은 기억을 다룹니다. 약통에 남은 알약의 수가 단서로 등장합니다."
+    text: "열차 사고와 침수, 가족을 잃은 기억을 다룹니다."
 startScreen:
   enabled: true
   music: assets/music/rail.flac
@@ -32,13 +32,13 @@ startScreen:
   mobileImagePosition: "70% 50%"
   showTitle: true
   titleColor: "#f1ede2"
-  startButtonText: "첫 단서를 찾는다"
+  startButtonText: "수화기를 든다"
   buttonPosition: bottom-left
-  eyebrow: "23:52 원주 → 00:52 고리굴 · 5장 · 결말 4종"
-  subtitle: "00:47에 남은 단서를 고르고, 55분 전으로 돌아가 증언을 맞춰 보세요."
-  tagline: "커피를 거절한 12석 승객. 누가 그에게 커피를 줬을까? · 시간 반복 추리극"
+  eyebrow: "원주발 강릉행 · 5장 · 결말 4종"
+  subtitle: "여자가 불러 준 아이 이름을 받아 적다가 펜을 멈췄다. 내 이름이었다."
+  tagline: "“우리 애 좀 찾아 주세요.” 막차에 걸려 온 전화 · 시간 반복 추리극"
   lead:
-    label: "야간열차 승무원 한지오, 마지막 근무 날"
+    label: "막차 승무원 한지오"
   scene:
     layout: split
     motion: drift
@@ -51,36 +51,36 @@ startScreen:
     accent: "#e07a3f"
 endings:
   terminus:
-    title: "종착"
-    message: "00시 53분, 1709열차가 처음으로 고리굴을 빠져나왔다. 강릉역 승강장에서 강태우가 경찰을 따라갔고, 백성호는 일지를 품에 안았다."
-    epilogue: "사직서는 반으로 접힌 채 아직 지오의 주머니에 있다. 국밥을 먹으면서 정하기로 했다."
+    title: "손바닥에 쓴 번호"
+    message: "강릉역 대합실에서 엄마가 내 손을 잡고 제 번호를 적었다. 마지막 네 자리는 내가 열네 살 때랑 똑같았다."
+    epilogue: "추모식에서 강태우는 수색을 마치기 전에 전원 하차를 보고했다고 밝혔다. 엄마는 내 옆에서 열심히 뜨개질을 했다. 코를 세 번이나 빠뜨렸다."
     background: dawn
     music: dawn
     tone: hopeful
   saved_one:
-    title: "살린 사람"
-    message: "백성호는 살았고 일지도 무사했다. 강태우는 강릉역에서 아무 일 없다는 듯 택시를 탔다."
-    epilogue: "오전 10시, 백성호가 신문사 문을 열었다. 지오가 그 뒤에 서 있었다. 기자가 녹음기를 켰다. 지오가 먼저 입을 열었다. “저도 그 기차에 타고 있었어요.”"
+    title: "부재중 두 통"
+    message: "내가 전화를 걸기도 전에 엄마가 세 번째 전화를 했다. 역 앞에 차를 오래 못 세운다고 잔소리를 하는데 자꾸 웃음이 났다."
+    epilogue: "아침에 받은 추모식 순서지엔 여전히 강태우가 구조 유공자로 올라 있었다. 나는 기사님과 맨 뒷줄에 자리를 잡았다."
     background: dawn
     music: rail
     tone: mystery
   got_off:
-    title: "내린 사람"
-    message: "솔재역 승강장에서 열차의 불빛이 산모퉁이로 사라졌다. 지오는 벤치에서 첫차를 기다렸다."
-    epilogue: "아침 7시, 휴대폰에 뉴스 한 줄이 떴다. '퇴직 기관사, 야간열차에서 심정지.'"
+    title: "솔재에서"
+    message: "대합실 창에 내 입김이 하얗게 서렸다. 엄마한테 월급을 얼마나 부풀려 말했는지 언니는 끝까지 비밀이랬다."
+    epilogue: "첫 버스에 올라 기사님께 강릉역까지 한 장 달라고 했다. 내일 추모식에 미란 언니와 같이 가기로 했다."
     background: platform
-    music: tunnel
+    music: memory
     tone: tragic
   endless:
-    title: "끝나지 않는 막차"
-    message: "4호차 천장의 형광등이 하나도 켜져 있지 않다."
-    epilogue: "마지막 불이 꺼졌다. 원주 출발 방송이 또 들리지만, 지오는 더 이상 볼펜을 줍지 않는다. 수첩은 그날 밤에서 끝난다."
+    title: "다 키웠네"
+    message: "마지막 통화가 끝났다. 열차가 강릉에 도착할 때까지 엄마 목소리를 들었다."
+    epilogue: "이모한테 녹음을 보내 줬다. 이모는 한참 만에 전화를 걸어 언니가 원래 그렇게 말이 빨랐느냐고 물었다."
     background: rewind
-    music: tunnel
+    music: memory
     tone: tragic
 defaultEnding: saved_one
 meters:
-  lights:
-    name: "4호차 형광등"
-    max: 7
-    note: "한 시간이 되감길 때마다, 틀린 사람을 지목할 때마다 하나씩 꺼진다."
+  calls:
+    name: "남은 통화"
+    max: 3
+    note: "교환기에 불이 켜진 회선 수. 통화가 끊길 때마다 하나씩 줄어든다."
