@@ -1294,3 +1294,7 @@ Public launcher/game HTML keeps its useful search/no-JavaScript content, but inc
 ### Night train dialogue
 
 The `cinematic-noir` template keeps a dark dialogue surface as the speaker changes. In 막차, a reversed musical phrase signals a rewind. Use the labelled action to continue from the surviving clues.
+
+### 선택지에서 단서 대조
+
+`choice.evidence`는 문자열 ID 1개나 비어 있지 않은 문자열 배열을 받습니다. `inventory`에 선언한 단서 중 획득하고 설명이 있는 것만 표시되며, 여럿이면 선택 전에 단서 대조 화면으로 펼쳐 볼 수 있습니다.

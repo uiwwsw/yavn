@@ -292,7 +292,7 @@ const actionBodySchema = z.union([
         presentation: z.enum(['dialogue', 'explore', 'approach']).optional(),
         investigation: z.object({ width: z.number().positive(), height: z.number().positive() }).optional(),
         clicks: z.number().int().min(2).max(7).optional(),
-        evidence: z.string().min(1).optional(),
+        evidence: z.union([z.string().min(1), z.array(z.string().min(1)).min(1)]).optional(),
         mood: screenEffectNameSchema.optional(),
         prompt: z.string().min(1),
         char: z.string().min(1).optional(),

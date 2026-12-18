@@ -204,16 +204,22 @@ inventory:
     order: 30
   k_pills:
     name: "가벼운 약통"
-    description: "백성호의 심장약. 오늘 조제한 30정. 00:18에 흔들어 보고 “오늘 받은 긴데 가볍네” 했다."
+    description: "00:18 백성호가 약통을 흔들며 “오늘 받은 긴데 가볍네” 했다. 그가 자리를 비운 동안 넥타이 맨 남자가 탁자를 들여다봤다."
     image: assets/items/pill_bottle.svg
     category: "수첩"
     order: 40
   k_receipt:
     name: "00:21 영수증"
-    description: "카페칸 영수증. 아메리카노 2잔, 카드, 강*우. 미란 언니가 통에 꽂는다. 마정숙 할머니는 00:24에 넥타이가 두 잔을 들고 가 한 잔을 노인에게 주는 것을 봤다."
+    description: "카페칸 영수증. 아메리카노 2잔, 카드, 강*우. 미란 언니가 통에 꽂는다."
     image: assets/items/receipt.svg
     category: "수첩"
     order: 60
+  k_delivery:
+    name: "11석의 증언"
+    description: "마정숙 할머니가 00:24에 넥타이 맨 남자가 커피 두 잔을 들고 와 한 잔을 노인에게 주는 것을 목격했다."
+    image: assets/items/notebook.svg
+    category: "수첩"
+    order: 65
   k_badge:
     name: "재킷 속 출입증"
     description: "강태우의 재킷 안주머니. “한빛철도 안전본부 부장 강태우.” 손해사정사가 아니다. 00:12 카페칸 의자."
@@ -234,7 +240,7 @@ inventory:
     order: 110
   k_journal:
     name: "백성호의 일지"
-    description: "백성호는 2009년 고리굴 사고의 기관사다. 해마다 오늘 막차 4호차 12석에 탄다. 일지: 2009년 11월 14일. 00:50 3번 신호 녹색. 00:52 진입 직후 적색, 비상제동. 4호차 12석 여아 무사, 오미란 승무원이 업고 나옴. 붙은 점검표: 3번 신호기 이상 없음, 점검자 강태우."
+    description: "백성호는 2009년 고리굴 사고의 기관사다. 해마다 오늘 막차 4호차 12석에 탄다. 일지: 2009년 11월 14일. 00:50 3번 신호 녹색, 시속 68km(제한 70). 00:52 진입 직후 적색, 비상제동. 4호차 12석 여아 무사, 오미란 승무원이 업고 나옴. 붙은 점검표: 3번 신호기 이상 없음, 점검자 강태우."
     image: assets/items/journal_page.svg
     category: "수첩"
     order: 120
@@ -256,3 +262,21 @@ inventory:
     image: assets/items/notebook.svg
     category: "수첩"
     order: 150
+  k_cup_mark:
+    name: "컵의 2/2 표시"
+    description: "00:47 컵 옆에 매직으로 쓴 ‘2/2’. 카페칸에서 두 잔을 한꺼번에 팔 때 쓰는 표시."
+    image: assets/items/notebook.svg
+    category: "수첩"
+    order: 155
+  k_thread:
+    name: "소매의 흰 실"
+    description: "00:47 다인 영상에서 컵을 내민 손목의 소매에 흰 실밥이 풀려 있었다."
+    image: assets/items/notebook.svg
+    category: "수첩"
+    order: 160
+  k_radio:
+    name: "00:21 무전"
+    description: "미란 언니는 백성호가 아니라 다른 손님이 두 잔을 계산했다고 했다."
+    image: assets/items/notebook.svg
+    category: "수첩"
+    order: 165

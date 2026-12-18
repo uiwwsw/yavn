@@ -50,7 +50,7 @@ scenes:
       - say: { with: [], speakerName: "기관실 차재훈", text: "이건 무전으로 할 얘기는 아닌데. 고리굴 3번 신호기, 지금도 가끔 깜박여요. 녹색이었다가 한 박자 빨간색. 위에 올리면 맨날 이상 없대요." }
       - say: { with: [], speakerName: "지오", text: "그때도 그랬어요?" }
       - say: { with: [], speakerName: "기관실 차재훈", text: "그건 저도 몰라요. 선배님이 그 얘기만 나오면 입을 닫으셔서. …지오 씨, 오늘 왜 이래요? 마지막 날이라 궁금한 게 많아졌어요?" }
-      - say: { channel: thought, with: [], text: "근무 일지 뒷장을 편다. 찢었는데도 앞의 두 밤에 쓴 줄이 그대로 있다. 이 종이도 나처럼 돌아오는 모양이다." }
+      - say: { channel: thought, with: [], text: "근무 일지 뒷장을 편다. 앞의 두 밤에 쓴 줄이 그대로 있다. 이 종이도 나처럼 돌아오는 모양이다." }
       - say: { channel: thought, with: [], text: "과속이라고 했다. 신문도, 법원도, 회사도. 그런데 그 터널 신호기가 지금도 깜박인다." }
       - goto: c3_dain
 
@@ -62,6 +62,7 @@ scenes:
       - say: { channel: thought, with: [], when: { var: c1_reported, op: eq, value: true }, text: "엄마가 여섯 시에 일어나야 한다고 했지. 여섯 시 알람 대신 내 전화에 깨실까 봐 그렇게 겁을 냈구나." }
       - choice:
           key: c3_dain
+          evidence: [k_dain_secret, k_thread]
           prompt: "13석. 아이가 휴대폰을 뒤적이기 시작한다."
           options:
             - text: "“표 없는 거 알아. 괜찮아.”"
@@ -76,7 +77,9 @@ scenes:
     actions:
       - say: { speakerName: 다인, with: [], text: "아, 그… 엄마가 앱으로 끊어 줬는데… 잠깐만요, 아 왜 로그인이 풀려 있지…" }
       - say: { channel: thought, with: [], text: "로그인 화면에서 세 번째로 같은 숫자를 지운다. 나도 또 같은 걸 묻고 있다." }
-      - goto: c3_dain
+      - say: { speakerName: 지오, with: [], text: "미안. 내가 또 겁줬네. 표 없는 거 알아. 이거 봐, 검표기 껐어." }
+      - set: { l_dain_trust: true }
+      - goto: c3_dain_trust
 
   c3_dain_trust:
     actions:
@@ -89,7 +92,8 @@ scenes:
       - say: { speakerName: 지오, with: [], text: "그럼 소리 꺼도 돼. 열두 시 반부터 딱 십 분만 저 창 좀 찍어 줄래?" }
       - say: { speakerName: 다인, with: [], text: "왜요? 뭐 찍혀요? 무섭게… 귀신 나와요, 이 기차?" }
       - say: { speakerName: 지오, with: [], text: "나오면 네가 보여 줘." }
-      - say: { speakerName: 다인, with: [], text: "그럼 언니도 여기 있어요. 저 혼자 두고 또 저쪽으로 가 버리지 말고." }
+      - say: { speakerName: 다인, with: [], text: "찍을 때 옆에 있어 줘요." }
+      - say: { speakerName: 지오, with: [], text: "응. 열두 시 반에 여기로 올게. 나 오기 전엔 찍지 마." }
       - goto: c3_jacket
 
   c3_jacket:
@@ -98,9 +102,10 @@ scenes:
       - bg: { id: counter, transition: dissolve, duration: 400 }
       - say: { channel: action, with: [], text: "넥타이가 재킷을 벗어 의자 등받이에 걸고 언니와 웃고 있다. 어느 지역 국밥이 낫다는 얘기다." }
       - say: { channel: action, with: [], text: "언니는 정선 쪽이라고 하고, 넥타이는 무조건 강릉이라고 한다." }
-      - say: { channel: thought, with: [], text: "손해사정사. 명함에는 그렇게 적혀 있었다. 그런데 이 사람은 15년 전 사고 얘기를 하고, 할아버지 약통을 들여다보고, 커피 두 잔을 산다." }
+      - say: { channel: thought, with: [], text: "손해사정사라고 했지. 그런데 왜 할아버지가 탄 날, 하필 그 사고 얘길 꺼냈을까." }
       - choice:
           key: c3_jacket
+          evidence: [k_receipt, k_delivery, k_pills]
           prompt: "재킷이 의자에 걸려 있다. 손해사정사의 재킷."
           with: []
           options:
@@ -179,15 +184,21 @@ scenes:
       - say: { speakerName: 다인, with: [], text: "언니. 저 아저씨 손 좀 봐요. 잠깐만, 뒤로 돌릴게요. 여기. 보여요?" }
       - say: { speakerName: 지오, with: [], text: "올리지 마. 지우지도 마. 절대." }
       - say: { speakerName: 다인, with: [], text: "안 지워요. …언니, 아까부터 제 팔 너무 세게 잡고 있어요." }
+      - say: { channel: action, with: [], text: "얼른 손을 뗀다. 다인이 소매를 내려 손목을 덮는다." }
+      - say: { speakerName: 지오, with: [], text: "미안해. 많이 아팠어?" }
+      - say: { speakerName: 다인, with: [], text: "조금요. …언니, 이거 같이 봐요. 저 혼자 다시 보기 싫어요." }
       - get: k_video
       - goto: c3_baggage
 
   c3_baggage:
     title: "00시 40분"
     actions:
-      - say: { channel: thought, with: [], text: "무엇을 넣었는지는 봤다. 누가 넣었는지도. 왜인지는 아직이다. 첫 번째 밤, 노인은 숨이 끊기기 직전에 ‘봉투’라고 했다." }
+      - say: { channel: thought, with: [], text: "두 번 돌려 봐도 똑같다. 가루를 털고 나서 강태우가 올려다본 곳. 할아버지가 쓰러지면서도 찾던 봉투가 있는 선반이다." }
+      - say: { channel: thought, with: [], when: { var: c1_kang, op: eq, value: true }, text: "‘거기 중간에 잠그세요?’ 골프 가방을 뒀다며 수하물칸 문부터 묻던 게 생각난다." }
+      - say: { channel: thought, with: [], when: { var: c1_kang, op: eq, value: false }, text: "강릉에 골프 치러 간댔지. 저렇게 큰 봉투가 구겨지지 않고 들어갈 만한 짐이라면… 골프 가방. 그건 보통 수하물칸에 싣는다." }
       - choice:
           key: c3_baggage
+          evidence: [k_yellow, k_badge, k_video]
           prompt: "00시 40분. 노인이 바지를 닦으러 화장실에 간다. 선반에 봉투가 있다."
           with: []
           options:
@@ -200,7 +211,7 @@ scenes:
     actions:
       - bg: { id: aisle, transition: cut }
       - say: { channel: action, with: [], text: "00시 41분. 넥타이가 오다가 선반 아래 서 있는 나를 본다. 걸음을 멈춘다. 웃는다. 화장실 쪽으로 방향을 튼다." }
-      - say: { channel: action, with: [], text: "봉투는 선반에 그대로 있다. 노인이 돌아와 봉투를 무릎에 내려 안는다. 두 팔로. 내게 보여 줄 생각은 없다." }
+      - say: { channel: action, with: [], text: "00시 52분. 돌아온 노인은 선반을 한 번 올려다보고 눈을 감는다. 터널에 들어서며 열차가 흔들린다. 봉투는 여전히 머리 위 선반에 있다." }
       - bg: { id: tunnel, transition: cut }
       - music: tunnel
       - say: { channel: card, with: [], unskippable: true, wait: 1600, text: "봉투가 어디로 가는지\n보지 못했다." }
@@ -232,14 +243,13 @@ scenes:
       - say: { channel: thought, with: [], text: "같은 한 시간을 다시 걷는다. 무전, 13석, 재킷, 컵. 손이 먼저 간다. 선반을 지켜서는 아무것도 못 본다." }
       - bg: { id: aisle, transition: dissolve, duration: 400 }
       - say: { channel: action, with: [], text: "00시 40분. 노인이 바지를 닦으러 일어선다. 선반에 봉투가 있다." }
-      - goto: c3_baggage
+      - goto: c3_hide_baggage
 
   c3_hide_baggage:
     actions:
       - music: pressure
       - bg: { id: baggage, transition: dissolve, duration: 400 }
-      - say: { channel: action, with: [], text: "4호차 끝 수하물칸. 자전거 두 대, 아이스박스, 골프 가방 하나." }
-      - say: { channel: action, with: [], text: "수하물칸에 실었다던, 강릉 아침 라운딩용 골프 가방. 짐칸 뒤에 쪼그려 앉는다." }
+      - say: { channel: action, with: [], text: "4호차 끝 수하물칸. 자전거 두 대, 아이스박스, 골프 가방 하나. 손잡이에 달린 이름표에 강태우라고 적혀 있다. 아이스박스 뒤에 몸을 낮춘다." }
       - bg: { id: bag, transition: cut }
       - say: { channel: action, with: [], sound: clack, text: "00시 41분, 문이 열린다. 넥타이다. 누런 종이봉투를 골프 가방 클럽 사이에 꽂는다." }
       - say: { channel: action, with: [], text: "지퍼를 닫는다. 나간다. 30초도 걸리지 않는다. 휘파람을 분다." }
@@ -253,15 +263,42 @@ scenes:
       - bg: { id: ledger, transition: dissolve, duration: 500 }
       - say: { channel: action, with: [], sound: note, text: "승무원실 문을 잠근다. 봉투 안에 낡은 수첩이 있다. 기관사 운전 일지. 표지에 백성호. 2009년." }
       - say: { channel: action, with: [], text: "11월 14일 장이 접혀 있고, 접힌 자리가 닳아서 하얗다. 몇 번을 폈다 접었는지 모르겠다." }
-      - say: { channel: record, with: [], text: "00:50 고리굴 3번 신호 진행(녹색) 확인. 속도 68." }
+      - say: { channel: record, with: [], text: "00:50 고리굴 3번 신호 진행(녹색) 확인. 속도 68km/h." }
       - say: { channel: record, with: [], text: "00:52 진입 직후 적색 현시. 비상제동. 선행 보선 장비차 정차 확인. 충돌 회피 불가." }
       - say: { channel: record, with: [], text: "1호차 탈선. 3, 4호차 이상 없음. 4호차 12석 여아(12세가량) 무사. 오미란 승무원이 업고 나옴. 운동화 한 짝 분실." }
       - say: { channel: record, with: [], text: "[붙임] 신호 점검 기록표 2009.11.13 · 고리굴 3번 신호기 이상 없음 · 점검자 강태우" }
       - say: { channel: record, with: [], text: "11/14 오전 10시. 강릉. 신문사 기자. 일지 원본 지참." }
       - get: k_journal
-      - say: { channel: thought, with: [], text: "68. 그 구간 제한속도는 70이다. 7년 동안 무전으로 수백 번 들었다." }
-      - say: { channel: thought, with: [], text: "나는 열두 살이었다. 표가 한 장씩 떨어져 나와서 엄마는 1호차에 앉았다. ‘금방 와’ 하고 앞칸으로 갔다. 나는 4호차에 남았다." }
-      - say: { channel: thought, with: [], text: "운동화 끈이 풀려서 한 짝을 벗고 있었다. 그 뒤는 기억나지 않는다. 누가 나를 업었다." }
+      - say: { channel: thought, with: [], text: "엄마 기일마다 찾아 읽은 기사. ‘기관사 과속 의혹.’ 고리굴 제한속도는 시속 70이다." }
+      - choice:
+          key: c3_report
+          evidence: [k_journal, k_badge]
+          prompt: "기사의 과속 의혹을 확인하려면 일지에서 어느 줄을 짚어야 할까?"
+          with: []
+          options:
+            - text: "00:52 적색 신호와 비상제동"
+              goto: c3_braking
+            - text: "00:50 녹색 신호를 지날 때의 속도"
+              goto: c3_speed
+            - text: "사고 전날의 신호기 점검 기록"
+              goto: c3_inspection
+
+  c3_braking:
+    actions:
+      - say: { channel: thought, with: [], text: "브레이크를 밟았다는 것만으론 얼마나 빨리 달렸는지 모른다. 손가락을 두 줄 위로 옮긴다." }
+      - goto: c3_speed
+
+  c3_inspection:
+    actions:
+      - say: { channel: thought, with: [], text: "점검표엔 강태우가 서명했다. 이건 따로 접어 둔다. 그날 열차 속도는 백성호가 직접 쓴 쪽에 있다." }
+      - goto: c3_speed
+
+  c3_speed:
+    actions:
+      - say: { channel: thought, with: [], text: "68. 제한속도보다 2킬로 낮다. 터널에 들어갈 때 과속했다는 말과 안 맞는다." }
+      - say: { channel: action, with: [], text: "다시 읽으려고 종이를 펴다 손톱이 ‘4호차 12석 여아’에서 멎는다." }
+      - say: { channel: thought, with: [], text: "나는 열두 살이었다. 붙어 있는 자리가 없어서 엄마는 1호차에 앉았다. ‘금방 와’ 하고 앞칸으로 갔다. 나는 4호차에 남았다." }
+      - say: { channel: thought, with: [], text: "찍찍이를 뗐다 붙였다 하다가 엄마한테 혼났다. 옆에 아저씨 주무신다고. 그 뒤는 기억나지 않는다. 누가 나를 업었다." }
       - say: { channel: thought, with: [], text: "계속 ‘괜찮아, 괜찮아’ 했다. 목소리가 떨려서 하나도 안 괜찮게 들렸다." }
       - music: memory
       - say: { channel: thought, with: [], text: "언니였다." }
@@ -312,5 +349,5 @@ scenes:
       - add: { lights: -1 }
       - music: null
       - bg: { id: rewind, transition: cut }
-      - say: { channel: action, with: [], unskippable: true, continueLabel: "12석에 가서 직접 묻는다", sound: rewind, text: "일지에 적힌 속도는 68. 15년을 믿은 기사가 틀렸다. 무전기에서 또 원주라는 말이 들린다." }
+      - say: { channel: action, with: [], unskippable: true, continueLabel: "12석에 가서 직접 묻는다", sound: rewind, text: "일지에 적힌 속도는 68. 15년 동안 난 기사 제목만 믿었다. 무전기에서 또 원주라는 말이 들린다." }
       - goto: /3.yaml

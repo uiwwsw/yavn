@@ -394,7 +394,7 @@ export type ChoiceAction = {
     investigation?: { width: number; height: number };
     /** Consecutive activations of one positioned option before it commits. */
     clicks?: number;
-    evidence?: string;
+    evidence?: string | string[];
     prompt: string;
     /** `approach` only: the mood tone that builds while the player closes in. */
     mood?: string;
@@ -770,7 +770,7 @@ export type ChoiceGateState = {
   spatialOptions?: ChoiceOption[];
   clicks?: number;
   approachBaseMood?: MoodState;
-  evidence?: string;
+  evidence?: string | string[];
   key: string;
   prompt: string;
   forgiveOnceDefault: boolean;

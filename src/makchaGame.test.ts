@@ -63,4 +63,32 @@ describe('막차', () => {
     gets.forEach((id) => expect(inventory, id).toContain(id));
     inventory.forEach((id) => expect(gets, id).toContain(id));
   });
+
+  describe('choice evidence', () => {
+    const source = readSource('0.yaml');
+    const clues = 'evidence: [k_cup_mark, k_thread, k_radio]';
+    const parse = (value: string) => {
+      expect(source).toContain(clues);
+      return parseChapterYaml(source.replace(clues, 'evidence: ' + value), 'makcha/0.yaml');
+    };
+
+    it.each(['k_radio', '[k_thread, k_radio]'])('accepts %s', (value) => {
+      const chapter = parse(value);
+      expect(chapter.error).toBeUndefined();
+      expect(resolveChapterGame({ config: config.data!, bases: [base.data!], chapter: chapter.data! }).error).toBeUndefined();
+    });
+
+    it.each(['[]', '["", "k_radio"]'])('rejects %s', (value) => {
+      const chapter = parse(value);
+      const error = chapter.error ?? resolveChapterGame({ config: config.data!, bases: [base.data!], chapter: chapter.data! }).error;
+      expect(error).toBeDefined();
+    });
+
+    it('checks references beyond the first entry', () => {
+      const chapter = parse('[k_thread, missing_clue]');
+      expect(chapter.error).toBeUndefined();
+      const result = resolveChapterGame({ config: config.data!, bases: [base.data!], chapter: chapter.data! });
+      expect(result.error?.message).toContain('missing_clue');
+    });
+  });
 });

@@ -36,6 +36,7 @@ const loops: Route = {
   c3_dain: '“표 없는 거 알아. 괜찮아.”',
   c3_jacket: '언니에게 눈짓한다',
   c3_baggage: '수하물칸에 먼저 가서 숨는다',
+  c3_report: '00:50 녹색 신호를 지날 때의 속도',
   c3_knock: '일지를 사물함에 넣고 잠근다',
   c4_decide: '일지를 들고 강태우 앞에 선다',
 };
@@ -259,5 +260,32 @@ describe('막차 full playthrough', () => {
     expect(state.routeVars.truth).toBe(3);
     const wrongAttempts = picked.filter((p) => p.startsWith('c5_r1=') && p.includes('영수증')).length;
     expect(wrongAttempts).toBe(1);
+  }, 60000);
+
+  it.each([
+    ['00:50 녹색 신호를 지날 때의 속도', '68. 제한속도보다 2킬로 낮다', '브레이크를 밟았다는 것만으론', '점검표엔 강태우가 서명했다'],
+    ['00:52 적색 신호와 비상제동', '브레이크를 밟았다는 것만으론', '점검표엔 강태우가 서명했다'],
+    ['사고 전날의 신호기 점검 기록', '점검표엔 강태우가 서명했다', '브레이크를 밟았다는 것만으론'],
+  ])('chooses c3_report %s and reaches terminus with speed 68 confirmed', async (choice, expected, absent1, absent2 = "") => {
+    await start();
+    const { state, seen } = await play({ ...best, c3_report: choice });
+    expect(state.resolvedEndingId).toBe('terminus');
+    expect(state.routeVars.truth).toBe(4);
+    expect(seen.join(' ')).toContain(expected);
+    expect(seen.join(' ')).not.toContain(absent1);
+    if (absent2) expect(seen.join(' ')).not.toContain(absent2);
+    // All paths eventually reach c3_speed and confirm 68 km/h
+    expect(seen.join(' ')).toContain('68. 제한속도보다 2킬로 낮다');
+  }, 60000);
+
+  it('picks c3_dain once and retains the shelf memory to reach terminus', async () => {
+    await start();
+    const { state, picked, seen } = await play({ ...best, c3_dain: '“승차권 확인하겠습니다.”', c3_baggage: '선반을 지킨다' });
+    expect(picked.filter((p) => p.startsWith('c3_dain=')).length).toBe(1);
+    const allSeen = seen.join(' ');
+    expect(allSeen).toContain('검표기 껐어');
+    expect(allSeen).toContain('봉투는 여전히 머리 위 선반에 있다');
+    expect(allSeen).toContain('한 번도 일지가 할아버지 손에도');
+    expect(state.resolvedEndingId).toBe('terminus');
   }, 60000);
 });

@@ -1235,10 +1235,15 @@ export function validateGameData(data: GameData): { data?: GameData; error?: VNE
             },
           };
         }
-        if ('choice' in action && action.choice.evidence && !data.inventory?.defaults[action.choice.evidence]) {
-          return {
-            error: { message: `scene '${sceneId}' uses missing choice evidence '${action.choice.evidence}'` },
-          };
+        if ('choice' in action && action.choice.evidence) {
+          const evidenceIds = Array.isArray(action.choice.evidence) ? action.choice.evidence : [action.choice.evidence];
+          for (const evidenceId of evidenceIds) {
+            if (!data.inventory?.defaults[evidenceId]) {
+              return {
+                error: { message: `scene '${sceneId}' uses missing choice evidence '${evidenceId}'` },
+              };
+            }
+          }
         }
         const sound = 'sound' in action ? action.sound : 'say' in action ? action.say.sound : undefined;
         if (sound && !data.assets.sfx[sound]) {
