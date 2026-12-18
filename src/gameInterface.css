@@ -1311,7 +1311,7 @@
 
 /* Leave the train window visible behind the dialogue. */
 @media (forced-colors: none) and (prefers-contrast: no-preference) {
-  .app[data-ui-template='cinematic-noir'] .stage-content-frame .dialog-box:not(.channel-message, .channel-card, .has-choice-gate, .has-exploration):not(:has(.input-gate-form)) {
+  .app[data-ui-template='cinematic-noir'] .stage-content-frame .dialog-box:not(.channel-message, .channel-card, .has-exploration):not(:has(.input-gate-form)) {
     --game-text: #fff7e8;
     --game-accent: #efc088;
     --game-muted: #cac4ba;
