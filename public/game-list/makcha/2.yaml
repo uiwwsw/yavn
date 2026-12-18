@@ -40,16 +40,16 @@ scenes:
     title: "기관실 무전"
     actions:
       - bg: { id: shift, transition: cut }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "기관실. 원주 정시 출발, 23시 52분." }
-      - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "기관사님. 4호차 12석 손님, 백성호 씨요. 아세요?" }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "…백 선배님 타셨어요? 아, 오늘이구나." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "제 사수였어요. 제가 처음 몰던 날 옆에서 도시락을 드시더라고요. 전 물도 못 삼키겠는데." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "해마다 오늘 12석에 타세요. 한번은 인사하러 갔다가 혼났어요. 니 지금 운전 누구 시켜 놓고 왔냐고." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "2009년 고리굴 사고 때 그 차를 모신 분이에요. 지오 씨도 알죠, 그 사고." }
+      - say: { with: [], speakerName: "기관실 차재훈", sound: radio, text: "기관실. 원주 정시 출발, 23시 52분." }
+      - say: { with: [], speakerName: "지오", text: "기관사님. 4호차 12석 손님, 백성호 씨요. 아세요?" }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "…백 선배님 타셨어요? 아, 오늘이구나." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "제 사수였어요. 제가 처음 몰던 날 옆에서 도시락을 드시더라고요. 전 물도 못 삼키겠는데." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "해마다 오늘 12석에 타세요. 한번은 인사하러 갔다가 혼났어요. 니 지금 운전 누구 시켜 놓고 왔냐고." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "2009년 고리굴 사고 때 그 차를 모신 분이에요. 지오 씨도 알죠, 그 사고." }
       - say: { channel: thought, with: [], text: "무전기 버튼을 눌렀다가 뗀다. 대답 대신 잡음이 한 번 넘어갔다." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "이건 무전으로 할 얘기는 아닌데. 고리굴 3번 신호기, 지금도 가끔 깜박여요. 녹색이었다가 한 박자 빨간색. 위에 올리면 맨날 이상 없대요." }
-      - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "그때도 그랬어요?" }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "그건 저도 몰라요. 선배님이 그 얘기만 나오면 입을 닫으셔서. …지오 씨, 오늘 왜 이래요? 마지막 날이라 궁금한 게 많아졌어요?" }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "이건 무전으로 할 얘기는 아닌데. 고리굴 3번 신호기, 지금도 가끔 깜박여요. 녹색이었다가 한 박자 빨간색. 위에 올리면 맨날 이상 없대요." }
+      - say: { with: [], speakerName: "지오", text: "그때도 그랬어요?" }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "그건 저도 몰라요. 선배님이 그 얘기만 나오면 입을 닫으셔서. …지오 씨, 오늘 왜 이래요? 마지막 날이라 궁금한 게 많아졌어요?" }
       - say: { channel: thought, with: [], text: "근무 일지 뒷장을 편다. 찢었는데도 앞의 두 밤에 쓴 줄이 그대로 있다. 이 종이도 나처럼 돌아오는 모양이다." }
       - say: { channel: thought, with: [], text: "과속이라고 했다. 신문도, 법원도, 회사도. 그런데 그 터널 신호기가 지금도 깜박인다." }
       - goto: c3_dain
@@ -275,7 +275,7 @@ scenes:
   c3_knock:
     title: "00시 50분"
     actions:
-      - say: { channel: action, with: [], sound: clack, text: "누가 승무원실 문을 두드린다. 세 번. 예의 바르게." }
+      - say: { channel: action, with: [], sound: knock, text: "누가 승무원실 문을 두드린다. 세 번. 예의 바르게." }
       - say: { channel: dialogue, speakerName: "문 너머", with: [], text: "승무원님? 계세요? 아유, 늦은 시간에 죄송합니다." }
       - say: { channel: dialogue, speakerName: "문 너머", with: [], text: "혹시 분실물로 누런 종이봉투 하나 안 들어왔나 해서요. 4호차 아버님이 찾으셔서, 제가 대신." }
       - choice:

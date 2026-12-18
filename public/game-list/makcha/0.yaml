@@ -15,13 +15,13 @@ scenes:
       - say: { channel: thought, with: [], text: "자다 그랬네. 칠 년 만에 처음이다." }
       - say: { channel: thought, with: [], text: "안주머니가 따끔하다. 사직서 봉투 귀퉁이가 또 접혔다." }
       - bg: { id: shift, transition: dissolve, duration: 360 }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "기관실. 원주 정시 출발, 23시 52분." }
-      - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "승무원실 수신. 원주, 23시 52분. 객실 이상 없습니다." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "한지오 씨. 강릉 도착하면 바로 가요?" }
-      - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "기관사님. 이거 녹음돼요." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "그럼 남겨 둬요. 한지오 씨 마지막 근무 기념으로, 역 앞 국밥 두 그릇." }
-      - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "…계산은요?" }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "거기까지 녹음할 건 없고." }
+      - say: { with: [], speakerName: "기관실 차재훈", sound: radio, text: "기관실. 원주 정시 출발, 23시 52분." }
+      - say: { with: [], speakerName: "지오", text: "승무원실 수신. 원주, 23시 52분. 객실 이상 없습니다." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "한지오 씨. 강릉 도착하면 바로 가요?" }
+      - say: { with: [], speakerName: "지오", text: "기관사님. 이거 녹음돼요." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "그럼 남겨 둬요. 한지오 씨 마지막 근무 기념으로, 역 앞 국밥 두 그릇." }
+      - say: { with: [], speakerName: "지오", text: "…계산은요?" }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "거기까지 녹음할 건 없고." }
       - say: { channel: action, with: [], text: "무전이 끊긴다. 송신 버튼을 놓고 나서야 웃는다." }
       - say: { channel: thought, with: [], text: "저 집 순대는 늘 내 뚝배기에 다 옮겨 주면서." }
       - say: { channel: action, with: [], continueLabel: "검표를 나간다", text: "00시 05분. 단말기에 뜬 승객은 셋. 아까 창 너머로 센 머리는 넷이었다." }
@@ -299,7 +299,7 @@ scenes:
       - bg: { id: ledger, transition: cut }
       - say: { channel: action, with: [], text: "문이 맞물린다. 유리에 비친 내가 아직도 문 쪽을 보고 있다." }
       - bg: { id: shift, transition: dissolve, duration: 360 }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "미란 언니", sound: radio, text: "지오야, 4호차 연결부! 백 기사님이… 지오야, 사람 쓰러졌어!" }
+      - say: { with: [], speakerName: "미란 언니", sound: radio, text: "지오야, 4호차 연결부! 백 기사님이… 지오야, 사람 쓰러졌어!" }
       - music: pressure
       - bg: { id: floor, transition: cut }
       - say: { channel: action, with: [], text: "종이컵이 내 구두에 걸린다. 커피가 밑창으로 스민다. 흩어진 박하사탕 옆에 백성호의 손이 보인다." }
@@ -310,8 +310,8 @@ scenes:
       - say: { speakerName: 백성호, with: [], text: "…봉투." }
       - say: { speakerName: 지오, with: [], text: "제가 들을게요. 스물하나, 스물둘." }
       - say: { speakerName: 백성호, with: [], text: "봉투… 내 봉투…" }
-      - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "기관실, 승무원실! 4호차 연결부 응급환자, 의식 없음. 다음 역 정차 요청합니다!" }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "다음 역 강릉이에요! 솔재 방금 지났고, 고리굴 들어갑니다!" }
+      - say: { with: [], speakerName: "지오", text: "기관실, 승무원실! 4호차 연결부 응급환자, 의식 없음. 다음 역 정차 요청합니다!" }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "다음 역 강릉이에요! 솔재 방금 지났고, 고리굴 들어갑니다!" }
       - bg: { id: tunnel, transition: cut }
       - music: tunnel
       - say: { channel: action, with: [], text: "터널 벽이 무전 소리를 삼킨다. 내 목소리만 두 번씩 돌아온다." }
@@ -329,9 +329,9 @@ scenes:
       - say: { channel: card, with: [], unskippable: true, sound: rewind, text: "00:52 → 23:52\n한 시간 전, 원주" }
       - say: { channel: action, with: [], sound: pen, text: "덜컹. 무릎에서 볼펜이 굴러떨어진다." }
       - bg: { id: shift, transition: dissolve, duration: 360 }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "기관실. 원주 정시 출발, 23시 52분." }
+      - say: { with: [], speakerName: "기관실 차재훈", sound: radio, text: "기관실. 원주 정시 출발, 23시 52분." }
       - say: { channel: thought, with: [], text: "손이 안 펴진다. 방금까지 이 손으로 가슴을 누르고 있었는데. 왜 내가 여기 앉아 있지?" }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "한지오 씨. 강릉 도착하면 바로 가요?" }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "한지오 씨. 강릉 도착하면 바로 가요?" }
       - say: { channel: thought, with: [], text: "이 다음엔 국밥 두 그릇. 제발, 이번엔 다른 말 좀 해 봐요." }
       - bg: { id: aisle, transition: dissolve, duration: 360 }
       - say: { channel: action, with: [], continueLabel: "4호차로 달려간다", text: "3호차에서 노트북 닫히는 소리. 카페칸에서 “지오야아.” 대답할 틈이 없다." }

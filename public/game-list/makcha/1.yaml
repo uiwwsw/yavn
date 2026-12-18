@@ -228,8 +228,8 @@ scenes:
   c2_accuse_miran:
     title: "잘못 짚은 이름"
     actions:
-      - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "카페칸 판매원이 4호차 승객 음료에 뭔가 넣은 것 같습니다. 강릉역 경찰 요청합니다." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "…네? 미란 선배를요? 지오 씨, 그거 확실해요? 선배 23년이에요." }
+      - say: { with: [], speakerName: "지오", text: "카페칸 판매원이 4호차 승객 음료에 뭔가 넣은 것 같습니다. 강릉역 경찰 요청합니다." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "…네? 미란 선배를요? 지오 씨, 그거 확실해요? 선배 23년이에요." }
       - say: { speakerName: 미란, with: [], text: "지오야. 무전 끄고 나 좀 봐. 너 진짜 내가 그랬다고 생각해?" }
       - say: { channel: action, with: [], text: "무전기를 내린다. 언니가 내 대답을 기다린다. 끝내 눈을 못 맞췄다." }
       - bg: { id: floor, transition: cut }

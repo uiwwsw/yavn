@@ -87,12 +87,12 @@ scenes:
     actions:
       - set: { d_radio: true, l_radio_police: true }
       - add: { left_a: -3 }
-      - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", sound: radio, text: "기관사님. 사담 아니고 업무예요. 두 개만 부탁할게요." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "오, 지오 씨가 먼저 무전을. 오늘 눈 오겠네. 말씀하세요." }
-      - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "강릉역에 철도경찰 대기 요청해 주세요. 4호차 승객, 독극물 의심." }
-      - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "그리고 오늘 고리굴 3번 신호기 기록, 지우지 말고 저장해 두세요. 누가 지우라고 해도요." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "…" }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", text: "기관실 수신. 경찰 요청, 3번 신호기 기록 보존. 장난 아닌 거 목소리로 압니다." }
+      - say: { with: [], speakerName: "지오", sound: radio, text: "기관사님. 사담 아니고 업무예요. 두 개만 부탁할게요." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "오, 지오 씨가 먼저 무전을. 오늘 눈 오겠네. 말씀하세요." }
+      - say: { with: [], speakerName: "지오", text: "강릉역에 철도경찰 대기 요청해 주세요. 4호차 승객, 독극물 의심." }
+      - say: { with: [], speakerName: "지오", text: "그리고 오늘 고리굴 3번 신호기 기록, 지우지 말고 저장해 두세요. 누가 지우라고 해도요." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "…" }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "기관실 수신. 경찰 요청, 3번 신호기 기록 보존. 장난 아닌 거 목소리로 압니다." }
       - say: { channel: thought, with: [], text: "이유를 묻지 않았다. 사수가 그랬다던가. 막차에서 무전으로 이상한 소리 하는 사람은 일단 믿어 주라고." }
       - goto: c5_hub
 
@@ -526,7 +526,7 @@ scenes:
       - add: { truth: 1 }
       - say: { speakerName: 지오, with: [], text: "2009년 11월 13일, 고리굴 3번 신호기 이상 없음. 점검자 강태우. 다음 날 00시 52분, 그 신호가 진입 직후에 빨개졌어요." }
       - say: { speakerName: 지오, with: [], text: "처음 보는 노인이요? 이 사람이 15년 동안 들고 다닌 게 당신 서명이에요." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", when: { var: l_radio_police, op: eq, value: true }, text: "기관실입니다. 오늘 3번 신호기 기록, 저장해 놨습니다. 지우라는 연락은 아직 없네요." }
+      - say: { with: [], speakerName: "기관실 차재훈", when: { var: l_radio_police, op: eq, value: true }, text: "기관실입니다. 오늘 3번 신호기 기록, 저장해 놨습니다. 지우라는 연락은 아직 없네요." }
       - goto: c5_end
 
   c5_end:
@@ -579,7 +579,7 @@ scenes:
     actions:
       - music: memory
       - say: { channel: action, with: [], text: "창밖에 불빛 하나가 지나간다. 터널 출구의 표지등이다. 산 위로 달이 보인다." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "고리굴 통과했습니다. 00시 53분. …다들 괜찮으시죠?" }
+      - say: { with: [], speakerName: "기관실 차재훈", sound: radio, text: "고리굴 통과했습니다. 00시 53분. …다들 괜찮으시죠?" }
       - bg: { id: dawn, transition: dissolve, duration: 1200 }
       - say: { channel: action, with: [], text: "강릉역. 넥타이는 승강장을 가로질러 택시 승강장으로 걸어간다. 한 번도 뒤돌아보지 않는다." }
       - say: { channel: thought, with: [], when: { var: truth, op: lte, value: 3 }, text: "붙잡을 말이 모자랐다. 네 번 중에 한 번은 그가 웃으면서 빠져나갔다." }
@@ -595,7 +595,7 @@ scenes:
       - say: { channel: thought, with: [], text: "숫자를 센다. 쉰둘. 쉰셋." }
       - music: memory
       - say: { channel: action, with: [], text: "창밖에 불빛 하나가 지나간다. 터널 출구의 표지등이다. 산이 보인다. 산 위로 달이 보인다." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "고리굴 통과했습니다. 00시 53분." }
+      - say: { with: [], speakerName: "기관실 차재훈", sound: radio, text: "고리굴 통과했습니다. 00시 53분." }
       - say: { speakerName: 할머니, with: [], text: "아이고, 나왔네. 김밥 먹을 사람?" }
       - bg: { id: aisle, transition: dissolve, duration: 800 }
       - say: { channel: action, with: [], text: "4호차로 간다. 천장을 올려다본다. 형광등 일곱 개가 다 켜져 있다." }
@@ -618,6 +618,6 @@ scenes:
       - say: { speakerName: 백성호, with: [], text: "…그래. 니한테 먼저 얘기했어야 했는데." }
       - say: { speakerName: 지오, with: [], text: "제가 물어볼 게 많아요. 국밥집 가는 길에 천천히 얘기해 주세요." }
       - say: { channel: action, with: [], text: "제복 안주머니를 만진다. 사직서가 일지 자리에 혼자 남아 있다. 반으로 접힌 채." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "지오 씨. 국밥 두 그릇, 이거 계산은 누가 해요?" }
-      - say: { channel: message, thread: 기관실 무전, side: me, speakerName: "지오", text: "다음 주 막차에서 살게요." }
+      - say: { with: [], speakerName: "기관실 차재훈", sound: radio, text: "지오 씨. 국밥 두 그릇, 이거 계산은 누가 해요?" }
+      - say: { with: [], speakerName: "지오", text: "다음 주 막차에서 살게요." }
       - ending: terminus

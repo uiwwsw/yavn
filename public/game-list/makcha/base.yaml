@@ -70,71 +70,57 @@ assets:
     지오:
       name: "승무원 한지오"
       placement: prompt-top
-      base: assets/char/jio.svg
+      base: assets/bg/shift.webp
       facing: front
       defaultFraming: portrait
       framings:
         portrait: { scale: 1, cropBottom: 0.3 }
         full: { scale: 1 }
       defaultDelivery: calm
-      emotions:
-        think: assets/char/jio-think.svg
-        shock: assets/char/jio-shock.svg
-        resolve: assets/char/jio-resolve.svg
     백성호:
       name: "백성호"
       placement: prompt-top
-      base: assets/char/baek.svg
+      base: assets/bg/mint.webp
       facing: front
       defaultFraming: portrait
       framings:
         portrait: { scale: 1, cropBottom: 0.3 }
         full: { scale: 1 }
       defaultDelivery: neutral
-      emotions:
-        soft: assets/char/baek-soft.svg
-        pain: assets/char/baek-pain.svg
     미란:
       name: "오미란"
       placement: prompt-top
-      base: assets/char/miran.svg
+      base: assets/bg/counter.webp
       facing: front
       defaultFraming: portrait
       framings:
         portrait: { scale: 1, cropBottom: 0.3 }
         full: { scale: 1 }
       defaultDelivery: neutral
-      emotions:
-        worried: assets/char/miran-worried.svg
-        tears: assets/char/miran-tears.svg
     강태우:
       name: "강태우"
       placement: prompt-top
-      base: assets/char/kang.svg
+      base: assets/bg/suit.webp
       facing: front
       defaultFraming: portrait
       framings:
         portrait: { scale: 1, cropBottom: 0.3 }
         full: { scale: 1 }
       defaultDelivery: calm
-      emotions:
-        cold: assets/char/kang-cold.svg
     다인:
       name: "서다인"
       placement: prompt-top
-      base: assets/char/dain.svg
+      base: assets/bg/student.webp
       facing: front
       defaultFraming: portrait
       framings:
         portrait: { scale: 1, cropBottom: 0.3 }
         full: { scale: 1 }
       defaultDelivery: nervous
-      emotions:
-        scared: assets/char/dain-scared.svg
     할머니:
       name: "마정숙 할머니"
       placement: prompt-top
-      base: assets/char/grandma.svg
+      base: assets/bg/witness.webp
       facing: front
       defaultFraming: portrait
       framings:
@@ -159,6 +145,7 @@ assets:
     cup: assets/sfx/cup.wav
     wrapper: assets/sfx/wrapper.wav
     clack: assets/sfx/clack.wav
+    knock: assets/sfx/knock.wav
     radio: assets/sfx/radio.wav
     note: assets/sfx/note.wav
     alarm: assets/sfx/alarm.wav
