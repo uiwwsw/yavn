@@ -1311,7 +1311,7 @@
 
 /* Leave the train window visible behind the dialogue. */
 @media (forced-colors: none) and (prefers-contrast: no-preference) {
-  .app[data-ui-template='cinematic-noir'] .stage-content-frame .dialog-box:not(.channel-message, .channel-card, .has-choice-gate, .has-exploration):not(:has(.input-gate-form)) {
+  .app[data-ui-template='cinematic-noir'] .stage-content-frame .dialog-box:not(.channel-message, .channel-card, .has-exploration):not(:has(.input-gate-form)) {
     --game-text: #fff7e8;
     --game-accent: #efc088;
     --game-muted: #cac4ba;
@@ -1344,5 +1344,71 @@
     background: #392f24;
     border-color: #c09a6a;
     color: #fff3dd;
+  }
+  .app[data-ui-template='cinematic-noir'] .dialog-action-button:hover {
+    background: #2a1f18;
+    border-color: #b88c5a;
+    color: #fff8ec;
+  }
+}
+
+/* cinematic-noir HUD phone-avatar: 36px desktop, 32px mobile, thin champagne gold border */
+.app[data-ui-template='cinematic-noir'] .hud-pov .phone-avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid #d4b87a;
+  border-radius: 50%;
+}
+@media (max-width: 768px) {
+  .app[data-ui-template='cinematic-noir'] .hud-pov .phone-avatar {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* phone-avatar-art: original face is 50% width, 27% height, so scale 1.95 from center top, shifted slightly left/up */
+.app[data-ui-template='cinematic-noir'] .hud-pov .phone-avatar-art {
+  object-fit: cover;
+  object-position: center top;
+  transform-origin: 50% 27%;
+  transform: translate(-15%, 14%) scale(1.95);
+}
+
+/* cinematic-noir choice gate: dark translucent navy background, ivory text, gold accent */
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  .app[data-ui-template='cinematic-noir'] .dialog-box.has-choice-gate:not(.has-exploration) {
+    --game-text: #fff7e8;
+    --game-accent: #efc088;
+    --game-accent-ink: #15110d;
+    --game-muted: #cac4ba;
+    --game-soft: #ffffff14;
+    --game-paper: #11171d;
+    --game-line: #dbc49a30;
+    --game-line-strong: #dbc49a66;
+  }
+  .app[data-ui-template='cinematic-noir'] .dialog-box.has-choice-gate:not(.has-exploration) .choice-gate-option {
+    color: #fff7e8;
+    background: linear-gradient(105deg, #0a1017f5, #0c141de6 72%, #10151bde);
+    border: 1px solid #dbc49a30;
+    box-shadow: 0 4px 16px #0005;
+  }
+  .app[data-ui-template='cinematic-noir'] .dialog-box.has-choice-gate:not(.has-exploration) .choice-gate-option:hover:not(:disabled) {
+    border-color: #efc088;
+    background: linear-gradient(105deg, #0f1822f5, #12202df5 72%, #162633de);
+    box-shadow: inset 3px 0 #efc088, 0 6px 20px #0007;
+  }
+  .app[data-ui-template='cinematic-noir'] .dialog-box.has-choice-gate:not(.has-exploration) .choice-gate-option:focus-visible {
+    outline: 2px solid #efc088;
+    outline-offset: 2px;
+  }
+  .app[data-ui-template='cinematic-noir'] .dialog-box.has-choice-gate:not(.has-exploration) .choice-gate-option-index {
+    color: #efc088;
+  }
+  .app[data-ui-template='cinematic-noir'] .dialog-box.has-choice-gate:not(.has-exploration) .choice-gate-option-text {
+    color: #fff7e8;
+  }
+  .app[data-ui-template='cinematic-noir'] .dialog-box.has-choice-gate:not(.has-exploration) .choice-gate-option-mark {
+    color: #efc088;
   }
 }

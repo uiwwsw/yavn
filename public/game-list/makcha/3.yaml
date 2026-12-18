@@ -131,7 +131,7 @@ scenes:
       - say: { channel: action, with: [], text: "창이 까매진다. 레일 소리가 벽에 맞고 돌아온다. 일지 모서리가 갈비뼈를 찌른다. 숫자를 센다. 쉰하나. 쉰둘." }
       - music: memory
       - say: { channel: action, with: [], text: "그리고 창밖에 불빛 하나가 지나간다. 터널 출구의 표지등이다." }
-      - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "고리굴 통과했습니다. 00시 53분." }
+      - say: { with: [], speakerName: "기관실 차재훈", sound: radio, text: "고리굴 통과했습니다. 00시 53분." }
       - say: { channel: thought, with: [], text: "53분. 처음 보는 숫자다." }
       - set: { journal_safe: true }
       - bg: { id: counter, transition: cut }
