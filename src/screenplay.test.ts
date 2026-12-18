@@ -179,7 +179,7 @@ describe('screenplay playback', () => {
   });
 
   // Picks by option text in order; stops at an ending, a game over or the chapter's last line.
-  const LAST_LINE = '00시 47분까지 55분. 이번엔 검표 시간까지 기다리지 않는다.';
+  const LAST_LINE = '이번엔 엄마가 어디 있는지부터 묻자.';
   async function play(url: string, picks: string[]) {
     void loadGameFromUrl(url);
     await vi.advanceTimersByTimeAsync(3000);
@@ -202,34 +202,38 @@ describe('screenplay playback', () => {
     return { seen, state: useVNStore.getState() };
   }
 
-  const round = ['3호차 창가, 넥타이 맨 남자', '카페칸', '4호차 11석, 보따리 든 할머니', '4호차 13석, 휴대폰 든 아이', '강릉 가기 전에 다시 오겠다고 한다',
-    '4호차 12석, 창가의 노인', '받는다', '승무원실로 돌아간다', '담요를 들고 간다'];
+  const picks = ['“엄마?”', '수화기 너머의 소리를 듣는다', '미란에게 4호차 확인을 부탁한다', '엄마한테 오늘 날짜를 묻는다', '가방을 돌려받는다'];
 
   it('plays 막차 1장 from the screenplay with the same lines as the YAML chapter', async () => {
-    const picks = [...round, '문이 닫히기를 기다린다', '다른 손님이 산 두 잔 중 하나가 12석에 갔다'];
-    const original = await play('http://test/game-list/makcha/', ['굴러온 종이컵 옆에 적힌 숫자', ...picks]);
+    const original = await play('http://test/game-list/makcha/', picks);
     const scripted = await play('http://test/script/', picks);
     expect(scripted.seen.length).toBeGreaterThan(90);
-    // Full-screen cards advance on their own in the YAML chapter and on a click in the screenplay,
-    // so they are compared by presence only; every other line must match in order.
-    const lines = (seen: string[]) => seen.filter((text) => !/^(00:47\n4호차|55분 전\n23:52 · 원주|손바닥 밑에서\n무언가 멈췄다\.)$/.test(text));
+    const lines = (seen: string[]) => seen.filter((text) => !/^(11월 14일 23시|00시 19분|00시 42분|00시 51분|23시 52분)/.test(text));
     expect(lines(scripted.seen)).toEqual(lines(original.seen));
-    expect(scripted.state.resolvedEndingId).toBe('다음 밤으로');
-    expect(scripted.state.routeVars).toMatchObject({ 형광등: 6, '사탕을 받았다': true });
+    expect(scripted.state.resolvedEndingId).toBe('다음 통화');
+    expect(scripted.state.routeVars).toMatchObject({ 통화: 2 });
   }, 60000);
 
   it('reaches the same early ending', async () => {
-    const scripted = await play('http://test/script/', [...round, '내린다']);
+    const scripted = await play('http://test/script/', [...picks.slice(0, -1), '미란에게 전화를 맡기고 내린다']);
     expect(scripted.state.resolvedEndingId).toBe('내린 사람');
   }, 60000);
 
-  it('keeps the exit locked until the passenger and witness are checked', async () => {
+  it('locks the date question until the line and car have both been checked', async () => {
     void loadGameFromUrl('http://test/script/');
     await vi.advanceTimersByTimeAsync(3000);
-    for (let step = 0; step < 200 && !useVNStore.getState().choiceGate.active; step += 1) { handleAdvance(true); await vi.advanceTimersByTimeAsync(400); }
-    const gate = useVNStore.getState().choiceGate;
-    expect(useVNStore.getState().error?.message).toBeUndefined();
-    expect(gate.options.map((option) => option.text)).toContain('승무원실로 돌아간다');
-    expect(gate.lockedOptionIndexes).toEqual([5]);
+    for (let step = 0; step < 200; step += 1) {
+      const state = useVNStore.getState();
+      if (state.choiceGate.active && !state.busy) {
+        if (state.choiceGate.options.length === 3) {
+          expect(state.choiceGate.options[2].text).toBe('엄마한테 오늘 날짜를 묻는다');
+          expect(state.choiceGate.lockedOptionIndexes).toEqual([2]);
+          return;
+        }
+        submitChoiceOption(0, true);
+      } else handleAdvance(true);
+      await vi.advanceTimersByTimeAsync(400);
+    }
+    throw new Error('missing verification choice');
   }, 60000);
 });
