@@ -74,8 +74,8 @@ scenes:
     actions:
       - bg: { id: counter, transition: dissolve, duration: 400 }
       - say: { channel: action, with: [], text: "23시 58분. 언니가 종이컵 두 개를 포개서 도로 꽂는다." }
-      - say: { speakerName: 지오, with: [], text: "두 잔, 누가 시켰어요?" }
-      - say: { speakerName: 미란, with: [], text: "아직. 넥타이 맨 양반이 이따 두 잔 사러 온대. 뚜껑 있냐고 두 번을 묻더라." }
+      - say: { speakerName: 지오, with: [], text: "언니, 방금 커피 두 잔 나갔어요?" }
+      - say: { speakerName: 미란, with: [], text: "아직 안 나갔어. 저기 넥타이 맨 양반이 이따 온대. 뚜껑 있냐고 두 번이나 묻더라." }
       - say: { channel: record, with: [], text: "승무 수첩 · 23:58\n넥타이 맨 남자가 커피 두 잔을 사러 오겠다고 했다. 뚜껑이 있는지 두 번 물었다." }
       - goto: c2_seat
 
@@ -171,12 +171,12 @@ scenes:
       - say: { speakerName: 미란, with: [], text: "두 잔 다 들고 가시게요? 잠깐만요. 종이 받침 찾아볼게요." }
       - say: { channel: action, with: [], when: { var: cup_lead, op: eq, value: false }, text: "강태우가 계산대 위에 팔을 얹는다. 소매에서 흰 실이 늘어진다. 다인이 액정 위를 문지르던 자리다." }
       - say: { speakerName: 강태우, with: [], when: { var: cup_lead, op: eq, value: true }, text: "뚜껑은 두 번째 잔에만요. 제가 마실 건 그냥 주세요." }
-      - say: { channel: action, with: [], text: "언니가 커피를 내린다. 넥타이는 설탕 스틱을 한 움큼 집는다. 카드로 계산한다. 영수증이 혀처럼 나오고, 언니가 그걸 뜯어 통에 꽂는다." }
+      - say: { channel: action, with: [], text: "카드를 돌려받은 강태우가 설탕을 한 움큼 집어 간다. 미란 언니는 보지도 않고 영수증을 뜯어 통에 꽂는다." }
       - say: { channel: thought, with: [], text: "쓰러진 노인 곁의 컵. 커피를 내린 사람은 언니다. 그리고 첫 번째 밤, 언니는 무전으로 ‘백 기사님’이라고 했다. 승무원들끼리 쓰는 말이다." }
       - say: { speakerName: 지오, with: [], text: "언니, 4호차 할아버지 아세요?" }
       - say: { speakerName: 미란, with: [], text: "…응? 누구?" }
       - say: { speakerName: 지오, with: [], text: "백성호 씨요." }
-      - say: { speakerName: 미란, with: [], text: "백 기사님이 왜? …아니, 나도 이름만 알지. 너 방금 이름 얘기했잖아." }
+      - say: { speakerName: 미란, with: [], text: "백 기사님이 왜? 어디 편찮으시대?" }
       - say: { channel: action, with: [], text: "나는 기사님이라고 안 했다. 언니 손가락이 파란 줄이 간 컵 손잡이 안에서 빙빙 돈다." }
       - goto: c2_cafe_choice
 
@@ -200,7 +200,7 @@ scenes:
               goto: c2_accuse_miran
             - text: "4호차로 간다"
               requires: { var: c2_seen_receipt, op: eq, value: true }
-              lockedText: "누가 계산했는지 확인하자."
+              lockedText: "영수증에 이름이 찍혔을까?"
               goto: c2_two_cups
 
   c2_check_order:
@@ -223,10 +223,10 @@ scenes:
     actions:
       - set: { c2_seen_receipt: true }
       - say: { channel: record, with: [], text: "00:21 아메리카노 2 · 카드 · 강*우" }
-      - say: { speakerName: 미란, with: [], text: "야, 그건 또 왜 가져가? 너 요즘 영수증 모으니? 연말정산이야?" }
-      - say: { speakerName: 지오, with: [], text: "분실물이에요." }
+      - say: { speakerName: 미란, with: [], text: "지오야, 그거 버리면 안 돼. 나 이따 마감할 때 맞춰 봐야 돼." }
+      - say: { speakerName: 지오, with: [], text: "사진만 찍고 도로 꽂아 놓을게요." }
       - get: k_receipt
-      - say: { channel: thought, with: [], text: "커피를 내린 건 언니다. 돈을 낸 건 언니가 아니다. 강, 별표, 우. 명함에 있던 이름이다." }
+      - say: { channel: thought, with: [], text: "강, 한 글자 비고, 우. 주머니에서 아까 받은 명함을 꺼내 나란히 놓았다." }
       - goto: c2_follow
 
   c2_follow:
@@ -246,7 +246,7 @@ scenes:
     title: "잘못 짚은 이름"
     actions:
       - say: { with: [], speakerName: "지오", text: "카페칸 판매원이 4호차 승객 음료에 뭔가 넣은 것 같습니다. 강릉역 경찰 요청합니다." }
-      - say: { with: [], speakerName: "기관실 차재훈", text: "…네? 미란 선배를요? 지오 씨, 그거 확실해요? 선배 23년이에요." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "잠깐만요. 미란 선배가요? 지오 씨가 직접 봤어요?" }
       - say: { speakerName: 미란, with: [], text: "지오야. 무전 끄고 나 좀 봐. 너 진짜 내가 그랬다고 생각해?" }
       - say: { channel: action, with: [], text: "무전기를 내린다. 언니가 내 대답을 기다린다. 끝내 눈을 못 맞췄다." }
       - bg: { id: floor, transition: cut }
