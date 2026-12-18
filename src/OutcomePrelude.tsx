@@ -54,7 +54,7 @@ export function OutcomePrelude({ kind, title, message, epilogue, background, ton
           {continueDetail && <small className="vs-outcome-detail">{continueDetail}</small>}
         </button>
         {secondary && <div className="vs-outcome-actions">{secondary}</div>}
-        <p className="outcome-footnote">{footnote ?? (kind === 'gameOver' ? '지나온 선택에서 이야기를 다시 이어갈 수 있습니다.' : '이 결말은 당신의 선택으로 완성되었습니다.')}</p>
+        <p className="outcome-footnote">{footnote ?? (kind === 'gameOver' ? '지나온 선택에서 이야기를 다시 이어갈 수 있습니다.' : '이야기가 끝났습니다. 지도에서 다시 선택할 장면을 고를 수 있습니다.')}</p>
       </div>
     </section>
   );

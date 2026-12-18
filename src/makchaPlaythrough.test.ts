@@ -210,9 +210,10 @@ describe('막차 full playthrough', () => {
   it('rewinds the last night when the journal is left in the golf bag', async () => {
     await start();
     const route: Route = { ...best, c5_hub: '00시 10분을 기다린다', c5_shelf: '카페칸에서 기다린다', c5_jacket: '00시 21분 영수증을 기다린다', c5_r1: '할 말이 없다', c5_r2: '할 말이 없다', c5_r3: '할 말이 없다', c5_r4: '할 말이 없다' };
-    const { state, picked } = await play(route);
+    const { state, picked, seen } = await play(route);
     // Every retry of the last night fails the same way until the lights run out.
     expect(state.resolvedEndingId, picked.join('\n')).toBe('endless');
     expect(picked.filter((entry) => entry.startsWith('c5_hub=')).length).toBe(3);
+    expect(seen.join(' ')).toContain('이 밤을 기억하는 건 나뿐이다');
   }, 60000);
 });
