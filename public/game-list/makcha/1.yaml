@@ -45,7 +45,7 @@ scenes:
       - choice:
           key: c2_dispatch
           desk: { kind: rail, title: "23:52 원주 · 순찰 경로", notes: ["직행 23:56 도착 · 12석 앞 대화", "경유 00:02 도착 · 카페칸 주문"] }
-          prompt: "23:52 · 백성호가 쓰러지기까지 55분\n커피를 준비하는 손과 12석의 손님. 한쪽만 지켜볼 수 있다."
+          prompt: "12석에 커피를 건넨 손님을 찾자. 주문할 때와 처음 말을 걸 때, 한쪽만 볼 수 있다."
           with: []
           options:
             - text: "4호차로 직행한다 (4분)"
@@ -82,7 +82,7 @@ scenes:
     title: "4호차 12석"
     actions:
       - bg: { id: mint, transition: dissolve, duration: 400 }
-      - say: { speakerName: 백성호, with: [], text: "검표는 아직 아이제? 아까 지나가는 거 봤는데." }
+      - say: { speakerName: 백성호, with: [], text: "검표할라꼬? 표는 여기 물병 밑에 있소." }
       - say: { channel: record, with: [], when: { var: patrol, op: eq, value: "cafe" }, text: "00:02 · 4호차 도착. 백성호가 쓰러지기까지 45분. 맞은편 자리는 비어 있다." }
       - say: { channel: record, with: [], when: { var: patrol, op: eq, value: "seat" }, text: "23:56 · 4호차 도착. 백성호가 쓰러지기까지 51분." }
       - goto: c2_inspect
@@ -92,20 +92,17 @@ scenes:
     actions:
       - choice:
           key: c2_seat
-          presentation: explore
-          prompt: "12석. 노인이 눈치채기 전에 살펴보자."
+          prompt: "백성호가 쓰러진 이유는 뭘까? 선반의 봉투에 손을 대면 더는 이 자리를 살피기 어렵다."
           with: []
           options:
             - text: "탁자 위 약통"
-              at: { x: 38, y: 64 }
               when: { var: c2_seen_pills, op: eq, value: false }
               goto: c2_pills
             - text: "선반의 종이봉투"
-              at: { x: 62, y: 18 }
               goto: c2_bag
             - text: "자리를 뜬다"
               requires: { var: c2_seen_pills, op: eq, value: true }
-              lockedText: "쓰러진 이유부터 알아야 한다."
+              lockedText: "약통이나 봉투 중 하나를 확인하자."
               goto: c2_kang_visit
 
   c2_pills:
@@ -129,7 +126,8 @@ scenes:
       - say: { speakerName: 백성호, with: [], text: "그거는 손대지 마라. 내 끼다. 니 같은 아가 볼 기 아이다." }
       - say: { speakerName: 지오, with: [], text: "…죄송합니다. 떨어질 것 같아서요." }
       - say: { channel: thought, with: [], text: "봉투. 숨이 넘어가면서 찾은 게 저거였다. 커피도 아니고 사람도 아니고, 저 누런 봉투." }
-      - goto: c2_inspect
+      - say: { speakerName: 백성호, with: [], text: "표 봤으면 이제 가소. 내가 짐은 알아서 챙길 테니까." }
+      - goto: c2_kang_visit
 
   c2_kang_visit:
     title: "00시 10분"
@@ -139,9 +137,11 @@ scenes:
       - say: { channel: action, with: [], text: "유리문 틈으로 말이 조각조각 새어 나온다. ‘…아버님, 15년이야. 이제 좀 편히…’ 노인이 창 쪽으로 고개를 돌린다." }
       - say: { channel: action, with: [], text: "넥타이가 웃으며 일어나 이쪽으로 걸어온다. 나를 지나치며 고개를 꾸벅한다." }
       - say: { speakerName: 강태우, with: [], text: "하하, 아버님이 보통 아니시네. 명함도 안 받으세요." }
-      - say: { speakerName: 지오, with: [], text: "유리문 틈으로 몇 마디가 들린다. “아버님, 벌써 15년이잖아요. 이제 그만…” 노인이 창 쪽으로 고개를 돌린다." }
+      - say: { speakerName: 지오, with: [], text: "방금 15년이라고 하셨죠. 두 분 아는 사이세요?" }
       - say: { speakerName: 강태우, with: [], text: "아뇨, 아뇨. 옛날 사고 건으로 좀 여쭤볼 게 있었는데. 보험 일이 원래 이래요. 남의 옛날 얘기 캐는 거. 욕먹는 직업이죠." }
-      - say: { channel: thought, with: [], text: "손해사정사라고 했다. 강릉에 새벽 골프를 치러 간다고 했다. 그런데 이 시간에, 이 칸에서, 옛날 사고 얘기를 하고 있다." }
+      - say: { channel: action, with: [], text: "남자가 내 손에 명함을 쥐여 준다." }
+      - say: { speakerName: 강태우, with: [], text: "손해사정사 강태웁니다. 강릉에 골프 치러 가는 길에 일까지 하게 생겼네요." }
+      - say: { channel: thought, with: [], when: { var: c1_kang, op: eq, value: true }, text: "손해사정사라고 했다. 강릉에 새벽 골프를 치러 간다고 했다. 그런데 이 시간에, 이 칸에서, 옛날 사고 얘기를 하고 있다." }
       - goto: c2_grandma
 
   c2_grandma:
@@ -167,7 +167,9 @@ scenes:
     actions:
       - bg: { id: counter, transition: dissolve, duration: 400 }
       - say: { speakerName: 강태우, with: [], text: "사장님, 아메리카노 두 잔이요. 하나는 4호차 아버님 갖다 드리려고요. 아까 제가 좀 무례했던 것 같아서, 하하." }
-      - say: { speakerName: 미란, with: [], text: "어머어머, 요즘 그런 손님 없는데. 근데 저 사장 아니고 그냥 직원이에요, 호호. 사장이면 이 시간에 여기 있겠어요?" }
+      - say: { speakerName: 미란, with: [], text: "두 잔 다 들고 가시게요? 잠깐만요. 종이 받침 찾아볼게요." }
+      - say: { channel: action, with: [], when: { var: cup_lead, op: eq, value: false }, text: "강태우가 계산대 위에 팔을 얹는다. 소매에서 흰 실이 늘어진다. 다인이 액정 위를 문지르던 자리다." }
+      - say: { speakerName: 강태우, with: [], when: { var: cup_lead, op: eq, value: true }, text: "뚜껑은 두 번째 잔에만요. 제가 마실 건 그냥 주세요." }
       - say: { channel: action, with: [], text: "언니가 커피를 내린다. 넥타이는 설탕 스틱을 한 움큼 집는다. 카드로 계산한다. 영수증이 혀처럼 나오고, 언니가 그걸 뜯어 통에 꽂는다." }
       - say: { channel: thought, with: [], text: "쓰러진 노인 곁의 컵. 커피를 내린 사람은 언니다. 그리고 첫 번째 밤, 언니는 무전으로 ‘백 기사님’이라고 했다. 승무원들끼리 쓰는 말이다." }
       - say: { speakerName: 지오, with: [], text: "언니, 4호차 할아버지 아세요?" }
@@ -181,7 +183,7 @@ scenes:
     actions:
       - choice:
           key: c2_cafe
-          prompt: "언니는 그 노인을 안다. 커피는 언니 손을 거쳤다."
+          prompt: "강태우는 방금 실랑이한 게 미안해서 커피를 산다고 했다. 어디부터 확인할까?"
           options:
             - text: "두 잔을 미리 주문한 시각을 묻는다"
               when: { all: [{ var: patrol, op: eq, value: "cafe" }, { var: c2_seen_receipt, op: eq, value: false }] }
