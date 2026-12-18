@@ -26,7 +26,6 @@ scenes:
       - set: { l_dain_trust: false, l_badge_seen: false, l_video: false }
       - bg: { id: ledger, transition: cut }
       - music: rail
-      - say: { channel: card, with: [], text: "23:52\n원주", autoAdvance: 1400 }
       - say: { channel: record, with: [], when: { var: lights, op: eq, value: 7 }, text: "4호차 천장. 형광등 일곱 개 중 일곱 개가 켜져 있다." }
       - say: { channel: record, with: [], when: { var: lights, op: eq, value: 6 }, text: "4호차 천장. 형광등 일곱 개 중 여섯 개가 켜져 있다." }
       - say: { channel: record, with: [], when: { var: lights, op: eq, value: 5 }, text: "4호차 천장. 형광등 일곱 개 중 다섯 개가 켜져 있다." }
@@ -34,7 +33,7 @@ scenes:
       - say: { channel: record, with: [], when: { var: lights, op: eq, value: 3 }, text: "4호차 천장. 형광등 일곱 개 중 세 개가 켜져 있다." }
       - say: { channel: record, with: [], when: { var: lights, op: eq, value: 2 }, text: "4호차 천장. 형광등 일곱 개 중 두 개가 켜져 있다." }
       - say: { channel: record, with: [], when: { var: lights, op: eq, value: 1 }, text: "4호차 천장. 형광등 일곱 개 중 한 개가 켜져 있다." }
-      - say: { channel: thought, with: [], text: "볼펜이 무릎에서 구르기 전에 잡는다. 무전기 쪽으로 손을 뻗는다. 셋, 둘, 하나." }
+      - say: { channel: thought, with: [], sound: pen, text: "굴러가는 볼펜을 잡는다. 하나, 둘, 셋. 정확히 셋에 무전기가 울린다." }
       - goto: c3_radio
 
   c3_radio:
@@ -149,9 +148,10 @@ scenes:
     title: "00시 33분"
     actions:
       - bg: { id: aisle, transition: dissolve, duration: 400 }
-      - say: { channel: action, with: [], continueLabel: "수레에 걸린 척 컵을 친다", text: "00시 33분. 노인이 컵을 든다. 세 번째라 몸이 먼저 안다." }
+      - say: { channel: action, with: [], continueLabel: "수레에 걸린 척 컵을 친다", text: "00시 33분. 할아버지가 컵을 든다. 이번엔 뚜껑에 손이 닿기도 전에 수레를 민다." }
       - set: { l_spilled: true }
-      - say: { speakerName: 백성호, with: [], delivery: shout, text: "아이고, 이기 머꼬!" }
+      - bg: { id: spill, transition: cut }
+      - say: { speakerName: 백성호, with: [], delivery: shout, sound: cup, text: "아이고, 이기 머꼬!" }
       - say: { channel: thought, with: [], text: "물수건은 벌써 내 손에 있다. 사과는 바지를 닦아 드리면서 하기로 한다." }
       - goto: c3_video
 
@@ -218,9 +218,10 @@ scenes:
 
   c3_retry_shelf_go:
     actions:
-      - bg: { id: ledger, transition: cut }
+      - music: null
+      - bg: { id: rewind, transition: cut }
+      - say: { channel: action, with: [], unskippable: true, continueLabel: "이번엔 숨어서 지켜본다", sound: rewind, text: "원주 출발 방송이다. 또 한 시간을 잃었다. 내가 선반을 지키니까 강태우가 그냥 지나갔다." }
       - music: rail
-      - say: { channel: card, with: [], text: "23:52\n원주", autoAdvance: 1400 }
       - say: { channel: record, with: [], when: { var: lights, op: eq, value: 7 }, text: "4호차 천장. 형광등 일곱 개 중 일곱 개가 켜져 있다." }
       - say: { channel: record, with: [], when: { var: lights, op: eq, value: 6 }, text: "4호차 천장. 형광등 일곱 개 중 여섯 개가 켜져 있다." }
       - say: { channel: record, with: [], when: { var: lights, op: eq, value: 5 }, text: "4호차 천장. 형광등 일곱 개 중 다섯 개가 켜져 있다." }
@@ -235,13 +236,15 @@ scenes:
 
   c3_hide_baggage:
     actions:
+      - music: pressure
       - bg: { id: baggage, transition: dissolve, duration: 400 }
       - say: { channel: action, with: [], text: "4호차 끝 수하물칸. 자전거 두 대, 아이스박스, 골프 가방 하나." }
       - say: { channel: action, with: [], text: "수하물칸에 실었다던, 강릉 아침 라운딩용 골프 가방. 짐칸 뒤에 쪼그려 앉는다." }
+      - bg: { id: bag, transition: cut }
       - say: { channel: action, with: [], sound: clack, text: "00시 41분, 문이 열린다. 넥타이다. 누런 종이봉투를 골프 가방 클럽 사이에 꽂는다." }
       - say: { channel: action, with: [], text: "지퍼를 닫는다. 나간다. 30초도 걸리지 않는다. 휘파람을 분다." }
       - get: k_golfbag
-      - say: { channel: action, with: [], continueLabel: "봉투를 꺼내 제복 안에 넣는다", text: "지퍼를 연다. 드라이버 두 개 사이에 봉투가 끼어 있다. 사직서 옆에." }
+      - say: { channel: action, with: [], continueLabel: "봉투를 꺼내 제복 안에 넣는다", text: "지퍼를 손가락 두 마디만큼 연다. 클럽 사이로 누런 봉투 귀퉁이가 잡힌다." }
       - goto: c3_read
 
   c3_read:
@@ -260,6 +263,7 @@ scenes:
       - say: { channel: thought, with: [], text: "나는 열두 살이었다. 표가 한 장씩 떨어져 나와서 엄마는 1호차에 앉았다. ‘금방 와’ 하고 앞칸으로 갔다. 나는 4호차에 남았다." }
       - say: { channel: thought, with: [], text: "운동화 끈이 풀려서 한 짝을 벗고 있었다. 그 뒤는 기억나지 않는다. 누가 나를 업었다." }
       - say: { channel: thought, with: [], text: "계속 ‘괜찮아, 괜찮아’ 했다. 목소리가 떨려서 하나도 안 괜찮게 들렸다." }
+      - music: memory
       - say: { channel: thought, with: [], text: "언니였다." }
       - say: { channel: thought, with: [], text: "7년 동안 옆에서 커피를 내리던 사람이, 그날 나를 업은 사람이었다. 언니는 알았을까. 알았으면 왜 말을 안 했을까." }
       - say: { channel: thought, with: [], text: "15년 동안 운전한 사람을 미워했다. 과속이라고 했으니까." }
@@ -306,4 +310,7 @@ scenes:
       - music: tunnel
       - say: { channel: action, with: [], text: "창이 까매진다. 고리굴. 이번에는 괜찮을 줄 알았다. 노인은 살아 있고, 일지는 이 열차 안에 있고, 범인 이름도 안다." }
       - add: { lights: -1 }
+      - music: null
+      - bg: { id: rewind, transition: cut }
+      - say: { channel: action, with: [], unskippable: true, continueLabel: "12석에 가서 직접 묻는다", sound: rewind, text: "일지에 적힌 속도는 68. 15년을 믿은 기사가 틀렸다. 무전기에서 또 원주라는 말이 들린다." }
       - goto: /3.yaml

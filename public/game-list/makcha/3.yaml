@@ -26,7 +26,6 @@ scenes:
       - set: { l_journal: false, l_spilled: false }
       - bg: { id: ledger, transition: cut }
       - music: rail
-      - say: { channel: card, with: [], text: "23:52\n원주", autoAdvance: 1400 }
       - say: { channel: record, with: [], when: { var: lights, op: eq, value: 7 }, text: "4호차 천장. 형광등 일곱 개 중 일곱 개가 켜져 있다." }
       - say: { channel: record, with: [], when: { var: lights, op: eq, value: 6 }, text: "4호차 천장. 형광등 일곱 개 중 여섯 개가 켜져 있다." }
       - say: { channel: record, with: [], when: { var: lights, op: eq, value: 5 }, text: "4호차 천장. 형광등 일곱 개 중 다섯 개가 켜져 있다." }
@@ -44,7 +43,8 @@ scenes:
       - say: { channel: action, with: [], text: "12석 옆에 쪼그려 앉는다. 열차가 흔들릴 때마다 무릎이 통로 쪽으로 밀린다." }
       - say: { speakerName: 백성호, with: [], text: "검표는 아직 아이제? 와 거기 앉노." }
       - say: { speakerName: 지오, with: [], text: "할아버지. 2009년 11월 14일이요." }
-      - say: { channel: action, with: [], text: "노인의 손이 멈춘다. 사탕 봉지가 바스락거리다 조용해진다." }
+      - music: null
+      - say: { channel: action, with: [], sound: wrapper, text: "노인의 손이 멈춘다. 사탕 봉지가 바스락거리다 조용해진다." }
       - bg: { id: reply, transition: cut }
       - say: { speakerName: 지오, with: [], text: "4호차 12석에 여자애 하나 있었죠. 열두 살. 운동화 한 짝 잃어버린 애." }
       - bg: { id: mint, transition: cut }
@@ -56,23 +56,24 @@ scenes:
       - say: { channel: action, with: [], text: "노인이 손바닥으로 얼굴을 쓴다. 검버섯 앉은 손등이 떤다." }
       - say: { speakerName: 백성호, with: [], text: "그라믄 엄마가… 앞칸에 있었나. 1호차에." }
       - get: k_kid
+      - music: memory
       - say: { speakerName: 백성호, with: [], text: "니 신발, 찍찍이 달린 거 맞제. 새벽에 손전등 빌려 갖고 한참 찾았는데." }
       - bg: { id: reply, transition: cut }
-      - say: { speakerName: 지오, with: [], text: "그거 찾으러 들어가셨어요? …전 신문에서 할아버지 얼굴 오려 놓고 십오 년을 미워했어요." }
+      - say: { speakerName: 지오, with: [], text: "그걸 찾으러 다시 들어가셨어요? 전… 기사님 사진에다 매일 엄마 돌려내라고 했는데." }
       - bg: { id: mint, transition: cut }
       - say: { speakerName: 백성호, with: [], text: "그래. 그래야제. 내도 내를 미워했다. 세웠어야 됐는데." }
       - say: { speakerName: 백성호, with: [], text: "68이었다. 신호 파랬다. 들어가자마자 빨개지데. 저 앞에 장비차가 서 있더라." }
       - say: { speakerName: 백성호, with: [], text: "다 밟았다. 다 밟아도 안 서는 거는 안 선다. 기차는 그렇다." }
       - say: { speakerName: 지오, with: [], text: "과속이었다고 했잖아요. 다들." }
       - say: { speakerName: 백성호, with: [], text: "회사가 그래 말했다. 내 진술은 안 받아 주데. 68이다. 내 일지에 다 적어 놨다." }
-      - say: { speakerName: 백성호, with: [], text: "내일 아침에 기자한테 준다. 이거 하나 하는 데 열다섯 해 걸렸다." }
+      - say: { speakerName: 백성호, with: [], text: "아침 열 시에 기자 만나기로 했다. 전화번호 받아 놓고도 몇 번을 걸었다 끊었다 했다." }
       - say: { speakerName: 백성호, with: [], text: "미란이는 탓하지 마래이. 그 아도 그때 막 들어온 아였다. 회사가 시키는 대로 할 수밖에 없는 아였다." }
       - say: { speakerName: 지오, with: [], text: "오늘 누가 그걸 막으려고 이 차에 탔어요." }
       - say: { speakerName: 백성호, with: [], text: "…강태우. 그때 신호팀 막내. 점검표에 이름 쓴 놈이다. 지금은 안전본부 부장이라 카더라. 어제 전화가 왔더라. 만나서 좋게 얘기하자꼬." }
       - say: { speakerName: 지오, with: [], text: "그 사람이 00시 31분에 할아버지 커피에 약을 넣어요." }
       - say: { speakerName: 백성호, with: [], text: "…니가 그걸 우째 아노." }
       - say: { speakerName: 지오, with: [], text: "지금은 제가 부르면 대답하시잖아요. 아까는 제가 아무리 불러도, 가슴을 그렇게 눌러도…" }
-      - say: { channel: action, with: [], text: "노인이 내 손을 편다. 사탕을 한 알 올려놓고 내 손가락을 도로 접어 준다." }
+      - say: { channel: action, with: [], sound: wrapper, text: "노인이 내 손을 편다. 사탕을 한 알 올려놓고 내 손가락을 도로 접어 준다." }
       - say: { speakerName: 백성호, with: [], text: "커피 안 묵을게. 원래 안 묵는다 캤제." }
       - bg: { id: handover, transition: cut }
       - say: { channel: action, with: [], text: "노인이 일어나 선반에서 종이봉투를 내린다. 잠깐 쥐고 있다가 내게 건넨다." }
@@ -128,6 +129,7 @@ scenes:
       - bg: { id: tunnel, transition: cut }
       - music: tunnel
       - say: { channel: action, with: [], text: "창이 까매진다. 레일 소리가 벽에 맞고 돌아온다. 일지 모서리가 갈비뼈를 찌른다. 숫자를 센다. 쉰하나. 쉰둘." }
+      - music: memory
       - say: { channel: action, with: [], text: "그리고 창밖에 불빛 하나가 지나간다. 터널 출구의 표지등이다." }
       - say: { channel: message, thread: 기관실 무전, side: them, speakerName: "기관실 차재훈", sound: radio, text: "고리굴 통과했습니다. 00시 53분." }
       - say: { channel: thought, with: [], text: "53분. 처음 보는 숫자다." }
@@ -137,6 +139,7 @@ scenes:
       - say: { speakerName: 미란, with: [], text: "지오야… 나 말한다고 했잖아. 사람들 앞에서." }
       - say: { speakerName: 지오, with: [], text: "알아요. 오늘은 들을 사람을 못 모았어요. 저 사람 앞에 세울 것도 없고요." }
       - say: { speakerName: 미란, with: [], text: "…그럼 기자 앞에서 할게. 기사님 가는 데, 나도 가." }
+      - bg: { id: dawn, transition: cut }
       - say: { channel: action, with: [], text: "강릉역. 넥타이는 골프 가방을 메고 승강장을 가로질러 택시 승강장으로 걸어간다." }
       - say: { channel: action, with: [], text: "한 번도 돌아보지 않는다. 붙잡을 증거가 없다. 내 손에는 일지 하나뿐이다." }
       - ending: saved_one
@@ -144,6 +147,7 @@ scenes:
   c4_confront:
     title: "카페칸"
     actions:
+      - music: pressure
       - bg: { id: suit, transition: cut }
       - say: { speakerName: 지오, with: [], text: "강태우 씨. 손해사정사 아니시죠. 안전본부 부장님." }
       - say: { channel: action, with: [], text: "넥타이가 나를 본다. 그리고 내 손의 수첩을 본다. 1초. 그리고 웃는다. 이가 고르고 하얗다." }
@@ -166,7 +170,9 @@ scenes:
       - say: { channel: action, with: [], text: "창밖이 까매진다. 바람이 칸 안으로 밀려 들어온다. 노인의 손이 넥타이의 손목을 감싼다. 기관사 손이다. 넥타이가 팔을 턴다." }
       - say: { channel: action, with: [], text: "수첩이 벌어지며 문틈으로 빠져나간다. 낱장이 터널 바람에 하얗게 흩어진다." }
       - say: { channel: action, with: [], text: "노인이 문틈에 손을 뻗은 채 서 있다. 15년을 쥐고 있던 손이 비었다." }
-      - say: { channel: card, with: [], unskippable: true, wait: 1800, text: "23:52\n원주" }
+      - music: null
+      - bg: { id: rewind, transition: cut }
+      - say: { channel: action, with: [], unskippable: true, continueLabel: "남아 있는 기록을 맞춰 본다", sound: rewind, text: "종이를 잡으려고 뻗은 손에 볼펜이 걸린다. 다시 23시 52분. 내 근무 일지 뒷장만 그대로다." }
       - add: { lights: -1 }
       - goto: c4_rule
 
@@ -175,17 +181,17 @@ scenes:
     actions:
       - bg: { id: ledger, transition: cut }
       - music: rail
-      - say: { channel: thought, with: [], text: "무전이 운다. 원주 정시 출발. 받지 않는다. 근무 일지 뒷장을 편다. 네 번의 밤이 거기 다 있다." }
-      - say: { channel: record, with: [], sound: note, text: "첫 번째: 봉투는 골프 가방에 있었다. 터널." }
-      - say: { channel: record, with: [], text: "두 번째: 살렸다. 봉투는 골프 가방에 있었다. 터널." }
-      - say: { channel: record, with: [], text: "세 번째: 살렸다. 일지는 사물함에, 아니면 그 사람 손에 있었다. 터널." }
-      - say: { channel: record, with: [], text: "네 번째: 살렸다. 일지는 터널로 날아갔다. 터널." }
+      - say: { channel: thought, with: [], text: "무전기에서 원주라는 말이 들린다. 대답하려고 입을 여는데 자꾸 종이가 찢어지던 소리가 난다." }
+      - say: { channel: record, with: [], sound: note, text: "처음엔 기사님이 돌아가셨다. 마지막까지 봉투를 찾으셨다." }
+      - say: { channel: record, with: [], text: "커피를 쏟은 날엔 기사님이 살았다. 그래도 00시 52분을 못 넘겼다." }
+      - say: { channel: record, with: [], text: "일지를 찾고도 기사님 곁을 떠났다. 터널에 들어갈 때 내 손엔 아무것도 없었다." }
+      - say: { channel: record, with: [], text: "이번엔 내 눈앞에서 일지가 날아갔다. 기사님이 문밖으로 손을 뻗었다." }
       - say: { channel: thought, with: [], text: "한 번도 일지가 할아버지 손에도, 내 손에도 없었다. 00시 52분에." }
-      - say: { channel: thought, with: [], text: "15년 전 그 시각에 묻힌 기록이다. 그게 터널을 못 빠져나가면 이 열차도 못 빠져나간다. 말이 안 되는데, 네 번이 다 그랬다." }
+      - say: { channel: thought, with: [], text: "사람만 살리면 될 줄 알았다. 저분이 15년 만에 겨우 꺼낸 얘기를, 난 한 번도 끝까지 못 지켜 드렸다." }
       - get: k_rule
       - say: { channel: record, with: [], text: "일지가 우리 손에 있어야 끝난다. 증거 없이 맞서면 강태우는 일지부터 버린다." }
       - say: { channel: thought, with: [], text: "그러니까 이번엔 맞서기 전에 다 쥐고 있어야 한다. 영수증, 컵, 영상, 출입증, 약통. 그리고 그걸 들어 줄 사람들." }
-      - say: { channel: thought, with: [], text: "줄을 바꿔 다섯 번째 밤을 적는다. 분 단위로. 누구에게 무엇을 먼저 말할지." }
+      - say: { channel: thought, with: [], text: "다음 장을 펼친다. 맨 위에 한 줄 적는다. 기사님께 일지 돌려 드리기." }
       - say: { channel: thought, with: [], text: "00시 10분에 넥타이가 움직인다. 그 전에 쓸 수 있는 시간은 18분." }
       - say: { channel: record, with: [], text: "무전 — 강릉역 경찰, 3번 신호기 기록. 할아버지 — 일지, 약통. 다인 — 31분 영상. 언니 — 영수증, 컵, 재킷. 할머니 — 두 잔." }
       - say: { channel: thought, with: [], text: "다섯 군데, 20분. 18분 안에 다 못 간다. 하나는 버려야 한다." }

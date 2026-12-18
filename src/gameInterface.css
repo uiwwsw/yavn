@@ -1308,3 +1308,41 @@
     translate: none;
   }
 }
+
+/* Leave the train window visible behind the dialogue. */
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  .app[data-ui-template='cinematic-noir'] .stage-content-frame .dialog-box:not(.channel-message, .channel-card, .has-choice-gate, .has-exploration):not(:has(.input-gate-form)) {
+    --game-text: #fff7e8;
+    --game-accent: #efc088;
+    --game-muted: #cac4ba;
+    --game-soft: #ffffff14;
+    --game-paper: #11171d;
+    --game-accent-ink: #15110d;
+    color: var(--game-text);
+    background: linear-gradient(105deg, #0a1017f5, #0c141de6 72%, #10151bde);
+    border: 1px solid #dbc49a30;
+    box-shadow: 0 12px 48px #0005;
+  }
+  .app[data-ui-template='cinematic-noir'] .hud-meta-group .vs-version-stamp { display: none; }
+  .app[data-ui-template='cinematic-noir'] .hud-right { background: #0b121bc9; border-color: #ffffff21; }
+  .app[data-ui-template='cinematic-noir'] .dialog-controls .dialog-toggle-button:not(.is-active,:hover,:focus-visible) {
+    background: #0a1017bf;
+    border-color: transparent;
+    color: #eee5d8;
+  }
+  .app[data-ui-template='cinematic-noir'] .dialog-box .dialog-action-button {
+    max-width: 100%;
+    white-space: normal;
+    word-break: keep-all;
+  }
+}
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  .app[data-ui-template='cinematic-noir'] .dialog-box:not(.channel-message,.channel-card,.has-choice-gate) .speaker {
+    color: var(--game-accent);
+  }
+  .app[data-ui-template='cinematic-noir'] .dialog-action-button:not(:hover) {
+    background: #392f24;
+    border-color: #c09a6a;
+    color: #fff3dd;
+  }
+}

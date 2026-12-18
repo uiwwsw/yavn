@@ -54,28 +54,28 @@ endings:
     title: "종착"
     message: "00시 53분, 1709열차가 처음으로 고리굴을 빠져나왔다. 강릉역 승강장에서 강태우가 경찰을 따라갔고, 백성호는 일지를 품에 안았다."
     epilogue: "사직서는 반으로 접힌 채 아직 지오의 주머니에 있다. 국밥을 먹으면서 정하기로 했다."
-    background: gangneung_dawn
+    background: dawn
     music: dawn
     tone: hopeful
   saved_one:
     title: "살린 사람"
     message: "백성호는 살았고 일지도 무사했다. 강태우는 강릉역에서 아무 일 없다는 듯 택시를 탔다."
-    epilogue: "오전 10시, 백성호가 신문사 문을 열었다. 지오가 그 뒤에 서 있었다. 터널은 끝났고, 싸움은 지금부터다."
-    background: gangneung_dawn
+    epilogue: "오전 10시, 백성호가 신문사 문을 열었다. 지오가 그 뒤에 서 있었다. 기자가 녹음기를 켰다. 지오가 먼저 입을 열었다. “저도 그 기차에 타고 있었어요.”"
+    background: dawn
     music: rail
     tone: mystery
   got_off:
     title: "내린 사람"
     message: "솔재역 승강장에서 열차의 불빛이 산모퉁이로 사라졌다. 지오는 벤치에서 첫차를 기다렸다."
     epilogue: "아침 7시, 휴대폰에 뉴스 한 줄이 떴다. '퇴직 기관사, 야간열차에서 심정지.'"
-    background: solje_platform
+    background: platform
     music: tunnel
     tone: tragic
   endless:
     title: "끝나지 않는 막차"
     message: "4호차 천장의 형광등이 하나도 켜져 있지 않다."
-    epilogue: "23시 52분, 원주. 무전기가 칙 소리를 낸다. 지오는 이번엔 일어나지 않는다."
-    background: crew_room
+    epilogue: "마지막 불이 꺼졌다. 원주 출발 방송이 또 들리지만, 지오는 더 이상 볼펜을 줍지 않는다. 수첩은 그날 밤에서 끝난다."
+    background: rewind
     music: tunnel
     tone: tragic
 defaultEnding: saved_one

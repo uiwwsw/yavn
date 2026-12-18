@@ -1289,3 +1289,7 @@ Public launcher/game HTML keeps its useful search/no-JavaScript content, but inc
 
 서재에서 제목·태그·작가·언어를 함께 검색할 수 있습니다. 공백으로 나눈 검색어를 모두 포함하는 작품을 찾으며 전각 문자도 지원합니다.
 
+
+### Night train dialogue
+
+The `cinematic-noir` template keeps a dark dialogue surface as the speaker changes. In 막차, a reversed musical phrase signals a rewind. Use the labelled action to continue from the surviving clues.

@@ -10,6 +10,10 @@ assets:
     solje_platform: assets/bg/solje_platform.svg
     tunnel_mouth: assets/bg/tunnel_mouth.svg
     gangneung_dawn: assets/bg/gangneung_dawn.svg
+    spill: assets/bg/spill.webp
+    bag: assets/bg/bag.webp
+    dawn: assets/bg/dawn.webp
+    rewind: assets/bg/rewind.webp
     shift: assets/bg/shift.webp
     mint: assets/bg/mint.webp
     counter: assets/bg/counter.webp
@@ -45,6 +49,10 @@ assets:
     solje_platform: "솔재역"
     tunnel_mouth: "고리굴"
     gangneung_dawn: "강릉역"
+    spill: false
+    bag: false
+    dawn: false
+    rewind: false
     shift: false
     mint: false
     counter: false
@@ -134,16 +142,22 @@ assets:
         full: { scale: 1 }
       defaultDelivery: neutral
   music:
+    memory: assets/music/memory.flac
     rail: assets/music/rail.flac
     tunnel: assets/music/tunnel.flac
     pressure: assets/music/pressure.flac
     dawn: assets/music/dawn.flac
   musicLabels:
+    memory: 한 짝 남은 운동화
     rail: 막차 선로
     tunnel: 터널
     pressure: 조여 오는 시간
     dawn: 첫차
   sfx:
+    rewind: assets/sfx/rewind.wav
+    pen: assets/sfx/pen.wav
+    cup: assets/sfx/cup.wav
+    wrapper: assets/sfx/wrapper.wav
     clack: assets/sfx/clack.wav
     radio: assets/sfx/radio.wav
     note: assets/sfx/note.wav
