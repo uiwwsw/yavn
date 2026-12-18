@@ -87,13 +87,13 @@ scenes:
     actions:
       - set: { d_radio: true, l_radio_police: true }
       - add: { left_a: -3 }
-      - say: { with: [], speakerName: "지오", sound: radio, text: "기관사님. 사담 아니고 업무예요. 두 개만 부탁할게요." }
-      - say: { with: [], speakerName: "기관실 차재훈", text: "오, 지오 씨가 먼저 무전을. 오늘 눈 오겠네. 말씀하세요." }
-      - say: { with: [], speakerName: "지오", text: "강릉역에 철도경찰 대기 요청해 주세요. 4호차 승객, 독극물 의심." }
-      - say: { with: [], speakerName: "지오", text: "그리고 오늘 고리굴 3번 신호기 기록, 지우지 말고 저장해 두세요. 누가 지우라고 해도요." }
-      - say: { with: [], speakerName: "기관실 차재훈", text: "…" }
-      - say: { with: [], speakerName: "기관실 차재훈", text: "기관실 수신. 경찰 요청, 3번 신호기 기록 보존. 장난 아닌 거 목소리로 압니다." }
-      - say: { channel: thought, with: [], text: "이유를 묻지 않았다. 사수가 그랬다던가. 막차에서 무전으로 이상한 소리 하는 사람은 일단 믿어 주라고." }
+      - say: { with: [], speakerName: "지오", sound: radio, text: "기관사님, 저 지오예요. 급한 일이 있어서요." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "무슨 일이에요?" }
+      - say: { with: [], speakerName: "지오", text: "강릉역에 철도경찰 좀 불러 주세요. 누가 4호차 손님 커피에 약을 타려고 해요." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "4호차요? 백 선배님?" }
+      - say: { with: [], speakerName: "지오", text: "네. 그리고 고리굴 3번 신호기요. 오늘 기록 꼭 남겨 주세요." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "알았어요. 경찰은 내가 부를게요." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "지오 씨, 혼자 가서 잡으려고 하지 마요. 알았죠?" }
       - goto: c5_hub
 
   c5_baek:
@@ -619,8 +619,10 @@ scenes:
       - say: { speakerName: 지오, with: [], text: "네. 근데 저 먼저 좀 따질게요. 왜 그렇게 오래 걸리셨어요?" }
       - say: { speakerName: 백성호, with: [], text: "…그래. 니한테 먼저 얘기했어야 했는데." }
       - say: { speakerName: 지오, with: [], text: "제가 물어볼 게 많아요. 국밥집 가는 길에 천천히 얘기해 주세요." }
-      - say: { channel: action, with: [], text: "제복 안주머니를 만진다. 사직서가 일지 자리에 혼자 남아 있다. 반으로 접힌 채." }
-      - say: { with: [], speakerName: "기관실 차재훈", sound: radio, text: "지오 씨, 선배님도 같이 오시죠? 국밥 두 그릇은 내가 산다고 녹음까지 해 놨는데." }
-      - say: { with: [], speakerName: "지오", text: "그럼 한 그릇은 제가 살게요. …기사님, 거기 아직도 파 따로 달라면 줘요?" }
-      - say: { with: [], speakerName: "기관실 차재훈", sound: radio, text: "그럼요. 선배님도 파 안 드시거든요." }
+      - say: { channel: action, with: [], text: "옷을 갈아입다 사직서를 꺼낸다. 곱게 펴 봐도 반으로 접힌 자국이 남는다. 접힌 대로 코트 주머니에 넣는다." }
+      - say: { channel: action, with: [], text: "역 앞 국밥집은 간판이 꺼져 있다. 골목으로 돌아가니 재훈이 뒷문을 잡고 서 있다." }
+      - say: { speakerName: 차재훈, with: [], text: "선배님, 이쪽이요." }
+      - say: { speakerName: 백성호, with: [], text: "니가 여 있으면 운전은 누가 하노?" }
+      - say: { speakerName: 차재훈, with: [], text: "다 왔잖아요, 선배님." }
+      - say: { channel: action, with: [], text: "기사님이 웃는다. 재훈이 잡고 있던 문을 내가 받아 든다." }
       - ending: terminus

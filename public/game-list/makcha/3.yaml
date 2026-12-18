@@ -42,11 +42,11 @@ scenes:
       - bg: { id: mint, transition: cut }
       - say: { channel: action, with: [], text: "12석 옆에 쪼그려 앉는다. 열차가 흔들릴 때마다 무릎이 통로 쪽으로 밀린다." }
       - say: { speakerName: 백성호, with: [], text: "검표는 아직 아이제? 와 거기 앉노." }
-      - say: { speakerName: 지오, with: [], text: "할아버지. 2009년 11월 14일이요." }
+      - say: { speakerName: 지오, with: [], text: "기사님, 저 기억 안 나세요?" }
       - music: null
       - say: { channel: action, with: [], sound: wrapper, text: "노인의 손이 멈춘다. 사탕 봉지가 바스락거리다 조용해진다." }
       - bg: { id: reply, transition: cut }
-      - say: { speakerName: 지오, with: [], text: "4호차 12석에 여자애 하나 있었죠. 열두 살. 운동화 한 짝 잃어버린 애." }
+      - say: { speakerName: 지오, with: [], text: "고리굴에서 사고 났을 때요. 여기 앉아 있던 애가 운동화 한 짝을 잃어버렸잖아요." }
       - bg: { id: mint, transition: cut }
       - say: { channel: action, with: [], text: "시선이 내 가슴께에서 멎는다. 뒤집힌 명찰을 돌려 드린다." }
       - say: { speakerName: 백성호, with: [], text: "…니가?" }
@@ -70,7 +70,7 @@ scenes:
       - say: { speakerName: 백성호, with: [], text: "미란이는 탓하지 마래이. 그 아도 그때 막 들어온 아였다. 회사가 시키는 대로 할 수밖에 없는 아였다." }
       - say: { speakerName: 지오, with: [], text: "오늘 누가 그걸 막으려고 이 차에 탔어요." }
       - say: { speakerName: 백성호, with: [], text: "…강태우. 그때 신호팀 막내. 점검표에 이름 쓴 놈이다. 지금은 안전본부 부장이라 카더라. 어제 전화가 왔더라. 만나서 좋게 얘기하자꼬." }
-      - say: { speakerName: 지오, with: [], text: "그 사람이 00시 31분에 할아버지 커피에 약을 넣어요." }
+      - say: { speakerName: 지오, with: [], text: "그 사람이 이따 커피 갖다줘도 드시면 안 돼요. 거기 약을 타요." }
       - say: { speakerName: 백성호, with: [], text: "…니가 그걸 우째 아노." }
       - say: { speakerName: 지오, with: [], text: "지금은 제가 부르면 대답하시잖아요. 아까는 제가 아무리 불러도, 가슴을 그렇게 눌러도…" }
       - say: { channel: action, with: [], sound: wrapper, text: "노인이 내 손을 편다. 사탕을 한 알 올려놓고 내 손가락을 도로 접어 준다." }
@@ -85,16 +85,16 @@ scenes:
     title: "00시 8분 · 카페칸"
     actions:
       - bg: { id: counter, transition: cut }
-      - say: { speakerName: 미란, with: [], text: "지오야아~ 이리 와 봐. 마지막 날인데—" }
-      - say: { speakerName: 지오, with: [], text: "언니. 2009년 고리굴 그 열차. 뒤칸에서 애 하나 업고 나왔죠." }
+      - say: { speakerName: 미란, with: [], text: "지오야, 얼른 와. 네 거 식겠다." }
+      - say: { speakerName: 지오, with: [], text: "언니, 고리굴에서 사고 났을 때요. 애 하나 업고 나오셨죠?" }
       - say: { channel: action, with: [], text: "종이컵이 바닥에서 반원을 그리며 돈다. 언니가 발끝으로 막는다." }
-      - say: { speakerName: 미란, with: [], text: "…누, 누가 그래. 누가 그런 소릴 해." }
+      - say: { speakerName: 미란, with: [], text: "…그 얘길 너한테 누가 해?" }
       - bg: { id: reply, transition: cut }
       - say: { speakerName: 지오, with: [], text: "그 애가 저예요." }
       - bg: { id: counter, transition: cut }
       - say: { speakerName: 미란, with: [], text: "…지오야. 너 그때 발 시리다고 그랬어. 업고 가는 내내." }
-      - say: { speakerName: 미란, with: [], text: "알았어. 너 처음 왔을 때. 신입 명단에 한지오. 그날 승객 명단에 있던 이름이랑 같아서. 얼굴 보니까 맞더라." }
-      - say: { speakerName: 지오, with: [], text: "근데 왜 7년 동안 말 안 했어요." }
+      - say: { speakerName: 미란, with: [], text: "첫 출근 날 넌 내 이름 못 외워서 손바닥에 써 놨잖아. 난 네 이름 보자마자 알았어." }
+      - say: { speakerName: 지오, with: [], text: "언니랑 나랑 밤을 몇 번이나 같이 샜는데, 어떻게 한 번을 얘기 안 해요?" }
       - say: { speakerName: 미란, with: [], text: "무슨 낯으로 해. 니가 이 차를 그렇게 미워하는데. 그 차 얘기를 내가 어떻게 꺼내." }
       - say: { speakerName: 지오, with: [], text: "회사에서 언니한테 뭘 시켰어요? 기사님이 언니 탓은 하지 말래요." }
       - say: { speakerName: 미란, with: [], text: "회사에서 종이를 주더라. 다 써 온 거. 기사님이 서두르는 거 봤다고, 거기다 이름만 쓰래." }

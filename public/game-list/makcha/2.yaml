@@ -44,12 +44,14 @@ scenes:
       - say: { with: [], speakerName: "지오", text: "기관사님. 4호차 12석 손님, 백성호 씨요. 아세요?" }
       - say: { with: [], speakerName: "기관실 차재훈", text: "…백 선배님 타셨어요? 아, 오늘이구나." }
       - say: { with: [], speakerName: "기관실 차재훈", text: "제 사수였어요. 제가 처음 몰던 날 옆에서 도시락을 드시더라고요. 전 물도 못 삼키겠는데." }
-      - say: { with: [], speakerName: "기관실 차재훈", text: "해마다 오늘 12석에 타세요. 한번은 인사하러 갔다가 혼났어요. 니 지금 운전 누구 시켜 놓고 왔냐고." }
-      - say: { with: [], speakerName: "기관실 차재훈", text: "2009년 고리굴 사고 때 그 차를 모신 분이에요. 지오 씨도 알죠, 그 사고." }
+      - say: { with: [], speakerName: "지오", text: "그럼 제가 인사 전해 드릴까요?" }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "아유, 됐어요. 해마다 오늘은 꼭 그 자리에 타시는데, 한번은 인사하러 갔다가 혼났어요." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "니가 여 있으면 운전은 누가 하노, 이러시면서." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "그 뒤로는 강릉에 내려서 뵈어요. …지오 씨도 알죠? 고리굴 사고 때 저분이 운전하신 거." }
       - say: { channel: thought, with: [], text: "무전기 버튼을 눌렀다가 뗀다. 대답 대신 잡음이 한 번 넘어갔다." }
       - say: { with: [], speakerName: "기관실 차재훈", text: "이건 무전으로 할 얘기는 아닌데. 고리굴 3번 신호기, 지금도 가끔 깜박여요. 녹색이었다가 한 박자 빨간색. 위에 올리면 맨날 이상 없대요." }
       - say: { with: [], speakerName: "지오", text: "그때도 그랬어요?" }
-      - say: { with: [], speakerName: "기관실 차재훈", text: "그건 저도 몰라요. 선배님이 그 얘기만 나오면 입을 닫으셔서. …지오 씨, 오늘 왜 이래요? 마지막 날이라 궁금한 게 많아졌어요?" }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "저도 물어봤죠. 한참 듣고만 계시더니 밥은 먹었냐고 그러시더라고요." }
       - say: { channel: thought, with: [], text: "근무 일지 뒷장을 편다. 앞의 두 밤에 쓴 줄이 그대로 있다. 이 종이도 나처럼 돌아오는 모양이다." }
       - say: { channel: thought, with: [], text: "과속이라고 했다. 신문도, 법원도, 회사도. 그런데 그 터널 신호기가 지금도 깜박인다." }
       - goto: c3_dain

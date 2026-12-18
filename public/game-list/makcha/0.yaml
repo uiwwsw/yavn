@@ -49,11 +49,15 @@ scenes:
       - bg: { id: shift, transition: dissolve, duration: 360 }
       - say: { with: [], speakerName: "기관실 차재훈", sound: radio, text: "기관실. 원주 정시 출발, 23시 52분." }
       - say: { with: [], speakerName: "지오", text: "승무원실 수신. 원주, 23시 52분. 객실 이상 없습니다." }
-      - say: { with: [], speakerName: "기관실 차재훈", text: "한지오 씨. 강릉 도착하면 국밥 한 그릇 하고 가요." }
-      - say: { with: [], speakerName: "지오", text: "기관사님. 이거 녹음돼요." }
-      - say: { with: [], speakerName: "기관실 차재훈", text: "그럼 녹음해 둬요. 한지오 씨 마지막 근무 기념으로 국밥 두 그릇, 제가 삽니다." }
-      - say: { channel: action, with: [], text: "무전이 끊긴다. 송신 버튼을 놓고 나서야 웃는다." }
-      - say: { channel: thought, with: [], text: "퇴직 얘기 꺼낸 뒤로 처음이다. 저 사람이 나한테 밥 먹자고 한 거." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "지오 씨, 강릉에서 밥 먹고 가요. 역 앞에 그 집." }
+      - say: { with: [], speakerName: "지오", text: "거기 이제 한 시에 닫아요." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "뒷문으로 오래요." }
+      - say: { channel: action, with: [], text: "봉투 귀퉁이를 펴던 손이 멎는다." }
+      - say: { with: [], speakerName: "지오", text: "거기다 전화하셨어요?" }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "지오 씨 오늘이 마지막이라니까, 얼굴은 보고 보내야겠다고. 국밥 두 그릇 남겨 둔대요." }
+      - say: { channel: thought, with: [], text: "그만둔다고 했을 땐 ‘그래요’ 한마디 하더니." }
+      - say: { with: [], speakerName: "지오", text: "저 옷 갈아입고 나올 때까지 기다려 주실 거죠?" }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "맨날 기다리잖아요." }
       - say: { channel: action, with: [], continueLabel: "검표를 나간다", text: "00시 05분. 12석엔 사탕을 까는 노인. 바로 옆 13석에선 여자아이가 차창에 휴대폰을 대고 있다." }
       - goto: c1_depart
 
@@ -351,8 +355,10 @@ scenes:
       - bg: { id: shift, transition: dissolve, duration: 360 }
       - say: { with: [], speakerName: "기관실 차재훈", sound: radio, text: "기관실. 원주 정시 출발, 23시 52분." }
       - say: { channel: thought, with: [], text: "손이 안 펴진다. 방금까지 이 손으로 가슴을 누르고 있었는데. 왜 내가 여기 앉아 있지?" }
-      - say: { with: [], speakerName: "기관실 차재훈", text: "한지오 씨. 강릉 도착하면 국밥 한 그릇 하고 가요." }
-      - say: { channel: thought, with: [], text: "이 다음엔 국밥 두 그릇. 제발, 이번엔 다른 말 좀 해 봐요." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "지오 씨, 강릉에서 밥 먹고 가요. 역 앞에 그 집." }
+      - say: { with: [], speakerName: "지오", text: "거기 이제 한 시에 닫아요." }
+      - say: { channel: thought, with: [], text: "제발. 뒷문 얘기만 하지 마요." }
+      - say: { with: [], speakerName: "기관실 차재훈", text: "뒷문으로 오래요." }
       - bg: { id: aisle, transition: dissolve, duration: 360 }
       - say: { channel: action, with: [], continueLabel: "4호차 모니터를 켠다", text: "무전기를 내려놓고 객실 모니터 앞으로 의자를 당긴다. 손이 떨려 자꾸 3호차가 눌린다." }
       - bg: { id: mint, transition: cut }
