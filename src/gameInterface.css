@@ -656,6 +656,7 @@
   .app .hud-new-dot { top: 8px; left: 26px; }
   .app .dialog-box { --game-screen-inset: max(14px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); width: calc(100% - var(--game-screen-inset) - var(--game-screen-inset)); left: 50%; right: auto; bottom: max(16px, env(safe-area-inset-bottom, 0px)); padding: 19px 20px; border-radius: 4px; }
   .app .dialog-box::before { left: 20px; width: 32px; }
+  .app[data-ui-template='cinematic-noir'] .dialog-box.has-choice-gate:not(.has-exploration):has(.choice-evidence, .choice-desk[data-kind=rail]) { contain: layout; height: auto; min-height: min(280px, var(--dialog-safe-max-height)); --dialog-safe-max-height: min(78cqh, calc(100cqh - 150px)); }
   .app .dialog-content-scroll { padding-top: 28px; }
   .app .dialog-box .text { font-size: calc(16px * var(--game-text-scale)); line-height: 1.75; }
   .app .dialog-content-scroll > .speaker { font-size: 13px; }
@@ -1410,5 +1411,31 @@
   }
   .app[data-ui-template='cinematic-noir'] .dialog-box.has-choice-gate:not(.has-exploration) .choice-gate-option-mark {
     color: #efc088;
+  }
+  .app[data-ui-template='cinematic-noir'] .dialog-box.has-choice-gate:not(.has-exploration) .choice-gate-option.is-locked {
+    opacity: 1;
+    border-style: dotted;
+    border-color: #dbc49a66;
+  }
+  .app[data-ui-template='cinematic-noir'] .dialog-box.has-choice-gate:not(.has-exploration) .choice-gate-option.is-locked .choice-gate-option-text {
+    opacity: 1;
+    color: #b8a898;
+  }
+  .app[data-ui-template='cinematic-noir'] .dialog-box.has-choice-gate:not(.has-exploration) .choice-gate-option.is-locked .choice-gate-option-locked-text {
+    color: #fdf6e8;
+  }
+  .app[data-ui-template='cinematic-noir'] .dialog-box.has-choice-gate:not(.has-exploration) .choice-gate-option.is-locked .choice-gate-option-mark,
+  .app[data-ui-template='cinematic-noir'] .dialog-box.has-choice-gate:not(.has-exploration) .choice-gate-option.is-locked .choice-gate-option-badges {
+    opacity: 1;
+  }
+  .app[data-ui-template='cinematic-noir'] .dialog-box.has-choice-gate:not(.has-exploration) .choice-evidence summary,
+  .app[data-ui-template='cinematic-noir'] .dialog-box.has-choice-gate:not(.has-exploration) .choice-evidence strong {
+    color: #efc088;
+  }
+  .app[data-ui-template='cinematic-noir'] .dialog-box.has-choice-gate:not(.has-exploration) .choice-evidence p {
+    color: #fdf6e8;
+    white-space: pre-wrap;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 }

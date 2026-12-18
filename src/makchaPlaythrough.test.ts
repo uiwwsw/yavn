@@ -36,6 +36,7 @@ const loops: Route = {
   c3_dain: '“표 없는 거 알아. 괜찮아.”',
   c3_jacket: '언니에게 눈짓한다',
   c3_baggage: '수하물칸에 먼저 가서 숨는다',
+  c3_report: '00:50 녹색 신호를 지날 때의 속도',
   c3_knock: '일지를 사물함에 넣고 잠근다',
   c4_decide: '일지를 들고 강태우 앞에 선다',
 };
@@ -60,7 +61,7 @@ async function play(route: Route, maxSteps = 5000) {
     if (state.dialog.fullText) seen.add(state.dialog.fullText);
     if (state.choiceGate.active && !state.busy) {
       const key = state.choiceGate.key ?? '';
-      if (['c1_round', 'c2_dispatch', 'c5_hub'].includes(key)) expect(state.choiceGate.desk?.kind).toBe('rail');
+      if (['c2_dispatch', 'c5_hub'].includes(key)) expect(state.choiceGate.desk?.kind).toBe('rail');
       const options = state.choiceGate.options;
       const plan = route[key];
       const wanted = Array.isArray(plan) ? plan.find((text) => options.some((option) => option.text === text)) : plan;
@@ -143,6 +144,8 @@ describe('막차 full playthrough', () => {
     expect(read).toBeGreaterThan(saved);
     expect(rule).toBeGreaterThan(read);
     expect(seen.some((text) => text.includes('형광등 일곱 개가 다 켜져 있다'))).toBe(true);
+    expect(seen.some((text) => text.includes('2번은 꼭'))).toBe(true);
+    expect(seen.some((text) => text.includes('액정 깨진 줄'))).toBe(false);
   }, 60000);
 
   it.each([
@@ -215,5 +218,74 @@ describe('막차 full playthrough', () => {
     expect(state.resolvedEndingId, picked.join('\n')).toBe('endless');
     expect(picked.filter((entry) => entry.startsWith('c5_hub=')).length).toBe(3);
     expect(seen.join(' ')).toContain('이 밤을 기억하는 건 나뿐이다');
+  }, 60000);
+
+  it('reaches the terminus with a partial first check without visiting car three', async () => {
+    await start();
+    const { state, picked, seen } = await play({
+      ...best,
+      c2_seat: '선반의 종이봉투',
+      c1_lead: '다인 손에 들린 휴대폰 화면',
+      c1_infer: '미란 언니가 백성호에게 직접 커피를 줬다',
+      c1_round: ['4호차 13석, 휴대폰 든 아이', '4호차 12석, 창가의 노인', '승무원실로 돌아간다'],
+    });
+    expect(state.resolvedEndingId).toBe('terminus');
+    expect(picked.filter((p) => p.startsWith('c1_round=')).length).toBe(3);
+    expect(picked.filter((p) => p.startsWith('c2_seat='))).toEqual(['c2_seat=선반의 종이봉투']);
+    expect(seen.some((s) => s.includes('약국 이름표'))).toBe(false);
+    expect(seen.some((s) => s.includes('3호차 넥타이 — 손해사정사'))).toBe(false);
+    expect(seen.some((s) => s.includes('액정 깨진 줄'))).toBe(true);
+    expect(seen.some((s) => s.includes('‘직접’에 줄을 긋는다'))).toBe(true);
+    expect(seen.some((s) => s.includes('2번은 꼭'))).toBe(false);
+  }, 60000);
+
+  it('reaches saved_one after failing the fourth rebuttal on the final night', async () => {
+    await start();
+    const { state, picked } = await play({
+      ...best,
+      c5_r4: '다인의 영상 00:31',
+    });
+    expect(state.resolvedEndingId).toBe('saved_one');
+    expect(state.routeVars.truth).toBe(3);
+    expect(picked.filter((p) => p.startsWith('c5_r4=')).length).toBe(1);
+  }, 60000);
+
+  it('reaches saved_one with receipt at c5_r1 and one wrong answer', async () => {
+    await start();
+    const { state, picked } = await play({
+      ...best,
+      c5_r1: '00:21 영수증',
+    });
+    expect(state.resolvedEndingId).toBe('saved_one');
+    expect(state.routeVars.truth).toBe(3);
+    const wrongAttempts = picked.filter((p) => p.startsWith('c5_r1=') && p.includes('영수증')).length;
+    expect(wrongAttempts).toBe(1);
+  }, 60000);
+
+  it.each([
+    ['00:50 녹색 신호를 지날 때의 속도', '68. 제한속도보다 2킬로 낮다', '브레이크를 밟았다는 것만으론', '점검표엔 강태우가 서명했다'],
+    ['00:52 적색 신호와 비상제동', '브레이크를 밟았다는 것만으론', '점검표엔 강태우가 서명했다'],
+    ['사고 전날의 신호기 점검 기록', '점검표엔 강태우가 서명했다', '브레이크를 밟았다는 것만으론'],
+  ])('chooses c3_report %s and reaches terminus with speed 68 confirmed', async (choice, expected, absent1, absent2 = "") => {
+    await start();
+    const { state, seen } = await play({ ...best, c3_report: choice });
+    expect(state.resolvedEndingId).toBe('terminus');
+    expect(state.routeVars.truth).toBe(4);
+    expect(seen.join(' ')).toContain(expected);
+    expect(seen.join(' ')).not.toContain(absent1);
+    if (absent2) expect(seen.join(' ')).not.toContain(absent2);
+    // All paths eventually reach c3_speed and confirm 68 km/h
+    expect(seen.join(' ')).toContain('68. 제한속도보다 2킬로 낮다');
+  }, 60000);
+
+  it('picks c3_dain once and retains the shelf memory to reach terminus', async () => {
+    await start();
+    const { state, picked, seen } = await play({ ...best, c3_dain: '“승차권 확인하겠습니다.”', c3_baggage: '선반을 지킨다' });
+    expect(picked.filter((p) => p.startsWith('c3_dain=')).length).toBe(1);
+    const allSeen = seen.join(' ');
+    expect(allSeen).toContain('검표기 껐어');
+    expect(allSeen).toContain('봉투는 여전히 머리 위 선반에 있다');
+    expect(allSeen).toContain('한 번도 일지가 할아버지 손에도');
+    expect(state.resolvedEndingId).toBe('terminus');
   }, 60000);
 });

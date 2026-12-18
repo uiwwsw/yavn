@@ -311,6 +311,7 @@ scenes:
     actions:
       - choice:
           key: sample_route_select
+          evidence: [clue_note]
           prompt: "다음으로 대면할 인물을 고르자."
           timeoutMs: 7000
           timeoutOptionIndex: 0

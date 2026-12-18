@@ -2275,6 +2275,10 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
     [inventoryCatalogEntries],
   );
   const totalInventoryCount = inventoryCatalogEntries.length;
+  // Notebook clues may be mutually exclusive across different investigations.
+  const isNotebook = totalInventoryCount > 0 && inventoryCatalogEntries.every(entry => entry.category === '수첩');
+  const inventoryCountLabel = isNotebook ? String(ownedInventoryCount) : `${ownedInventoryCount}/${totalInventoryCount}`;
+  const inventoryLabel = isNotebook ? (uiLanguage === 'en' ? 'Notebook' : '수첩') : t("소지품");
   const inventoryCategoryOptions = useMemo(() => {
     const categories = new Set<string>();
     for (const entry of inventoryCatalogEntries) {
@@ -3880,9 +3884,13 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
   const hasSpatialTargets = spatialTargets.length > 0;
   const listedChoices = choiceGate.options.flatMap((option, index) =>
     isSpatialChoice && option.at ? [] : [{ option, index, isLocked: choiceGate.lockedOptionIndexes.includes(index) }]);
-  const choiceEvidence = choiceGate.active && choiceGate.evidence
-    ? inventoryCatalogEntries.find(entry => entry.id === choiceGate.evidence && entry.owned)
-    : undefined;
+  const evidenceIds = choiceGate.active && choiceGate.evidence
+    ? (Array.isArray(choiceGate.evidence) ? choiceGate.evidence : [choiceGate.evidence])
+    : [];
+  const choiceEvidenceEntries = Array.from(new Set(evidenceIds)).flatMap(id => {
+    const entry = inventoryCatalogEntries.find(item => item.id === id && item.owned);
+    return entry?.description ? [entry] : [];
+  });
   const approachStatus = choiceGate.approachSwitched
     ? t("처음부터 다시 다가갑니다.")
     : t("같은 번호를 연속으로 눌러 다가가세요.");
@@ -4276,9 +4284,9 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
             type="button"
             className={`hud-action-button hud-inventory-button${newInventoryCount > 0 ? ' has-new' : ''}`}
             aria-label={uiLanguage === 'en'
-              ? `Open inventory (${ownedInventoryCount}/${totalInventoryCount}${newInventoryCount > 0 ? `, ${newInventoryCount} new` : ''})`
-              : `소지품 열기 (${ownedInventoryCount}/${totalInventoryCount}${newInventoryCount > 0 ? `, 새로 얻은 단서 ${newInventoryCount}개` : ''})`}
-            title={t("소지품")}
+              ? `Open ${isNotebook ? "notebook" : "inventory"} (${inventoryCountLabel}${newInventoryCount > 0 ? `, ${newInventoryCount} new` : ''})`
+              : `${inventoryLabel} 열기 (${inventoryCountLabel}${newInventoryCount > 0 ? `, 새로 얻은 단서 ${newInventoryCount}개` : ''})`}
+            title={inventoryLabel}
             onClick={(event) => {
               event.stopPropagation();
               settingsTriggerRef.current = event.currentTarget;
@@ -4287,10 +4295,10 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
               setSettingsOpen(true);
             }}
           >
-            <GameIcon name="bag" /><span className="hud-action-label">{t("소지품")}</span>
+            <GameIcon name="bag" /><span className="hud-action-label">{inventoryLabel}</span>
             {totalInventoryCount > 0 && (
               <span className="hud-inventory-progress" aria-hidden="true">
-                {ownedInventoryCount}/{totalInventoryCount}
+                {inventoryCountLabel}
               </span>
             )}
             {newInventoryCount > 0 && <span className="hud-new-dot" aria-hidden="true" />}
@@ -4383,11 +4391,11 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
                   tabIndex={caseFileTab === 'inventory' ? 0 : -1}
                   onClick={() => setCaseFileTab('inventory')}
                 >
-                  <GameIcon name="bag" /><span className="case-file-tab-label">{t("소지품")}</span>
+                  <GameIcon name="bag" /><span className="case-file-tab-label">{inventoryLabel}</span>
                   <span className={`case-file-tab-count${newInventoryCount > 0 ? ' has-new' : ''}`}>
                     {newInventoryCount > 0
                       ? (uiLanguage === 'en' ? `${newInventoryCount} new` : `새 ${newInventoryCount}`)
-                      : `${ownedInventoryCount}/${totalInventoryCount}`}
+                      : inventoryCountLabel}
                   </span>
                 </button>
                 {meterRows.length > 0 && (
@@ -4526,12 +4534,12 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
                     <b>{totalInventoryCount}</b>
                   </button>
                 </div>
-                <div className="inventory-overview" aria-label={uiLanguage === 'en' ? `Collected clues ${ownedInventoryCount}/${totalInventoryCount}` : `단서 수집 ${ownedInventoryCount}/${totalInventoryCount}`}>
+                <div className="inventory-overview" aria-label={uiLanguage === 'en' ? `Collected clues ${inventoryCountLabel}` : `단서 수집 ${inventoryCountLabel}`}>
                   <div>
                     <span>{t("모은 단서")}</span>
-                    <b>{ownedInventoryCount}<small> / {totalInventoryCount}</small></b>
+                    <b>{ownedInventoryCount}{!isNotebook && <small> / {totalInventoryCount}</small>}</b>
                   </div>
-                  <progress value={ownedInventoryCount} max={Math.max(totalInventoryCount, 1)} />
+                  {!isNotebook && <progress value={ownedInventoryCount} max={Math.max(totalInventoryCount, 1)} />}
                 </div>
               </div>
               {showInventoryTools && (
@@ -5410,10 +5418,21 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
                   </ul>
                 </>
               )}
-              {choiceEvidence?.description && (
-                <details className="choice-evidence" key={choiceGate.key}>
-                  <summary>{choiceEvidence.name} · {t("다시 보기")}</summary>
-                  <p>{choiceEvidence.description}</p>
+              {choiceEvidenceEntries.length > 0 && (
+                <details className="choice-evidence" key={`evidence-${choiceGate.key}`}>
+                  <summary>
+                    {choiceEvidenceEntries.length === 1
+                      ? `${choiceEvidenceEntries[0].name} · ${t("다시 보기")}`
+                      : uiLanguage === 'en'
+                        ? `Compare clues (${choiceEvidenceEntries.length})`
+                        : `단서 대조 (${choiceEvidenceEntries.length})`}
+                  </summary>
+                  {choiceEvidenceEntries.map((entry) => (
+                    <p key={entry.id}>
+                      {choiceEvidenceEntries.length > 1 && <strong>{entry.name} </strong>}
+                      {entry.description}
+                    </p>
+                  ))}
                 </details>
               )}
               {choiceGate.desk && !hasSpatialTargets ? (

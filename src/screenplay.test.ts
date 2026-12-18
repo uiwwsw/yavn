@@ -206,13 +206,13 @@ describe('screenplay playback', () => {
     '4호차 12석, 창가의 노인', '받는다', '승무원실로 돌아간다', '담요를 들고 간다'];
 
   it('plays 막차 1장 from the screenplay with the same lines as the YAML chapter', async () => {
-    const picks = [...round, '문이 닫히기를 기다린다'];
-    const original = await play('http://test/game-list/makcha/', picks);
+    const picks = [...round, '문이 닫히기를 기다린다', '다른 손님이 산 두 잔 중 하나가 12석에 갔다'];
+    const original = await play('http://test/game-list/makcha/', ['굴러온 종이컵 옆에 적힌 숫자', ...picks]);
     const scripted = await play('http://test/script/', picks);
     expect(scripted.seen.length).toBeGreaterThan(90);
     // Full-screen cards advance on their own in the YAML chapter and on a click in the screenplay,
     // so they are compared by presence only; every other line must match in order.
-    const lines = (seen: string[]) => seen.filter((text) => !/^(23:52\n원주|손바닥 밑에서\n무언가 멈췄다\.)$/.test(text));
+    const lines = (seen: string[]) => seen.filter((text) => !/^(00:47\n4호차|55분 전\n23:52 · 원주|손바닥 밑에서\n무언가 멈췄다\.)$/.test(text));
     expect(lines(scripted.seen)).toEqual(lines(original.seen));
     expect(scripted.state.resolvedEndingId).toBe('다음 밤으로');
     expect(scripted.state.routeVars).toMatchObject({ 형광등: 6, '사탕을 받았다': true });
@@ -223,7 +223,7 @@ describe('screenplay playback', () => {
     expect(scripted.state.resolvedEndingId).toBe('내린 사람');
   }, 60000);
 
-  it('keeps the exit locked until every seat is checked', async () => {
+  it('keeps the exit locked until the passenger and witness are checked', async () => {
     void loadGameFromUrl('http://test/script/');
     await vi.advanceTimersByTimeAsync(3000);
     for (let step = 0; step < 200 && !useVNStore.getState().choiceGate.active; step += 1) { handleAdvance(true); await vi.advanceTimersByTimeAsync(400); }
