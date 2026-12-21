@@ -62,7 +62,7 @@ describe('bundled game presentation', () => {
     expect(desk).toContain('세 번 틀리면');
     const shop = opening('suseon');
     expect(shop).toContain('일요일 저녁 여섯 시');
-    expect(shop).toContain('알바 주기찬');
+    expect(shop).toContain('알바하는 주기찬');
     expect(shop).toContain('남은 여섯 벌');
   });
 
