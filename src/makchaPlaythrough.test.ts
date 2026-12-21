@@ -132,6 +132,8 @@ describe('막차 full playthrough', () => {
     expect(rewind).toBeGreaterThan(call);
     expect(key).toBeGreaterThan(rewind);
     expect(reunion).toBeGreaterThan(key);
+    expect(seen).toContain('아저씨! 저거 나예요! 나 집에 오면 문 열어 달라고 저렇게 쳐요!');
+    expect(seen).toContain('빠졌다! 자, 이제 제 손 잡으세요.');
   }, 60000);
 
   it('gets got_off when stepping off at platform', async () => {

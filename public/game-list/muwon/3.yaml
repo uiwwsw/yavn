@@ -24,28 +24,28 @@ scenes:
       - say:
           char: 도원.troubled
           with: [서연, 막쇠]
-          text: "얼음지기가 저녁에 찾았소. 돌처럼 굳었으니 사흘은 됐다더군."
+          text: "해 질 녘 얼음지기가 찾았소. 만져 보고는 사흘은 됐을 거라더군. 돌같이 굳었다고."
       - say:
           char: 막쇠
           when: { var: makssoe_hurt, op: eq, value: true }
           with: [서연, 도원]
-          text: "부목 댄 다리로도 등잔은 들우. 걱정 마요."
+          text: "아가씨, 내 다리 그만 좀 봐요. 여기선 부목 댄 놈이나 성한 놈이나 다 미끄러워."
       - say:
           char: 막쇠
           with: [서연, 도원]
-          text: "허. 여기 두면 방금 죽은 송장도 굳어요."
+          text: "사흘? 그 양반은 여태 얼음 장사 뭘로 했대요?"
       - say:
           char: 막쇠
           with: [서연, 도원]
-          text: "굳은 것만 갖고는 몰라."
+          text: "여기 누여 놔 봐요. 금방 죽은 송장도 대번에 빳빳해져."
       - say:
           char: 서연.think
           with: [도원]
-          text: "나리. 윤길이 베끼던 게 여기 얼음 출납 사본이었지요."
+          text: "나리, 윤길이 그날 원본을 보러 오겠다고 했잖습니까. 여기 왔었답니까?"
       - say:
           char: 도원.troubled
           with: [서연, 막쇠]
-          text: "그렇소."
+          text: "그게… 얼음지기 말로는,"
       - say:
           channel: action
           with: []
@@ -53,27 +53,27 @@ scenes:
       - say:
           char: 도원.troubled
           with: [서연, 막쇠]
-          text: "그저께 새벽에 출납부를 보러 왔답디다. 나간 건 못 봤다고."
+          text: "그저께 새벽에 문을 열어 줬다오. 그런데 나오는 걸 못 봤대."
       - say:
           char: 도원.troubled
           with: [서연, 막쇠]
-          text: "오늘 낮엔 늘 오는 하인이 도장을 내밀고 얼음을 받아 갔고."
+          text: "오늘 낮엔 늘 오는 하인 하나가 도장을 가지고 와서 얼음을 받아 갔고."
       - say:
           char: 막쇠
           with: [서연, 도원]
-          text: "받아 간 쪽 이름은 들었수?"
+          text: "그 사람은 어느 댁 심부름을 왔답니까?"
       - say:
           char: 도원.troubled
           with: [서연, 막쇠]
-          text: "글을 못 읽는다 하오. 장부에 찍힌 도장만 알아본다더군."
+          text: "그걸 모르겠다오. 글을 몰라서 도장 귀퉁이만 맞으면 내줬다고."
       - say:
           char: 막쇠
           with: [서연, 도원]
-          text: "도장만."
+          text: "귀퉁이만 보고도 안다…"
       - say:
           char: 막쇠
           with: [서연]
-          text: "나하고 같네. 아가씨, 봅시다."
+          text: "그거 나도 아는데. 자, 어디부터 볼까요?"
       - goto: c4_body
 
   c4_body:
@@ -117,7 +117,7 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "누른 데가 하얘지네. 손 떼 봐요."
+          text: "됐어요, 이제 손 떼 봐요. 흰 데가 어찌 되나."
       - say:
           channel: action
           with: []
@@ -125,19 +125,20 @@ scenes:
       - say:
           char: 서연
           with: [막쇠]
-          text: "아저씨, 얼룩이 등에만 있어요. 죽고 나서 한동안 반듯이 누워 있었어요."
+          text: "얼룩이 등에만 있어요. 숨을 거둔 뒤 한동안 등을 대고 누워 계셨는데…"
       - say:
           char: 막쇠
           with: [서연]
-          text: "얼음 사이엔 모로 끼어 있었수. 누가 옮겼구먼."
+          text: "얼음 틈에선 옆으로 누워 있었지. 누가 옮겼네."
       - say:
           char: 막쇠
           with: [서연]
-          text: "어젯밤 내가 뭐랬수. 추우면 더디다고."
+          text: "허면 아가씨, 이 양반이 누운 지 얼마나 됐을까?"
+      - say: { char: "서연.think", with: ["막쇠"], text: "어젯밤에 그러셨잖아요. 추우면 더디다고." }
       - say:
           char: 막쇠
           with: [서연]
-          text: "이것만 갖고는 하루인지 사흘인지 몰라."
+          text: "옳지. 저 얼룩만 갖고 사흘이니 하루니 하다간 큰코다쳐요."
       - set: { c4_lividity: true }
       - goto: c4_body
 
@@ -150,23 +151,23 @@ scenes:
       - say:
           char: 서연.think
           with: [막쇠]
-          text: "아저씨, 턱 좀 봐 주세요. 굳는 건 턱에서 시작해 아래로 내려간다고 적혀 있어요."
+          text: "이상해요. 턱부터 굳는다고 했는데… 아저씨가 한번 만져 보세요."
       - say:
           char: 막쇠
           with: [서연]
-          text: "턱은… 움직이오."
+          text: "…이 양반 이가 달달 맞부딪치네."
       - say:
           char: 막쇠
           with: [서연]
-          text: "아래턱이 아직 무르네. 손목은 돌이고."
+          text: "턱은 이리 쉽게 움직이는데 손목은 아주 돌이우."
       - say:
           char: 서연
           with: [막쇠]
-          text: "거꾸로예요."
+          text: "책하고 거꾸로잖아요."
       - say:
           char: 막쇠
           with: [서연]
-          text: "가만."
+          text: "책 좀 이리 치워 봐요. 손등에 그늘 져."
       - say:
           channel: action
           with: []
@@ -174,15 +175,15 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "겨울에 처마에 걸어 둔 고기가 딱 이렇수. 겉만 언 거요."
+          text: "한겨울에 처마 밑에 걸어 둔 고기가 꼭 이래요. 겉만 얼어서…"
       - say:
           char: 서연
           with: [막쇠]
-          text: "…고기요?"
+          text: "아저씨, 이분은…"
       - say:
           char: 막쇠
           with: [서연]
-          text: "아, 미안하우. 서리 양반."
+          text: "…내 입 좀 봐. 미안하우, 서리 양반."
       - say:
           channel: action
           with: []
@@ -206,15 +207,15 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "아가씨 글씨 처음 보우. 뭐라 썼수?"
+          text: "허, 거기다 뭘 다 적네. 내 방금 고기라 한 건 빼 줘요."
       - say:
           channel: action
           with: []
-          text: "읽어 준다."
+          text: "손등 얘기부터 내 글씨를 더듬어 읽는다. “…오작인 막쇠가 눌러 봄.”"
       - say:
           char: 막쇠
           with: [서연]
-          text: "막쇠는 어디요?"
+          text: "가만. 막쇠가 어느 거요?"
       - say:
           channel: action
           with: [막쇠]
@@ -222,7 +223,7 @@ scenes:
       - say:
           char: 막쇠.grin
           with: [서연]
-          text: "이거하고 같네."
+          text: "이거하고 같네. 어젠 종이가 모자라 작게 쓴 줄 알았더니 원래 조그맣게 쓰는구먼."
       - clearSticker: { id: c4_first_line, leave: fadeOut }
       - music: inquest
       - set: { c4_stiff: true }
@@ -245,7 +246,7 @@ scenes:
       - say:
           char: 서연.shock
           with: [막쇠]
-          text: "…분이의 시장이에요. 우물가에서 본 게 그대로 베껴져 있어요."
+          text: "분이 시장이에요. 여기, 심지를 한 번 자를 동안 덮었다고 적혀 있어요."
       - say:
           channel: action
           with: []
@@ -253,23 +254,25 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "옆에 도장 자리를 먹으로 떠 둔 쪽지가 붙어 있다. 오른쪽 아래 모서리가 비었다."
+          text: "도장을 떠 둔 쪽지. 오른쪽 아래가 비었다. 뒷면에 뭉개진 글씨가 몇 자 있다."
       - say:
           char: 막쇠
           with: [서연]
-          text: "뭐라 적혔수?"
+          text: "뒷줄은 뭐라 썼수?"
       - say:
           char: 서연.think
           with: [막쇠]
-          text: "분이 죽은 이튿날 전의감 의관이 이 시장을 빌려 갔대요. 이름이 한명재요."
+          text: "‘스무닷새, 아침 얼음 내는 소리. 나 여기 있소. 윤길.’ …오늘 아침이에요!"
+      - say: { char: "도원.troubled", with: ["서연"], text: "윤길이 글씨요. 하루에도 열 번씩 보던 그놈 글씨야." }
+      - say: { char: "서연", with: ["도원","막쇠"], text: "앞쪽엔 시장을 빌려 간 의관 이름도 있어요. 한명재." }
       - say:
           char: 막쇠
           with: [서연]
-          text: "한."
+          text: "한? 아가씨, 거기 한 자가 있다고…"
       - say:
           char: 막쇠
           with: [서연]
-          text: "약방 궤짝에서 나온 종이에도 그 글자가 있었잖소."
+          text: "약방에서 탄 종이 읽어 줄 때 말이오. 그때도 한이라 하지 않았수?"
       - get: register_page
       - clearSticker: { id: c4_page, leave: fadeOut }
       - goto: c4_match
@@ -315,7 +318,7 @@ scenes:
       - say:
           char: 도원.troubled
           with: [서연]
-          text: "대출 장부에서 도장을 떠 들고, 원본 출납부와 대 보러 온 거요."
+          text: "얼음을 얼마나 빼 갔는지 대 보러 왔군. …내가 허락했소. 혼자 가라고."
       - clearSticker: { id: c4_slip, leave: fadeOut }
       - clearSticker: { id: c4_rub_seal, leave: fadeOut }
       - goto: c4_body
@@ -328,23 +331,23 @@ scenes:
       - say:
           char: 서연.think
           with: [도원]
-          text: "목을 졸랐습니다. 바로 눕혔다 옮겼고, 겉만 얼었습니다."
+          text: "목이 졸렸습니다. 등으로 누워 있다 옮겨졌고, 단단한 건 겉만 언 탓입니다."
       - say:
           char: 서연
           with: [도원]
-          text: "손목은 묶인 채 하루 넘게 버틴 손목입니다."
+          text: "손목에 끈 자국이 겹쳤어요. 종이에 적힌 대로라면 여기서 이틀을 버티신 겁니다."
       - say:
           char: 도원.troubled
           with: [서연]
-          text: "그저께 새벽에 들어와서 오늘 낮에 죽었으면, 이틀을 어디 묶여 있었다는 거요."
+          text: "아침엔 글을 썼고 해 지기 전에 죽었다. 그사이 다녀간 사람이…"
       - say:
           char: 도원.troubled
           with: [서연]
-          text: "누구한테 무슨 말을 했는지 물었겠지."
+          text: "낮에 얼음 받으러 온 하인. 그자 하나요."
       - say:
           char: 도원.stern
           with: [서연]
-          text: "오늘 낮이라고 못 박아 줄 수 있소? 그래야 얼음지기 말이 깨지고 고발장이 서오."
+          text: "의녀, 오늘 낮이라고 딱 잘라 줄 수 있겠소? 그래야 그자를 붙들 수 있어."
       - choice:
           key: c4_time
           desk: { kind: verdict, title: "윤길의 시장", notes: ["확인한 범위만 기록한다."] }
@@ -363,11 +366,11 @@ scenes:
       - say:
           char: 서연.resolve
           with: [도원]
-          text: "오늘 낮입니다. 그렇게 적어 주십시오."
+          text: "…예. 낮에 얼음을 내줄 때 죽었다고 적으십시오."
       - say:
           char: 도원
           with: [서연]
-          text: "좋소."
+          text: "그럼 그 시각을 두고 물어야겠군. 그대도 형조에서 같은 말을 해야 하오."
       - get: yungil_sijang
       - goto: c4_storeroom_intro
 
@@ -376,11 +379,11 @@ scenes:
       - say:
           char: 서연
           with: [도원]
-          text: "오늘 낮입니다. 다만 얼음 탓에 한두 시진은 틀릴 수 있어요."
+          text: "오늘 낮 무렵입니다. 그 글씨와 해 질 녘에 발견된 것까지 함께 적어 주세요."
       - say:
           char: 서연
           with: [도원]
-          text: "그렇게 적겠습니다."
+          text: "한두 시진 일러도 늦어도 이상할 게 없습니다. 그 사람 왔을 때라곤 못 해요."
       - say:
           channel: action
           with: [도원]
@@ -447,19 +450,22 @@ scenes:
       - say:
           char: 서연.think
           with: [도원]
-          text: "나리, 약재를 차게 두는 데 달마다 열 덩이씩 씁니까."
+          text: "약고에 매달 이렇게나 많이 들입니까? 지난달에도 꼭 열 덩이네요."
       - say:
           char: 도원.troubled
           with: [서연]
-          text: "전의감 약고면 세 덩이로 족하오."
+          text: "이상하군. 전의감에서 청한 건 석 덩이요. 관문을 내 손으로 베껴 보냈는데."
       - say:
           char: 서연
           with: [도원]
-          text: "남는 일곱 덩이는요?"
+          when: { var: c4_box, op: eq, value: false }
+          text: "그럼 나머지 일곱은 누가 가져갔지요?"
       - say:
           char: 도원.troubled
           with: [서연]
-          text: "…모르겠소."
+          when: { var: c4_box, op: eq, value: false }
+          text: "…저 안쪽 빙실 열쇠를 가져오라 하게."
+      - say: { char: 서연.resolve, with: [도원], when: { var: c4_box, op: eq, value: true }, text: "일곱… 아까 그 단지 밑에 있던 게 꼭 일곱 덩이였어요." }
       - get: ice_ledger
       - clearSticker: { id: c4_ledger, leave: fadeOut }
       - set: { c4_ledger: true }
@@ -512,11 +518,12 @@ scenes:
       - say:
           char: 서연.shock
           with: []
-          text: "…열하나가 비어요."
+          text: "스물아홉 줄에서 하나가 비어요. 이백여든아홉. …열하나는 벌써 나갔어요."
       - say:
           channel: action
           with: []
           text: "소매에서 점순 어미의 주머니를 꺼내 아홉 옆에 놓는다. 바늘땀이 같다."
+      - say: { char: 서연.think, with: [도원], text: "이게 열하나 가운데 하나라면, 나머지 열은 지금 누구 손에…" }
       - clearSticker: { id: c4_pill, leave: fadeOut }
       - clearSticker: { id: c4_seal, leave: fadeOut }
       - say:
@@ -526,15 +533,15 @@ scenes:
       - say:
           char: 도원
           with: [서연]
-          text: "허."
+          text: "어디, 뚜껑 좀… 아, 이런."
       - say:
           char: 도원
           with: [서연]
-          text: "우황이오. 이 한 단지면 쌀 쉰 섬은 되오."
+          text: "우황이오. 이만큼이면 쌀 쉰 섬은 족히 사겠는데."
       - say:
           char: 도원.stern
           with: [서연]
-          text: "청심원에 들어갈 우황을 빼서 여기 쟁이고, 주머니엔 석회를 넣었군."
+          text: "우황은 단지에 고이 모셔 놓고… 그 흰 가루를 아이들 입에 넣었단 말이오?"
       - get: fake_pill
       - set: { c4_box: true }
       - goto: c4_storeroom
@@ -567,7 +574,7 @@ scenes:
       - say:
           char: 막쇠.hurt
           with: []
-          text: "아가씨, 오지 마! 왼손 봐, 칼!"
+          text: "오지 마! 아가씨, 왼쪽! 칼이야!"
       - attack:
           attacker: 곰보
           target: player
@@ -617,7 +624,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "어깨로 민다. 저고리가 뜯기며 얼음이 복면 앞에 쏟아진다."
+          text: "어깨로 얼음 더미를 민다. 얼음 모서리가 사내의 왼쪽 정강이를 훑고 지나간다."
       - say:
           channel: narration
           text: "얼음에 맞은 사내가 왼손의 칼을 놓치고 뒷문으로 달아났다."
@@ -635,7 +642,7 @@ scenes:
           text: "등불을 복면 얼굴로 던진다. 짚에 불이 붙고, 복면이 물러선다. 나도 물러선다."
       - say:
           channel: narration
-          text: "불길이 짚을 타고 안쪽으로 번졌다. 복면은 그 틈에 사라졌다."
+          text: "사내가 칼을 놓친다. 달아나다 깨진 얼음에 왼쪽 정강이를 찧고 절뚝거린다."
       - say:
           channel: narration
           text: "불을 끄고 보니 막쇠가 왼쪽 옆구리를 눌렀다. 손에서 피가 샜다."
@@ -653,7 +660,7 @@ scenes:
       - say:
           char: 막쇠.hurt
           with: [서연]
-          text: "이놈의 다리가… 아가씨, 옆에 좀 앉아 봐요."
+          text: "발이 안 떨어지더라고. 이놈의 다리가… 아가씨, 잠깐 좀…"
       - set: { makssoe_alive: false }
       - goto: c4_farewell
 
@@ -666,52 +673,52 @@ scenes:
       - say:
           char: 막쇠.hurt
           with: [서연]
-          text: "그 책에, 아까… 거기 내 이름 적었수?"
+          text: "아까 거기 내 이름 적었지요. 그 장 아직 펴져 있수?"
       - say:
           char: 서연.shock
           with: [막쇠]
-          text: "네. 아저씨가 손으로 눌러 봤다고. 여기요."
+          text: "네, 아저씨. 그 장은 그대로 있어요. 여길 좀 눌러 주세요."
       - say:
           char: 막쇠.hurt
           with: [서연]
-          text: "내 이름이 어떻게 생겼나 한번 봅시다."
+          text: "나 이번엔 혼자 한번 찾아볼라구."
       - say:
           channel: action
           with: []
-          text: "책을 펴서 눈앞에 바짝 댄다. 막쇠가 고개를 젓는다."
+          text: "한 손은 옆구리를 누르고, 다른 손으로 책을 편다. 막쇠가 눈을 찌푸린다."
       - say:
           char: 막쇠.hurt
           with: [서연]
           delivery: "whisper"
-          text: "등잔 좀 낮춰 봐요. 눈이 부셔서…"
+          text: "등잔 조금만 낮춰 봐요. 눈이 부셔."
       - say:
           channel: action
           with: []
-          text: "등잔을 책 바로 옆에 내린다. 막쇠는 제 이름을 한참 본다."
+          text: "손끝이 내 글씨 위를 더듬는다. 집 한 채와 그 앞에 선 사람 위에서 멎는다."
       - say:
           char: 막쇠.hurt
           with: [서연]
           delivery: "whisper"
-          text: "우물가에서… 그 실 한 올도 찾아내더니. 아가씨 눈이 참 밝아."
+          text: "여기 있네. …아가씨, 참 작게도 썼네."
       - say:
           char: 서연.tears
           with: [막쇠]
-          text: "아저씨, 제 손 위에 손 얹으세요. 같이 눌러요. 제 말 들려요?"
+          text: "아저씨, 그 손 저한테 주세요. 여길 같이 눌러야 돼요. 아저씨!"
       - say:
           char: 막쇠.hurt
           with: [서연]
           delivery: "whisper"
-          text: "…듣고 있수."
+          text: "…왜 그리 소리를 질러."
       - say:
           char: 막쇠.hurt
           with: [서연]
           delivery: "whisper"
-          text: "첫날엔 귀를 갖다 대도 안 들리더니. 이젠 저쪽 성문까지 들리겠수."
+          text: "첫날엔 숨이 차서 제 이름도 겨우 대더니… 이젠 저 성문까지 들리겠수."
       - say: { channel: action, with: [], text: "손바닥에 얹힌 무게가 조금씩 늘어난다. 같이 누르던 손이 더는 힘을 주지 않는다." }
       - wait: 120
       - say:
           channel: narration
-          text: "검관은 오지 않았다. {{player_name|은}} 처음으로 시장을 썼다."
+          text: "검관은 끝내 오지 않았다. 핏자국 없는 종이를 한 장 골라 내 손으로 시장을 쓴다."
       - say:
           channel: record
           sound: paper
@@ -730,6 +737,7 @@ scenes:
           channel: thought
           with: []
           text: "등잔을 더 낮춘다. 아저씨, 이만하면 보여요?"
+      - say: { channel: action, with: [], text: "사령이 막쇠를 찌른 칼을 내민다. 탁본에 대 본다. 곧은 날 한 치." }
       - goto: c4_seal_owner
 
   c4_saved:
@@ -739,27 +747,27 @@ scenes:
       - say:
           char: 막쇠.hurt
           with: [서연]
-          text: "아이고, 아가씨 어깨에 받혀 죽었다고 쓸 뻔했수."
+          text: "아이고, 그 어깨로 밀었수? 이왕이면 내 쪽으론 안 넘어오게 좀…"
       - say:
           char: 서연
           with: [막쇠]
-          text: "웃지 마세요. 여기 좀 누르고 계세요. 세게요."
+          text: "말씀 그만하시고 여기, 저랑 같이 누르세요. 한 손 더요!"
       - say:
           char: 막쇠.hurt
           with: [서연]
-          text: "아야, 살살."
+          text: "아야, 살살! …아가씨, 저놈 칼."
       - say:
-          char: 막쇠.grin
+          char: 막쇠.hurt
           with: [서연]
-          text: "그놈, 왼손에 칼을 쥐었소. 약방 영감 목 그은 것도 왼손이랬지."
+          text: "왼손으로 날 찌르고 갔어. 저기 발치에 떨어졌수."
       - say:
           char: 막쇠
           with: [서연]
-          text: "칼부터 재 놔요. 내 옆구리야 어디 도망가겠수?"
+          text: "여긴 내가 누를게. 칼날 좀 재 봐요. 약방 영감 목에서 뜬 거 아직 있지?"
       - say:
           channel: action
           with: []
-          text: "상처를 누른 채 칼을 집는다. 너비 한 치. 탁본과 같다."
+          text: "칼을 헝겊으로 싸서 탁본 옆에 댄다. 날이 곧고 너비가 한 치다."
       - goto: c4_seal_owner
 
   c4_seal_owner:
@@ -775,35 +783,36 @@ scenes:
           when: { var: makssoe_alive, op: eq, value: false }
           with: [서연]
           text: "막쇠의 등잔을 들고 왔다. 기름은 반쯤 남았다."
-      - say: { channel: action, with: [서연, 도원], text: "뜰 아래에 하인 하나가 묶여 있다. 왼손이 자꾸 묶인 끈을 만진다." }
+      - say: { channel: action, with: [서연, 도원], text: "뜰에 사내가 묶여 있다. 정강이에 마른 피. 나를 보자 왼손으로 상처를 가린다." }
       - say:
           char: 도원.stern
           with: [서연]
-          text: "새벽에 얼음지기를 데리고 전의감에 가서 하인들을 세워 봤소. 이 자를 짚더군."
+          text: "얼음지기가 전의감 하인들 가운데 이자를 짚었소. 어제 낮에 얼음을 받아 간 자라고."
       - say:
           char: 도원.stern
           with: [서연]
-          text: "출납부와 상자의 도장을 전의감 인장 대장과 대 봤소. 한명재 몫으로 올라 있소."
+          text: "출납부와 상자의 도장을 인장 대장에 대 보았소. 한명재. 과연 그 사람 것이더군."
       - say:
           char: 도원
           with: [서연]
-          text: "한성부 대출 장부에 찍힌 것도 같은 도장이오."
+          text: "한성부에서 시장 빌릴 때도 제 이름으로 찍었고."
+      - say: { char: "서연", with: ["도원"], text: "왼쪽 정강이를 보십시오. 어젯밤 칼 든 자가 얼음에 다친 자립니다." }
       - say:
           char: 도원.troubled
           with: [서연]
-          text: "내가 형조에 고발하겠소. 틀렸거든 내 수결부터 들춰내겠지."
+          text: "내가 직접 형조에 고발하겠소. 틀리면 내 관복부터 벗어야겠지만."
       - say:
           char: 도원.troubled
           with: [서연]
-          text: "포도청에 넘기면 오늘 안에 알아낼 수 있소. 누가 시켰는지, 약은 어디로 갔는지."
+          text: "저 사내를 어찌하면 좋겠소. 열 환을 찾으려면 해 지기 전엔 입을 열게 해야 해."
       - say:
           char: 도원
           with: [서연]
-          text: "강치수 말로는 열 대면 된다더군."
+          text: "강치수가 그러더군. 제게 주면 열 대 안에 다 알아내겠다고."
       - say:
           channel: thought
           with: []
-          text: "“아프다고 하면 거길 또 때려요.” 덕구 목소리다. 오늘도 장은 섰을 텐데."
+          text: "‘아프다고 그러면 거기만 또 때리셔서요.’ 덕구가 짚 위에서 내게 하던 소리다."
       - choice:
           key: c4_servant
           prompt: "하인을 포도청에 넘길까?"
@@ -821,24 +830,26 @@ scenes:
       - say:
           char: 서연
           with: [도원]
-          text: "곤장은 안 됩니다. 저 사람 정강이부터 좀 보게 해 주세요."
+          text: "나리, 열 대로 받은 대답이 어땠습니까. 저 사람 다리부터 보게 해 주십시오."
       - say:
           char: 도원.troubled
           with: [서연]
-          text: "그럼 장에 풀린 열 환은 어찌할 거요?"
+          text: "의녀가 상처 돌보는 동안 장에 나온 약을 누가 사 가면?"
       - say:
           char: 서연
           with: [도원]
-          text: "제가 장에 나가겠습니다. 혜민서에 오는 어미들은 제 얼굴을 압니다."
+          text: "제가 장에 나가겠습니다. 아이 업고 혜민서에 드나드는 분들, 제가 더 잘 압니다."
       - say: { channel: action, with: [], text: "하인의 정강이에서 피에 굳은 헝겊을 떼려 하자 어깨가 움찔한다." }
       - say: { char: 서연, with: [], text: "손 뗐어요. 다시 댈 땐 먼저 말할게요." }
-      - say: { channel: dialogue, speakerName: 묶인 하인, with: [], text: "…나한테는 안 물어봅니까?" }
-      - say: { char: 서연, with: [], text: "여쭐 게 많아요. 성함부터요." }
-      - say: { channel: dialogue, speakerName: 묶인 하인, with: [], text: "길상이요. 약은… 그건 못 대요. 누이가 아직 그 집에 있어요." }
+      - say: { channel: dialogue, speakerName: 묶인 하인, with: [], text: "왜 안 묻습니까? 누가 시켰느냐고…" }
+      - say: { char: 서연, with: [], text: "여쭤볼 거예요. 성함부터요. 매일 약을 갈아 드리려면 누굴 찾을지 알아야죠." }
+      - say: { channel: dialogue, speakerName: 묶인 하인, with: [], text: "…길상이요. 더는 못 댑니다. 제가 불면 그 집에 남은 제 누이가…" }
+      - say: { char: "서연", with: ["도원"], text: "나리, 들으셨지요? 누이도 같이 데려와 주셔야겠습니다." }
+      - say: { channel: dialogue, speakerName: 묶인 하인, with: [서연, 도원], text: "약고 뒤채에서 약봉을 접습니다. 거긴 문이 밖에서 잠겨요." }
       - say:
           channel: action
           with: [도원]
-          text: "도원은 한참 말이 없다가 하인을 형조 옥으로 보내라고 한다."
+          text: "도원이 포졸을 부른다. “이자의 누이를 먼저 찾아라. 이 사람은 형조로 데려가고.”"
       - goto: c4_accusation
 
   c4_beating:
@@ -846,7 +857,7 @@ scenes:
       - say:
           char: 서연
           with: [도원]
-          text: "…넘기십시오. 해 지기 전에 장에서 약을 거둬야 합니다."
+          text: "…보내십시오. 장이 파하고 나면 어느 집 아이가 먹었는지 영영 모릅니다."
       - say:
           char: 도원
           with: [서연]
@@ -863,15 +874,16 @@ scenes:
       - say:
           char: 서연
           with: [도원]
-          text: "나리, 고발장엔 제 이름만 적으시면 안 됩니까?"
+          text: "나리, 제가 틀리면 나리까지 옷을 벗으신다면서요. 고발장엔 제 이름만 적으시면…"
       - say:
           char: 도원
           with: [서연]
-          text: "의녀 이름으로는 형조 문턱도 못 넘소."
+          text: "의녀 이름 하나로는 이 종이, 형조 문턱도 못 넘소."
       - say:
           char: 서연
           with: [도원]
-          text: "…네."
+          text: "그럼 제 이름은 이번에도…"
+      - say: { char: "도원", with: ["서연"], text: "내 붓이 멎으면 그때 읽어 보시오." }
       - sticker:
           id: c4_accusation
           image: accusation_sticker
@@ -903,7 +915,7 @@ scenes:
           char: 도원.troubled
           when: { var: makssoe_alive, op: eq, value: false }
           with: [서연]
-          text: "죽은 사람 이름이라고 형조가 지우라 하겠지. 그래도 적어 두겠소."
+          text: "죽은 사람 이름은 쓸 것 없다겠지. 형조에서 지우거든 저들이 지우라 합시다."
       - say:
           channel: action
           when: { var: makssoe_alive, op: eq, value: false }
@@ -913,5 +925,5 @@ scenes:
       - say:
           char: 도원.stern
           with: [서연]
-          text: "같이 갑시다."
+          text: "자, 이제 누구 하나 빠진 사람은 없소?"
       - goto: /4.yaml

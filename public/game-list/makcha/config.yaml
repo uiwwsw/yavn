@@ -2,7 +2,7 @@ title: "막차"
 pov: "승무원 한지오"
 author:
   name: "uiwwsw"
-version: "2.2.0"
+version: "2.3.0"
 seo:
   description: "“아이 이름이요?” “한지오요.” 막차 승무원 한지오가 받은 실종 신고. 아이는 열네 살의 나다. 15년 전 사고 열차에 남은 엄마를 구하려면 물이 차기 전에 4호차의 문을 찾아야 한다."
   keywords:
@@ -68,8 +68,8 @@ endings:
     tone: mystery
   got_off:
     title: "솔재에서"
-    message: "대합실 창에 내 입김이 하얗게 서렸다. 엄마한테 월급을 얼마나 부풀려 말했는지 언니는 끝까지 비밀이랬다."
-    epilogue: "첫 버스에 올라 기사님께 강릉역까지 한 장 달라고 했다. 내일 추모식에 미란 언니와 같이 가기로 했다."
+    message: "대합실 창에 내 입김이 하얗게 서렸다. 언니한테 문자를 보냈다. ‘칠십은 너무했다.’"
+    epilogue: "첫 버스에 올라 기사님께 강릉역까지 한 장 달라고 했다. 아침 추모식에 미란 언니와 같이 가기로 했다."
     background: platform
     music: memory
     tone: tragic

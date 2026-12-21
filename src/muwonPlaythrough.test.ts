@@ -140,7 +140,14 @@ describe('무원 full playthrough', () => {
     expect(seen.some((text) => text.includes('열이 내린다. 점순이 손을'))).toBe(true);
     expect(seen.some((text) => text.includes('이 주머니는 그 아이 어미 것입니다'))).toBe(true);
     expect(seen.some((text) => text.includes('본 사람 입으로 듣는 것이 옳소'))).toBe(true);
+    const [claim, grip, confession] = order(seen, '왼손으로 낫을 들어 박가', '낫자루 하나 못', '제가 물었습니다. 왼손이냐');
+    expect(claim).toBeGreaterThan(-1);
+    expect(grip).toBeGreaterThan(claim);
+    expect(confession).toBeGreaterThan(grip);
     expect(seen.join(' ')).toContain('길상이요.');
+    expect(seen.join(' ')).toContain('박씨가 제 앞에서 세고');
+    expect(seen.join(' ')).toContain('내가 분이 목을 졸랐습니다');
+    expect(seen.join(' ')).not.toContain('시각은 비워 두고');
     expect(seen.join(' ')).toContain('길상의 정강이 상처');
     expect(seen.join(' ')).not.toContain('내가 묻지 않았음');
     expect(seen.some((text) => text.includes('의녀 송씨에게 씌운 죄는 지운다'))).toBe(true);
@@ -160,10 +167,10 @@ describe('무원 full playthrough', () => {
     expect(seen.some((text) => text.includes('구월 열아흐레 받음'))).toBe(true);
     // He is treated on the night of 9/24, then dies asking about the line with his name.
     expect(seen.some((text) => text.includes('그 궤짝은 무사하우'))).toBe(true);
-    expect(seen.some((text) => text.includes('거기 내 이름 적었수'))).toBe(true);
+    expect(seen.some((text) => text.includes('나 이번엔 혼자 한번'))).toBe(true);
     // Yeogeum shut her mouth, so the ledger has to stand in for her at the trial.
     expect(seen.some((text) => text.includes('셈은 하고 왔어요'))).toBe(false);
-    expect(seen.some((text) => text.includes('박씨는 그 도장에서 약을 받았구나'))).toBe(true);
+    expect(seen.some((text) => text.includes('약을 받아 간 사람은 박씨'))).toBe(true);
     expect(seen.some((text) => text.includes('문설주에 기대는 사람은 없다'))).toBe(true);
     // The judge no longer promises the coroner's name right before the verdict leaves it out.
     expect(seen.some((text) => text.includes('산 사람에 한한다'))).toBe(true);
@@ -181,6 +188,8 @@ describe('무원 full playthrough', () => {
     expect(seen.some((text) => text.includes('여금은 오지 않았다'))).toBe(true);
     // The verdict says in so many words which link was missing.
     expect(seen.some((text) => text.includes('약방 주인이 의관에게서 약을 받았다는 증좌가 없다'))).toBe(true);
+    expect(seen.join(' ')).toContain('누이를 데려올 때까지만');
+    expect(seen.join(' ')).not.toContain('내가 분이 목을 졸랐습니다');
     expect(state.routeVars).toMatchObject({ order_proven: false, makssoe_alive: true, ledger_whole: false, trust_yeogeum: 0 });
     expect(state.resolvedEndingId).toBe('covered_ledger');
   }, 90000);
@@ -190,7 +199,23 @@ describe('무원 full playthrough', () => {
     const { state, seen } = await play({ ...best, c1_accuse: '실의 출처를 조사한다', c4_time: '오늘 낮이라고 못 박는다' });
     expect(seen.some((text) => text.includes('본 사람 입으로 듣는 것이 옳소'))).toBe(true);
     expect(seen.some((text) => text.includes('얼음 속 송장을 시진까지 안다는 말은 쓰지 않는다'))).toBe(true);
+    expect(seen.join(' ')).toContain('시각은 비워 두고');
     expect(state.routeVars).toMatchObject({ time_fixed: true, order_proven: true });
+    expect(state.resolvedEndingId).toBe('muwon');
+  }, 90000);
+
+  it('lets the defense challenge both the date and the torn letter', async () => {
+    await start();
+    const { state, seen } = await play({
+      ...best,
+      c4_time: '오늘 낮이라고 못 박는다',
+      verify_day: '얼음이 나간 시각을 짚는다',
+      match_letter: '한명재의 답변서에 겹쳐 본다',
+    });
+    const [date, letter, name] = order(seen, '살아 있던 건 얼음', '글자 하나가 온전히', '내가 분이 목을');
+    expect(date).toBeGreaterThan(-1);
+    expect(letter).toBeGreaterThan(date);
+    expect(name).toBeGreaterThan(letter);
     expect(state.resolvedEndingId).toBe('muwon');
   }, 90000);
 
@@ -199,6 +224,7 @@ describe('무원 full playthrough', () => {
     const { state, seen } = await play({ ...best, c4_servant: '하인을 포도청에 넘긴다' });
     expect(seen.some((text) => text.includes('반 환씩 먹인 두 집 아이는 살았다'))).toBe(true);
     expect(seen.join(' ')).not.toContain('길상이요.');
+    expect(seen.join(' ')).not.toContain('내가 분이 목을 졸랐습니다');
     expect(seen.join(' ')).toContain('내가 묻지 않았음');
     expect(seen.some((text) => text.includes('곤장 아래 받은 자복이라 채택되지 않았다'))).toBe(true);
     expect(seen.some((text) => text.includes('하인, 이름 모름. 왼손잡이. 곤장 열 대에 자복'))).toBe(true);
@@ -245,7 +271,8 @@ describe('무원 full playthrough', () => {
     expect(seen.some((text) => text.includes('덕구가 죽였다는 증좌는 부족하오'))).toBe(true);
     // Missing at the trial is noticed: the judge warns on the second miss and the clerk writes it down on the fourth.
     expect(state.routeVars.misses).toBe(5);
-    expect(seen.some((text) => text.includes('형조의 낮은 길지 않다'))).toBe(true);
+    expect(seen.join(' ')).toContain('시각은 비워 두고');
+    expect(seen.some((text) => text.includes('지울 권한이 없다'))).toBe(true);
     expect(seen.some((text) => text.includes('의녀가 증좌를 거듭 잘못 냄'))).toBe(true);
     expect(state.resolvedEndingId).toBe('muwon');
   }, 90000);

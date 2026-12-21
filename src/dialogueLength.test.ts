@@ -15,6 +15,8 @@ function sayTexts(game: string): string[] {
     for (const scene of Object.values(doc.scenes ?? {})) {
       for (const action of scene.actions ?? []) {
         const say = action.say as { text?: string; channel?: string } | undefined;
+        // An unquoted comma in a flow mapping splits a line into text and a null key.
+        if (say) expect(Object.values(say), path + ' ' + say.text).not.toContain(null);
         if (say?.text && say.channel !== 'card') texts.push(say.text);
       }
     }

@@ -29,6 +29,12 @@ const config = parseConfigYaml(readSource('config.yaml'), 'makcha/config.yaml');
 const base = parseBaseYaml(readSource('base.yaml'), 'makcha/base.yaml');
 
 describe('막차', () => {
+  it('gives the question about her mother to Jio', () => {
+    const lines = collectKey(readYaml('2.yaml'), 'say').map(asRecord);
+    expect(lines.filter(line => line.text === '우리 엄마는요?').map(line => line.speakerName))
+      .toEqual(['승무원 한지오']);
+  });
+
   it('resolves every chapter through the production schema', () => {
     expect(config.error).toBeUndefined();
     expect(base.error).toBeUndefined();

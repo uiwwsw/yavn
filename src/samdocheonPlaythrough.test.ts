@@ -23,7 +23,7 @@ const DENY = '반려 도장을 찍는다';
 const correct: Record<string, string> = { a1: PASS, a2: DENY, a3: DENY, a4: PASS, a5: PASS, a6: DENY };
 const flip = (stamp: string): string => (stamp === PASS ? DENY : PASS);
 
-async function play(stamps: Record<string, string>, askFirst = false) {
+async function play(stamps: Record<string, string>, askFirst: boolean | 'reverse' = false) {
   const seen: string[] = [];
   const asked = new Set<string>();
   for (let step = 0; step < 2000; step += 1) {
@@ -41,7 +41,8 @@ async function play(stamps: Record<string, string>, askFirst = false) {
       if (key === 'a3') expect(state.choiceGate.desk?.notes).toMatchObject(['한도윤', '10월 3일', '한도훈입니다.', '어제요. 10월 3일.']);
       if (key === 'a6') expect(state.choiceGate.desk?.notes[3]).toBe('대답 없음');
       const options = state.choiceGate.options.map((option) => option.text);
-      const question = askFirst ? options.find((text) => text !== PASS && text !== DENY && !asked.has(`${key}:${text}`)) : undefined;
+      const order = askFirst === 'reverse' ? [...options].reverse() : options;
+      const question = askFirst ? order.find((text) => text !== PASS && text !== DENY && !asked.has(`${key}:${text}`)) : undefined;
       const wanted = question ?? stamps[key];
       if (question) asked.add(`${key}:${question}`);
       const index = options.indexOf(wanted);
@@ -97,6 +98,26 @@ describe('삼도천 3번 창구 day 1', () => {
     expect(state.routeVars.paired).toBe(true);
     expect(seen.some((line) => line.includes('보호자 오복녀 동석'))).toBe(true);
     expect(seen.some((line) => line.includes('저 오늘은 애 데리러 가요'))).toBe(true);
+  });
+
+  it('answers a follow-up differently after the clerk has asked about tomorrow', async () => {
+    await start();
+    const { seen } = await play(correct, 'reverse');
+    expect(seen.join(' ')).toContain('오늘 서류만 미리');
+    expect(seen.join(' ')).not.toContain('미리 오란 소리');
+    expect(seen.join(' ')).toContain('보호자 오복녀 동석');
+  });
+
+  it.each([
+    [DENY, DENY, '같이 데려와 주세요'],
+    [PASS, PASS, '배 타는 쪽으로'],
+    [DENY, PASS, '배 내리는 데도 붙이게'],
+  ])('follows up on the leash after %s and %s', async (a4, a6, consequence) => {
+    await start();
+    const { state, seen } = await play({ ...correct, a4, a6 }, true);
+    expect(state.routeVars.paired).toBe(true);
+    expect(seen.join(' ')).toContain(consequence);
+    expect(seen.join(' ')).not.toContain('보호자 오복녀 동석');
   });
 
   it('keeps the same stamps but skips the personal outcomes without questions', async () => {

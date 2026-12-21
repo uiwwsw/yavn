@@ -2,7 +2,7 @@ title: "삼도천 3번 창구"
 pov: "수습 심사관 {{player_name}}"
 author:
   name: "uiwwsw"
-version: "0.4.0"
+version: "0.5.0"
 seo:
   description: "저승 입국 심사대 3번 창구에 앉아, 명부와 말이 다른 망자를 가려내 통과와 반려 도장을 찍는 심사 게임. 1일째 공개."
   keywords:
@@ -36,9 +36,9 @@ startScreen:
   titleColor: "#f6efe2"
   startButtonText: "창구를 연다"
   buttonPosition: bottom-left
-  eyebrow: "저승 입국 심사대 · 1일째 공개 · 하루 여섯 명"
-  tagline: "명부와 말이 다른 망자를 가려내는 저승 창구 심사극"
-  subtitle: "망자 여섯 명, 도장은 두 개. 오늘 세 번 틀리면 내가 줄 맨 뒤에 선다."
+  eyebrow: "저승 입국 심사대 · 1일째 공개 · 오늘 접수 6건"
+  tagline: "“내일 돌아가신다고요?” · 저승 창구 소동극"
+  subtitle: "번호표 여섯 장, 도장은 두 개. 오늘 세 번 틀리면 내가 줄 맨 뒤에 선다."
   lead:
     label: "오늘 첫 출근한 3번 창구 수습 심사관"
   scene:
@@ -54,8 +54,8 @@ startScreen:
 endings:
   clockout:
     title: "첫 퇴근"
-    message: "여섯 명을 보고 첫날 창구를 닫았다. 전광판은 4,906. 서랍에는 아침에 주운 번호표가 들어 있었다."
-    epilogue: "내일 근무표에 내 이름을 적었다. 모레 칸은 아직 비워 뒀다."
+    message: "번호표 뒷면에 내일 출근 시간을 적었다. 퇴근길에 주머니를 자꾸 만져 보게 된다."
+    epilogue: "집에 와서 손을 세 번 씻었다. 엄지에 찍힌 ‘반려’는 아침까지 남았다."
     background: counter_night
     music: afterhours
     tone: hopeful
