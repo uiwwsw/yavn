@@ -8,17 +8,17 @@ scenes:
   silk_merchant:
     title: "비단전 행수"
     actions:
-      - bg: { id: hyeminseo, transition: fade, duration: 800 }
-      - place: { text: "9월 22일 아침 · 한성 혜민서", presentation: center }
+      - bg: { id: hyeminseo, transition: fade, duration: 180 }
+      - place: { text: "9월 22일 아침 · 혜민서 약재실", presentation: center }
       - music: inquest
       - say:
           channel: record
-          text: "9월 22일 진시. 혜민서 약재실."
+          text: "진시. 점순, 다섯 살. 새벽부터 고열."
       - say:
           channel: action
           with: []
           camera: wide
-          text: "새벽에 업혀 온 아이가 구석 평상에 누워 있다. 다섯 살 계집아이다. 어미는 점순이라고 부른다."
+          text: "평상에서 아이가 앓는다. 어미가 연신 “점순아” 부른다."
       - sticker:
           id: c2_plain_pouch
           image: pouch_plain_sticker
@@ -39,7 +39,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "약재실 문간으로 처음 보는 의관 하나가 지나간다. 담 옆 박씨 약방 쪽에서 나오는 길이다."
+          text: "낯선 의관이 박씨 약방 쪽에서 문간을 지나간다."
       - sticker:
           id: c2_socks
           image: socks_sticker
@@ -51,13 +51,13 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "평상의 아이를 한 번 보고도 걸음을 늦추지 않는다. 버선 앞코에 흙 한 점 없다."
+          text: "아이를 보고도 그냥 간다. 버선 앞코에 흙 한 점 없다."
       - get: doorway_socks
       - clearSticker: { id: c2_socks, leave: fadeOut }
       - say:
           channel: action
           with: []
-          text: "분이의 몸은 새벽에 막쇠가 혜민서 뒷방으로 옮겨 두었다. 문을 나서기 전에 비단전에서 사람이 먼저 왔다."
+          text: "분이를 옮겨 둔 뒷방 앞에 비단전 손님이 와 있다."
       - char: { id: 서연, position: left }
       - char: { id: 여금, position: right }
       - say:
@@ -92,7 +92,7 @@ scenes:
       - say:
           char: 여금
           with: [서연]
-          text: "혼수 비단을 내가 골라 줬어요. 붉은 건 얼굴이 죽는다고 했더니 끝내 노란 걸 가져갔어요."
+          text: "혼수는 내가 골라 줬어요. 붉은 건 안 어울려 노란 걸로."
       - say:
           char: 여금.wary
           with: [서연]
@@ -148,7 +148,7 @@ scenes:
       - say:
           char: 여금
           with: [서연]
-          text: "하인들이 환을 주머니에 담고 있었는데, 오는 길에 그 애가 그래요. 약고에 약 냄새가 하나도 안 난다고."
+          text: "환을 담던 약고에서 약 냄새가 안 난댔어요. 그 애가."
       - say:
           char: 여금
           with: [서연]
@@ -161,7 +161,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "여금은 뒷방에 한참 있었다. 나올 때 손에 접힌 종이가 들려 있다. 귀퉁이에 실밥이 붙어 있다."
+          text: "여금이 접힌 종이를 들고 나온다. 끝에 실밥이 붙었다."
       - say:
           char: 여금
           with: [서연]
@@ -248,7 +248,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "‘감청 주머니 삼백.’ 주문한 집 자리에 이름 대신 붉은 도장. 오른쪽 아래 모서리가 깨져 비었다."
+          text: "‘감청 주머니 삼백.’ 주문자 도장은 오른쪽 아래가 깨졌다."
       - say:
           channel: action
           with: []
@@ -263,7 +263,7 @@ scenes:
           channel: narration
           text: "담 너머로 종소리가 들렸다. 혜민서 옆 박씨 약방에서 불이 났다고 누가 외쳤다."
       - effect: { name: embers, wait: true }
-      - bg: { id: apothecary_burnt, transition: fade, duration: 700, place: "혜민서 옆 박씨 약방" }
+      - bg: { id: apothecary_burnt, transition: fade, duration: 180, place: "혜민서 옆 박씨 약방" }
       - music: pressure
       - char: { id: 서연, position: left }
       - char: { id: 막쇠, position: right }
@@ -274,7 +274,7 @@ scenes:
       - say:
           channel: action
           with: [막쇠]
-          text: "연기 사이로 쓰러진 사람의 발이 보인다. 그 옆 궤짝 뚜껑에 ‘장부’라고 적혀 있다. 대들보에서 우지끈 소리가 난다."
+          text: "쓰러진 사람 옆에 ‘장부’ 궤짝. 머리 위 대들보가 갈라진다."
       - say:
           char: 막쇠
           with: [서연]
@@ -286,7 +286,7 @@ scenes:
       - say:
           channel: thought
           with: []
-          text: "막쇠가 영감을 업고 두 걸음도 못 옮겼다. 분이가 확인하려던 게 저 궤짝에 있을지 모른다."
+          text: "막쇠가 영감을 업고 비틀댄다. 분이가 찾던 게 저 안에 있다면?"
       - choice:
           key: c2_rescue
           prompt: "대들보가 내려앉는다. 무엇을 먼저 잡을까?"
@@ -335,7 +335,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "궤짝 속 장부는 한 장이 통째로 남았다. ‘청심원 삼백 환. 구월 열아흐레 받음. 한.’"
+          text: "한 장이 남았다. ‘청심원 삼백 환. 구월 열아흐레 받음. 한.’"
       - say:
           channel: action
           with: []
@@ -400,7 +400,7 @@ scenes:
           char: 서연.resolve
           with: [도원]
           text: "보겠습니다. 불이 붙을 때 숨을 쉬고 있었는지부터요."
-      - bg: { id: sihyeongdo, transition: dissolve, duration: 620 }
+      - bg: { id: sihyeongdo, transition: dissolve, duration: 180 }
       - music: inquest
       - goto: c2_examine
 
@@ -410,7 +410,7 @@ scenes:
       - choice:
           key: c2_examine
           presentation: explore
-          prompt: "약방 주인 박씨. 예순둘."
+          prompt: "박씨는 불이 났을 때 살아 있었을까?"
           with: []
           camera: wide
           options:
@@ -506,7 +506,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "먹을 입힌 종이에 하얀 자국이 남았다. 오른쪽 위에서 왼쪽 아래로 비스듬하다. 폭은 한 치다."
+          text: "탁본에 남은 흰 자국. 오른쪽 위에서 왼쪽 아래로, 폭은 한 치."
       - get: wound_rubbing
       - clearSticker: { id: c2_rubbing, leave: fadeOut }
       - set: { c3_wound: true }
@@ -595,8 +595,7 @@ scenes:
           char: 서연
           with: [막쇠]
           text: "서른아홉 장이요. 아저씨 말씀 듣고 찾아봤어요. 닭 그림도 있어요."
-      - wait: 0
-      - say: { channel: card, with: [], text: "잠시 뒤", autoAdvance: 1300 }
+      - say: { channel: card, with: [], text: "잠시 뒤", autoAdvance: 650 }
       - say:
           channel: narration
           text: "반 식경도 안 되어 닭이 비틀거렸다. 날개를 한 번 퍼덕이고 쓰러졌다."
@@ -625,7 +624,7 @@ scenes:
       - say:
           char: 도원.stern
           with: [서연]
-          text: "분이가 박씨를 찾아가려 했다는 말이군. 그래도 수가 같다는 것만으로는 시장에 못 쓰오."
+          text: "분이가 박씨를 찾았다 해도 수만 같아선 시장에 못 쓰오."
       - say:
           char: 서연
           with: [도원]
@@ -655,7 +654,7 @@ scenes:
   c2_arrest:
     title: "잡혀 온 짐꾼"
     actions:
-      - bg: { id: hanseongbu_yard, transition: fade, duration: 700, place: "9월 22일 해 질 녘 · 한성부 마당" }
+      - bg: { id: hanseongbu_yard, transition: fade, duration: 180, place: "9월 22일 해 질 녘 · 한성부 마당" }
       - music: pressure
       - say:
           channel: narration

@@ -12,39 +12,39 @@ scenes:
     actions:
       - bg: { id: well_night, transition: cut }
       - music: night_well
-      - place: "9월 21일 밤 · 한성 남부 훈도방"
+      - place: "정조 16년 9월 21일 밤 · 한성 훈도방 우물가"
       - say:
-          channel: action
+          channel: dialogue
+          speakerName: "사령"
           with: []
-          camera: wide
-          text: "한밤중, 사령이 의녀인 나를 우물가로 데려왔다. 여자 송장이라 의녀를 불렀다고 했다."
+          text: "의녀님, 분이를 우물에서 건졌습니다."
       - say:
           channel: thought
           with: []
-          text: "혜민서 의녀가 된 지 한 달이다. 밤중에 불려 나온 건 오늘이 처음이다."
+          text: "내일이 혼례라는데… 나이는 겨우 열아홉."
       - say:
           channel: action
           with: []
           camera: wide
-          text: "담 너머에서 누가 내일 혼례는 어쩌느냐고 묻는다. 대문 안에 새 짚신 한 켤레가 놓여 있다."
-      - wait: 250
+          text: "신고서엔 벌써 ‘익사’라고 적혀 있다."
+      - wait: 120
       - char: { id: 서연, position: left }
       - char: { id: 막쇠, position: right }
       - say:
           channel: action
           with: [서연, 막쇠]
           camera: wide
-          text: "우물가에 쪼그려 앉은 사내가 거적 끝을 돌로 눌러 둔다. 다가가는 나를 보고 등잔을 든다."
+          text: "거적 밖으로 손 하나가 나와 있다. 손톱이 깨졌다."
       - say:
           char: 막쇠
           speakerName: "오작인"
           with: [서연]
-          text: "막쇠요. 송장 거두는 놈이우."
+          text: "막쇠요. 제가 거뒀수."
       - say:
           channel: dialogue
           speakerName: "사령"
           with: [서연]
-          text: "오작인이오. 관아에서 시신을 거두고 살피는 사람."
+          text: "관아에서 시신을 살피는 오작인이오."
       - say:
           char: 서연
           with: [막쇠]
@@ -52,11 +52,11 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "속이 안 좋으면 담 밖으로 나가요. 우물 안엔 말고."
+          text: "속이 울렁거리면 담 밖으로 가요. 우물엔 말고."
       - say:
           char: 서연
           with: [막쇠]
-          text: "아저씨, 등잔 좀 이리 주세요. 손부터 볼게요."
+          text: "등잔 좀 주세요. 손톱 밑에 뭐가 있어요."
       - say:
           char: 막쇠
           with: [서연]
@@ -64,8 +64,6 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          continueLabel: "거적 귀퉁이를 든다"
-          at: { x: 51, y: 66 }
           text: "손만 내 드리리다."
 
   name_entry:
@@ -77,34 +75,32 @@ scenes:
           channel: action
           with: []
           sound: well_rope
-          text: "막쇠가 거적 한 귀퉁이를 든다. 젖은 손이 나온다. 쥐어 본다."
+          text: "막쇠가 거적을 든다. 분이 손을 쥔다."
       - say:
           channel: action
           with: []
-          text: "우물물 냄새가 난다. 이끼와 쇠 냄새다. 젖은 손은 내 손보다 차고, 검지 마디에 바늘 굳은살이 있다."
-      - wait: 700
+          text: "차갑다. 검지에 바늘 굳은살이 만져진다."
+      - wait: 120
       - say:
           channel: thought
           with: []
-          continueLabel: "손을 놓지 않는다"
-          wait: 1600
-          text: "혜민서에서는 열이 내리면 손을 놓았다. 식은 손을 이렇게 오래 쥐어 본 적이 없다."
+          text: "의녀가 된 지 한 달. 식은 손을 이렇게 오래 쥐어 본 적이 없다."
       - say:
           channel: action
           with: []
-          text: "막쇠가 말없이 등잔을 낮춘다. 손톱 밑에 남빛 실 한 올이 끼어 있다."
+          text: "등잔불 아래, 손톱 밑에서 남빛 실 한 올이 빛난다."
       - clearSticker: { id: first_thread, leave: fadeOut }
       - say:
           channel: record
           with: []
           camera: wide
           sound: paper
-          text: "정조 16년 9월 21일. 한성 남부 훈도방. 분이, 19세. 익사로 신고됨."
+          text: "분이, 열아홉. 익사로 신고됨."
       - say:
           channel: action
           with: []
-          text: "신고서에는 ‘익사’ 두 글자뿐이다. 몸을 살핀 기록인 시장은 아직 아무도 쓰지 않았다."
-      - wait: 250
+          text: "검안 기록인 시장은 비었다. 누가 익사라 적었지?"
+      - wait: 120
 
   night_call:
     title: "혼례 전날 밤"
@@ -155,7 +151,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "책 이름 아래 원(冤) 자가 있고, 옆에 하나가 더 있다. 둘째 것은 먹이 번져 종이 뒤까지 뱄다."
+          text: "원(冤) 자가 둘이다. 둘째 글자는 먹이 뒤까지 뱄다."
       - say:
           char: 서연
           with: [막쇠]
@@ -166,7 +162,7 @@ scenes:
           channel: action
           with: [서연, 막쇠, 도원]
           camera: wide
-          text: "대문에서 발소리가 난다. 막쇠가 등잔을 내려놓고 관복을 입은 사내에게 자리를 내준다."
+          text: "관복 차림의 사내가 온다. 막쇠가 자리를 내준다."
       - say:
           char: 도원.stern
           speakerName: "한성부 판관"
@@ -175,28 +171,26 @@ scenes:
       - say:
           char: 도원.stern
           with: [서연]
-          text: "날 밝기 전에 시장을 올려야 하오. 몸을 보고 알려 주시오. 사인은 내가 쓰겠소."
+          text: "동트기 전에 시장을 올려야 하오. 사인은 내가 쓰겠소."
       - say:
           char: 서연
           with: [도원, 막쇠]
-          text: "나리, 손톱 밑에 남빛 실이 있습니다. 손부터 살피겠습니다."
+          text: "나리, 이 실부터 보세요. 분이가 뭘 잡았을까요?"
       - say:
           channel: action
           with: []
-          continueLabel: "시형도를 펼친다"
-          at: { x: 53, y: 61 }
           text: "막쇠가 등잔을 낮춘다. 몸의 앞모습을 그려 둔 종이를 꺼낸다."
 
   chart_intro:
     title: "시형도"
     actions:
-      - bg: { id: sihyeongdo, transition: dissolve, duration: 720 }
+      - bg: { id: sihyeongdo, transition: dissolve, duration: 180 }
       - music: inquest
       - char: { id: 서연, position: left }
       - char: { id: 막쇠, position: right }
       - say:
           channel: record
-          text: "몸을 그린 이 종이가 시형도다. 살핀 곳에 본 것을 적는다."
+          text: "시형도. 몸을 그린 자리에 살핀 흔적을 적는다."
       - say:
           char: 막쇠
           with: [서연]
@@ -210,7 +204,7 @@ scenes:
           key: c1_examine
           presentation: explore
           investigation: { width: 1600, height: 900 }
-          prompt: "열아홉 살 분이. 어디부터 볼까?"
+          prompt: "정말 물에 빠져 죽었을까? 먼저 살필 곳은?"
           with: []
           camera: wide
           options:
@@ -315,13 +309,11 @@ scenes:
       - say:
           channel: action
           with: []
-          continueLabel: "지게미를 덮고 기다린다"
-          at: { x: 52, y: 61 }
           text: "막쇠가 돌아와 식초와 지게미를 내려놓는다. 천에 고루 펴 목을 덮는다."
       - say:
           channel: action
           with: []
-          text: "등잔 심지를 한 번 자를 동안 기다린다. 막쇠는 내 무릎의 책을 보고 있다. 맨 뒷장이 반으로 접혀 있다."
+          text: "심지를 자른다. 막쇠의 눈이 책의 접힌 뒷장에 머문다."
       - say:
           char: 막쇠
           with: [서연]
@@ -359,7 +351,7 @@ scenes:
   c1_reasoning:
     title: "죽음의 까닭"
     actions:
-      - bg: { id: well_night, transition: dissolve, duration: 620 }
+      - bg: { id: well_night, transition: dissolve, duration: 180 }
       - music: night_well
       - char: { id: 서연, position: left }
       - char: { id: 도원, position: center }
@@ -435,7 +427,7 @@ scenes:
       - char: { id: 강치수, position: right }
       - say:
           channel: narration
-          text: "포졸 둘이 사내 하나를 끌고 온다. 짚신 한 짝이 벗겨진 채, 사내는 소매로 눈가를 문지르고 있다."
+          text: "포졸 둘이 사내를 끌고 온다. 짚신 한 짝이 벗겨졌다."
       - say:
           char: 강치수.angry
           with: [서연, 도원]
@@ -473,7 +465,7 @@ scenes:
 
   c1_bad_brother:
     actions:
-      - bg: { id: jail, transition: fade, duration: 800, place: "이튿날 아침 · 포도청 옥" }
+      - bg: { id: jail, transition: fade, duration: 180, place: "이튿날 아침 · 포도청 옥" }
       - music: pressure
       - say:
           channel: narration
@@ -583,7 +575,7 @@ scenes:
       - say:
           channel: record
           sound: paper
-          text: "초검 시장. 사인 교살. 숨이 끊어진 뒤 우물에 던져진 것으로 보임. 초검관 한성부 판관 김도원."
+          text: "초검 시장. 교살 뒤 우물에 던져짐. 초검관 김도원."
       - say:
           channel: action
           with: [서연, 막쇠]

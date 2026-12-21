@@ -2,7 +2,7 @@ title: "삼도천 3번 창구"
 pov: "수습 심사관 {{player_name}}"
 author:
   name: "uiwwsw"
-version: "0.1.0"
+version: "0.2.0"
 seo:
   description: "저승 입국 심사대 3번 창구에 앉아, 명부와 말이 다른 망자를 가려내 통과와 반려 도장을 찍는 심사 게임. 1일째 공개."
   keywords:
@@ -14,7 +14,8 @@ seo:
     - "선택형 이야기"
   image: "assets/bg/title.svg"
   imageAlt: "유리 칸막이가 있는 3번 창구 안쪽에 수습 명찰을 단 심사관이 등을 보이고 앉아 있고, 유리 너머로 긴 줄과 대기 인원 전광판이 보인다"
-textSpeed: 30
+textSpeed: 38
+textUnit: word
 autoSave: true
 clickToInstant: true
 sceneLabels: intro
@@ -37,7 +38,7 @@ startScreen:
   buttonPosition: bottom-left
   eyebrow: "저승 입국 심사대 · 1일째 공개 · 하루 여섯 명"
   tagline: "명부와 말이 다른 망자를 가려내는 저승 창구 심사극"
-  subtitle: "이름과 죽은 날이 맞으면 통과, 다르면 반려. 하루에 세 번 틀리면 당신이 줄을 선다."
+  subtitle: "망자 여섯 명, 도장은 두 개. 오늘 세 번 틀리면 내가 줄 맨 뒤에 선다."
   lead:
     label: "오늘 첫 출근한 3번 창구 수습 심사관"
   scene:

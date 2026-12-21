@@ -8,7 +8,7 @@ scenes:
   interlude_suspend:
     title: "근신"
     actions:
-      - bg: { id: hyeminseo, transition: fade, duration: 900 }
+      - bg: { id: hyeminseo, transition: fade, duration: 180 }
       - place: { text: "9월 29일 · 혜민서", presentation: center }
       - music: night_well
       - char: { id: 서연, position: left }
@@ -38,7 +38,7 @@ scenes:
   interlude_makssoe:
     title: "서소문 밖"
     actions:
-      - bg: { id: alley_night, transition: fade, duration: 700, place: "9월 29일 오후 · 서소문 밖 오두막" }
+      - bg: { id: alley_night, transition: fade, duration: 180, place: "9월 29일 오후 · 서소문 밖 오두막" }
       - char: { id: 서연, position: left }
       - char: { id: 막쇠, position: right }
       - say:
@@ -64,7 +64,7 @@ scenes:
           text: "읽어 줘요."
       - say:
           channel: record
-          text: "감청 주머니는 지난달 비단전에 처음 들인 물건이다. 신은 전의감에 열두 해 있으며 허물이 없었다."
+          text: "감청 주머니는 지난달 처음 들였다. 신은 전의감에서 열두 해 허물이 없었다."
       - say:
           channel: record
           text: "하인이 신의 도장을 훔쳐 쓴 일이라면 신이 다스리지 못한 죄는 달게 받겠다."
@@ -81,7 +81,7 @@ scenes:
           channel: action
           when: { var: servant_beaten, op: eq, value: true }
           with: []
-          text: "하인이 댄 장돌림 셋을 잡아 주머니 열 개를 다 거뒀다. 반 환씩 먹인 두 집 아이는 살았다."
+          text: "장돌림 셋에게서 열 개를 거뒀다. 반 환씩 먹인 두 집 아이는 살았다."
       - say:
           char: 막쇠
           with: [서연]
@@ -91,7 +91,7 @@ scenes:
   interlude_burial:
     title: "서소문 밖"
     actions:
-      - bg: { id: alley_night, transition: fade, duration: 700, place: "9월 29일 · 서소문 밖" }
+      - bg: { id: alley_night, transition: fade, duration: 180, place: "9월 29일 · 서소문 밖" }
       - char: { id: 서연, position: left }
       - say:
           channel: action
@@ -112,7 +112,7 @@ scenes:
           text: "무덤 앞에서 혼자 읽는다."
       - say:
           channel: record
-          text: "감청 주머니는 지난달 비단전에 처음 들인 물건이다. 신은 전의감에 열두 해 있으며 허물이 없었다."
+          text: "감청 주머니는 지난달 처음 들였다. 신은 전의감에서 열두 해 허물이 없었다."
       - say:
           channel: record
           text: "하인이 신의 도장을 훔쳐 쓴 일이라면 신이 다스리지 못한 죄는 달게 받겠다."
@@ -120,13 +120,13 @@ scenes:
           channel: action
           when: { var: servant_beaten, op: eq, value: true }
           with: []
-          text: "하인이 댄 장돌림 셋을 잡아 주머니 열 개를 다 거뒀다. 반 환씩 먹인 두 집 아이는 살았다."
+          text: "장돌림 셋에게서 열 개를 거뒀다. 반 환씩 먹인 두 집 아이는 살았다."
       - goto: interlude_margin
 
   interlude_margin:
     title: "뒷장"
     actions:
-      - bg: { id: room_night, transition: fade, duration: 900, place: "그날 밤 · 집" }
+      - bg: { id: room_night, transition: fade, duration: 180, place: "그날 밤 · 집" }
       - music: null
       - say: { channel: action, with: [], text: "집에 돌아와 등잔을 켠다. 소매에서 꺼낸 것들을 서안 위에 늘어놓는다." }
       - goto: margin_desk
@@ -138,7 +138,7 @@ scenes:
           key: margin_desk
           presentation: explore
           investigation: { width: 1600, height: 900 }
-          prompt: "등잔 하나가 서안을 비춘다."
+          prompt: "내일 형조에서 꺼낼 증거를 살펴보자."
           with: []
           options:
             - text: "감청 주머니"
@@ -181,28 +181,20 @@ scenes:
       - say:
           channel: action
           with: []
-          continueLabel: "뒷장을 편다"
           text: "언해 맨 뒷장의 접힌 자리를 손톱으로 편다."
-      - wait: 900
+      - wait: 120
       - sticker: { id: i_margin, image: eonhae_margin_sticker, x: 50, y: 32, width: "clamp(180px, 26%, 340px)", enter: fadeIn, inputLockMs: 900 }
       - say:
           channel: record
-          wait: 1600
-          unskippable: true
-          text: "정조 십사 년 동짓달 열엿새 밤. 아이 둘 업혀 옴. 옆 약방 청심원을 한 환씩 먹였다 함."
+          text: "정조 십사 년 동짓달 열엿새. 옆 약방 청심원을 먹은 아이 둘이 왔다."
       - say:
           channel: record
-          wait: 1600
-          unskippable: true
           text: "주머니는 남빛. 약 냄새 없음. 둘 다 그 밤을 넘기지 못함."
       - say:
           channel: record
-          wait: 1200
           text: "전의감에서 검험 나온 의관이 주머니를 거둬 감. 이름은 묻지 못함."
       - say:
           channel: record
-          wait: 2000
-          unskippable: true
           text: "본 사람 의녀 송씨. 등잔 든 아이 {{player_name}}."
       - get: eonhae_margin
       - say:
@@ -223,12 +215,12 @@ scenes:
   trial_open:
     title: "형조 대청"
     actions:
-      - bg: { id: hyeongjo_hall, transition: fade, duration: 900 }
+      - bg: { id: hyeongjo_hall, transition: fade, duration: 180 }
       - place: { text: "10월 1일 · 형조 대청", presentation: center }
       - music: pressure
       - say:
           channel: record
-          text: "10월 1일. 형조 대청. 피고 전의감 의관 한명재. 고발인 한성부 판관 김도원."
+          text: "고발인 판관 김도원. 피고 전의감 의관 한명재."
       - say:
           channel: action
           with: []
@@ -238,7 +230,7 @@ scenes:
           channel: action
           with: []
           camera: wide
-          text: "고발장이 대청 한가운데 펼쳐져 있다. 피고는 그 너머에 앉았다. 버선 앞코에 흙 한 점 없다."
+          text: "고발장 너머에 피고가 앉았다. 버선 앞코에 흙 한 점 없다."
       - say:
           channel: thought
           with: []
@@ -388,7 +380,7 @@ scenes:
       - say:
           char: 한명재.cold
           with: [서연]
-          text: "색이 같고 수가 같으면 다 제가 가져간 겁니까? 누가 주문했는지는 어느 줄에 있습니까?"
+          text: "색과 수가 같으면 제 겁니까? 누가 주문했는지 보여 주시지요."
       - add: { misses: 1 }
       - say:
           channel: dialogue
@@ -457,7 +449,7 @@ scenes:
       - say:
           char: 서연.resolve
           with: [한명재]
-          text: "분이가 저고리 안섶에 꿰매 둔 주문서입니다. 주문한 집 자리에 이 도장이 찍혀 있습니다."
+          text: "분이가 안섶에 꿰맨 주문서입니다. 주문한 집 자리에 이 도장이 있지요."
       - say:
           channel: action
           with: [도원]
@@ -568,7 +560,7 @@ scenes:
       - say:
           char: 서연.resolve
           with: [한명재]
-          text: "9월 22일 진시에 약재실 문간을 지나가셨습니다. 박씨 약방 쪽에서 나오시는 길이었습니다."
+          text: "9월 22일 진시. 박씨 약방 쪽에서 약재실 문간을 지나가셨지요?"
       - say:
           char: 서연
           with: [한명재]
@@ -634,7 +626,7 @@ scenes:
       - say:
           char: 여금
           with: [서연, 한명재]
-          text: "분이는 죽던 날 저녁에 박씨 약방에 들렀다 간다고 했어요. 약고에서 왜 약 냄새가 안 났는지 물어본다고요."
+          text: "그날 분이가 박씨한테 물으러 간댔어요. 약고에 왜 약 냄새가 안 나냐고."
       - say:
           char: 여금.wary
           with: [서연, 한명재]
@@ -650,7 +642,7 @@ scenes:
       - say:
           channel: thought
           with: []
-          text: "타다 남은 장부에는 ‘한’ 자 하나뿐이다. 박씨와 의관을 이어 줄 사람은 여금뿐이었다."
+          text: "장부엔 ‘한’ 한 글자. 박씨와 의관을 이을 사람은 여금뿐이었다."
       - say:
           char: 한명재
           with: [서연]
@@ -783,7 +775,7 @@ scenes:
       - say:
           char: 서연
           with: [한명재]
-          text: "팔다리는 얼어 굳었는데 턱은 물렀습니다. 손등을 누르니 자국이 남았습니다. 겉만 언 겁니다."
+          text: "팔다리는 굳고 턱은 물렀습니다. 손등은 눌렸고요. 겉만 언 겁니다."
       - say:
           char: 서연
           with: [한명재]
@@ -825,7 +817,7 @@ scenes:
       - say:
           char: 한명재.cold
           with: [서연]
-          text: "게다가 시장에 한두 시진은 틀릴 수 있다고 적으셨더군요. 스스로도 모른다는 말 아닙니까."
+          text: "한두 시진은 틀릴 수 있다면서요. 모른다는 말 아닙니까?"
       - say:
           char: 서연
           with: [한명재]
@@ -907,7 +899,6 @@ scenes:
       - say:
           channel: action
           with: []
-          wait: 1200
           text: "두 번 접은 약 싸는 종이가 그 장에 끼워져 있다."
       - say:
           channel: dialogue
@@ -933,7 +924,7 @@ scenes:
       - say:
           char: 한명재
           with: [서연, 도원]
-          text: "저는 전의감에 열두 해 있었습니다. 열두 해 허물 없던 의관이 한 달 사이에 사람 셋을 죽이게 했다는 말씀입니까."
+          text: "열두 해 허물 없던 제가 한 달 새 셋을 죽이라 했다고요?"
       - goto: round5_choice
 
   round5_choice:
@@ -993,7 +984,6 @@ scenes:
       - say:
           char: 서연
           with: [한명재]
-          wait: 1200
           text: "그 밤에 등잔은 제가 들었습니다."
       - clearSticker: { id: t_margin, leave: fadeOut }
       - say:
@@ -1009,33 +999,24 @@ scenes:
           channel: action
           when: { var: makssoe_alive, op: eq, value: true }
           with: []
-          wait: 2000
-          unskippable: true
           text: "기다리는 동안 아무도 말하지 않는다. 마당에서 막쇠가 기침을 한 번 한다."
       - say:
           channel: action
           when: { var: makssoe_alive, op: eq, value: false }
           with: []
-          wait: 2000
-          unskippable: true
           text: "기다리는 동안 아무도 말하지 않는다."
       - say:
           channel: action
           with: []
-          continueLabel: "기록을 듣는다"
           text: "서리가 누렇게 바랜 기록을 들고 와 편다."
       - say:
           channel: record
-          wait: 1400
           text: "정조 십사 년 동짓달 열이레. 혜민서에서 아이 둘이 죽음."
       - say:
           channel: record
-          wait: 1400
           text: "의녀 송씨가 약을 잘못 쓴 탓으로 봄. 의녀 송씨를 혜민서에서 내침."
       - say:
           channel: record
-          wait: 2400
-          unskippable: true
           text: "검험 전의감 의관 한명재."
       - effect: focus
       - say:
@@ -1061,13 +1042,12 @@ scenes:
       - say:
           char: 서연
           with: [한명재]
-          wait: 900
           text: "못 봤습니다."
       - sticker: { id: t_pouch, image: fake_pill_sticker, x: 50, y: 34, width: "clamp(150px, 20%, 260px)", enter: fadeIn, inputLockMs: 300 }
       - say:
           channel: action
           with: []
-          text: "소매에서 점순 어미의 주머니를 꺼내 상 위에 놓는다. 그날 쪼개 둔 반 환을 쏟는다. 흰 가루가 묻는다."
+          text: "점순 어미의 주머니에서 반 환을 쏟는다. 흰 가루가 묻는다."
       - say:
           char: 한명재.cold
           with: [서연]
@@ -1084,7 +1064,6 @@ scenes:
       - say:
           channel: action
           with: []
-          wait: 1200
           text: "참의가 붓을 든다."
       - goto: verdict
 
@@ -1107,7 +1086,7 @@ scenes:
           channel: dialogue
           speakerName: "형조 참의"
           with: [서연]
-          text: "약방 주인이 의관에게서 약을 받았다는 증좌가 없다. 그 줄이 비면 나머지도 서지 않는다."
+          text: "약방 주인이 의관에게서 약을 받았다는 증좌가 없다."
       - say:
           channel: thought
           with: []
@@ -1123,7 +1102,7 @@ scenes:
       - music: null
       - say:
           channel: record
-          text: "형조 판결. 증좌 불충분. 피고 한명재 방면. 의녀 {{player_name|은}} 혜민서에서 내친다."
+          text: "증좌 불충분. 한명재 방면. 의녀 {{player_name|은}} 내친다."
       - say:
           channel: action
           with: []
@@ -1153,11 +1132,9 @@ scenes:
       - say:
           channel: action
           with: []
-          continueLabel: "뒷장에 적는다"
           text: "그날 밤 시장 석 장을 베껴 언해 뒷장에 끼운다. 스승의 글씨 아래에 붓을 댄다."
       - say:
           channel: record
-          wait: 1600
           text: "정조 십육 년 시월 초하루. 형조에 냈으나 받지 않음."
       - say:
           channel: record
@@ -1175,9 +1152,7 @@ scenes:
           text: "전의감 약고를 봉하고 남은 약주머니를 거둔다."
       - say:
           channel: record
-          wait: 2000
-          unskippable: true
-          text: "정조 십사 년 동짓달 혜민서 검험 기록은 다시 적고, 의녀 송씨에게 씌운 죄는 지운다."
+          text: "정조 십사 년 기록을 바로잡고 의녀 송씨에게 씌운 죄는 지운다."
       - say:
           channel: record
           when: { var: makssoe_alive, op: eq, value: true }
@@ -1209,7 +1184,7 @@ scenes:
           text: "나도 셈에 넣으우."
       - music: null
       - mood: { tone: warm, level: 1 }
-      - wait: 900
+      - wait: 120
       - sticker: { id: v_book, image: eonhae_sticker, x: 50, y: 32, width: "clamp(180px, 26%, 340px)", enter: fadeIn }
       - say:
           channel: action
@@ -1217,7 +1192,6 @@ scenes:
           text: "언해 첫 장을 편다."
       - say:
           channel: record
-          wait: 2200
           text: "책 첫 장. 원(冤), 억울함이 없게 하라."
       - say:
           channel: thought
@@ -1225,7 +1199,7 @@ scenes:
           text: "그 옆에 원 자가 한 번 더 있다. 먹이 번져 뒷면까지 배어 있다."
       - clearSticker: { id: v_book, leave: fadeOut }
       - music: dawn
-      - bg: { id: dawn_gate, transition: fade, duration: 1200, place: "10월 2일 새벽 · 관아 문 앞" }
+      - bg: { id: dawn_gate, transition: fade, duration: 180, place: "10월 2일 새벽 · 관아 문 앞" }
       - branch:
           cases:
             - when: { var: makssoe_alive, op: eq, value: true }
@@ -1240,21 +1214,20 @@ scenes:
           text: "형조 판결. 한명재에게 가짜 약을 지어 판 죄를 물어 먼 섬으로 보낸다."
       - say:
           channel: record
-          text: "세 사람의 죽음은 하인이 한 일로 적는다. 주인이 시켰다는 말은 곤장 아래 나왔으므로 쓰지 않는다."
+          text: "셋을 죽인 죄는 하인에게 묻는다. 매로 받아 낸 주인의 이름은 쓰지 않는다."
       - say:
           channel: record
-          wait: 1600
-          text: "정조 십사 년 동짓달 혜민서 검험 기록은 다시 적고, 의녀 송씨에게 씌운 죄는 지운다."
+          text: "정조 십사 년 기록을 바로잡고 의녀 송씨에게 씌운 죄는 지운다."
       - say:
           channel: action
           with: []
           text: "한명재가 일어나 옷깃을 여민다. 나를 보지 않고 나간다."
       - music: null
-      - bg: { id: hyeminseo, transition: fade, duration: 1000, place: "10월 2일 · 혜민서 약재실" }
+      - bg: { id: hyeminseo, transition: fade, duration: 180, place: "10월 2일 · 혜민서 약재실" }
       - say:
           channel: action
           with: []
-          text: "거둬 온 감청 주머니 열 개가 약재실 선반에 쌓여 있다. 반 환씩 먹인 두 집 아이는 살았다."
+          text: "선반에 감청 주머니 열 개가 쌓였다. 반 환씩 먹인 두 집 아이는 살았다."
       - say:
           char: 막쇠
           when: { var: makssoe_alive, op: eq, value: true }
@@ -1268,12 +1241,9 @@ scenes:
       - say:
           channel: action
           with: []
-          continueLabel: "빈칸에 적는다"
           text: "언해 빈칸에 붓을 댄다."
       - say:
           channel: record
-          wait: 2000
-          unskippable: true
           text: "하인, 이름 모름. 왼손잡이. 곤장 열 대에 자복."
       - ending: half_verdict
 
@@ -1295,7 +1265,7 @@ scenes:
           text: "다음엔 종이를 아저씨 쪽으로 놓을게요."
       - say:
           channel: narration
-          text: "성문이 열리고 짐꾼들이 줄지어 나간다. 맨 앞에서 덕구가 오른손으로 지게 끈을 고쳐 맨다."
+          text: "성문이 열린다. 맨 앞에서 덕구가 오른손으로 지게 끈을 고쳐 맨다."
       - say:
           char: 막쇠
           with: [서연]
@@ -1311,7 +1281,6 @@ scenes:
       - say:
           channel: action
           with: []
-          continueLabel: "뒷장에 적는다"
           text: "뒷장을 편다. 스승의 글씨 아래 빈칸에 붓을 댄다."
       - sticker:
           id: ep_book
@@ -1323,8 +1292,7 @@ scenes:
           inputLockMs: 300
       - say:
           channel: record
-          wait: 1600
-          text: "정조 십육 년 시월 초하루. 형조가 이 일을 다시 적음. 본 사람 오작인 막쇠, 의녀 {{player_name}}."
+          text: "시월 초하루 형조가 고쳐 적음. 본 사람 오작인 막쇠, 의녀 {{player_name}}."
       - say:
           char: 막쇠
           with: [서연]
@@ -1349,7 +1317,7 @@ scenes:
           text: "판결문에 막쇠의 이름은 없다. 죽은 오작인은 입회로 치지 않는다고 했다."
       - say:
           channel: narration
-          text: "성문이 열리고 짐꾼들이 줄지어 나간다. 맨 앞에서 덕구가 오른손으로 지게 끈을 고쳐 맨다."
+          text: "성문이 열린다. 맨 앞에서 덕구가 오른손으로 지게 끈을 고쳐 맨다."
       - say:
           channel: action
           with: []
@@ -1357,15 +1325,12 @@ scenes:
       - say:
           channel: action
           with: []
-          continueLabel: "뒷장에 적는다"
           text: "막쇠의 등잔을 켜서 뒷장을 편다. 스승의 글씨 아래 빈칸에 붓을 댄다."
       - say:
           channel: record
-          wait: 1600
-          text: "정조 십육 년 시월 초하루. 형조가 이 일을 다시 적음. 본 사람 오작인 막쇠, 의녀 {{player_name}}."
+          text: "시월 초하루 형조가 고쳐 적음. 본 사람 오작인 막쇠, 의녀 {{player_name}}."
       - say:
           channel: action
           with: []
-          wait: 1200
           text: "등잔을 책 가까이 내린다."
       - ending: late_muwon

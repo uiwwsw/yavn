@@ -50,7 +50,7 @@ assets:
       base: assets/char/me.svg
       defaultDelivery: calm
     기찬:
-      name: "주기찬"
+      name: "세탁소 알바 주기찬"
       placement: prompt-top
       base: assets/char/gichan.svg
       facing: front
@@ -63,7 +63,7 @@ assets:
         sulk: assets/char/gichan-sulk.svg
         soft: assets/char/gichan-soft.svg
     현수:
-      name: "오현수"
+      name: "건물주 아들 오현수"
       placement: prompt-top
       base: assets/char/hyeonsu.svg
       facing: front
@@ -75,7 +75,7 @@ assets:
       emotions:
         tired: assets/char/hyeonsu-tired.svg
     말순:
-      name: "정말순"
+      name: "301호 정말순"
       placement: prompt-top
       base: assets/char/malsun.svg
       facing: front
@@ -88,7 +88,7 @@ assets:
         cry: assets/char/malsun-cry.svg
         laugh: assets/char/malsun-laugh.svg
     동철:
-      name: "배동철"
+      name: "조기축구회장 배동철"
       placement: prompt-top
       base: assets/char/dongcheol.svg
       facing: front
@@ -100,7 +100,7 @@ assets:
       emotions:
         panic: assets/char/dongcheol-panic.svg
     유나:
-      name: "서유나"
+      name: "간호사 서유나"
       placement: prompt-top
       base: assets/char/yuna.svg
       facing: front
@@ -112,7 +112,7 @@ assets:
       emotions:
         laugh: assets/char/yuna-laugh.svg
     만복:
-      name: "오만복"
+      name: "건물주 오만복"
       placement: prompt-top
       base: assets/char/manbok.svg
       facing: front
@@ -221,7 +221,7 @@ inventory:
     order: 100
   k_book:
     name: "영감의 수첩"
-    description: "오만복의 주머니 수첩. ‘세탁소 세 50. 25는 돈으로, 25는 우리 집 빨래로 침. 96년부터. 말로 한 약속.’ 달마다 받은 날이 적혀 있다."
+    description: "오만복의 주머니 수첩. ‘세탁소 세 50. 돈 25, 우리 집 빨래 25. 96년부터 말로 한 약속.’ 달마다 받은 날이 적혀 있다."
     image: assets/items/pocketbook.svg
     category: "장부"
     order: 130

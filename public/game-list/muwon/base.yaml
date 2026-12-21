@@ -38,7 +38,7 @@ assets:
     yungil_sijang_sticker: assets/items/yungil_sijang.svg
   backgroundLabels:
     title: false
-    well_night: "한성 남부 훈도방"
+    well_night: "한성 훈도방 우물가"
     hanseongbu_yard: "한성부 마당"
     sihyeongdo: false
     apothecary_burnt: "박씨 약방"

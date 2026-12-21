@@ -21,12 +21,12 @@ assets:
     counter_night: "3번 창구"
   characters:
     나:
-      name: "{{player_name}}"
+      name: "수습 심사관 {{player_name}}"
       placement: offstage
       base: assets/char/me.svg
       defaultDelivery: calm
     육주임:
-      name: "육 주임"
+      name: "2번 창구 육 주임"
       placement: prompt-top
       base: assets/char/yuk.svg
       facing: front
@@ -141,7 +141,7 @@ state:
 inventory:
   k_rules:
     name: "심사 규정 1조"
-    description: "명부의 이름과 사망일을 본인이 직접 말해야 한다. 명부와 같으면 통과, 다르면 반려. 오늘은 10월 4일이다."
+    description: "명부의 이름과 사망일을 본인이 직접 말해야 한다. 명부와 같으면 통과. 다르거나 사망일이 오늘(10월 4일)보다 늦으면 반려."
     image: assets/items/rules.svg
     category: "규정"
     order: 10

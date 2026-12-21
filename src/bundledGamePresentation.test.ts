@@ -8,6 +8,46 @@ const source = (game: string, file: string) => readFileSync(resolve(root, game, 
 const record = (value: unknown): Record<string, any> => value as Record<string, any>;
 
 describe('bundled game presentation', () => {
+  it.each(['muwon', 'samdocheon', 'suseon'])('keeps %s short and tappable through every chapter', (game) => {
+    const config = record(load(source(game, 'config.yaml')));
+    expect(config).toMatchObject({ sceneLabels: 'intro', textUnit: 'word', clickToInstant: true });
+    for (let i = 0; i < config.chapters; i++) {
+      const chapter = record(load(source(game, i + '.yaml')));
+      for (const scene of Object.values(chapter.scenes).map(record)) {
+        for (const { say } of scene.actions) {
+          if (!say) continue;
+          const text = say.text.replace(/\{\{[^}]+\}\}/g, '한솔');
+          expect(text.length, text).toBeLessThanOrEqual(46);
+          expect(say.continueLabel ?? say.wait ?? say.unskippable, text).toBeUndefined();
+        }
+      }
+    }
+  });
+
+  it('establishes the case, the inspection rules and the laundry deadline before the first decision', () => {
+    const opening = (game: string) => source(game, '0.yaml').split('- choice:')[0];
+    const well = opening('muwon');
+    expect(well).toContain('의녀님, 분이를 우물에서');
+    expect(well).toContain('익사');
+    expect(well).toContain('남빛 실');
+    const day = record(load(source('samdocheon', '0.yaml')));
+    const desks = Object.values(day.scenes).flatMap((scene) => record(scene).actions)
+      .map(({ choice }) => choice).filter(Boolean);
+    expect(desks).toHaveLength(6);
+    for (const choice of desks) {
+      expect(choice.promptHeight).toBeGreaterThanOrEqual(400);
+      expect(choice.desk.notes).toHaveLength(4);
+    }
+    const desk = opening('samdocheon');
+    expect(desk).toContain('꼭 본인 입으로');
+    expect(desk).toContain('아직 안 죽었으면 반려');
+    expect(desk).toContain('세 번 틀리면');
+    const shop = opening('suseon');
+    expect(shop).toContain('일요일 저녁 여섯 시');
+    expect(shop).toContain('알바 주기찬');
+    expect(shop).toContain('남은 여섯 벌');
+  });
+
   it('gives the main game complete ending presentations and playable local scores', () => {
     for (const game of ['muwon']) {
       const config = record(load(source(game, 'config.yaml')));
