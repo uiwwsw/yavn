@@ -38,7 +38,7 @@ scenes:
       - say: {channel: dialogue, speakerName: 사진전 서다인, text: "원본이요? 잠깐만요. 저희 아빠가 잡음 많다고 빼라고 한 게 있는데…", with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: "여기서 끝나죠? ‘전원 하차’ 하고. 원래 이 뒤에 뭐가 있었어요?", with: []}
       - say: {channel: dialogue, speakerName: 사진전 서다인, text: "잠깐만요. 오른쪽만 들어 보세요. 소리 키울게요.", with: []}
-      - say: {channel: action, text: 0시 6분. 왼쪽에서 전원 하차 보고. 오른쪽에서 노크 소리., with: [], sound: radio}
+      - say: {channel: action, text: 0시 6분. 왼쪽에서 관제로 전원 하차 보고. 오른쪽에서 노크 소리., with: [], sound: radio}
       - say: {channel: dialogue, speakerName: 윤경희 · 사고 녹음, text: "손잡이가 안 돌아가요! 아저씨, 이거 밖에서 좀…", with: []}
       - say: {channel: dialogue, speakerName: 강태우 · 사고 녹음, text: "거기 확인했습니다. 더 볼 거 없어요! 올라가요!", with: [], sound: clack}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: "…그 앞에요. 아저씨 부르는 데부터 한 번만 더요.", with: []}
@@ -66,6 +66,7 @@ scenes:
       - say: { channel: "action", with: [], text: "언니가 그 아래 적는다. ‘윤경희 씨가 문을 열어 달라고 했습니다.’" }
       - say: {channel: dialogue, speakerName: 선배 오미란, text: "나 어제도 너한테 말하려고 했는데. 너 또 나 소개할 때 생명의 은인이라고 그래서…", with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: "언니. 종이 번져. 내가 잡아 줄게.", with: []}
+      - say: { channel: dialogue, speakerName: 선배 오미란, with: [], when: { var: showed_note, op: eq, value: true }, text: "저기, 수첩에 만두 얘기 있잖아. …그건 지우지 마." }
       - goto: hub
   detail:
     title: 연속 사진
@@ -90,7 +91,8 @@ scenes:
       - say: {channel: dialogue, speakerName: 식당차 마정숙, text: "이거 소리 안 나는데? 내가 시끄럽다고 안쪽에 휴지를 좀 넣어 놨어.", with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: "여기다 대고 한 번만 쳐 주세요. 그날처럼요.", with: []}
       - say: {channel: dialogue, speakerName: 식당차 마정숙, text: "그날? 고리굴에서? …누구한테 들려주려고?", with: []}
-      - say: {channel: dialogue, speakerName: 승무원 한지오, text: "그날 4호차에 있던 분이요. 저희 엄만데, 이 소리를 들었대요.", with: []}
+      - say: {channel: dialogue, speakerName: 승무원 한지오, when: { var: heard_bell, op: eq, value: true }, text: "그날 4호차에 있던 분이요. 저희 엄만데, 이 소리를 들었대요.", with: []}
+      - say: { channel: dialogue, speakerName: 승무원 한지오, with: [], when: { var: heard_bell, op: eq, value: false }, text: "그날 저희 엄마가 옆 칸에 갇혔어요. 저기까지 이게 들리나 보려고요." }
       - say: {channel: dialogue, speakerName: 식당차 마정숙, text: "난 그때 미란이만 부르느라고… 바로 저 문 앞에 서서.", with: []}
       - say: {channel: action, text: "정숙 씨가 휴지를 빼고 종을 건넨다. “니가 쳐. 나는 손이 떨려서 안 되겠다.”", with: [], sound: clack}
       - goto: hub
@@ -214,6 +216,34 @@ scenes:
       - place: "2024년 11월 15일 00:53 · 강릉행 막차 객실"
       - say: {channel: action, text: "부재중 두 통. ‘윤 여사’. 이 번호를 안다. 손바닥에 썼던 열한 자리.", with: []}
       - say: {channel: record, text: "지오야 짐 많니? 아빠 차 끌고 나갈게", with: []}
+      - choice:
+          key: reply
+          prompt: "‘윤 여사’. 화면이 꺼지기 전에 손을 뻗는다."
+          with: []
+          options:
+            - text: "부재중 번호로 전화한다"
+              goto: reply_0
+              set: { called_back: true }
+            - text: "‘응. 짐 많아.’라고 보낸다"
+              goto: reply_1
+
+  reply_0:
+    actions:
+      - say: { channel: dialogue, speakerName: 엄마 윤경희, with: [], text: "왜, 지오야. 뭐 두고 왔어?" }
+      - say: { channel: dialogue, speakerName: 승무원 한지오, with: [], text: "아까… 나가서 전화한다며." }
+      - say: { channel: dialogue, speakerName: 엄마 윤경희, with: [], text: "그래서 두 번이나 했잖아. 됐고, 차 뺄 거니까 딱 거기 있어." }
+      - say: { channel: action, with: [], text: "전화가 끊긴다. 통화 시간 11초. 이번엔 내가 걸었다." }
+      - goto: reply_out
+
+  reply_1:
+    actions:
+      - say: { channel: record, with: [], text: "응. 짐 많아." }
+      - say: { channel: record, with: [], text: "그럴 줄 알았어. 엄마 도착하면 전화할게. 거기 꼼짝 말고 있어" }
+      - say: { channel: action, with: [], text: "가방을 한 손가락으로 들어 본다. 가볍다." }
+      - goto: reply_out
+
+  reply_out:
+    actions:
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: "언니. 우리 엄마가 나 데리러 온대.", with: []}
       - say: {channel: dialogue, speakerName: 선배 오미란, text: "또? 너 어제 버스 타고 간다고 그렇게 싸워 놓고.", with: []}
       - branch: {cases: [{when: {var: proof, op: eq, value: true}, goto: record}], default: home}
@@ -227,7 +257,9 @@ scenes:
       - say: {with: [], channel: action, when: {var: d_log, op: eq, value: true}, text: "원본을 다시 튼다. ‘전원 하차.’ 오른쪽에서 대답하던 엄마 목소리가 없다."}
       - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: "저 사람 상 받던 날, 나 경희 씨 병원에 갔었는데. 과일 한 상자 들고.", with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: "기사님, 그 얘기 좀 더 해 주세요. 저 그날 병원에 있었어요?", with: []}
-      - say: {channel: action, text: "기사님이 접이의자를 하나 더 편다. 엄마한테 답장부터 보낸다. ‘천천히 와.’", with: [], sound: pen}
+      - say: {channel: action, text: "기사님이 접이의자를 하나 더 편다.", with: [], sound: pen}
+      - say: { channel: action, with: [], when: { var: called_back, op: eq, value: true }, text: "통화 목록 맨 위의 열한 자리를 손끝으로 한 번 더 짚어 본다." }
+      - say: { channel: action, with: [], when: { var: called_back, op: eq, value: false }, text: "엄마한테 문자가 하나 더 온다. ‘그 많은 짐 혼자 들지 말고.’" }
       - ending: saved_one
   record:
     title: 두 목소리
@@ -256,6 +288,8 @@ scenes:
       - say: {channel: action, text: 내 뒤에서 기사님이 껄껄 웃는다., with: []}
       - say: {channel: dialogue, speakerName: 엄마 윤경희, text: "기사님! 나 아직도 비 오면 여기 쑤셔요!", with: []}
       - say: {channel: action, text: 처음 보는 엄마의 흰머리. 왼쪽 가르마에서 시작해서 귀 뒤까지 내려간다., with: []}
+      - say: { channel: dialogue, speakerName: 엄마 윤경희, with: [], when: { var: called_back, op: eq, value: true }, text: "너 아까 전화로 왜 그렇게 코를 훌쩍여. 감기야?" }
+      - say: { channel: dialogue, speakerName: 엄마 윤경희, with: [], when: { var: called_back, op: eq, value: false }, text: "짐 많다더니 다 어쨌어? 설마 놓고 내린 거야?" }
       - say: {with: [], channel: dialogue, speakerName: 승무원 한지오, when: {var: talked, op: eq, value: true}, text: "엄마. 그날 가방, 나 베고 잤던 거 있잖아. 갈색."}
       - say: {with: [], channel: dialogue, speakerName: 엄마 윤경희, when: {var: talked, op: eq, value: true}, text: "이거? 또 달래려고? 이거 네가 쓰기엔 손잡이 짧다니까."}
       - say: {with: [], channel: dialogue, speakerName: 승무원 한지오, when: {var: talked, op: eq, value: false}, text: "엄마, 가게는 어떡하고 왔어?"}

@@ -201,7 +201,13 @@
 (이쪽도 열한 시 오십팔 분. 물이 다 차기까지 오십사 분 남았다.)
 지오: 언니. 그 차장님 지금 전화 돼?
 미란: 여기 타셨어. 백성호 기사님이랑 같이. 아침에 추모식 가신다고.
-미란: 내가 모셔 올게. 지오야, 펜 좀 놔 봐. 손 좀…
+미란: 방송 넣을게. 지오야, 그거 눌러도 저쪽 운전실 안 받아.
+```yaml
+- say: { channel: action, with: [], text: "운전실 호출을 또 누른다. 이번에도 우리 기사님 목소리다." }
+- say: { channel: dialogue, speakerName: 기관사 차재훈 · 무전, with: [], text: "지오 씨, 나예요. 관제도 지금 고리굴에 열차 없대요." }
+- say: { channel: dialogue, speakerName: 승무원 한지오, with: [], text: "그럼 저쪽에선 어떻게 걸었는데요? 여보세요? 저기요!" }
+- say: { channel: action, with: [], text: "솔재에 닿을 때까지 스물세 번. 나중엔 기사님도 그냥 한숨만 쉰다." }
+```
 [솔재역 · 2024년 11월 15일 00:19]
 ```yaml
 - say: {"speakerName":"기관사 차재훈 · 무전","channel":"dialogue","text":"지오 씨. 솔재에서 교대해 줄 사람 구했어요. 내릴 준비 해요.","with":[]}
@@ -248,13 +254,42 @@
 - say: {"speakerName":"엄마 윤경희 · 2009","channel":"dialogue","text":"냉동실 만두 꺼내 먹으라고요. 큰 봉지는 이모 거니까 작은 걸로.","with":[]}
 ```
 (장례 끝나고 두 봉지 다 쪄 먹었다. 속은 아직 차가웠다.)
+? 무전기에서 언니 목소리가 들린다. “지오야, 두 분 찾았어!”
+- 기사님부터 바꿔 달라고 한다 → relay_0
+- 엄마 목소리를 무전기에 들려준다 → relay_1
+
+## relay_0
+```yaml
+- say: { channel: dialogue, speakerName: 승무원 한지오, with: [], text: "언니, 기사님한테 무전기 좀 줘 봐." }
+- say: { channel: dialogue, speakerName: 전 기관사 백성호, with: [], text: "백성호입니다. 무슨 일이죠?" }
+- say: { channel: dialogue, speakerName: 승무원 한지오, with: [], text: "그때 사 호차요. 운전실로 전화하려면 몇 번 눌러요?" }
+- say: { channel: dialogue, speakerName: 전 기관사 백성호, with: [], text: "그냥 들면 돼요. 왜요? 잠깐, 거기서 누가 지금…" }
+```
+→ relay_out
+
+## relay_1
+```yaml
+- say: { channel: action, with: [], text: "엄마 목소리가 나는 쪽에 무전기 마이크를 대고 버튼을 누른다." }
+- say: { channel: dialogue, speakerName: 엄마 윤경희 · 2009, with: [], text: "아가씨? 누구 오셨어요? 나 발이 아까부터 감각이 없는데…" }
+- say: { channel: dialogue, speakerName: 당시 차장 강태우, with: [], text: "잠깐, 어디서 나는 소리야? 오 승무원, 이거 어디서 틀어?" }
+- say: { channel: dialogue, speakerName: 승무원 한지오, with: [], text: "여기로 와서 직접 들으세요. 제발요." }
+- say: { channel: action, with: [], text: "무전기 너머로 두 사람의 발소리가 급해진다." }
+```
+→ relay_out
+
+## relay_out
+```yaml
+- say: { channel: action, with: [], text: "무전이 끊긴다. 수화기 너머로 쇠가 덜컹거린다. 한 번, 두 번." }
+- say: { channel: dialogue, speakerName: 엄마 윤경희 · 2009, with: [], text: "아가씨. 나 열아홉 번째 얘기 했어요?" }
+- say: { channel: dialogue, speakerName: 승무원 한지오, with: [], text: "…아뇨. 저 듣고 있어요." }
+```
 [승무원실]
 스무 번째 얘기를 받아 적다 여백에 두 이름을 적었다. 백성호. 강태우.
 [승무원실 · 2024년 11월 15일 00:42]
 문 앞에 선 두 남자가 서로 먼저 들어가라고 비켜 선다.
 미란: 기사님, 여기 앉으세요. 지오야, 이쪽이 그때 차장님이셔. 강태우 차장님.
 백성호: …이거 저쪽에서 듣고 있어요?
-지오: 네. 아까 문 앞에 사람이 왔었대요. 아무리 불러도 대답이 없었고요.
+지오: 네. 지금도 듣고 계세요. 물이 허리까지 찼대요.
 기사님이 내게서 수화기를 빼 간다. 엄지 자국이 하얗게 남는다.
 백성호: 이상하네. 4호차에서 걸면 내 자리로 오는데. …운전실?
 [승무원실]

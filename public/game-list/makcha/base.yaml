@@ -159,6 +159,8 @@ state:
   checked_line: false
   checked_car: false
   heard_bell: false
+  called_back: false
+  showed_note: false
   talked: false
   reversed: false
   child: false

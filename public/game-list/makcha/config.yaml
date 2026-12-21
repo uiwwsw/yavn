@@ -2,7 +2,7 @@ title: "막차"
 pov: "승무원 한지오"
 author:
   name: "uiwwsw"
-version: "2.3.0"
+version: "2.4.0"
 seo:
   description: "“아이 이름이요?” “한지오요.” 막차 승무원 한지오가 받은 실종 신고. 아이는 열네 살의 나다. 15년 전 사고 열차에 남은 엄마를 구하려면 물이 차기 전에 4호차의 문을 찾아야 한다."
   keywords:
@@ -61,7 +61,7 @@ endings:
     tone: hopeful
   saved_one:
     title: "부재중 두 통"
-    message: "내가 전화를 걸기도 전에 엄마가 세 번째 전화를 했다. 역 앞에 차를 오래 못 세운다고 잔소리를 하는데 자꾸 웃음이 났다."
+    message: "강릉역에 닿자 엄마한테 또 전화가 왔다. 역 앞에 차를 오래 못 세운다고 잔소리를 하는데 자꾸 웃음이 났다."
     epilogue: "아침에 받은 추모식 순서지엔 여전히 강태우가 구조 유공자로 올라 있었다. 나는 기사님과 맨 뒷줄에 자리를 잡았다."
     background: dawn
     music: rail

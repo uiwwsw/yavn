@@ -112,7 +112,7 @@ scenes:
       - bg: { id: shift, transition: dissolve, duration: 140 }
       - place: "2024년 11월 15일 00:03 · 막차 승무원실"
       - music: pressure
-      - say: {channel: dialogue, speakerName: 기관사 백성호 · 2009, text: "여기 운전실. 어머니, 정말 4호차 맞아요? 거기 다 나왔다는데.", with: []}
+      - say: {channel: dialogue, speakerName: 기관사 백성호 · 2009, text: "여기 운전실. 어머니, 정말 4호차 맞아요? 방금 차장이 거긴 비었다고 하던데.", with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: "4호차 맞아요! 3호차 식당하고 붙은 쪽, 흰 줄 있는 문이에요.", with: []}
       - say: { channel: "dialogue", speakerName: "기관사 백성호 · 2009", with: [], text: "식당 쪽이요? 알았어요. 거기 문이 다 찌그러졌을 텐데…" }
       - say: { channel: "dialogue", speakerName: "승무원 한지오", with: [], text: "안에서 표시할게요. 엄마, 반지 꼈지?" }

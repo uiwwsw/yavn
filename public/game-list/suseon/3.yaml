@@ -135,7 +135,7 @@ scenes:
       - get: k_mytag
       - music: steam
       - say: { channel: thought, with: [], text: "면접 전날 엄마가 바지를 줄였다. 입어 보니 발목이 다 나왔다." }
-      - say: { channel: thought, with: [], text: "엄마 손만 닿으면 다 망가진다고 했다. 청바지를 입고 갔다. 면접은 떨어졌다." }
+      - say: { channel: thought, with: [], text: "결국 청바지를 입고 갔다. 면접은 떨어졌다." }
       - say: { channel: action, with: [], text: "‘면접 안내문 1.’ 심 두 개. 십 년 동안 아무도 열지 않았다." }
       - char: { id: 기찬, position: right }
       - say: { char: 기찬, with: [], text: "제가 잠깐 나가 있을까요?" }
@@ -147,6 +147,8 @@ scenes:
       - say: { channel: action, with: [], text: "감색 바지를 뒤집는다. 접힌 자국이 두 줄이다. 손가락 두 마디쯤 떨어져 있다." }
       - bg: { id: rack, transition: dissolve, duration: 150, keepCast: true }
       - sticker: { id: c4_hem, image: hem_sticker, x: 50, y: 34, width: "clamp(200px, 30%, 380px)", enter: fadeIn }
+      - say: { char: 나, with: [기찬], text: "그날 이 바지 입고 여기 섰는데, 발목이 이만큼 나오는 거예요." }
+      - say: { char: 나, with: [기찬], text: "엄마한테 옷 다 망쳤다고…" }
       - say: { char: 기찬, with: [], text: "여기 안쪽 좀 만져 보세요. 단을 한 번 내렸네요. 원래 길이로." }
       - clearSticker: { id: c4_hem, leave: fadeOut }
       - say: { channel: thought, with: [기찬], text: "그날 아침에 엄마가 버스까지 따라왔다. 딱 한 번만 입어 보라고." }

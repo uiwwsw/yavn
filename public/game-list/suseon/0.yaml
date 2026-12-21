@@ -240,7 +240,31 @@ scenes:
       - clearSticker: { id: c1_bill, leave: fadeOut }
       - get: k_bill
       - say: { char: 현수, with: [], text: "계산이 이렇게 나와서, 저도 아까 두 번 해 봤습니다." }
-      - say: { char: 나, with: [현수], text: "잠깐만요. 월세가 여섯 달이나 밀렸어요? 엄마가?" }
+      - choice:
+          key: c1_object
+          prompt: "현수가 정산서를 내 쪽으로 돌린다."
+          with: [현수]
+          options:
+            - text: "월세 여섯 달에 밑줄을 긋는다"
+              goto: c1_object_0
+            - text: "맨 밑에 적힌 0원을 짚는다"
+              goto: c1_object_1
+
+  c1_object_0:
+    actions:
+      - say: { char: 나, with: [현수], text: "엄마가 월세를 밀려요? 그것도 여섯 달씩이나?" }
+      - say: { char: 현수, with: [], text: "아, 한 푼도 안 냈다는 게 아니고요." }
+      - goto: c1_object_out
+
+  c1_object_1:
+    actions:
+      - say: { char: 나, with: [현수], text: "그럼 전 뭘 받아 가요?" }
+      - say: { char: 현수, with: [], text: "우선 여기 백오십. 이거는 저도 좀 이상해서요." }
+      - say: { char: 나, with: [현수], text: "월세요?" }
+      - goto: c1_object_out
+
+  c1_object_out:
+    actions:
       - say: { char: 현수, with: [], text: "제가 통장 맡은 게 작년 10월인데요. 그때부터 딱 반씩만 들어왔어요." }
       - say: { with: ["현수"], text: "혹시 아버님이랑 따로 얘기한 건 아닐까요?", char: "나" }
       - say: { char: "현수.tired", with: [], text: "여쭤봤죠. 한참 듣고 계시더니…" }

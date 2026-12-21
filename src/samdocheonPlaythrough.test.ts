@@ -23,7 +23,7 @@ const DENY = '반려 도장을 찍는다';
 const correct: Record<string, string> = { a1: PASS, a2: DENY, a3: DENY, a4: PASS, a5: PASS, a6: DENY };
 const flip = (stamp: string): string => (stamp === PASS ? DENY : PASS);
 
-async function play(stamps: Record<string, string>, askFirst: boolean | 'reverse' = false) {
+async function play(stamps: Record<string, string>, askFirst: boolean | 'reverse' | 'seat' = false) {
   const seen: string[] = [];
   const asked = new Set<string>();
   for (let step = 0; step < 2000; step += 1) {
@@ -42,7 +42,7 @@ async function play(stamps: Record<string, string>, askFirst: boolean | 'reverse
       if (key === 'a6') expect(state.choiceGate.desk?.notes[3]).toBe('대답 없음');
       const options = state.choiceGate.options.map((option) => option.text);
       const order = askFirst === 'reverse' ? [...options].reverse() : options;
-      const question = askFirst ? order.find((text) => text !== PASS && text !== DENY && !asked.has(`${key}:${text}`)) : undefined;
+      const question = askFirst ? order.find((text) => (askFirst !== 'seat' || key !== 'a4' || text === '자리 맡아 드릴까요?') && text !== PASS && text !== DENY && !asked.has(`${key}:${text}`)) : undefined;
       const wanted = question ?? stamps[key];
       if (question) asked.add(`${key}:${question}`);
       const index = options.indexOf(wanted);
@@ -94,10 +94,18 @@ describe('삼도천 3번 창구 day 1', () => {
     expect(state.routeVars.chances).toBe(3);
     expect(state.routeVars.player_name).toBe('하루');
     expect(seen).toContain('10월 5일이면 내일인데요.');
-    expect(seen).toContain('명부에는 한도윤으로 돼 있는데요.');
+    expect(seen).toContain('이 번호표, 누구 이름으로 뽑으셨어요?');
     expect(state.routeVars.paired).toBe(true);
     expect(seen.some((line) => line.includes('보호자 오복녀 동석'))).toBe(true);
     expect(seen.some((line) => line.includes('저 오늘은 애 데리러 가요'))).toBe(true);
+  });
+
+  it('can pair the dog after hearing just the request for two seats', async () => {
+    await start();
+    const { state, seen } = await play(correct, 'seat');
+    expect(state.routeVars).toMatchObject({ a4_n: true, a4_d: false, paired: true });
+    expect(seen.join(' ')).toContain('보호자 오복녀 동석');
+    expect(seen.join(' ')).toContain('한도윤. 시월 삼 일이요.');
   });
 
   it('answers a follow-up differently after the clerk has asked about tomorrow', async () => {
@@ -111,7 +119,7 @@ describe('삼도천 3번 창구 day 1', () => {
   it.each([
     [DENY, DENY, '같이 데려와 주세요'],
     [PASS, PASS, '배 타는 쪽으로'],
-    [DENY, PASS, '배 내리는 데도 붙이게'],
+    [DENY, PASS, '줄 서는 데도 붙이게'],
   ])('follows up on the leash after %s and %s', async (a4, a6, consequence) => {
     await start();
     const { state, seen } = await play({ ...correct, a4, a6 }, true);
@@ -127,9 +135,9 @@ describe('삼도천 3번 창구 day 1', () => {
     expect(state.routeVars.paired).toBe(false);
     expect(seen.some((line) => line.includes('보호자 오복녀 동석'))).toBe(false);
     expect(seen.some((line) => line.includes('저 오늘은 애 데리러 가요'))).toBe(false);
-    expect(seen.some((line) => line.includes('배 내리는 데도 붙이게'))).toBe(false);
+    expect(seen.some((line) => line.includes('줄 서는 데도 붙이게'))).toBe(false);
     expect(seen).not.toContain('10월 5일이면 내일인데요.');
-    expect(seen).not.toContain('명부에는 한도윤으로 돼 있는데요.');
+    expect(seen).not.toContain('이 번호표, 누구 이름으로 뽑으셨어요?');
     expect(seen).toContain('첫날에 오판이 없어. 재수 없게 잘하네.');
   });
 
@@ -151,7 +159,7 @@ describe('삼도천 3번 창구 day 1', () => {
   it('remembers the two times the rulebook was bent out of kindness', async () => {
     await start();
     const { state, seen } = await play({ ...correct, a4: DENY, a6: PASS });
-    expect(seen.some((line) => line.includes('배 내리는 데도 붙이게'))).toBe(true);
+    expect(seen.some((line) => line.includes('줄 서는 데도 붙이게'))).toBe(true);
     expect(state.resolvedEndingId).toBe('clockout');
     expect(state.routeVars.mercy).toBe(2);
     expect(state.routeVars.chances).toBe(1);

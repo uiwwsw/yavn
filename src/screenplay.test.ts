@@ -202,7 +202,7 @@ describe('screenplay playback', () => {
     return { seen, state: useVNStore.getState() };
   }
 
-  const picks = ['“엄마?”', '수화기 너머의 소리를 듣는다', '미란에게 4호차 확인을 부탁한다', '엄마한테 오늘 날짜를 묻는다', '가방을 돌려받는다'];
+  const picks = ['“엄마?”', '수화기 너머의 소리를 듣는다', '미란에게 4호차 확인을 부탁한다', '엄마한테 오늘 날짜를 묻는다', '가방을 돌려받는다', '기사님부터 바꿔 달라고 한다'];
 
   it('plays 막차 1장 from the screenplay with the same lines as the YAML chapter', async () => {
     const original = await play('http://test/game-list/makcha/', picks);
@@ -214,7 +214,7 @@ describe('screenplay playback', () => {
   }, 60000);
 
   it('reaches the same early ending', async () => {
-    const scripted = await play('http://test/script/', [...picks.slice(0, -1), '미란에게 전화를 맡기고 내린다']);
+    const scripted = await play('http://test/script/', [...picks.slice(0, -2), '미란에게 전화를 맡기고 내린다']);
     expect(scripted.state.resolvedEndingId).toBe('내린 사람');
   }, 60000);
 

@@ -28,23 +28,45 @@ scenes:
       - say:
           char: 덕구.scared
           with: [서연]
-          text: "아까 다 말했는데요. 아까 그분한테… 또요?"
+          text: "어제 다 말했잖아요. 또 합니까?"
+      - choice:
+          key: c3_first
+          prompt: "덕구가 눈을 감고 두 팔로 머리를 감싼다."
+          with: [서연, 덕구]
+          options:
+            - text: "고약 냄새를 맡게 한다"
+              goto: c3_first_0
+            - text: "곤장을 옥 밖으로 밀어 놓는다"
+              goto: c3_first_1
+
+  c3_first_0:
+    actions:
+      - say: { char: 서연, with: [덕구], text: "이거 냄새 한번 맡아 보세요." }
+      - say: { char: 덕구, with: [서연], text: "…고약이네요. 이걸 저한테요?" }
+      - goto: c3_first_out
+
+  c3_first_1:
+    actions:
+      - say: { channel: action, with: [서연,덕구], text: "곤장 끝이 돌바닥을 긁는다. 덕구가 움찔한다." }
+      - say: { char: 서연, with: [덕구], text: "저기 문밖에 뒀어요. 보이세요?" }
+      - say: { char: 덕구, with: [서연], text: "문도 좀… 저기서 안 보이게요." }
+      - say: { channel: action, with: [서연], text: "문을 당겨 닫는다." }
+      - goto: c3_first_out
+
+  c3_first_out:
+    actions:
       - say:
           char: 서연
           with: [덕구]
-          text: "눈 좀 떠 봐요. 저예요, 혜민서에서 약 발라 드리러 왔어요."
-      - say:
-          char: 서연
-          with: [덕구]
-          text: "아뇨, 일어나실 것 없어요. 성함이 어떻게 되세요?"
+          text: "혜민서에서 왔어요. 상처 좀 보여 주세요."
       - say:
           char: 덕구.scared
           with: [서연]
-          text: "덕구라고… 장에서 지게 집니다."
+          text: "저는 그냥 짐만 져요. 어제도…"
       - say:
           char: 덕구.scared
           with: [서연]
-          text: "지게 좀 받쳐 놓고 있었어요. 해가 너무 뜨거워서. 불난 줄도 모르고…"
+          text: "더워서 그늘에 지게 받쳐 놓은 게 다예요. 거기가 약방 뒤라…"
       - say:
           channel: action
           with: [덕구]
@@ -68,7 +90,7 @@ scenes:
       - say:
           char: 덕구.scared
           with: [서연]
-          text: "아프다고 그러면 아까 그분이 거기만 또 때리셔서요."
+          text: "어디 아프다고 하면 거기만 또 때려요."
       - say:
           channel: thought
           with: []
@@ -307,11 +329,11 @@ scenes:
       - say:
           char: 강치수
           with: [서연]
-          text: "…우리 집 막내가 젖니도 안 빠졌소. 요새 혼자 대문 밖까지 나와 날 기다려요."
+          text: "막내가 요즘 대문 앞에서 날 기다려요. 젖니도 안 빠진 게 혼자 나와서."
       - say:
           char: 강치수
           with: [서연]
-          text: "어제 그자가 내게 그 애 안부를 묻더군. 난 자식 얘길 꺼낸 적도 없는데."
+          text: "아침에 옥문도 열기 전에 이게 왔소. 저 애 이름을 어떻게 알았을까."
       - say: { channel: "action", with: ["서연","강치수"], text: "소매에서 약봉이 미끄러진다. 강치수가 아이 이름을 손바닥으로 덮는다." }
       - say:
           channel: action
@@ -732,7 +754,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "소매 속 주문서를 만진다. 내밀까 하다가 만다."
+          text: "도원이 윤길의 빈자리를 본다. 벼루 옆에 심지 한 토막이 놓여 있다."
       - goto: c3_child
 
   c3_child:
@@ -761,10 +783,31 @@ scenes:
           speakerName: "점순 어미"
           with: [서연]
           text: "전의감 거랬어요. 똑같은 약도 이 비단에 들면 세 곱이라니, 원."
-      - say:
-          char: 서연
-          with: []
-          text: "그저께 어머님이 보여 주려던 거… 제가 그걸 못 봤어요. 오늘 건 좀 주실래요?"
+      - choice:
+          key: c3_pouch
+          prompt: "점순 어미가 약주머니를 소매에 감춘다."
+          with: [서연]
+          options:
+            - text: "이번에 산 주머니도 지난번과 같은지 묻는다"
+              goto: c3_pouch_0
+            - text: "아이 손에 묻은 흰 가루를 닦아 준다"
+              goto: c3_pouch_1
+
+  c3_pouch_0:
+    actions:
+      - say: { char: 서연, with: [], text: "그저께 보여 주시려던 거요. 그때도 이런 주머니였어요?" }
+      - say: { channel: dialogue, speakerName: 점순 어미, with: [서연], text: "예. 그때도 안에 가루가 이렇게 묻어 있었어요. 원래 이런가 싶어서요." }
+      - goto: c3_pouch_out
+
+  c3_pouch_1:
+    actions:
+      - say: { channel: action, with: [서연], text: "점순이가 내 손가락에 볼을 비빈다. 입가에도 흰 가루가 묻었다." }
+      - say: { channel: dialogue, speakerName: 점순 어미, with: [서연], text: "이게 자꾸 새서… 애가 끈을 만졌나 봐요." }
+      - say: { char: 서연, with: [], text: "손만 좀 닦을게요. 그 끈도 잠깐만요." }
+      - goto: c3_pouch_out
+
+  c3_pouch_out:
+    actions:
       - say:
           channel: action
           with: []
@@ -872,7 +915,7 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "우리 내일 또 얼굴 보겠다 싶어서… 그 책에 시반 대목, 좀 읽어 줄라우?"
+          text: "혹시 내일 나 부를까 봐… 그 책에서 시반 대목 좀 읽어 줄라우?"
       - goto: c3_night_read
 
   c3_night_read:
@@ -905,7 +948,7 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "그럼 그 옆에다 적어 놔요. ‘추우면 더디다.’ 여섯 자면 되네."
+          text: "그럼 옆에 써 놔요. ‘추우면 더디다.’"
       - say:
           channel: action
           with: []
@@ -927,11 +970,37 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "아가씨. 그럼 그 종이에… 내 이름은 어떻게 생겼수? 한번 써 봐요."
+          text: "아가씨. 내 이름은 어떻게 생겼수?"
+      - choice:
+          key: c3_name
+          prompt: "막쇠가 내려놓은 붓을 내 쪽으로 슬며시 민다."
+          with: [서연, 막쇠]
+          options:
+            - text: "붓을 같이 잡는다"
+              goto: c3_name_0
+              set: { lent_brush: true }
+            - text: "다음에 혼자서도 알아볼 수 있게 써 준다"
+              goto: c3_name_1
+
+  c3_name_0:
+    actions:
+      - say: { char: 서연, with: [막쇠], text: "손 좀 이리 주세요. 제 손 따라오시면 돼요." }
+      - say: { char: 막쇠, with: [서연], text: "아서요. 내 손이 얼마나 무거운데." }
+      - say: { char: 서연, with: [막쇠], text: "제가 아저씨 손에 얹으면 되죠. 자, 이쪽부터요." }
+      - goto: c3_name_out
+
+  c3_name_1:
+    actions:
+      - say: { char: 서연, with: [막쇠], text: "등잔 좀 이리 당겨 보세요. 첫 자를 크게 쓸 테니." }
+      - say: { char: 막쇠, with: [서연], text: "천천히. 벌써 다 썼수? 저만큼 가서도 보이나 어디 봅시다." }
+      - goto: c3_name_out
+
+  c3_name_out:
+    actions:
       - say:
           channel: action
           with: []
-          text: "약 싸는 종이에 두 글자를 쓴다. 막쇠."
+          text: "약 싸는 종이에 먹이 번진다. 막쇠."
       - sticker: { id: c3_name_slip, image: name_slip_sticker, x: 50, y: 34, width: "clamp(150px, 20%, 260px)", enter: fadeIn, inputLockMs: 600 }
       - say:
           channel: action
