@@ -223,6 +223,7 @@ scenes:
 
   c3_son_nick:
     actions:
+      - set: { teased: true }
       - say: { char: 나, with: [현수], text: "‘방앗간 집 코찔찔이.’ 엄마 장부에 있어요. 94년, 교복 무릎 덧댐." }
       - say: { channel: action, with: [현수], text: "남자의 귀가 빨개진다. 보자기 매듭을 고쳐 쥔다." }
       - say: { char: 현수, with: [], text: "…그건 누가 적은 겁니까." }

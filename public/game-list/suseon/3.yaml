@@ -13,7 +13,7 @@ scenes:
       - say: { channel: action, with: [], text: "테이프 뜯는 소리. 옷걸이 삼백 개를 스무 개씩 묶는다." }
       - char: { id: 기찬, position: right }
       - say: { char: 기찬, with: [], text: "기계는 내일 고물상에서 가져가요. 미싱만 빼고요." }
-      - say: { char: 나, with: [기찬], text: "누가요." }
+      - say: { char: 나, with: [기찬], text: "미싱은 누가 가져가는데요?" }
       - say: { char: 기찬, with: [], text: "제가요. 사장님이 처음 끌고 온 미싱인데 3만 원은 아니잖아요." }
       - say:
           char: 기찬
@@ -55,7 +55,7 @@ scenes:
       - say: { channel: action, with: [기찬], text: "‘과일 트럭.’ 주인 없는 검정 양복. 여섯 시가 되면 20만 원이 사라진다." }
       - say: { char: 나, with: [기찬], text: "화요일 면접에 이거 입어요." }
       - say: { char: 기찬.sulk, with: [], text: "돌아가신 분 옷인데요." }
-      - say: { char: 나, with: [기찬], text: "사진 찍으려고 엄마가 두 번이나 다렸는데 한 번도 못 입은 옷이에요." }
+      - say: { char: 나, with: [기찬], text: "아저씨가 면접 보러 갈 때 입으랬다면서요. 한 번 입어 봐요." }
       - say: { channel: action, with: [기찬], text: "기찬에게 어깨가 한 주먹 남는다. 김병도 씨는 이십 년을 과일 상자를 들었다." }
       - say: { char: 기찬, with: [], text: "어깨가 이만큼 남잖아요. 면접관도 빌린 거 바로 알아요." }
       - choice:

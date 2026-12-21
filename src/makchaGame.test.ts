@@ -82,7 +82,7 @@ describe('막차', () => {
 
   describe('choice evidence', () => {
     const source = readSource('0.yaml');
-    const clues = 'evidence: [k_name, k_date, k_water]';
+    const clues = 'evidence: [k_name, k_date]';
     const parse = (value: string) => {
       expect(source).toContain(clues);
       return parseChapterYaml(source.replace(clues, 'evidence: ' + value), 'makcha/0.yaml');

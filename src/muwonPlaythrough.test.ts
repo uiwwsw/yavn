@@ -140,6 +140,9 @@ describe('무원 full playthrough', () => {
     expect(seen.some((text) => text.includes('열이 내린다. 점순이 손을'))).toBe(true);
     expect(seen.some((text) => text.includes('이 주머니는 그 아이 어미 것입니다'))).toBe(true);
     expect(seen.some((text) => text.includes('본 사람 입으로 듣는 것이 옳소'))).toBe(true);
+    expect(seen.join(' ')).toContain('길상이요.');
+    expect(seen.join(' ')).toContain('길상의 정강이 상처');
+    expect(seen.join(' ')).not.toContain('내가 묻지 않았음');
     expect(seen.some((text) => text.includes('의녀 송씨에게 씌운 죄는 지운다'))).toBe(true);
     // Writing the margin of error is attacked in court and upheld.
     expect(seen.some((text) => text.includes('틀릴 폭을 적은 기록은 쓴다'))).toBe(true);
@@ -195,6 +198,8 @@ describe('무원 full playthrough', () => {
     await start();
     const { state, seen } = await play({ ...best, c4_servant: '하인을 포도청에 넘긴다' });
     expect(seen.some((text) => text.includes('반 환씩 먹인 두 집 아이는 살았다'))).toBe(true);
+    expect(seen.join(' ')).not.toContain('길상이요.');
+    expect(seen.join(' ')).toContain('내가 묻지 않았음');
     expect(seen.some((text) => text.includes('곤장 아래 받은 자복이라 채택되지 않았다'))).toBe(true);
     expect(seen.some((text) => text.includes('하인, 이름 모름. 왼손잡이. 곤장 열 대에 자복'))).toBe(true);
     expect(state.routeVars).toMatchObject({ servant_beaten: true, order_proven: true });

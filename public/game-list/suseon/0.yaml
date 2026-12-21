@@ -45,8 +45,8 @@ scenes:
       - say: { channel: thought, with: [], text: "‘너한테서 세탁소 냄새 나.’ 그날부터 교복을 베란다에 걸었다." }
       - char: { id: 기찬, position: right }
       - say: { char: 기찬, with: [], text: "알바 주기찬이에요. 사장님 쓰러지신 날부터 제가 문 열었고요." }
-      - say: { char: 기찬, with: [], text: "급여는… 됐고. 저기 좀 봐요." }
-      - say: { char: 나, with: [기찬], text: "고맙습니다. 일당은 계산해 드릴게요." }
+      - say: { char: 기찬, with: [], text: "기왕 오셨으니까 저 좀 살려 주세요." }
+      - say: { char: 나, with: [기찬], text: "아, 월급이요? 일한 날짜 주시면 제가 챙길게요." }
       - say: { char: 기찬.sulk, with: [], text: "아니, 저기요. 저 끝에 옷들." }
       - say: { char: 기찬, with: [], text: "마흔 벌 내줬는데 남은 여섯 벌, 일요일까지 누가 찾아가요?" }
       - goto: c1_look
@@ -236,7 +236,8 @@ scenes:
       - get: k_bill
       - say: { char: 현수, with: [], text: "서류상으로는 돌려드릴 게 없습니다." }
       - say: { char: 나, with: [현수], text: "엄마가 월세를 밀렸다고요. 여섯 달을." }
-      - say: { char: 현수, with: [], text: "매달 딱 절반만 들어왔어요. 아버지께 여쭤볼 수도 없고요." }
+      - say: { char: 현수, with: [], text: "작년 10월부터 이달까지요. 제가 통장 넘겨받은 뒤로 쭉 반만 들어왔어요." }
+      - say: { char: 현수.tired, with: [], text: "아버지께 여쭤보면 저더러 떡 찾으러 왔냐고 하세요." }
       - say: { char: 나, with: [현수], text: "미수령 세탁물 예치금은 뭡니까." }
       - say: { char: 현수, with: [], text: "건물 헐고 나서 옷 주인이 오면 저희가 물어 줘야 하잖아요." }
       - say: { char: 현수, with: [], text: "찾아갔든 폐기했든 확인만 되면 한 벌에 20만 원씩 돌려드려요." }
@@ -256,14 +257,14 @@ scenes:
       - char: { id: 기찬, position: right }
       - say: { char: 나, with: [기찬], text: "헌옷 업체 불렀어요. 내일 오전에 와요." }
       - say: { char: 기찬.sulk, with: [], text: "뭘 불러요?" }
-      - say: { char: 나, with: [기찬], text: "폐기 확인서도 써 준대요. 그럼 120만 원이 돌아와요." }
-      - say: { char: 기찬.sulk, with: [], text: "간판 씨는 손님 옷을 킬로로 세네요. 사장님은 벌로 셌는데." }
+      - say: { char: 나, with: [기찬], text: "확인서 받으면 일단 120은 찾겠네요." }
+      - say: { char: 기찬.sulk, with: [], text: "벌써 무게까지 달아 봤어요? 전화 한 통 안 해 보고?" }
       - say: { char: 나, with: [기찬], text: "제일 오래된 옷은 18년 됐어요. 우리 센터는 30일이면 끝인데." }
-      - say: { char: 기찬.sulk, with: [], text: "규칙 셋." }
-      - say: { char: 나, with: [기찬], text: "그 규칙으로 보증금이 0원이 됐고요." }
+      - say: { char: 기찬.sulk, with: [], text: "여기 봐요. ‘셋. 안 찾아가도 안 버린다.’" }
+      - say: { char: 나, with: [기찬], text: "저거 지키다가 보증금 한 푼도 못 받게 생겼어요." }
       - say: { char: 기찬, with: [], text: "버려도 20, 돌려줘도 20이면… 주인 찾아 주면 되잖아요." }
       - say: { char: 나, with: [기찬], text: "‘약국 뒤 키 큰 총각’을 뭘로 찾아요? 거긴 주차장인데." }
-      - say: { char: 기찬, with: [], text: "그건 주머니 봉투를… 아니다. 규칙 하나." }
+      - say: { char: 기찬, with: [], text: "주머니에 든 걸 보면… 아, 안 돼요. 봉투는 손대면 안 돼요." }
       - say: { channel: action, with: [기찬], text: "기찬이 입을 닫는다. 재킷 봉투에 ‘사진 1, 쪽지 1.’ 사진이면 얼굴이 있다." }
       - choice:
           key: c1_env
@@ -283,7 +284,7 @@ scenes:
       - say: { channel: record, with: [], text: "사진 뒷면: 2009. 10. 달못 구민 노래자랑 인기상. 배동철." }
       - say: { channel: record, with: [], text: "쪽지: 동철 오빠 멋져요. — 가수 은하." }
       - char: { id: 기찬, position: right }
-      - say: { char: 기찬.sulk, with: [], text: "삼십 년 동안 한 번도 안 뜯은 건데요." }
+      - say: { char: 기찬.sulk, with: [], text: "사장님은 그걸 십칠 년이나 참으셨는데." }
       - say: { char: 나, with: [기찬], text: "이름이 나왔잖아요. 배동철." }
       - say: { char: 기찬, with: [], text: "주민자치위원장 배동철이요? 주말에 달못초에서 공 찬대요." }
       - say: { char: 기찬, with: [], text: "그 사람이 이걸 입었다고요." }

@@ -6,27 +6,29 @@ scenes:
     title: 강태우의 목소리
     actions:
       - bg: { id: suit, transition: dissolve, duration: 140 }
-      - place: "2024년 11월 15일 자정 무렵 · 막차 승무원실"
+      - place: "2024년 11월 15일 00:12 · 막차 승무원실"
       - music: pressure
       - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: 전화로 내 목소릴 알아봤다고요? 누가요?, with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: 윤경희 씨요. 이름 기억하시죠?, with: []}
       - say: {channel: action, text: 강태우가 바지 보풀을 떼어 주머니에 넣는다., with: []}
-      - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: 그 집엔 명절마다 갔어요. 사과도 했고., with: []}
-      - say: {channel: dialogue, speakerName: 승무원 한지오, text: 우리 이모가 아저씨 오면 불부터 끄랬어요. 집에 아무도 없는 것처럼., with: []}
+      - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: "그 집엔 명절마다 찾아갔어요. 한 번도 안 계셔서 그렇지.", with: []}
+      - say: {channel: dialogue, speakerName: 승무원 한지오, text: "아저씨 차 소리 나면 이모가 불 껐어요. 난 현관에 서서 숨도 못 쉬었고.", with: []}
       - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: ……네가 그 집 애니?, with: []}
       - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: 아까부터 뭐라고들 하는 거예요? 애가 다쳤어요?, with: [], sound: radio}
-      - say: {channel: dialogue, speakerName: 승무원 한지오, text: 아뇨. 신발도 두 짝 다 신고 있어요. 저희 지금 문 찾고 있어요., with: []}
-      - say: {channel: dialogue, speakerName: 선배 오미란, text: 차장님. 손 한번 대 보세요. 지금 통화 중에 여기 불 들어오는 거 보이죠?, with: []}
+      - say: {channel: dialogue, speakerName: 승무원 한지오, text: 아뇨. 발 시리다고 좀 투정 부린대요. 저희 지금 문 찾고 있어요., with: []}
+      - say: {channel: dialogue, speakerName: 선배 오미란, text: "차장님. 이쪽에 귀 대 보세요. 이름 부르면 대답하실 거예요.", with: []}
       - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: 이 차에 그때 교환기가 왜 있어?, with: []}
-      - say: {channel: dialogue, speakerName: 선배 오미란, text: 오늘이 마지막 운행이라 복원했잖아요. 사진도 찍으셔 놓고., with: []}
+      - say: {channel: dialogue, speakerName: 선배 오미란, text: "마지막 운행이라고 다시 달았잖아요. 아까 저기서 기념사진도 찍으셨고.", with: []}
       - bg: { id: mint, transition: dissolve, duration: 140 }
       - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: 태우야. 앉아 봐라. 우리 얘기도 다 들린다., with: []}
+      - say: { channel: dialogue, speakerName: 선배 오미란, with: [], text: "저도 들었어요. 여자분 소리. 차장님이 위로 올라가라고 하셨죠." }
+      - say: { channel: dialogue, speakerName: 당시 차장 강태우, with: [], text: "오 승무원. 애 업고 있었잖아. 자네가 거기 남으면 둘 다 못 나왔어." }
       - say: {with: [], channel: dialogue, speakerName: 승무원 한지오, when: {var: reversed, op: eq, value: true}, text: 3호차 쪽을 왜 빼셨는지부터 여쭤볼게요.}
-      - say: {with: [], channel: dialogue, speakerName: 승무원 한지오, when: {var: reversed, op: eq, value: false}, text: 5호차 쪽을 열었더니 세면장이었대요. 다른 쪽은 누가 갔어요?}
-      - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: 그날 배차표에 린넨실은 5호차 쪽이었어요. 난 표대로 보냈고., with: []}
-      - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: 그래서 내가 바뀌었다고 당신한테 무전했잖아., with: []}
+      - say: {with: [], channel: dialogue, speakerName: 승무원 한지오, when: {var: reversed, op: eq, value: false}, text: "차장님이 미란 언니를 어느 문으로 보내셨죠?"}
+      - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: "배차표 여기 있잖아요. 5호차 쪽, 린넨실. 그대로 보냈어요.", with: []}
+      - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: "태우야. 차 돌려 붙였다고 내가 출발 전에 두 번을 불렀다.", with: []}
       - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: 형님은 늘 했다고 하시지. 난 들은 적이 없는데., with: []}
-      - say: {channel: action, text: 나는 수첩을 펴고 배차표와 실제 열차를 위아래로 그린다., with: [], sound: pen}
+      - say: {channel: action, text: "배차표 한 귀퉁이에 ‘수색 완료’. 강태우, 세 글자 밑에 도장이 찍혀 있다.", with: [], sound: pen}
       - branch: {cases: [{when: {var: d_photo, op: eq, value: true}, goto: has_picture}], default: fetch_picture}
   fetch_picture:
     title: 남은 한 장
@@ -73,28 +75,28 @@ scenes:
     title: 수색에서 빠진 문
     actions:
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: 4호차에서 3호차 식당으로 가기 직전. 거기가 린넨실이에요., with: []}
-      - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: 그럼 거기까지 확인한 걸로 보고서에……., with: []}
+      - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: "거기도 봤다고 써 놨네, 내가.", with: []}
       - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: 봤나?, with: [], sound: clack}
       - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: 예?, with: []}
       - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: 니 손으로 열어 봤냐고., with: []}
       - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: ……아니요., with: []}
       - music: null
-      - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: 문 안에 사람이 있다고 하면 나도 들어가야 되잖아요. 그 물에., with: []}
-      - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: 나도 집에 애가 둘이었어요., with: []}
-      - say: {channel: dialogue, speakerName: 선배 오미란, text: 그래서 다 내렸다고 하셨어요?, with: []}
-      - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: 복도에 사람 없는 건 봤어. 거기까진 내가 봤어., with: []}
+      - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: "…그 문 열면요. 안에서 손이라도 하나 나오면 나도 물에 들어가야 되잖아요.", with: []}
+      - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: "그때 우리 막내가 세 살이었어요.", with: []}
+      - say: {channel: dialogue, speakerName: 선배 오미란, text: "우리 엄마는요?", with: []}
+      - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: "복도엔 아무도 없었어. 내가 본 건… 거기까지야.", with: []}
       - get: k_order
       - bg: { id: shift, transition: dissolve, duration: 140 }
       - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: "아저씨, 그럼 도로 좀 와 주세요. 나 여기 있어요.", with: [], sound: radio}
-      - say: {channel: action, text: 남자가 두 손으로 귀를 막는다. 목소리는 스피커로 새어 나온다., with: []}
+      - say: {channel: action, text: "차장이 두 손으로 귀를 막는다. 엄마가 한 번 더 “아저씨” 한다.", with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: 그때 아저씨한테 바로 걸려면 어떤 번호를 눌러야 돼요?, with: []}
-      - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: "난 무전기를 물에 빠뜨렸고…… 형님, 그때 어디 계셨죠?", with: []}
+      - say: {channel: dialogue, speakerName: 당시 차장 강태우, text: "무전기는 물에 빠뜨렸어요. 형님, 그때 운전실 전화는 살았죠?", with: []}
       - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: 나는 운전실로 돌아갔지. 비상 전화 하나 붙들고., with: []}
       - say: {channel: action, text: 동전으로 나사를 푼다. 접힌 설명서가 나온다., with: []}
       - place: "2024년 11월 15일 00:48 · 막차 승무원실"
       - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: 경희 씨! 지금 든 전화에 맨 아래 동그란 거 길게 좀 눌러 봐요!, with: [], sound: note}
       - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: "아래요? 아, 영이요?", with: []}
-      - say: {channel: action, text: 기사님이 여보세요 할 때마다 똑같은 목소리가 뒤따라온다., with: [], sound: radio}
+      - say: {channel: action, text: "기사님이 “여보세요” 한다. 한 박자 늦게, 조금 젊은 목소리가 겹친다.", with: [], sound: radio}
       - say: {channel: dialogue, speakerName: 기관사 백성호 · 2009, text: 객실 어디요? 여기 기관실입니다. 여보세요!, with: []}
       - bg: { id: tunnel, transition: dissolve, duration: 140 }
       - place: "2009년 11월 15일 00:48 · 사고 열차 운전실"
@@ -114,23 +116,23 @@ scenes:
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: "언니, 그때 나는? 엄마가 전화 붙들고 있을 때 나 어디 있었어?", with: []}
       - say: {channel: dialogue, speakerName: 선배 오미란, text: 운전실 앞. 거기 전화로 엄마한테 건다고 네가 버텼어., with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: "아, 나 저 아저씨 소매 붙들고 있었어.", with: []}
-      - say: {channel: dialogue, speakerName: 선배 오미란, text: 손에 전화번호가 지워졌다고 나한테 계속 화냈잖아., with: []}
+      - say: {channel: dialogue, speakerName: 선배 오미란, text: 손에 쓴 전화번호가 지워졌다고 나한테 계속 화냈잖아., with: []}
       - goto: last
   route:
     title: 돌아갈 길
     actions:
-      - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: 열두 시 반까진 들것을 들고도 건널 수 있었어요., with: []}
-      - say: {channel: dialogue, speakerName: 승무원 한지오, text: 그럼 열두 시 반 전에 부를게요. 바로 가 주셔야 돼요., with: []}
-      - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: 어느 문인지 꼭 말해 줘요. 그때 난 차장 말만 믿었어., with: []}
+      - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: "아까 목소린 0시 48분의 나요. 0시 반까진 들것 메고도 건넜어요.", with: []}
+      - say: {channel: dialogue, speakerName: 승무원 한지오, text: "그럼 이번엔 물 차기 전에 걸게요. 그쪽에서 누가 받아도요.", with: []}
+      - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: "제일 먼저 문부터 일러 줘요. 그때 난 차장 말만 믿었으니까.", with: []}
       - goto: last
   last:
     title: 마지막 회선
     actions:
       - bg: { id: rewind, transition: dissolve, duration: 140 }
-      - say: {channel: action, text: 교환기 왼쪽의 작은 유리창 세 개. 하나는 꺼져 있었고 방금 가운데 불이 나갔다., with: []}
-      - say: {channel: dialogue, speakerName: 승무원 한지오, text: 다음에 엄마 전화 오면 백성호 기사님부터 불러 줘., with: []}
+      - say: {channel: action, text: "0시 52분. 가운데 불이 꺼진다. 남은 건 맨 오른쪽 하나.", with: []}
+      - say: {channel: dialogue, speakerName: 승무원 한지오, text: "언니, 나한테 전화 또 오면 백성호 기사님부터…", with: []}
       - say: {channel: dialogue, speakerName: 선배 오미란, text: 다음에 언제?, with: []}
-      - say: {channel: action, text: 미란 언니가 내 어깨를 잡는다. 그 손이 소매를 스치고 사라진다., with: [], sound: rewind}
+      - say: {channel: action, text: "내 어깨를 잡았던 손이 사라진다. 나는 수첩을 양손으로 꼭 쥔다.", with: [], sound: rewind}
       - add: {calls: -1}
       - music: null
       - place: "2024년 11월 14일 23:52 · 원주발 막차 승무원실"

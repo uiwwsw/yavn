@@ -197,7 +197,10 @@ describe('막차 full playthrough', () => {
 
   it('reaches terminus with where=blank (지금 정보로는 모른다)', async () => {
     await start();
-    const { state } = await play({ ...best, where: '지금 정보로는 모른다' });
+    const { state, seen } = await play({ ...best, where: '지금 정보로는 모른다' });
+    expect(seen.join(' ')).toContain('미란 언니를 어느 문으로 보내셨죠');
+    expect(seen.join(' ')).not.toContain('3호차 쪽을 왜 빼셨는지');
+    expect(seen.join(' ')).toContain('녹음부터 틀어 줘');
     expect(state.resolvedEndingId).toBe('terminus');
   }, 60000);
 

@@ -157,6 +157,7 @@ state:
   t_c: false
   t_d: false
   t_e: false
+  teased: false
   who_a: false
   who_c: false
   env_a: false

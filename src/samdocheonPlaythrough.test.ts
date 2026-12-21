@@ -92,9 +92,23 @@ describe('삼도천 3번 창구 day 1', () => {
     expect(state.resolvedEndingId).toBe('clockout');
     expect(state.routeVars.chances).toBe(3);
     expect(state.routeVars.player_name).toBe('하루');
-    expect(seen.some((line) => line.includes('배 내리는 데도 붙이게'))).toBe(false);
     expect(seen).toContain('10월 5일이면 내일인데요.');
     expect(seen).toContain('명부에는 한도윤으로 돼 있는데요.');
+    expect(state.routeVars.paired).toBe(true);
+    expect(seen.some((line) => line.includes('보호자 오복녀 동석'))).toBe(true);
+    expect(seen.some((line) => line.includes('저 오늘은 애 데리러 가요'))).toBe(true);
+  });
+
+  it('keeps the same stamps but skips the personal outcomes without questions', async () => {
+    await start();
+    const { state, seen } = await play(correct);
+    expect(state.resolvedEndingId).toBe('clockout');
+    expect(state.routeVars.paired).toBe(false);
+    expect(seen.some((line) => line.includes('보호자 오복녀 동석'))).toBe(false);
+    expect(seen.some((line) => line.includes('저 오늘은 애 데리러 가요'))).toBe(false);
+    expect(seen.some((line) => line.includes('배 내리는 데도 붙이게'))).toBe(false);
+    expect(seen).not.toContain('10월 5일이면 내일인데요.');
+    expect(seen).not.toContain('명부에는 한도윤으로 돼 있는데요.');
     expect(seen).toContain('첫날에 오판이 없어. 재수 없게 잘하네.');
   });
 
