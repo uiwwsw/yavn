@@ -243,15 +243,11 @@ scenes:
       - say:
           char: 한명재
           with: [서연]
-          text: "한명재입니다. 참의 나리, 제가 답하기 전에 하나만 여쭈어도 되겠습니까?"
+          text: "나리, 이 고발장 좀 봐 주시겠습니까?"
       - say:
           char: 한명재
           with: [서연]
-          text: "판관 나리 수결 아래 낯선 이름이 보여서요. 의녀에… 오작인까지."
-      - say:
-          char: 한명재.cold
-          with: [서연]
-          text: "두 분이 보고 들은 걸 그대로 적으신다면, 저도 두 분께 직접 여쭙고 싶습니다."
+          text: "판관 수결 밑에 이 두 줄. 의녀에, 오작인이라…"
       - say:
           channel: action
           when: { var: makssoe_alive, op: eq, value: true }
@@ -265,7 +261,7 @@ scenes:
       - say:
           char: 한명재
           with: [서연]
-          text: "의녀께서는 오늘 여기 올린 세 사람 중 몇이나 직접 살펴보셨습니까?"
+          text: "의녀. 셋 중 그대가 직접 본 건 누구요?"
       - say:
           char: 서연.resolve
           with: [한명재]
@@ -274,16 +270,16 @@ scenes:
           char: 한명재
           motion: laugh
           with: [서연]
-          text: "다른 검관이 곁에서 틀린 데가 없나 살펴 주셨겠지요?"
+          text: "곁에서 검관이 일러 주는 대로 받아 적고요?"
       - say:
           char: 막쇠
           when: { var: makssoe_alive, op: eq, value: true }
           with: [서연]
-          text: "뒤에서 등잔 든 건 납니다. 마흔 해째 이 짓 하는데, 나한테도 좀 물어보시우."
+          text: "곁에 있던 건 납니다. 등잔 들고요. 나한테 물어보시우."
       - say:
           char: 한명재
           with: [서연]
-          text: "참의 나리, 검관의 수결을 받지 못할 말을 어찌 판관의 글과 나란히 두시려고요?"
+          text: "검관도 아닌 이들에게 수결을 대신 맡기셨습니까?"
       - sticker: { id: t_book, image: eonhae_sticker, x: 50, y: 32, width: "clamp(180px, 26%, 340px)", enter: fadeIn }
       - say:
           channel: action
@@ -348,11 +344,11 @@ scenes:
       - say:
           char: 한명재
           with: [서연]
-          text: "저도 그 시장을 읽어 봤습니다. 김 판관께서 사인을 고쳐 쓰셨던데요."
+          text: "아, 우물가 그 침모. 시장은 나도 읽었지요."
       - say:
           char: 한명재
           with: [서연]
-          text: "그런데 그 침모가 날 알기나 했습니까?"
+          text: "헌데 내가 그 아일 언제 봤다고 내 이름이 나옵니까?"
       - goto: round2
 
   round2:
@@ -361,7 +357,7 @@ scenes:
       - say:
           char: 한명재
           with: [서연]
-          text: "손톱에 낀 감청 실이 제 것이라고요? 그 빛깔을 제가 몽땅 사들이기라도 했답니까?"
+          text: "실 한 올이면 됩니까? 그 색 비단을 산 집은 한성에 널렸을 텐데."
       - choice:
           key: t2
           desk: { kind: verdict, title: "재판 · 주문의 주인", notes: ["기록을 펼쳐 본 뒤 내밀 증좌를 고른다."] }
@@ -512,7 +508,7 @@ scenes:
       - say:
           char: 한명재
           with: [서연]
-          text: "약방 박씨라… 그분까지 제가 안다고 하시려나 봅니다."
+          text: "박씨라니요. 한성에 박씨가 어디 한둘입니까."
       - say:
           char: 한명재.cold
           with: [서연, 도원]
@@ -598,6 +594,7 @@ scenes:
     actions:
       - set: { order_proven: true }
       - sticker: { id: t_ledger, image: ledger_page_sticker, x: 50, y: 32, width: "clamp(170px, 24%, 320px)", enter: fadeIn, inputLockMs: 300 }
+      - say: { char: 도원, with: [서연], when: { var: saw_ledger, op: eq, value: true }, text: "의녀, 빙고에서 내게 보인 그 장부를 꺼내 보시오." }
       - say:
           char: 서연.resolve
           with: [한명재]
@@ -668,19 +665,6 @@ scenes:
       - say: { channel: dialogue, speakerName: 형조 참의, when: { var: order_proven, op: eq, value: true }, with: [도원], text: "이만하면 약고를 열어 볼 까닭은 충분하다. 지금 가서 뒤채까지 샅샅이 보아라." }
       - char: { id: 서연, position: left }
       - char: { id: 한명재, position: right }
-      - say:
-          char: 서연
-          with: [한명재]
-          text: "박씨는 연기를 마시지 않았습니다. 입에 물렸던 밥을 닭이 먹고 쓰러졌고요."
-      - say:
-          char: 서연
-          with: [한명재, 도원]
-          text: "은비녀만 믿다간 사람 잡는다고, 막쇠 아저씨가 붙들어 주셨어요."
-      - say:
-          channel: action
-          when: { var: makssoe_alive, op: eq, value: true }
-          with: []
-          text: "참의가 마당의 막쇠를 한 번 본다."
       - goto: chisu_called
 
   chisu_called:
@@ -692,13 +676,37 @@ scenes:
           char: 도원.stern
           with: [서연, 강치수]
           text: "박씨를 죽인 자를 잡았다던 강 포교가 여기 있소. 한 가지만 물어도 되겠습니까?"
-      - say:
-          char: 도원.stern
-          with: [강치수]
-          text: "포교, 옥에서 의녀에게 감청 주머니만은 덮으라 했소? 그 빛깔은 누구한테 들었소?"
+      - choice:
+          key: chisu_question
+          prompt: "강치수가 약봉을 소매 속으로 밀어 넣는다."
+          with: [서연, 강치수]
+          options:
+            - text: "아이 이름을 가리고 약봉을 펴 달라고 한다"
+              goto: chisu_question_0
+              set: { shielded_child: true }
+            - text: "감청이라는 말은 어디서 들었는지 묻는다"
+              goto: chisu_question_1
+
+  chisu_question_0:
+    actions:
+      - say: { char: 서연, with: [강치수], text: "나리, 겉은 안 보여 주셔도 됩니다. 안에 쓴 글만요." }
+      - say: { char: 강치수, with: [서연], text: "…의녀가 그걸 봤구려." }
+      - say: { channel: action, with: [서연,강치수], text: "강치수가 아들 이름을 엄지로 덮는다. 내 쪽으로 손을 편다." }
+      - goto: chisu_question_out
+
+  chisu_question_1:
+    actions:
+      - say: { char: 서연, with: [강치수], text: "감청 주머니를 덮자고 먼저 그러셨지요. 그 빛깔은 누구한테 들으셨습니까?" }
+      - say: { char: 강치수, with: [서연], text: "그걸… 참, 여기서도 기어이 묻는구려." }
+      - say: { char: 도원, with: [강치수], text: "포교. 그 소매 속에 든 건 뭔가?" }
+      - goto: chisu_question_out
+
+  chisu_question_out:
+    actions:
       - say:
           char: 강치수
           with: [도원]
+          when: { var: shielded_child, op: eq, value: false }
           text: "웬만하면… 대청에선 애 이름만은 읽지 말아 주십시오."
       - say:
           channel: action
@@ -707,7 +715,7 @@ scenes:
       - say:
           char: 강치수
           with: [도원]
-          text: "전의감에서 왔습니다. 겉에 우리 막내 이름이 쓰였길래 속을 펴 봤더니…"
+          text: "약은 안 들었어요. 이 글만 있고…"
       - say:
           char: 도원.troubled
           with: [강치수]
@@ -715,7 +723,7 @@ scenes:
       - say:
           char: 강치수
           with: [도원]
-          text: "얼음 받으러 다니는 그 하인입니다. 스무사흘 아침, 옥문 열기 직전에요."
+          text: "저기 묶인 하인입니다. 스무사흘 아침, 옥문 열기 직전에요."
       - say:
           char: 한명재
           with: [서연]
@@ -734,7 +742,7 @@ scenes:
       - say:
           char: 한명재
           with: [서연, 도원]
-          text: "그날 전 내내 대궐에서 탕제를 달였습니다. 함께 숙직한 분들을 불러드릴까요?"
+          text: "그날은 종일 대궐에서 탕제를 달였습니다. 입직한 의관들을 부르시지요."
       - goto: round4_choice
 
   round4_choice:
@@ -750,7 +758,12 @@ scenes:
             - text: "윤길의 시장"
               goto: round4_right
             - text: "가짜 청심원"
-              goto: round4_wrong
+              goto: round4_pill
+
+  round4_pill:
+    actions:
+      - say: { char: 한명재.cold, with: [서연], text: "그 약에 서리가 죽은 시각이라도 적혀 있습니까?" }
+      - goto: round4_miss
 
   round4_wrong:
     actions:
@@ -758,12 +771,16 @@ scenes:
           char: 한명재.cold
           with: [서연]
           text: "얼음 나간 날하고 서리가 죽은 날을 어떻게 같다고 하십니까?"
+      - goto: round4_miss
+
+  round4_miss:
+    actions:
       - add: { misses: 1 }
       - say:
           channel: dialogue
           speakerName: "형조 참의"
           when: { var: misses, op: eq, value: 2 }
-          text: "의녀, 얼음이 아니라 그 안에서 나온 사람을 묻고 있다."
+          text: "의녀, 윤길이 마지막으로 살아 있던 때를 보라."
       - say:
           channel: record
           when: { var: misses, op: eq, value: 4 }
@@ -782,14 +799,6 @@ scenes:
           char: 서연.resolve
           with: [한명재]
           text: "윤길은 스무닷새 아침까지 살아 있었습니다. 제 손으로 그날 아침이라고 적었습니다."
-      - say:
-          char: 서연
-          with: [한명재]
-          text: "손목엔 끈 자국, 등에는 시반이 있었습니다. 발견될 때는 옆으로 끼어 있었지요."
-      - say:
-          char: 서연
-          with: [한명재]
-          text: "그날 낮에 왔다 간 사람이 하나 있습니다. 하인에게 어디 있었느냐고 물어보십시오."
       - clearSticker: { id: t_ysijang, leave: fadeOut }
       - say:
           char: 한명재
@@ -990,15 +999,15 @@ scenes:
       - say:
           char: 서연
           with: [한명재]
-          text: "옆 약방 청심원을 한 환씩 먹었습니다. 주머니는 남빛, 약내는 없었습니다."
+          text: "두 아이가 먹은 약이 든 주머니요. 남빛인데 약내가 안 났다고요."
       - say:
           char: 서연
           with: [한명재]
-          text: "그날 밤 둘 다 죽었습니다. 여기 적힌 글은 제 스승 송 의녀님 글씨입니다."
+          text: "둘 다 그 밤에 죽었습니다. 여기, 송 의녀님이 쓰신 글입니다."
       - say:
           char: 서연
           with: [한명재]
-          text: "제 이름도 있습니다. 그날 등잔을 제가 들었거든요."
+          text: "등잔을 든 아이… 접니다."
       - clearSticker: { id: t_margin, leave: fadeOut }
       - say:
           char: 한명재
@@ -1033,10 +1042,32 @@ scenes:
           channel: record
           text: "검험 전의감 의관 한명재."
       - effect: focus
-      - say:
-          char: 도원.troubled
+      - choice:
+          key: t5_seal
+          prompt: "검험관 자리에 한명재의 수결이 있다."
           with: [서연, 한명재]
-          text: "이거 이상하군. 아까 혜민서에 발도 들인 적 없다고 하지 않으셨소?"
+          options:
+            - text: "“혜민서에 발을 들인 적 없다셨지요?”"
+              goto: t5_seal_0
+            - text: "“송 의녀가 무슨 약을 썼습니까?”"
+              goto: t5_seal_1
+
+  t5_seal_0:
+    actions:
+      - say: { char: 서연.resolve, with: [한명재], text: "혜민서엔 발을 들이신 적이 없다셨지요?" }
+      - say: { char: 한명재, with: [서연], text: "…검험을 나가는 것과 약을 팔러 가는 게 같습니까?" }
+      - say: { char: 서연, with: [한명재], text: "그럼 검험하러 가셨을 때 얘기를 여쭙겠습니다." }
+      - goto: t5_seal_out
+
+  t5_seal_1:
+    actions:
+      - say: { char: 서연.resolve, with: [한명재], text: "스승님이 무슨 약을 잘못 쓰셨습니까?" }
+      - say: { char: 한명재, with: [서연], text: "그걸 내가 어찌 압니까? 이튿날 아침에야 불려 갔는데." }
+      - say: { char: 서연, with: [한명재], text: "모르시면서… 여기다 그분 탓이라고 쓰셨어요?" }
+      - goto: t5_seal_out
+
+  t5_seal_out:
+    actions:
       - say:
           channel: action
           with: [한명재]
@@ -1045,10 +1076,6 @@ scenes:
           char: 서연.resolve
           with: [한명재]
           text: "나리, 그날 거둬 가신 약주머니는 무슨 빛깔이었습니까?"
-      - say:
-          char: 한명재.cold
-          with: [서연]
-          text: "…그게 왜 궁금하십니까?"
       - say:
           char: 한명재.cold
           with: [서연]
@@ -1065,16 +1092,15 @@ scenes:
       - say:
           char: 한명재.cold
           with: [서연]
-          text: "그건 지금 장에서 파는 거잖습니까. 그때 내가 박씨한테 돌려준 건 끈이 흰…"
+          text: "지금 그걸 증좌라고… 그때 건 흰 끈이었어요. 박씨한테 돌려줬어!"
       - say:
           char: 서연
           with: [한명재]
           text: "박씨요? …이번에도 약방을 잘 모르신다고 하실 겁니까?"
-      - say: { char: "한명재", with: ["서연"], text: "…지금 그 아이들 약을 내게 보이시는 게 아니었습니까?" }
       - say:
           char: 서연
           with: [한명재]
-          text: "이 주머니는 그 아이 어미 것입니다. 나리께서 문간에서 못 본 척하고 가신 아이요."
+          text: "이 주머니는 그 아이 어미 것입니다. 문간에서 나리가 그냥 지나친 그 아이요."
       - clearSticker: { id: t_pouch, leave: fadeOut }
       - say:
           channel: action
@@ -1106,7 +1132,7 @@ scenes:
     actions:
       - say: { char: 한명재.cold, with: [서연], text: "그날 아침에 살아 있던 건 얼음 내준 사람이지요. 서리가 아니고." }
       - say: { char: 도원.troubled, with: [서연], text: "그대가 내게 보여 준 게 있잖소. 내가 윤길이 글씨를 알아봤던 그 종이." }
-      - goto: verify_note
+      - goto: verify_day
 
   verify_note:
     actions:
@@ -1140,6 +1166,10 @@ scenes:
       - say: { channel: dialogue, speakerName: 길상, with: [], text: "내가 먹 갈았다고 하면 넌 빠질 수 있었잖아. 왜 여기까지 와서…" }
       - say: { channel: dialogue, speakerName: 길상의 누이, with: [], text: "이거 내가 갖고 있었어. 태우라고 주신 거. 나도 입 다물면 오라버니만 죽잖아." }
       - say: { channel: action, with: [], text: "누이가 치마 안섶에서 반으로 찢긴 종이를 꺼낸다. 맨 위에 반쪽짜리 글씨가 보인다." }
+      - goto: match_again
+
+  match_again:
+    actions:
       - choice:
           key: match_letter
           prompt: "한쪽만 남은 글자를 마저 읽으려면?"
@@ -1154,21 +1184,52 @@ scenes:
     actions:
       - say: { char: 한명재, with: [서연], text: "글씨를 대 보시려고요? 글자 하나가 온전히 남지 않았는데." }
       - say: { char: 서연.think, with: [한명재], text: "윗부분이 잘려 나갔어. 아까 강 포교가 펼친 종이는 아래가 비었는데…" }
-      - goto: join_letter
+      - goto: match_again
 
   join_letter:
     actions:
       - say: { channel: action, with: [], text: "약봉을 위로, 치마에서 나온 종이를 밑으로. 반으로 갈라졌던 ‘길’ 자가 이어진다." }
       - say: { channel: record, with: [], text: "길상 편에 보냄. 서리도 침모처럼 처리할 터이니 약방 일은 그 짐꾼으로 끝내 주게." }
-      - say: { char: 서연, with: [한명재], text: "스무사흘 아침. 윤길이 빙고에 간 날이에요. 왜 윗부분만 보냈지요?" }
+      - say: { char: 서연, with: [한명재], text: "스무사흘. 윤길이 빙고에 갔던 날… 이걸 왜 찢으셨어요?" }
       - say: { channel: dialogue, speakerName: 길상의 누이, with: [], text: "다 쓰시고 한참 보시더니 도로 찢으셨어요. 밑에 건 아궁이에 넣으라고요." }
-      - say: { channel: dialogue, speakerName: 형조 참의, with: [], text: "의관. 네가 썼다고 한 그 약봉이다. 여기 침모가 누구냐?" }
-      - say: { channel: dialogue, speakerName: 길상, with: [], text: "분이요. 내가 분이 목을 졸랐습니다. 내 허리춤을 잡다가 주머니 끈이 끊어졌어요." }
-      - say: { char: 서연, with: [], text: "그 실이… 분이 손톱에 남았어요." }
-      - say: { channel: dialogue, speakerName: 길상, with: [], text: "약내가 안 난다고 박씨한테 따졌대요. 나리께서 그 애 주문서를 뺏어 오랬습니다." }
-      - say: { channel: dialogue, speakerName: 길상, with: [], text: "박씨한텐 손수 독을 먹이고, 저더러 목에 칼을 대고 장부를 태우랬습니다." }
+      - say: { channel: dialogue, speakerName: 형조 참의, with: [], text: "한명재. 여기 적힌 침모가 누구냐?" }
+      - say: { char: 한명재.cold, with: [], text: "포교한테 준 건 윗장뿐입니다. 밑은 저것들이 무슨 짓을 했는지…" }
+      - say: { channel: dialogue, speakerName: 길상, with: [한명재], text: "나리. 제 누이가 글을 압니까?" }
+      - say: { channel: action, with: [], text: "길상이 처음으로 한명재를 똑바로 본다." }
+      - say: { channel: dialogue, speakerName: 길상, with: [], text: "먹 갈았다는 건 거짓말이었습니다. 누이가 걸릴까 봐. …제가 말할게요." }
+      - say: { channel: dialogue, speakerName: 길상, with: [], text: "분이요. 내가 분이 목을 졸랐습니다." }
+      - choice:
+          key: bun_question
+          prompt: "길상의 손이 허리춤에 가서 멎는다."
+          with: [서연]
+          options:
+            - text: "분이가 마지막에 뭘 붙들었는지 묻는다"
+              goto: bun_question_0
+            - text: "“분이 옷을 뒤졌습니까?”"
+              goto: bun_question_1
+
+  bun_question_0:
+    actions:
+      - say: { char: 서연, with: [], text: "분이가 뭘 붙잡았습니까? 옷이었습니까?" }
+      - say: { channel: dialogue, speakerName: 길상, with: [], text: "허리에 찬 약주머니요. 그 애가 끈을 꽉 쥐었길래 잡아뺐더니 손톱이…" }
+      - say: { char: 서연, with: [], text: "손톱 두 개요. …거기에 그 실이 남아 있었어요." }
+      - goto: bun_question_out
+
+  bun_question_1:
+    actions:
+      - say: { char: 서연, with: [], text: "분이 옷을 뒤졌습니까?" }
+      - say: { channel: dialogue, speakerName: 길상, with: [], text: "예. 주머니고 소매고 다 봤는데 주문서가 없더라고요." }
+      - say: { char: 서연, with: [], text: "그 애 옷 안섶에 있었어요. 직접 꿰매 뒀더군요." }
+      - goto: bun_question_out
+
+  bun_question_out:
+    actions:
+      - say: { channel: dialogue, speakerName: 길상, with: [], text: "나리가 주문서만 가져오고 그 애는 우물에… 약내 안 난다고 따지고 다닌다고요." }
+      - say: { channel: dialogue, speakerName: 형조 참의, with: [], text: "약방에 불을 놓은 것도 너냐?" }
+      - say: { channel: dialogue, speakerName: 길상, with: [], text: "예. 나리가 독을 먹여 놓고 저더러 박씨 목을 긋고 장부에 불을 놓으랬어요." }
+      - say: { char: 도원, with: [], text: "서리도 침모처럼… 그래서 내 서리도 죽였느냐." }
       - say: { channel: dialogue, speakerName: 길상, with: [], text: "스무닷새 얼음 받으러 갔을 땐… 그날은 서리 차례라고 하셨습니다." }
-      - say: { channel: dialogue, speakerName: 길상, with: [], text: "그 사람이 자꾸 제 이름을 말했어요. 자기는 윤길이라고. 내가… 알았다고 했습니다." }
+      - say: { channel: dialogue, speakerName: 길상, with: [], text: "자꾸 이름을 말했어요. 자기는 윤길이라고. 내가… 알았다고 했습니다." }
       - say: { channel: action, with: [], text: "참의가 두 조각을 한명재 쪽으로 돌린다. 한명재가 찢긴 자리를 문지른다." }
       - goto: verdict_strong
 
@@ -1405,6 +1466,8 @@ scenes:
           char: 막쇠.grin
           with: [서연]
           text: "집이 하나 있고 그 앞에 사람이 섰잖수. 이젠 멀리서도 알아봐요."
+      - say: { char: 막쇠, with: [서연], when: { var: lent_brush, op: eq, value: true }, text: "근데 이건 내가 좀 쓰면 안 되우? 이번엔 아가씨가 손만 얹어 주고." }
+      - say: { channel: action, with: [서연,막쇠], when: { var: lent_brush, op: eq, value: true }, text: "‘막쇠’ 아래에 막쇠가 제 이름을 한 번 더 쓴다. 지붕이 조금 기울었다." }
       - clearSticker: { id: ep_book, leave: fadeOut }
       - ending: muwon
 

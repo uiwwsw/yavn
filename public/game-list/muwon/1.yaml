@@ -388,10 +388,6 @@ scenes:
           channel: action
           with: []
           text: "도원이 와서 마당을 비우게 하고 박씨의 몸을 거적 위에 눕힌다."
-      - say:
-          channel: thought
-          with: []
-          text: "삼백. 주머니도 삼백이었다."
       - char: { id: 서연, position: left }
       - char: { id: 도원, position: center }
       - say:
@@ -624,15 +620,11 @@ scenes:
           char: 서연.think
           with: [도원]
           text: "나리. 장부에 청심원 삼백 환이 적혀 있어요. 분이가 지은 주머니도 삼백입니다."
-      - say: { char: 서연, with: [막쇠, 도원], text: "그 뒤에 받은 분 성인지, ‘한’ 자가 있는데요…" }
+      - say: { char: 서연, with: [막쇠, 도원], text: "그 뒤에 ‘한’ 자가 있어요. 사람 성인지…" }
       - say:
           char: 도원.stern
           with: [서연]
           text: "숫자야 같지. 그 약이 이 주머니에 들었단 걸 누가 봤소?"
-      - say:
-          char: 서연
-          with: [도원]
-          text: "…그건 아직요. 제가 알아보겠습니다."
       - say:
           char: 막쇠.grin
           with: [서연, 도원]
@@ -712,7 +704,7 @@ scenes:
           channel: dialogue
           speakerName: "서리 윤길"
           with: [서연]
-          text: "심지 한 번 자를 동안… 예. 다음에 제가 해도 잊지 않겠습니다."
+          text: "심지 한 번… 예. 적어 뒀습니다."
       - say:
           channel: dialogue
           speakerName: "서리 윤길"

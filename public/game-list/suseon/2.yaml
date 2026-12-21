@@ -119,9 +119,11 @@ scenes:
   c3_sign:
     actions:
       - say: { char: 만복.clear, with: [], text: "아니다. 그리 줘 봐라. 이거 팔월까지만 써 놨네. 볼펜 있냐?" }
+      - say: { char: 나, with: [만복], text: "제가 받아쓸까요?" }
+      - say: { char: 만복.clear, with: [], text: "그럼 현수가 니 글씨를 믿겄냐. 여기 벌어지게 좀 잡아 봐." }
       - say: { channel: action, with: [만복], text: "수첩 맨 뒷장. 주먹으로 쥔 볼펜 끝에서 글씨가 자꾸 아래로 흘러내린다." }
-      - say: { channel: record, with: [], text: "26. 3. 순임이 죽음. 세는 다 받았음. 밀린 것 없음. 오만복." }
-      - say: { char: 만복.clear, with: [], text: "‘밀린 것 없음.’ 이렇게 쓰면 되제?" }
+      - say: { channel: record, with: [], text: "26년 3월에 적음. 순임이 2월에 떠남. 밀린 세 없음. 오만복." }
+      - say: { char: 만복.clear, with: [], text: "‘밀린 세 없음.’ 이렇게 쓰면 되제?" }
       - goto: c3_wear
 
   c3_wear:

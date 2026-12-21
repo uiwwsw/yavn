@@ -13,8 +13,32 @@ scenes:
       - say: {channel: dialogue, speakerName: 선배 오미란, text: "뭐야, 내 얘기야? 나 또 뭐 했어?", with: []}
       - say: {with: [], channel: action, when: {var: name_first, op: eq, value: true}, text: "아까 내가 엄마라고 불렀을 땐 내 옆에서 애가 부르는 줄 알았다."}
       - say: {with: [], channel: action, when: {var: name_first, op: eq, value: false}, text: "조금 전엔 내가 나를 찾아 주겠다고 약속했다."}
-      - say: {channel: dialogue, speakerName: 승무원 한지오, text: "언니, 말하지 말고 이것 좀 들어 봐. 그날 고리굴에서 엄마가 전화한 거야.", with: []}
-      - say: {channel: dialogue, speakerName: 선배 오미란, text: "그날 녹음이 남아 있었어?", with: []}
+      - choice:
+          key: convince
+          prompt: "언니는 아무것도 기억 못 한다."
+          with: []
+          options:
+            - text: "미란에게 수화기를 건넨다"
+              goto: convince_0
+            - text: "만두 얘기를 받아 적은 수첩을 보여 준다"
+              goto: convince_1
+              set: { showed_note: true }
+
+  convince_0:
+    actions:
+      - say: { channel: dialogue, speakerName: 승무원 한지오, with: [], text: "언니, 이것 좀 들어 봐. 그날 고리굴에서 엄마가 전화한 거야." }
+      - say: { channel: dialogue, speakerName: 선배 오미란, with: [], text: "그날 녹음이 남아 있었어?" }
+      - goto: convince_out
+
+  convince_1:
+    actions:
+      - say: { channel: action, with: [], text: "수첩을 돌려 놓고 열여덟 번째 줄을 짚는다." }
+      - say: { channel: dialogue, speakerName: 선배 오미란, with: [], text: "냉동실 만두? 잠깐만. 너 장례 끝나고 나랑 그거 먹었잖아." }
+      - say: { channel: dialogue, speakerName: 승무원 한지오, with: [], text: "큰 봉지는 이모 거였대. 방금 엄마가 그랬어. 받아 봐." }
+      - goto: convince_out
+
+  convince_out:
+    actions:
       - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: "아, 맞다. 혹시 운동화 보고 남자애 찾으시면 안 돼요. 걔 발이 커서…", with: []}
       - say: {channel: action, text: "미란 언니가 볼륨을 더 올린다. 이미 끝까지 올라가 있는데도.", with: []}
       - say: {channel: dialogue, speakerName: 선배 오미란, text: "…그때 내가 ‘아드님 먼저 주세요’ 그랬거든. 그랬더니 나한테도 저렇게…", with: []}

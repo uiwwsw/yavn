@@ -182,6 +182,9 @@ state:
   ledger_whole: false
   servant_beaten: false
   time_fixed: false
+  lent_brush: false
+  saw_ledger: false
+  shielded_child: false
   c1_mouth: false
   c1_nails: false
   c1_neck: false
@@ -199,7 +202,7 @@ state:
 inventory:
   blue_thread:
     name: "감청 실"
-    description: "분이의 손톱 밑에서 나온 짙은 남빛 비단 실. 막쇠는 육의전 여금의 가게에서 보던 색이라 했다."
+    description: "분이의 손톱 밑에서 나온 짙은 남빛 비단 실."
     image: assets/items/thread.svg
     category: "증거"
     order: 10
@@ -241,7 +244,7 @@ inventory:
     order: 60
   wound_rubbing:
     name: "상처 탁본"
-    description: "박씨 목의 칼자국을 종이에 떠 둔 것. 숨이 끊어진 뒤에 그은 자국. 오른쪽 위에서 왼쪽 아래로 비스듬하고, 너비는 한 치다. 포도청이 내놓은 덕구의 낫은 날이 두 치를 넘는다."
+    description: "박씨 목의 칼자국을 종이에 떠 둔 것. 숨이 끊어진 뒤에 그은 자국. 오른쪽 위에서 왼쪽 아래로 비스듬하고, 너비는 한 치다."
     image: assets/items/wound_rubbing.svg
     category: "검안 기록"
     order: 70
@@ -271,7 +274,7 @@ inventory:
     order: 100
   fake_pill:
     name: "가짜 청심원"
-    description: "전의감 빙실 상자의 감청 주머니에 든 환약. 쪼개 보니 속이 흰 석회다. 상자 밑 얼음 일곱 덩이 위엔 빼돌린 우황 단지. 상자에 찍힌 도장은 얼음 출납부와 같고, 인장 대장에는 한명재 몫이다."
+    description: "전의감 빙실 상자의 감청 주머니에 든 환약. 쪼개 보니 속이 흰 석회다. 상자 밑 얼음 일곱 덩이 위엔 빼돌린 우황 단지. 뚜껑에 붉은 도장이 찍혔다."
     image: assets/items/fake_pill.svg
     category: "증거"
     order: 110

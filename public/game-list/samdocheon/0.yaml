@@ -250,7 +250,7 @@ scenes:
           with: [한도훈]
           desk: { kind: registry, title: "입국 명부 · 3번", notes: ["한도윤", "10월 3일", "한도훈입니다.", "어제요. 10월 3일."] }
           options:
-            - text: "명부의 마지막 글자를 짚는다"
+            - text: "누구 이름으로 번호표를 뽑았는지 묻는다"
               when: { var: a3_n, op: eq, value: false }
               goto: a3_n
             - text: "그날 일은 어떻게 아셨어요?"
@@ -267,8 +267,8 @@ scenes:
     title: "번호표 3번"
     actions:
       - set: { a3_n: true }
-      - say: { char: 나, with: [한도훈], text: "명부에는 한도윤으로 돼 있는데요." }
-      - say: { char: 한도훈.caught, with: [], text: "아, 제가 도훈이고요. 도윤이는 저기… 제 쌍둥이 형이에요." }
+      - say: { char: 나, with: [한도훈], text: "이 번호표, 누구 이름으로 뽑으셨어요?" }
+      - say: { char: 한도훈.caught, with: [], text: "한도윤이요. 전 도훈이고. 저기 자판기 뒤에… 저랑 똑같이 생긴 애 있죠?" }
       - say: { char: 한도훈, with: [], text: "형이 줄만 서면 숨을 못 쉬어요. 학교 다닐 때도 제가 급식판 두 개씩 들고…" }
       - say: { char: 한도훈, with: [], text: "어제 꿈에 오더니 또 그러잖아요. 야, 너 먼저 가서 줄 좀 서." }
       - say: { channel: "dialogue", speakerName: "한도윤 · 자판기 뒤", with: ["한도훈"], text: "내가 언제 그렇게 말했냐. 부탁했지." }
@@ -302,10 +302,13 @@ scenes:
       - sticker: { id: stamp3, image: stamp_deny_sticker, x: 16, y: 35, width: "clamp(98px, 18%, 260px)", rotate: -6, enter: fadeIn }
       - say: { channel: action, with: [한도훈], sound: stamp, text: "쾅. 반려." }
       - say: { char: 한도훈, with: [], text: "형. 이리 와. 여기부턴 형이 가야 된대." }
-      - say: { char: 육주임, with: [한도훈], text: "한도윤 씨, 그냥 이쪽으로 오세요. 동생분이 자리 맡아 두셨어요." }
+      - say: { char: 육주임, with: [한도훈], text: "형님, 줄 안 서셔도 돼요. 이쪽으로 바로 오세요." }
+      - say: { channel: action, with: [한도훈], text: "똑같이 생긴 청년이 자판기 뒤에서 나온다. 동생의 후드를 펴 준다." }
+      - say: { char: 나, with: [한도훈], text: "형님, 성함하고 날짜요. 직접 말씀해 주세요." }
+      - say: { channel: dialogue, speakerName: 한도윤, with: [한도훈], text: "한도윤. 시월 삼 일이요. 저… 얘는 집으로 가는 거죠?" }
+      - say: { char: 육주임, with: [], text: "예. 동생분은 눈 뜨면 집이에요." }
       - say: { char: 한도훈, with: [], when: { var: a3_n, op: eq, value: true }, text: "형, 나 깨면 엄마한테 얘기해도 돼? 형 만났다고." }
-      - say: { channel: action, with: [한도훈], text: "똑같이 생긴 청년이 자판기 뒤에서 나온다. 동생의 말려 들어간 후드를 빼내 준다." }
-      - say: { channel: dialogue, speakerName: 한도윤 · 자판기 뒤, with: [], when: { var: a3_n, op: eq, value: true }, text: "응. 줄은 내가 혼자 잘 섰다 그래." }
+      - say: { channel: dialogue, speakerName: 한도윤, with: [], when: { var: a3_n, op: eq, value: true }, text: "응. 줄은 내가 혼자 잘 섰다 그래." }
       - clearSticker: { id: stamp3, leave: fadeOut }
       - clearSticker: { id: doc3, leave: fadeOut }
       - goto: a4
@@ -528,7 +531,7 @@ scenes:
               when:
                 all:
                   - { var: a6_d, op: eq, value: true }
-                  - { var: a4_d, op: eq, value: true }
+                  - any: [{ var: a4_n, op: eq, value: true }, { var: a4_d, op: eq, value: true }]
                   - { var: paired, op: eq, value: false }
               goto: a6_pair
             - text: "통과 도장을 찍는다"
@@ -545,6 +548,8 @@ scenes:
       - say: { char: 나, with: [초코], text: "초코야?" }
       - char: { id: 초코, position: center, emotion: happy }
       - say: { channel: action, with: [초코], text: "왕! 귀가 쫑긋 선다. 꼬리 치는 소리가 옆 창구까지 울린다." }
+      - say: { char: 육주임, with: [초코], text: "이름 불러 주면 안 된댔지. 얘, 두부야?" }
+      - say: { channel: action, with: [초코], text: "옆 창구에서 고개를 내민다. 꼬리가 칸막이를 더 세게 친다." }
       - goto: a6_menu
 
   a6_d:
@@ -613,11 +618,11 @@ scenes:
     time: "10월 4일 해 질 무렵"
     actions:
       - bg: { id: waiting, transition: dissolve, duration: 180, place: "10월 4일 해 질 무렵 · 대기실" }
-      - say: { channel: dialogue, speakerName: 육_주임, with: [], text: "선장님, 한 자리 비워서 가세요. 예, 오늘은 안 탄대요. 주인이랑 같이 가겠대요." }
+      - say: { channel: dialogue, speakerName: 육 주임, with: [], text: "선장님, 한 자리 비워서 가세요. 예, 오늘은 안 탄대요. 주인이랑 같이 가겠대요." }
       - say: { channel: action, with: [], text: "할머니가 옆자리 번호표에 초코 발을 한 번 찍고 후후 분다." }
       - say: { channel: dialogue, speakerName: "오복녀", with: [], text: "영감이 안경 안 쓰면 내 이름도 못 읽어. 이건 알아보겠지?" }
       - say: { channel: action, with: [], text: "뒤에서 종이 뜯는 소리가 난다. 육 주임이다." }
-      - say: { channel: dialogue, speakerName: "육 주임", with: [], text: "한 장 더 찍어 주세요. 배 내리는 데도 붙이게." }
+      - say: { channel: dialogue, speakerName: "육 주임", with: [], text: "한 장 더 찍어 주세요. 줄 서는 데도 붙이게." }
       - goto: d1_report
 
   d1_close:

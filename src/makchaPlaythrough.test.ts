@@ -134,6 +134,18 @@ describe('막차 full playthrough', () => {
     expect(reunion).toBeGreaterThan(key);
     expect(seen).toContain('아저씨! 저거 나예요! 나 집에 오면 문 열어 달라고 저렇게 쳐요!');
     expect(seen).toContain('빠졌다! 자, 이제 제 손 잡으세요.');
+    expect(seen.join(' ')).toContain('이번엔 내가 걸었다');
+    expect(seen.join(' ')).toContain('너 아까 전화로');
+  }, 60000);
+
+  it('carries the handwritten note through the rewind and the statement', async () => {
+    await start();
+    const { state, seen } = await play({ ...best, convince: '만두 얘기를 받아 적은 수첩을 보여 준다' });
+    expect(state.resolvedEndingId).toBe('terminus');
+    const words = seen.join(' ');
+    expect(words).toContain('나랑 그거 먹었잖아');
+    expect(words).toContain('그건 지우지 마');
+    expect(words).not.toContain('그날 녹음이 남아 있었어?');
   }, 60000);
 
   it('gets got_off when stepping off at platform', async () => {
@@ -295,8 +307,15 @@ describe('막차 full playthrough', () => {
       response: '엄마가 직접 대답하도록 기다린다',
       hub: ['다인과 사고 당일 사진을 다시 본다', '정숙 씨에게 종을 부탁한다', '수화기 옆에서 연결 시각을 기다린다'],
     };
-    const { state } = await play(route);
+    const { state, seen } = await play({
+      ...route,
+      relay: '엄마 목소리를 무전기에 들려준다',
+      reply: '‘응. 짐 많아.’라고 보낸다',
+    });
     expect(state.resolvedEndingId).toBe('saved_one');
+    expect(seen.join(' ')).toContain('저기까지 이게 들리나');
+    expect(seen.join(' ')).not.toContain('이 소리를 들었대요');
+    expect(seen.join(' ')).toContain('그 많은 짐 혼자');
   }, 60000);
 
   it('reaches saved_one with feel=listen_bell, dispatch=bell, hub=brass', async () => {
@@ -307,8 +326,10 @@ describe('막차 full playthrough', () => {
       dispatch: ['마정숙에게 종소리를 묻는다', '다인과 객차 사진을 찾는다', '기억나는 것만 가지고 돌아간다'],
       hub: ['정숙 씨에게 종을 부탁한다', '전시함에서 녹음 원본을 찾는다', '수화기 옆에서 연결 시각을 기다린다'],
     };
-    const { state } = await play(route);
+    const { state, seen } = await play(route);
     expect(state.resolvedEndingId).toBe('saved_one');
+    expect(seen.join(' ')).toContain('이 소리를 들었대요');
+    expect(seen.join(' ')).not.toContain('저기까지 이게 들리나');
   }, 60000);
 
   it('reaches terminus with answer=duty, platform=stay, verify=car first', async () => {

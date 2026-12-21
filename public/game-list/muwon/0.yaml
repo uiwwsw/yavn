@@ -40,16 +40,11 @@ scenes:
           speakerName: "오작인"
           with: [서연]
           text: "어허, 발! 거기 분이 손 있어요."
-      - say:
-          channel: dialogue
-          speakerName: "사령"
-          with: [서연]
-          text: "막쇠 영감, 이분이 혜민서에서 오신 의녀요."
-      - say: { channel: "dialogue", speakerName: "사령", with: ["서연","막쇠"], text: "영감이 여기 오작인입니다. 시신 옮기실 때 부르세요." }
+      - say: { channel: dialogue, speakerName: 사령, with: [서연,막쇠], text: "의녀님, 여긴 오작인 막쇠 영감이오. 영감, 등잔 좀 비춰 드려." }
       - say:
           char: 서연
           with: [막쇠]
-          text: "{{player_name|이라}} 합니다. 제가 어두워서 그만…"
+          text: "혜민서에서 온 {{player_name|이라}} 합니다. 제가 그만…"
       - say:
           char: 막쇠
           with: [서연]
@@ -92,15 +87,9 @@ scenes:
           text: "등잔불 아래, 손톱 밑에서 남빛 실 한 올이 빛난다."
       - clearSticker: { id: first_thread, leave: fadeOut }
       - say:
-          channel: record
-          with: []
-          camera: wide
-          sound: paper
-          text: "분이, 열아홉. 익사로 신고됨."
-      - say:
           channel: action
           with: []
-          text: "우물에 빠지는 걸 본 사람이 있나? 시신을 살핀 기록은 아직 비었는데."
+          text: "본 사람이 있나? 시신을 살핀 기록은 아직 비었는데."
       - wait: 120
 
   night_call:
@@ -116,29 +105,26 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "그 책 좀 봅시다. 허, 그림 밑에다 토를 다 달아 놨네."
-      - say:
-          char: 막쇠
-          with: [서연]
-          text: "나도 이거 한 권 구할 수 있수?"
+          text: "허, 그림마다 토를 다 달았네. 이거 어디서 팔아요?"
       - say:
           char: 서연
           with: [막쇠]
-          text: "이거요? 송 의녀님이 손수 베껴 주신 거라… 제 스승님이셨어요."
+          text: "세상에 딱 한 권이에요. 제 스승님이 손수 베끼셨어요."
       - say:
           char: 서연
           with: [막쇠]
-          text: "재작년에 돌아가셨어요. 여기 모기 발만 한 글씨도 다 그분 거예요."
+          text: "여기 모기 발만 한 글씨까지요. 혹시 송 의녀님 아세요?"
       - say:
           char: 막쇠
           with: [서연]
-          text: "알아요. 여름에도 손이 찬 양반. 더울 때 그 손으로 이마 한번 짚어 주면, 어휴."
+          text: "그럼. 한여름에도 손이 찬 양반. 요새 통 못 봤네."
+      - say: { char: 서연, with: [막쇠], text: "…재작년 섣달에 돌아가셨어요." }
+      - say: { channel: action, with: [서연,막쇠], text: "막쇠가 책 모서리에 묻은 흙을 소매로 턴다." }
       - say:
           char: 막쇠
           with: [서연]
-          text: "그럼 이 넓은 데는 아가씨 쓰라고 비워 놨나?"
+          text: "…여기 이 칸, 아가씨 쓰라고 남겨 두셨나 봐."
       - say: { char: "서연", with: ["막쇠"], text: "네. 아직 한 줄도 못 썼어요." }
-      - say: { char: "막쇠", with: ["서연"], text: "왜, 먹이 귀해서?" }
       - say:
           char: 서연
           with: [막쇠]
@@ -350,8 +336,7 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "여기 엄지 하나. 옆에는 나머지 네 개. 얼굴을 마주 보고 졸랐구먼."
-      - get: first_sijang
+          text: "여기 엄지 하나. 옆에는 나머지 네 개. 내 손보다 한 마디는 더 길겠어."
       - set: { c1_neck: true }
       - clearSticker: { id: neck_traces, leave: fadeOut }
       - goto: c1_examine
@@ -367,6 +352,7 @@ scenes:
           char: 도원.stern
           with: [서연]
           text: "의녀. 이제 신랑한테 뭐라 일러야겠소?"
+      - get: first_sijang
       - choice:
           key: c1_cause
           desk: { kind: verdict, title: "첫 검안 · 분이", notes: ["입과 코｜물기는 있으나 거품이 없다.", "오른손｜손톱 둘이 깨지고 남빛 실이 끼었다.", "목｜엄지 자국이 남아 있다."] }

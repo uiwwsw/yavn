@@ -145,6 +145,9 @@ describe('무원 full playthrough', () => {
     expect(grip).toBeGreaterThan(claim);
     expect(confession).toBeGreaterThan(grip);
     expect(seen.join(' ')).toContain('길상이요.');
+    expect(seen.join(' ')).toContain('지붕이 조금 기울었다');
+    expect(seen.join(' ')).toContain('손톱 두 개요');
+    expect(seen.join(' ')).not.toContain('목에 난 상처를 적은 종이 위로');
     expect(seen.join(' ')).toContain('박씨가 제 앞에서 세고');
     expect(seen.join(' ')).toContain('내가 분이 목을 졸랐습니다');
     expect(seen.join(' ')).not.toContain('시각은 비워 두고');
@@ -179,6 +182,29 @@ describe('무원 full playthrough', () => {
     expect(state.resolvedEndingId).toBe('late_muwon');
   }, 90000);
 
+  it('compares the rescued ledger, remembers the brush and lets Gilsang answer a different question', async () => {
+    await start();
+    const { state, seen } = await play({
+      ...best,
+      c2_rescue: '장부 궤짝을 끌어낸다',
+      c4_match: '박씨 장부 한 장',
+      c3_first: '곤장을 옥 밖으로 밀어 놓는다',
+      c3_pouch: '아이 손에 묻은 흰 가루를 닦아 준다',
+      c3_name: '다음에 혼자서도 알아볼 수 있게 써 준다',
+      chisu_question: '감청이라는 말은 어디서 들었는지 묻는다',
+      t5_seal: '“송 의녀가 무슨 약을 썼습니까?”',
+      bun_question: '“분이 옷을 뒤졌습니까?”',
+    });
+    const words = seen.join(' ');
+    expect(words).toContain('문도 좀');
+    expect(words).toContain('지붕 얹은 데');
+    expect(words).toContain('빙고에서 내게 보인 그 장부');
+    expect(words).not.toContain('주문서는 그제야');
+    expect(words).toContain('모르시면서');
+    expect(words).toContain('주머니고 소매고 다 봤는데');
+    expect(state.resolvedEndingId).toBe('late_muwon');
+  }, 90000);
+
   it('loses the apothecary link when Makssoe is pulled out and Yeogeum was pressed', async () => {
     await start();
     const { state, seen } = await play({ ...best, c2_yeogeum: '어젯밤 어디 있었는지 다그친다' });
@@ -209,6 +235,9 @@ describe('무원 full playthrough', () => {
     const { state, seen } = await play({
       ...best,
       c4_time: '오늘 낮이라고 못 박는다',
+      verify_day: '윤길이 소매에 감춘 쪽지를 뒤집는다',
+      match_letter: '강 포교가 내놓은 약봉을 편다',
+    }, {
       verify_day: '얼음이 나간 시각을 짚는다',
       match_letter: '한명재의 답변서에 겹쳐 본다',
     });

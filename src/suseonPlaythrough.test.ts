@@ -126,6 +126,8 @@ describe('수선 full playthrough', () => {
     expect(seen.some((text) => text.includes('삼백오십아홉 줄이에요. 제가 다 셌어요.'))).toBe(true);
     expect(seen.some((text) => text.includes('제가 했는데요.'))).toBe(true);
     expect(seen.join(' ')).toContain('새벽 한 시에 나 깨운 것도 넣고요');
+    expect(seen.join(' ')).toContain('몇 시든 받아');
+    expect(seen.join(' ')).toContain('오늘 것도 재고');
     expect(seen.join(' ')).toContain('이번엔 바로 답할게요.');
     expect(seen.join(' ')).toContain('제가 맨날 학교 갔다 와서 닫았어요.');
     expect(seen.join(' ')).not.toContain('그걸 월세에서 빼기로 했다는 게');
@@ -163,6 +165,27 @@ describe('수선 full playthrough', () => {
     expect(seen.some((text) => text.includes('달아 둘 옷이 없다'))).toBe(true);
     expect(seen.some((text) => text.includes('면접은 점퍼 입고 갈게요'))).toBe(true);
     expect(seen.some((text) => text.includes('80만 원에 삼백을 얹는다. 카드값이 된다.'))).toBe(true);
+  }, 60000);
+
+  it('lets Hyeonsu verify the rent privately after an opened envelope', async () => {
+    await start();
+    const { state, seen } = await play({
+      ...best,
+      c1_object: '맨 밑에 적힌 0원을 짚는다',
+      c2_call: '치맛단에 걸린 실을 떼어 드린다',
+      c2_third: '그때 기찬 씨도 오길 기다렸다고 말한다',
+      c2_env_e: '봉투를 뜯어 수첩을 꺼낸다',
+      c5_private: '현수에게 첫 장만 혼자 확인해 달라고 한다',
+      c5_sign: '우리 집까지 부쳐 줄 수 있냐고 묻는다',
+    });
+    expect(state.resolvedEndingId).toBe('claimed');
+    expect(state.routeVars).toMatchObject({ money: 500, e_proper: false });
+    const words = seen.join(' ');
+    expect(words).toContain('아드님한테 전해 주라고요');
+    expect(words).toContain('반을 받기로 하신 건 맞아요');
+    expect(words).toContain('주소에 동만');
+    expect(words).not.toContain('몇 시든 받아');
+    expect(words).not.toContain('오늘 것도 재고');
   }, 60000);
 
   it('gets only the debt when the jacket owner is asked for money first', async () => {
