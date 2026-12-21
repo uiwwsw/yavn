@@ -5,6 +5,7 @@ version: "1.0.0"
 textSpeed: 40
 autoSave: true
 clickToInstant: true
+sceneLabels: intro
 startScreen:
   enabled: true
   showTitle: true

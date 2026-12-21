@@ -17,7 +17,8 @@ type ConfigYamlData = {
   textSpeed: number;
   autoSave?: boolean;
   clickToInstant: boolean;
-  sceneLabels?: boolean;
+  sceneLabels?: GameData['settings']['sceneLabels'];
+  textUnit?: GameData['settings']['textUnit'];
   chapters?: number;
   endings?: GameData['endings'];
   endingRules?: GameData['endingRules'];
@@ -87,6 +88,7 @@ const CONFIG_ONLY_KEYS = [
   'autoSave',
   'clickToInstant',
   'sceneLabels',
+  'textUnit',
   'chapters',
   'endings',
   'endingRules',
@@ -927,6 +929,7 @@ export function resolveChapterGame(input: ResolveChapterInput): { data?: GameDat
       autoSave: input.config.data.autoSave,
       clickToInstant: input.config.data.clickToInstant,
       sceneLabels: input.config.data.sceneLabels,
+      textUnit: input.config.data.textUnit,
     },
     assets: mergedAssets,
     chapterTitle: input.chapter.data.chapterTitle,

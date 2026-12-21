@@ -66,6 +66,55 @@ describe('automatic captions in the engine', () => {
   const start = (g: GameData) => { useVNStore.getState().setGame(g, '/'); handleAdvance(); };
   const ready = () => completeBackgroundTransition(useVNStore.getState().backgroundPresentation.revision);
 
+  it('opens once before dialogue, carries across cuts, then reopens on a new day without a new image', () => {
+    const g = game([{ bg: { id: 'hall' } }, { say: { text: '첫 줄' } }, { goto: 'cut' }]);
+    g.settings.sceneLabels = 'intro';
+    g.assets.backgroundLabels!.cafe = '병원 복도';
+    g.scenes.cut = { actions: [{ bg: 'cafe' }, { say: { text: '다음 줄' } }, { goto: 'tomorrow' }] };
+    g.scenes.tomorrow = { time: '이튿날', actions: [{ say: { text: '다음 날' } },
+      { place: '이튿날 · 병실' }, { say: { text: '안녕하세요' } }] };
+    start(g);
+    expect(useVNStore.getState().placeCaption).toBeUndefined();
+    ready();
+    expect(useVNStore.getState()).toMatchObject({ busy: true, storyLog: [],
+      placeCaption: { centered: true, text: '오후 3:20\n병원 복도' } });
+    handleAdvance();
+    expect(useVNStore.getState().dialog.fullText).toBe('첫 줄');
+    handleAdvance(); handleAdvance();
+    expect(useVNStore.getState().dialog.fullText).toBe('다음 줄');
+    handleAdvance(); handleAdvance();
+    expect(useVNStore.getState().placeCaption?.text).toBe('이튿날\n병원 복도');
+    setScenePresentationPaused(true);
+    vi.advanceTimersByTime(3000);
+    expect(useVNStore.getState().busy).toBe(true);
+    setScenePresentationPaused(false);
+    vi.advanceTimersByTime(1550);
+    expect(useVNStore.getState().dialog.fullText).toBe('다음 날');
+    handleAdvance(); handleAdvance();
+    expect(useVNStore.getState().placeCaption?.text).toBe('이튿날\n병실');
+    handleAdvance();
+    expect(useVNStore.getState().storyLog).toHaveLength(4);
+  });
+
+  it('uses each tap for one whole word, accelerates the rest, and never advances a choice', () => {
+    const g = game([{ say: { text: '엄마, 나 지오야. 들려?' } }, { say: { text: '응.' } },
+      { choice: { prompt: '대답', options: [{ text: '네', goto: 'intro' }] } }]);
+    g.settings.textUnit = 'word';
+    start(g);
+    expect(useVNStore.getState().dialog.visibleText).toBe('엄마,');
+    handleAdvance();
+    expect(useVNStore.getState().dialog.visibleText).toBe('엄마, 나');
+    handleAdvance();
+    expect(useVNStore.getState().dialog.visibleText).toBe('엄마, 나 지오야.');
+    vi.advanceTimersByTime(65);
+    expect(useVNStore.getState().dialog).toMatchObject({ typing: false, visibleText: '엄마, 나 지오야. 들려?' });
+    handleAdvance();
+    expect(useVNStore.getState().dialog.visibleText).toBe('응.');
+    handleAdvance(); handleAdvance();
+    vi.advanceTimersByTime(500);
+    expect(useVNStore.getState().choiceGate.active).toBe(true);
+  });
+
   it('shows an uncaptioned cafe automatically after decode, without blocking dialogue, then dismisses it', () => {
     start(game([{ bg: { id: 'cafe' } }, { say: { text: 'Coffee.' } }]));
     expect(useVNStore.getState().placeCaption).toBeUndefined();
@@ -134,6 +183,27 @@ describe('automatic captions in the engine', () => {
     useVNStore.getState().setGame(game([{ say: { text: 'New.' } }]), '/');
     expect(useVNStore.getState().sceneTime).toBe('오후 3:20');
   });
+  it('resumes inside a conversation without repeating the date or losing the next change', () => {
+    const g = game([{ place: '월요일 밤 · 사무실' }, { say: { text: '아직 여기야?' } }, { goto: 'later' }]);
+    g.settings.sceneLabels = 'intro';
+    g.scenes.later = { time: '화요일 아침', actions: [{ say: { text: '밤새웠어.' } }] };
+    start(g);
+    handleAdvance();
+    saveCurrentProgress();
+    expect([...storage.values()].some(value => value.includes('"sceneLocation":"사무실"'))).toBe(true);
+    const chapter = { name: '0.yaml', pathKey: '0.yaml', baseUrl: '/', assetOverrides: {}, loadGame: async () => g };
+    useVNStore.getState().setGame(g, '/');
+    restorePresentationToCursor(chapter, g, { chapterIndex: 0, sceneId: 'intro', actionIndex: 1,
+      sceneTime: '월요일 밤', sceneLocation: '사무실', routeVars: {}, inventory: {}, routeHistory: [], storyLog: [] });
+    useVNStore.getState().setCursor('intro', 1);
+    handleAdvance();
+    expect(useVNStore.getState().placeCaption).toBeUndefined();
+    expect(useVNStore.getState().dialog.fullText).toBe('아직 여기야?');
+    handleAdvance(); handleAdvance();
+    expect(useVNStore.getState().placeCaption?.text).toBe('화요일 아침\n사무실');
+    handleAdvance();
+  });
+
   it('saves story time and restores new and old saves without replaying captions', () => {
     const g = game([{ bg: 'cafe' }, { place: '밤 11시 · 카페' }, { say: { text: 'Saved.' } }]);
     start(g);

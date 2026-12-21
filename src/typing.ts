@@ -219,6 +219,7 @@ export function resolveDialogueDelivery(
 export function buildTypingPlan(options: {
   text: string;
   baseSpeed: number;
+  words?: boolean;
   delivery?: DialogueDelivery;
   speedSegments?: InlineSpeedSegment[];
 }): TypingStep[] {
@@ -226,7 +227,7 @@ export function buildTypingPlan(options: {
   const profile = DELIVERY_PROFILES[delivery];
   const graphemes = getGraphemeSegments(text);
 
-  return graphemes.map((entry, index) => {
+  const plan = graphemes.map((entry, index) => {
     const rawCps = resolveSegmentSpeed(entry.start, entry.end, Math.max(1, baseSpeed), speedSegments);
     const wave = JITTER_WAVE[index % JITTER_WAVE.length];
     const jitterFactor = Math.max(0.55, 1 + wave * profile.jitter);
@@ -245,6 +246,24 @@ export function buildTypingPlan(options: {
       grapheme: entry.grapheme,
     };
   });
+  if (!options.words || !plan.length) return plan;
+
+  // Each beat ends at a word boundary. Charge its reading time (and the
+  // punctuation pause before the space) to the *next* word.
+  const beats: TypingStep[] = [];
+  let elapsed = 0;
+  let delayMs = 0;
+  for (const [index, step] of plan.entries()) {
+    elapsed += step.delayMs;
+    const next = plan[index + 1];
+    if (next && (!/\s/u.test(step.grapheme) || /\s/u.test(next.grapheme))) continue;
+    const end = next ? step.visibleText.trimEnd() : text;
+    if (!end) continue;
+    beats.push({ visibleText: end, delayMs, grapheme: end.slice(beats.at(-1)?.visibleText.length ?? 0) });
+    delayMs = Math.max(52, Math.round(elapsed * 0.78 + 20));
+    elapsed = 0;
+  }
+  return beats;
 }
 
 export function splitLastGrapheme(text: string): { head: string; tail: string } {

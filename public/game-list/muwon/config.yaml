@@ -17,6 +17,7 @@ seo:
 textSpeed: 30
 autoSave: true
 clickToInstant: true
+sceneLabels: intro
 chapters: 5
 ui:
   template: paper-stage

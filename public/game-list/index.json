@@ -1,16 +1,16 @@
 {
   "schemaVersion": 5,
-  "generatedAt": "2026-12-18T11:42:16.083Z",
+  "generatedAt": "2026-12-21T01:11:56.319Z",
   "games": [
     {
       "id": "makcha",
       "name": "막차",
       "path": "/game-list/makcha/",
       "author": "uiwwsw",
-      "version": "2.0.0",
-      "summary": "“열네 살이에요. 걔가 키가 커서 어른처럼 보여요.” 막차에서 걸려 온 실종 신고. 아이 이름은 내 명찰에 적혀 있다. 15년 전 사고로 엄마를 잃은 승무원 한지오가 그날의 열차와 통화를 시작한다.",
+      "version": "2.1.0",
+      "summary": "“아이 이름이요?” “한지오요.” 막차 승무원 한지오가 받은 실종 신고. 아이는 열네 살의 나다. 15년 전 사고 열차에 남은 엄마를 구하려면 물이 차기 전에 4호차의 문을 찾아야 한다.",
       "summaryEn": "On the last train through Gorigul, an attendant answers a call from her mother, who died in the tunnel fifteen years ago. Trace the call through old photographs and conflicting accounts before the tunnel floods. Five chapters, four endings.",
-      "tagline": "“우리 애 좀 찾아 주세요.” 막차에 걸려 온 전화 · 시간 반복 추리극",
+      "tagline": "“우리 애 하나만 좀 찾아 주세요!” 막차에 걸려 온 전화 · 시간 반복 추리극",
       "taglineEn": "The missing child has your name. A mystery across two trains, fifteen years apart.",
       "thumbnail": "/game-list/makcha/assets/bg/shift.webp",
       "tags": [
@@ -54,7 +54,7 @@
       "endingCount": 4,
       "seo": {
         "title": "막차",
-        "description": "“열네 살이에요. 걔가 키가 커서 어른처럼 보여요.” 막차에서 걸려 온 실종 신고. 아이 이름은 내 명찰에 적혀 있다. 15년 전 사고로 엄마를 잃은 승무원 한지오가 그날의 열차와 통화를 시작한다.",
+        "description": "“아이 이름이요?” “한지오요.” 막차 승무원 한지오가 받은 실종 신고. 아이는 열네 살의 나다. 15년 전 사고 열차에 남은 엄마를 구하려면 물이 차기 전에 4호차의 문을 찾아야 한다.",
         "keywords": [
           "시간 반복",
           "타임루프 추리",

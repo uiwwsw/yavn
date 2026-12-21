@@ -326,7 +326,7 @@ scenes:
 
   c4_reason:
     actions:
-      - bg: { id: seobinggo, transition: dissolve, duration: 620 }
+      - bg: { id: seobinggo, transition: dissolve, duration: 620, place: "9월 25일 밤 · 한강 변 서빙고" }
       - char: { id: 서연, position: left }
       - char: { id: 도원, position: center }
       - say:

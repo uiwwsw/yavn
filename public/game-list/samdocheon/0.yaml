@@ -10,7 +10,6 @@ scenes:
     actions:
       - bg: { id: hall, transition: cut }
       - music: window
-      - say: { channel: card, with: [], text: "삼도천 입국 심사대\n10월 4일 금요일", autoAdvance: 1800 }
       - say: { channel: action, with: [], sound: paper, text: "눈을 뜨니 대기실이다. 번호표 기계가 쉬지 않고 종이를 뱉는다." }
       - say: { channel: action, with: [], text: "전광판 숫자는 4,912. 줄은 창문 밖 강가까지 이어져 있다." }
       - say: { channel: thought, with: [], text: "가슴에 명찰이 달려 있다. ‘수습’. 언제 달았는지 기억이 없다." }

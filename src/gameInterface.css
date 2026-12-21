@@ -160,6 +160,10 @@
   pointer-events: none;
 }
 
+.place-caption-overlay.is-intro {
+  inset: 0;
+  background: rgb(6 10 14 / 64%);
+}
 .place-caption-overlay.is-automatic {
   inset: 14% 16px auto;
   padding: 12px;
@@ -190,6 +194,26 @@
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+
+.place-caption-overlay > .scene-intro {
+  max-width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: .45em;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  text-shadow: 0 2px 8px #000;
+}
+.scene-intro small {
+  font: 600 clamp(16px, 2.3vw, 24px)/1.45 var(--game-figure-font);
+  color: #ffda9c;
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: .55em;
+  border-bottom: 1px solid #ffda9c99;
+}
+.scene-intro strong { font-size: clamp(24px, 4vw, 42px); letter-spacing: -.03em; }
 
 @media (prefers-reduced-motion: no-preference) {
   .place-caption-overlay > span {
@@ -1340,6 +1364,9 @@
 @media (forced-colors: none) and (prefers-contrast: no-preference) {
   .app[data-ui-template='cinematic-noir'] .dialog-box:not(.channel-message,.channel-card,.has-choice-gate) .speaker {
     color: var(--game-accent);
+  }
+  .app[data-ui-template='cinematic-noir'] .stage-content-frame .dialog-box.channel-dialogue[data-reading-perspective='other']:not(.has-choice-gate) {
+    --game-accent: #94dcf4;
   }
   .app[data-ui-template='cinematic-noir'] .dialog-action-button:not(:hover) {
     background: #392f24;

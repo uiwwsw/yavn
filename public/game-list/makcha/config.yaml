@@ -2,9 +2,9 @@ title: "막차"
 pov: "승무원 한지오"
 author:
   name: "uiwwsw"
-version: "2.0.0"
+version: "2.1.0"
 seo:
-  description: "“열네 살이에요. 걔가 키가 커서 어른처럼 보여요.” 막차에서 걸려 온 실종 신고. 아이 이름은 내 명찰에 적혀 있다. 15년 전 사고로 엄마를 잃은 승무원 한지오가 그날의 열차와 통화를 시작한다."
+  description: "“아이 이름이요?” “한지오요.” 막차 승무원 한지오가 받은 실종 신고. 아이는 열네 살의 나다. 15년 전 사고 열차에 남은 엄마를 구하려면 물이 차기 전에 4호차의 문을 찾아야 한다."
   keywords:
     - "시간 반복"
     - "타임루프 추리"
@@ -14,9 +14,11 @@ seo:
     - "선택형 이야기"
   image: "assets/bg/shift.webp"
   imageAlt: "원주를 떠난 막차의 승무원실"
-textSpeed: 30
+textSpeed: 36
+textUnit: word
 autoSave: true
 clickToInstant: true
+sceneLabels: intro
 chapters: 5
 ui:
   template: cinematic-noir
@@ -35,8 +37,8 @@ startScreen:
   startButtonText: "수화기를 든다"
   buttonPosition: bottom-left
   eyebrow: "원주발 강릉행 · 5장 · 결말 4종"
-  subtitle: "여자가 불러 준 아이 이름을 받아 적다가 펜을 멈췄다. 내 이름이었다."
-  tagline: "“우리 애 좀 찾아 주세요.” 막차에 걸려 온 전화 · 시간 반복 추리극"
+  subtitle: "4호차에서 아이가 사라졌다. 열네 살, 한지오. 내 이름이다."
+  tagline: "“우리 애 하나만 좀 찾아 주세요!” 막차에 걸려 온 전화 · 시간 반복 추리극"
   lead:
     label: "막차 승무원 한지오"
   scene:

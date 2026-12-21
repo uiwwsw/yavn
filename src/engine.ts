@@ -278,6 +278,7 @@ useVNStore.subscribe((state, previous) => {
 
 let waitTimer: number | undefined;
 let typeFrame: number | undefined;
+let nextWord: (() => void) | undefined;
 let effectTimer: number | undefined;
 let effectFrame: number | undefined;
 let autoAdvanceTimer: number | undefined;
@@ -1170,6 +1171,7 @@ function clearScreenEffect() {
 }
 
 function clearTimers() {
+  nextWord = undefined;
   clearCinematics();
   clearScreenEffect();
   if (useVNStore.getState().placeCaption?.centered || useVNStore.getState().placeCaption?.automatic) {
@@ -2519,6 +2521,7 @@ function createSaveProgress(sceneId: string, actionIndex: number): SaveProgress 
     actionIndex,
     backgroundAssetId,
     sceneTime: state.sceneTime,
+    sceneLocation: state.sceneLocation,
     routeVars: state.routeVars,
     inventory: state.inventory,
     routeHistory: state.routeHistory,
@@ -2962,7 +2965,10 @@ function typeDialog(
     window.cancelAnimationFrame(typeFrame);
     typeFrame = undefined;
   }
+  nextWord = undefined;
+  const words = useVNStore.getState().game?.settings.textUnit === 'word';
   const plan = buildTypingPlan({
+    words,
     text,
     baseSpeed: speed,
     delivery,
@@ -2978,21 +2984,27 @@ function typeDialog(
   }
 
   let stepIndex = 0;
+  let accelerated = false;
   let nextStepAt = storyClock.now + plan[0].delayMs;
   useVNStore.getState().setDialog({
     typing: true,
     visibleText: '',
     delivery,
   });
-  const stepTyping = (frameTimestamp: number) => {
+  const stepTyping = (frameTimestamp: number, manual = false) => {
     typeFrame = undefined;
-    const timestamp = storyClock.at(frameTimestamp);
+    const timestamp = manual ? storyClock.now : storyClock.at(frameTimestamp);
+    if (manual) {
+      accelerated = true;
+      nextStepAt = timestamp;
+    }
     let latestDueStep: (typeof plan)[number] | undefined;
     while (stepIndex < plan.length && timestamp >= nextStepAt) {
       latestDueStep = plan[stepIndex];
       stepIndex += 1;
       if (stepIndex < plan.length) {
-        nextStepAt += plan[stepIndex].delayMs;
+        const delay = plan[stepIndex].delayMs;
+        nextStepAt += accelerated ? Math.min(48, delay) : delay;
       }
     }
 
@@ -3002,6 +3014,7 @@ function typeDialog(
     }
 
     if (stepIndex >= plan.length) {
+      nextWord = undefined;
       useVNStore.getState().setDialog({
         typing: false,
         visibleText: text,
@@ -3015,7 +3028,16 @@ function typeDialog(
     });
     typeFrame = window.requestAnimationFrame(stepTyping);
   };
-  typeFrame = window.requestAnimationFrame(stepTyping);
+  if (words) {
+    nextWord = () => {
+      if (typeFrame !== undefined) window.cancelAnimationFrame(typeFrame);
+      stepTyping(0, true);
+    };
+    // Paint the first word in the same update as the new speaker.
+    stepTyping(performance.now());
+  } else {
+    typeFrame = window.requestAnimationFrame(stepTyping);
+  }
 }
 
 function normalizeInputAnswer(value: string): string {
@@ -3827,8 +3849,8 @@ export function restorePresentationToCursor(chapter: PreparedChapter, game: Game
       const place = typeof action.bg === 'string' ? undefined : action.bg.place;
       const legacyText = place ?? (following && 'place' in following
         ? typeof following.place === 'string' ? following.place : following.place.text : undefined);
-      useVNStore.getState().setSceneTime(resolveSceneLabel(game, scene, action.bg,
-        useVNStore.getState().sceneTime, legacyText).time);
+      const label = resolveSceneLabel(game, scene, action.bg, useVNStore.getState().sceneTime, legacyText);
+      applyBackgroundLabel(label);
       const restoredUrl = resolveAsset(chapter.baseUrl, game.assets.backgrounds[backgroundId(action.bg)]);
       if (restoredBackground !== undefined && restoredUrl !== restoredBackground
         && (typeof action.bg === 'string' || action.bg.keepCast !== true)) {
@@ -3841,8 +3863,7 @@ export function restorePresentationToCursor(chapter: PreparedChapter, game: Game
     }
     if ('place' in action) {
       const text = typeof action.place === 'string' ? action.place : action.place.text;
-      const time = captionContext(text).time;
-      if (time) useVNStore.getState().setSceneTime(time);
+      applyPlaceText(game, text);
       actionIndex += 1;
       continue;
     }
@@ -4050,6 +4071,10 @@ export function restorePresentationToCursor(chapter: PreparedChapter, game: Game
     setBg(resolveAsset(chapter.baseUrl, savedBackgroundPath));
   }
   if (resume.sceneTime) useVNStore.getState().setSceneTime(resume.sceneTime);
+  if (game.settings.sceneLabels === 'intro') {
+    const location = resume.sceneLocation ?? useVNStore.getState().sceneLocation;
+    useVNStore.setState({ sceneLocation: location, lastSceneIntro: introText(useVNStore.getState().sceneTime, location) });
+  }
   setMusic(musicUrl);
   playMusic(musicUrl);
 }
@@ -4085,10 +4110,11 @@ async function startChapter(chapterIndex: number, resume?: SaveProgress, fallbac
     }
     useVNStore.getState().setChapterLoading(true, 0.98, 'Preparing scene...');
 
-    const previousSceneTime = useVNStore.getState().sceneTime;
+    const { sceneTime: previousSceneTime, sceneLocation, lastSceneIntro } = useVNStore.getState();
     useVNStore.getState().setGame(game, chapter.baseUrl, chapter.assetOverrides);
     useVNStore.getState().setSceneTime(resume ? resume.sceneTime
       : game.scenes[game.script[0].scene]?.time ?? previousSceneTime);
+    if (!resume && chapterIndex > 0) useVNStore.setState({ sceneLocation, lastSceneIntro });
     const defaults = game.state?.defaults;
     const inventoryDefaults = game.inventory?.defaults;
     const currentRouteVars = useVNStore.getState().routeVars;
@@ -4454,6 +4480,48 @@ function runToNextPause(loopGuard = 0): void {
 
 let consumedBackgroundPlace: { game: GameData; sceneId: string; index: number } | undefined;
 
+// In intro mode the setting belongs to the conversation, not the image.
+function applyPlaceText(game: GameData, text: string) {
+  const state = useVNStore.getState();
+  const { time, name } = captionContext(interpolateText(text, state.routeVars));
+  if (time) state.setSceneTime(time);
+  if (game.settings.sceneLabels === 'intro' && name) useVNStore.setState({ sceneLocation: name });
+}
+
+function applyBackgroundLabel(label: ReturnType<typeof resolveSceneLabel>) {
+  const state = useVNStore.getState();
+  state.setSceneTime(label.time);
+  if (label.location) {
+    useVNStore.setState({ sceneLocation: interpolateText(label.location, state.routeVars) });
+  }
+}
+
+function introText(time?: string, location?: string) {
+  return location ? [time ?? '시간 미상', location].join('\n') : undefined;
+}
+
+function finishSceneIntro() {
+  const state = useVNStore.getState();
+  if (!state.placeCaption?.centered || !state.placeCaption.automatic) return;
+  if (waitTimer !== undefined) storyClock.clear(waitTimer);
+  waitTimer = undefined;
+  state.setPlaceCaption();
+  state.setBusy(false);
+  runToNextPause();
+}
+
+function beginSceneIntro(): boolean {
+  const state = useVNStore.getState();
+  const text = introText(state.sceneTime, state.sceneLocation);
+  if (!text || state.lastSceneIntro === text) return false;
+  useVNStore.setState({ lastSceneIntro: text });
+  if (state.skipReadActive) return false;
+  state.setBusy(true);
+  state.setPlaceCaption(text, true, true);
+  waitTimer = storyClock.set(finishSceneIntro, 1550);
+  return true;
+}
+
 function showAutomaticPlaceCaption(text?: string): void {
   const state = useVNStore.getState();
   state.setPlaceCaption(text && !state.skipReadActive ? interpolateText(text, state.routeVars) : undefined, false, true);
@@ -4509,6 +4577,10 @@ function runActionsUntilPause(loopGuard: number): void {
 
   recordStoryMapStop();
   const action = scene.actions[state.actionIndex];
+  if (game.settings.sceneLabels === 'intro' && action && (
+    'choice' in action || 'input' in action ||
+    ('say' in action && (!action.say.when || evaluateCondition(action.say.when, state.routeVars, state.inventory)))
+  ) && beginSceneIntro()) return;
   if (!action) {
     const sceneOrder = game.script.map((entry) => entry.scene);
     const idx = sceneOrder.indexOf(state.currentSceneId);
@@ -4544,18 +4616,19 @@ function runActionsUntilPause(loopGuard: number): void {
       ? typeof following.place === 'string' ? following.place : following.place.text : undefined);
     const label = resolveSceneLabel(game, scene, action.bg, state.sceneTime, legacyText);
     const continueAfterBackground = () => {
-      useVNStore.getState().setSceneTime(label.time);
-      if (changed) {
-        if (followingIndex !== undefined) {
-          consumedBackgroundPlace = { game, sceneId: state.currentSceneId, index: followingIndex };
-        }
+      applyBackgroundLabel(label);
+      const intro = game.settings.sceneLabels === 'intro';
+      if ((intro || changed) && followingIndex !== undefined) {
+        consumedBackgroundPlace = { game, sceneId: state.currentSceneId, index: followingIndex };
+      }
+      if (!intro && changed) {
         const authoredCenter = place !== undefined || (following && 'place' in following && typeof following.place !== 'string');
         if (authoredCenter && label.text && labelOverride === undefined) {
           showPlaceCaption(label.text, true, loopGuard);
           return;
         }
         showAutomaticPlaceCaption(label.text);
-      } else if (place) {
+      } else if (!intro && place) {
         showPlaceCaption(place, true, loopGuard);
         return;
       }
@@ -4923,6 +4996,12 @@ function runActionsUntilPause(loopGuard: number): void {
       runToNextPause(loopGuard + 1);
       return;
     }
+    if (game.settings.sceneLabels === 'intro') {
+      applyPlaceText(game, typeof action.place === 'string' ? action.place : action.place.text);
+      incrementCursor();
+      runToNextPause(loopGuard + 1);
+      return;
+    }
     if (typeof action.place === 'string') showPlaceCaption(action.place, false, loopGuard);
     else showPlaceCaption(action.place.text, true, loopGuard);
     return;
@@ -5168,6 +5247,7 @@ function runActionsUntilPause(loopGuard: number): void {
         ) {
           return;
         }
+        nextWord = undefined;
         if (typeFrame !== undefined) {
           window.cancelAnimationFrame(typeFrame);
           typeFrame = undefined;
@@ -6062,6 +6142,7 @@ export function handleAdvance(confirmAction = false) {
     return;
   }
   if (state.busy) {
+    finishSceneIntro();
     return;
   }
 
@@ -6072,7 +6153,12 @@ export function handleAdvance(confirmAction = false) {
     if (state.dialog.typing && state.dialog.unskippable) {
       return;
     }
+    if (state.dialog.typing && nextWord && !state.skipReadActive) {
+      nextWord();
+      return;
+    }
     if (state.dialog.typing && state.game.settings.clickToInstant) {
+      nextWord = undefined;
       if (typeFrame !== undefined) {
         window.cancelAnimationFrame(typeFrame);
         typeFrame = undefined;

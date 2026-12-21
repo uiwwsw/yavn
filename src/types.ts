@@ -624,7 +624,8 @@ export type GameData = {
     /** Deprecated: autosave is always on. Still accepted so older configs parse. */
     autoSave?: boolean;
     clickToInstant: boolean;
-    sceneLabels?: boolean;
+    sceneLabels?: boolean | 'intro';
+    textUnit?: 'grapheme' | 'word';
   };
   assets: {
     backgrounds: Record<string, string>;
