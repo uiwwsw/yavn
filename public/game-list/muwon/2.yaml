@@ -24,27 +24,27 @@ scenes:
       - say:
           char: 덕구.scared
           with: [서연]
-          text: "제, 제가 했어요."
+          text: "저, 했어요. 제가 했어요."
       - say:
           char: 덕구.scared
           with: [서연]
-          text: "했다니까요. 그만 때려요…"
+          text: "아까 다 불었잖아요. 이제 그만…"
       - say:
           char: 서연
           with: [덕구]
-          text: "때리러 온 게 아니에요. 의녀예요."
+          text: "눈 떠 봐요. 저 혼자예요. 혜민서 의녀예요."
       - say:
           char: 서연
           with: [덕구]
-          text: "맞은 데부터 볼게요. 옆으로 누워 있어요."
+          text: "지금 누운 대로 계세요. 짚부터 떼어 드릴게요."
       - say:
           char: 덕구.scared
           with: [서연]
-          text: "…짐꾼 덕구예요."
+          text: "…저는 덕구예요. 짐꾼이요."
       - say:
           char: 덕구.scared
           with: [서연]
-          text: "지게만 졌어요. 불은 구경도 못 했는데…"
+          text: "그날도 지게만 졌어요. 불은 못 봤어요. 정말로요."
       - say:
           channel: action
           with: [덕구]
@@ -56,11 +56,11 @@ scenes:
       - say:
           char: 덕구.scared
           with: [서연]
-          text: "…아니에요. 괜찮아요. 하세요."
+          text: "죄송해요. 안 아파요. 마저 하세요."
       - say:
           char: 서연
           with: [덕구]
-          text: "손 뗄게요. 천천히 숨 쉬어요."
+          text: "손 뗐어요. 다시 댈 땐 먼저 말할게요."
       - say:
           char: 덕구.scared
           with: [서연]
@@ -68,7 +68,7 @@ scenes:
       - say:
           char: 덕구.scared
           with: [서연]
-          text: "아프다고 하면… 더 때려요."
+          text: "아프다고 하면… 거길 또 때려요."
       - say:
           channel: thought
           with: []
@@ -76,7 +76,7 @@ scenes:
       - say:
           char: 서연
           with: [덕구]
-          text: "약만 바를게요. 처음 잡혀 왔을 때 뭐라고 하던가요?"
+          text: "약 좀 바를게요. 여기 오자마자 뭘 물었어요?"
       - say:
           char: 덕구.scared
           with: [서연]
@@ -96,7 +96,7 @@ scenes:
       - say:
           char: 덕구.scared
           with: [서연]
-          text: "질렀냐고만 물어봤어요."
+          text: "질렀냐. 질렀냐. 그 말만요."
       - say:
           channel: thought
           with: []
@@ -109,15 +109,15 @@ scenes:
       - say:
           char: 강치수.angry
           with: [서연, 덕구]
-          text: "의녀가 죄인 볼기까지 돌보나. 판관 나리를 등에 업으니 겁날 게 없소?"
+          text: "비켜요. 판관이 죄인 볼기까지 살피라던가?"
       - say:
           char: 강치수
           with: [서연]
-          text: "자백은 받았소. 흉기도 찾았소."
+          text: "자복 받았어. 낫도 찾았고."
       - say:
           char: 강치수
           with: [서연]
-          text: "사흘 뒤면 끝나오."
+          text: "사흘 뒤 처결이오. 더 볼 게 뭐요?"
       - goto: c3_look
 
   c3_look:
@@ -252,7 +252,7 @@ scenes:
       - say:
           char: 서연
           with: [강치수]
-          text: "어느 쪽에서 그었는지 물으셨습니까? 그 설명과 자국이 맞는지 보셔야 합니다."
+          text: "어디 서서 어느 손으로 그었대요? 자국하고 맞춰 보셨어요?"
       - set: { c3_hand: true }
       - goto: c3_look
 
@@ -263,11 +263,11 @@ scenes:
       - say:
           char: 강치수
           with: [서연, 덕구]
-          text: "다 봤소?"
+          text: "끝났소?"
       - say:
           char: 강치수
           with: [서연]
-          text: "그럼 내 말도 들어 보시오. 의녀 혼자 들을 말이오."
+          text: "그럼 잠깐 나옵시다. 저놈 귀에 들릴 얘기는 아니니."
       - say:
           channel: action
           with: [강치수]
@@ -283,7 +283,7 @@ scenes:
       - say:
           char: 강치수
           with: [서연]
-          text: "대신 감청 주머니 얘기는 그만하시오. 그 약을 누가 뒤에서 대는지 모를 테니."
+          text: "대신 감청 주머니는 잊어요. 그 뒤에 누가 있는지 알면 잠도 못 잘 테니."
       - say:
           char: 서연
           with: [강치수]
@@ -747,7 +747,7 @@ scenes:
           channel: dialogue
           speakerName: "점순 어미"
           with: [서연]
-          text: "열이 내리는 듯하더니 어젯밤부터 또 올라요. 장에서 새로 사서 반 환 먹였어요."
+          text: "밤새 애가 물만 찾아요. 장에서 한 환 사다 반을 먹였는데도요."
       - say:
           channel: dialogue
           speakerName: "점순 어미"
@@ -757,11 +757,11 @@ scenes:
           channel: dialogue
           speakerName: "점순 어미"
           with: [서연]
-          text: "전의감 거래요. 비단 주머니라 값이 세 배던데."
+          text: "전의감 거랬어요. 비단에 들었다고 값을 세 곱이나 받아요."
       - say:
           char: 서연
           with: []
-          text: "그 주머니, 잠깐만요."
+          text: "어머니, 다 쓰신 주머니 좀 볼게요."
       - say:
           channel: action
           with: []
@@ -785,16 +785,16 @@ scenes:
       - say:
           char: 서연
           with: []
-          text: "이거, 제가 가져갈게요. 혜민서 청심원을 드릴게요."
+          text: "남은 반은 먹이지 마세요. 혜민서에 있는 걸로 바꿔 드릴게요."
       - say:
           channel: dialogue
           speakerName: "점순 어미"
           with: [서연]
-          text: "그건 얼만데요?"
+          text: "저… 돈을 더 내야 합니까?"
       - say:
           char: 서연
           with: []
-          text: "제가 낼게요."
+          text: "제가 낼게요. 점순이 머리만 좀 받쳐 주세요."
       - say:
           channel: action
           with: []

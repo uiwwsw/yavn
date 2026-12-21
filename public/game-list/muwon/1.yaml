@@ -64,19 +64,19 @@ scenes:
           char: 여금.wary
           with: [서연]
           speakerName: "비단전에서 온 여자"
-          text: "비단전 여금이에요."
+          text: "비단전 여금이에요. 분이 옷 좀 갈아입히려고요."
       - say:
           char: 여금.wary
           with: [서연]
-          text: "분이는 우리 가게 침모고."
+          text: "우리 침모예요. 저 애가 제 옷 지을 새가 어딨어요."
       - say:
           char: 여금.wary
           with: [서연]
-          text: "어젯밤 검안하신 의녀님이세요?"
+          text: "…어젯밤에 직접 보셨다지요?"
       - say:
           char: 서연
           with: [여금]
-          text: "네. 오작인과 함께 살폈습니다. 목이 졸린 뒤에 우물에 던져졌습니다."
+          text: "네. 제가 살폈어요. 누가 목을 조르고 나서 우물에 던졌어요."
       - say:
           channel: action
           with: [여금]
@@ -88,15 +88,15 @@ scenes:
       - say:
           char: 서연
           with: [여금]
-          text: "네."
+          text: "네. 목에 자국이 남았어요."
       - say:
           char: 여금
           with: [서연]
-          text: "혼수는 내가 골라 줬어요. 붉은 건 안 어울려 노란 걸로."
+          text: "붉은 건 얼굴이 죽어요. 노랑을 대니까 그 애가 거울을 안 놔요."
       - say:
           char: 여금.wary
           with: [서연]
-          text: "동네에선 그 애가 혼례가 겁나서 우물에 들었다는데, 나는 안 믿어요."
+          text: "그런 애가 혼례가 무서워서 우물에 뛰어들어요?"
       - say:
           channel: action
           with: []
@@ -132,32 +132,32 @@ scenes:
       - say:
           char: 여금.wary
           with: [서연]
-          text: "우리 실이네요."
+          text: "…우리 집 실이에요. 저 꼬임 좀 봐."
       - say:
           char: 여금.wary
           with: [서연]
-          text: "이 실을 쓴 건 작은 약주머니뿐이에요."
+          text: "저 굵기에 저 빛깔은 약주머니 한 가지예요."
       - say:
           char: 여금
           with: [서연]
-          text: "지난달 삼백 개요. 분이가 밤까지 남아서 혼자 꿰맸어요."
+          text: "지난달에 꼭 삼백 개. 분이가 등잔 기름을 두 병이나 썼죠."
       - say:
           char: 여금
           with: [서연]
-          text: "납품하는 날 분이가 따라갔어요. 전의감 약고요."
+          text: "납품하러 갈 때도 따라나섰어요. 전의감 약고까지."
       - say:
           char: 여금
           with: [서연]
-          text: "환을 담던 약고에서 약 냄새가 안 난댔어요. 그 애가."
+          text: "돌아오더니 그래요. 약을 그리 많이 쌌는데 약내가 통 안 난다고."
       - say:
           char: 여금
           with: [서연]
-          text: "나는 잔금부터 받으라고 했어요. 그 애가 약 냄새를 안다고, 웃기나 했지."
+          text: "난 잔금이나 받아 왔냐고 했어요. …그게 먼저 궁금해서."
       - clearSticker: { id: c2_thread, leave: fadeOut }
       - say:
           char: 여금
           with: [서연]
-          text: "노란 거 입혀서 보낼게요. 뒷방이 어디예요?"
+          text: "노란 걸로 입힐게요. …뒷방이 어느 쪽이에요?"
       - say:
           channel: action
           with: []
@@ -270,7 +270,7 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "아가씨! 박 약방 영감이 아직 안에 있대!"
+          text: "아가씨! 박 영감이 안 나왔대! 약방 안에 있어!"
       - say:
           channel: action
           with: [막쇠]
@@ -590,7 +590,7 @@ scenes:
       - say:
           char: 막쇠.grin
           with: [서연]
-          text: "이거 옛 어른들이 쓰던 건데. 책에 진짜 있수?"
+          text: "책에도 그게 나와요? 우리 영감한테 배운 건디, 어디 좀 봅시다."
       - say:
           char: 서연
           with: [막쇠]
@@ -640,7 +640,7 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "데인 건 수염 끝뿐이오."
+          text: "수염 끝만 탔수. 냄새는 좀 나도."
       - say:
           char: 막쇠
           with: [서연]
@@ -744,5 +744,5 @@ scenes:
           char: 막쇠
           when: { var: makssoe_hurt, op: eq, value: false }
           with: [서연, 도원]
-          text: "포도청 옥엔 오작인을 산 사람 보러는 안 들여요. 아가씨가 가요."
+          text: "옥에 산 사람 보러 왔다면 나부터 가둬요. 아가씨가 좀 다녀와요."
       - goto: /2.yaml

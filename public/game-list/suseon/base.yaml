@@ -1,16 +1,17 @@
 assets:
   backgrounds:
-    title: assets/bg/title.svg
-    shop_front: assets/bg/shop_front.svg
-    shop_dusk: assets/bg/shop_dusk.svg
-    shop_inside: assets/bg/shop_inside.svg
-    shop_night: assets/bg/shop_night.svg
-    rack: assets/bg/rack.svg
-    back_room: assets/bg/back_room.svg
-    villa_door: assets/bg/villa_door.svg
-    field: assets/bg/field.svg
-    hospital_hall: assets/bg/hospital_hall.svg
-    hospital_room: assets/bg/hospital_room.svg
+    hem_detail: assets/bg/hem_detail.webp
+    title: assets/bg/title.webp
+    shop_front: assets/bg/shop_front.webp
+    shop_dusk: assets/bg/shop_dusk.webp
+    shop_inside: assets/bg/shop_inside.webp
+    shop_night: assets/bg/shop_night.webp
+    rack: assets/bg/rack.webp
+    back_room: assets/bg/back_room.webp
+    villa_door: assets/bg/villa_door.webp
+    field: assets/bg/field.webp
+    hospital_hall: assets/bg/hospital_hall.webp
+    hospital_room: assets/bg/hospital_room.webp
     tag_a_sticker: assets/items/tag_a.svg
     tag_b_sticker: assets/items/tag_b.svg
     tag_c_sticker: assets/items/tag_c.svg
@@ -33,6 +34,7 @@ assets:
     hem_sticker: assets/items/hem.svg
   backgroundLabels:
     title: false
+    hem_detail: false
     shop_front: "달못동 사거리 세탁소 앞"
     shop_dusk: "세탁소 앞"
     shop_inside: "세탁소"
@@ -47,82 +49,85 @@ assets:
     나:
       name: "{{player_name}}"
       placement: offstage
-      base: assets/char/me.svg
+      base: assets/char/me.webp
       defaultDelivery: calm
     기찬:
       name: "세탁소 알바 주기찬"
       placement: prompt-top
-      base: assets/char/gichan.svg
+      base: assets/char/gichan.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: neutral
       emotions:
-        sulk: assets/char/gichan-sulk.svg
-        soft: assets/char/gichan-soft.svg
+        sulk: assets/char/gichan-sulk.webp
+        soft: assets/char/gichan-soft.webp
     현수:
       name: "건물주 아들 오현수"
       placement: prompt-top
-      base: assets/char/hyeonsu.svg
+      base: assets/char/hyeonsu.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: calm
       emotions:
-        tired: assets/char/hyeonsu-tired.svg
+        tired: assets/char/hyeonsu-tired.webp
     말순:
       name: "301호 정말순"
       placement: prompt-top
-      base: assets/char/malsun.svg
+      base: assets/char/malsun.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: neutral
       emotions:
-        cry: assets/char/malsun-cry.svg
-        laugh: assets/char/malsun-laugh.svg
+        cry: assets/char/malsun-cry.webp
+        laugh: assets/char/malsun-laugh.webp
     동철:
       name: "조기축구회장 배동철"
       placement: prompt-top
-      base: assets/char/dongcheol.svg
+      base: assets/char/dongcheol.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: neutral
       emotions:
-        panic: assets/char/dongcheol-panic.svg
+        panic: assets/char/dongcheol-panic.webp
+        stage: assets/char/dongcheol-stage.webp
     유나:
       name: "간호사 서유나"
       placement: prompt-top
-      base: assets/char/yuna.svg
+      base: assets/char/yuna.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: neutral
       emotions:
-        laugh: assets/char/yuna-laugh.svg
+        laugh: assets/char/yuna-laugh.webp
+        worried: assets/char/yuna-worried.webp
     만복:
       name: "건물주 오만복"
       placement: prompt-top
-      base: assets/char/manbok.svg
+      base: assets/char/manbok.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: calm
       emotions:
-        clear: assets/char/manbok-clear.svg
+        clear: assets/char/manbok-clear.webp
+        coat: assets/char/manbok-coat.webp
   music:
     steam: assets/music/steam.flac
     alley: assets/music/alley.flac

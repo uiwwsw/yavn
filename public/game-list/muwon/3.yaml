@@ -400,17 +400,18 @@ scenes:
     actions:
       - choice:
           key: c4_storeroom
+          investigation: { width: 1024, height: 760, image: storage_detail }
           presentation: explore
           prompt: "얼음지기가 쓰는 곳간이다. 무엇을 살필까?"
           with: []
           camera: wide
           options:
             - text: "출납부"
-              at: { x: 66, y: 40 }
+              at: { x: 25, y: 56 }
               when: { var: c4_ledger, op: eq, value: false }
               goto: c4_ledger_scene
             - text: "짚 아래 상자"
-              at: { x: 34, y: 62 }
+              at: { x: 75, y: 58 }
               when: { var: c4_box, op: eq, value: false }
               goto: c4_box_scene
             - text: "막쇠를 찾는다"
@@ -475,6 +476,16 @@ scenes:
           with: [도원]
           sound: ice_movement
           text: "도원이 자물쇠를 부수게 한다."
+      - bg: { id: pill_detail, transition: dissolve, duration: 150, keepCast: true }
+      - say:
+          channel: action
+          with: []
+          text: "상자에 가득한 감청 주머니. 환을 쪼개니 흰 석회가 나온다."
+      - say:
+          channel: action
+          with: []
+          text: "약재 냄새가 안 난다."
+      - bg: { id: seobinggo, transition: dissolve, duration: 150, keepCast: true }
       - sticker:
           id: c4_pill
           image: fake_pill_sticker
@@ -490,14 +501,6 @@ scenes:
           width: "clamp(140px, 18%, 240px)"
           enter: fadeIn
           inputLockMs: 300
-      - say:
-          channel: action
-          with: []
-          text: "상자에 가득한 감청 주머니. 환을 쪼개니 흰 석회가 나온다."
-      - say:
-          channel: action
-          with: []
-          text: "약재 냄새가 안 난다."
       - say:
           channel: action
           with: []
@@ -564,7 +567,7 @@ scenes:
       - say:
           char: 막쇠.hurt
           with: []
-          text: "아가씨… 오지 마! 왼손에 칼—"
+          text: "아가씨, 오지 마! 왼손 봐, 칼!"
       - attack:
           attacker: 곰보
           target: player
@@ -650,7 +653,7 @@ scenes:
       - say:
           char: 막쇠.hurt
           with: [서연]
-          text: "다리 때문에 피하질 못했수. 아가씨, 여기 잠깐 앉아 봐요."
+          text: "이놈의 다리가… 아가씨, 옆에 좀 앉아 봐요."
       - set: { makssoe_alive: false }
       - goto: c4_farewell
 
@@ -663,15 +666,15 @@ scenes:
       - say:
           char: 막쇠.hurt
           with: [서연]
-          text: "거기 내 이름 적었수? 아까."
+          text: "그 책에, 아까… 거기 내 이름 적었수?"
       - say:
           char: 서연.shock
           with: [막쇠]
-          text: "네. 아저씨가 눌러 봤다고요."
+          text: "네. 아저씨가 손으로 눌러 봤다고. 여기요."
       - say:
           char: 막쇠.hurt
           with: [서연]
-          text: "어디. 생긴 것 좀 봅시다."
+          text: "내 이름이 어떻게 생겼나 한번 봅시다."
       - say:
           channel: action
           with: []
@@ -680,7 +683,7 @@ scenes:
           char: 막쇠.hurt
           with: [서연]
           delivery: "whisper"
-          text: "멀리 들면 안 보이니… 등잔 낮춰요."
+          text: "등잔 좀 낮춰 봐요. 눈이 부셔서…"
       - say:
           channel: action
           with: []
@@ -689,11 +692,11 @@ scenes:
           char: 막쇠.hurt
           with: [서연]
           delivery: "whisper"
-          text: "손에 힘이 안 들어가네. 아가씨, 우물에서 그 실 보던 때처럼 봐요."
+          text: "우물가에서… 그 실 한 올도 찾아내더니. 아가씨 눈이 참 밝아."
       - say:
-          char: 서연.shock
+          char: 서연.tears
           with: [막쇠]
-          text: "여기 눌러요. 제 손 위에. 같이 눌러요."
+          text: "아저씨, 제 손 위에 손 얹으세요. 같이 눌러요. 제 말 들려요?"
       - say:
           char: 막쇠.hurt
           with: [서연]
@@ -703,7 +706,7 @@ scenes:
           char: 막쇠.hurt
           with: [서연]
           delivery: "whisper"
-          text: "처음보다 목소리가 커졌네."
+          text: "우물가에선 목소리가 요만하더니."
       - wait: 120
       - say:
           channel: narration
@@ -725,7 +728,7 @@ scenes:
       - say:
           channel: thought
           with: []
-          text: "마흔 해 일했다는 말만 들었다. 등잔 든 손이 시리냐고도 못 물었다."
+          text: "등잔을 더 낮춘다. 아저씨, 이만하면 보여요?"
       - goto: c4_seal_owner
 
   c4_saved:
@@ -735,11 +738,11 @@ scenes:
       - say:
           char: 막쇠.hurt
           with: [서연]
-          text: "아이고, 늙은이 얼음에 묻힐 뻔했네. 아가씨 어깨 하나는 장정이오."
+          text: "아이고, 아가씨 어깨에 받혀 죽었다고 쓸 뻔했수."
       - say:
           char: 서연
           with: [막쇠]
-          text: "피가 나요. 아저씨, 잠깐 가만 계세요."
+          text: "웃지 마세요. 여기 좀 누르고 계세요. 세게요."
       - say:
           char: 막쇠.hurt
           with: [서연]
@@ -751,7 +754,7 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "그 칼부터 재요. 내 옆구리는 그다음."
+          text: "칼부터 재요. 내 옆구리야 어디 도망가겠수?"
       - say:
           channel: action
           with: []
@@ -787,11 +790,11 @@ scenes:
       - say:
           char: 도원.troubled
           with: [서연]
-          text: "형조에 고발하겠소. 틀리면 나는 판관 자리를 내놓아야 하오."
+          text: "내가 형조에 고발하겠소. 틀렸거든 내 수결부터 들춰내겠지."
       - say:
           char: 도원.troubled
           with: [서연]
-          text: "강치수라면 하루면 불게 할 거요. 주인도, 열하나가 간 곳도."
+          text: "강치수한테 맡기면 오늘 안에 불 거요. 주인 이름도, 열한 환이 간 곳도."
       - say:
           char: 도원
           with: [서연]

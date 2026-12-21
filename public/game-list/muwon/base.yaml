@@ -1,17 +1,20 @@
 assets:
   backgrounds:
-    title: assets/bg/title.svg
-    well_night: assets/bg/well_night.svg
-    hanseongbu_yard: assets/bg/hanseongbu_yard.svg
+    pill_detail: assets/bg/pill_detail.webp
+    margin_detail: assets/bg/margin_detail.webp
+    storage_detail: assets/bg/storage_detail.webp
+    title: assets/bg/title.webp
+    well_night: assets/bg/well_night.webp
+    hanseongbu_yard: assets/bg/hanseongbu_yard.webp
     sihyeongdo: assets/bg/sihyeongdo.svg
-    apothecary_burnt: assets/bg/apothecary_burnt.svg
-    hyeminseo: assets/bg/hyeminseo.svg
-    jail: assets/bg/jail.svg
-    seobinggo: assets/bg/seobinggo.svg
-    hyeongjo_hall: assets/bg/hyeongjo_hall.svg
-    alley_night: assets/bg/alley_night.svg
-    room_night: assets/bg/room_night.svg
-    dawn_gate: assets/bg/dawn_gate.svg
+    apothecary_burnt: assets/bg/apothecary_burnt.webp
+    hyeminseo: assets/bg/hyeminseo.webp
+    jail: assets/bg/jail.webp
+    seobinggo: assets/bg/seobinggo.webp
+    hyeongjo_hall: assets/bg/hyeongjo_hall.webp
+    alley_night: assets/bg/alley_night.webp
+    room_night: assets/bg/room_night.webp
+    dawn_gate: assets/bg/dawn_gate.webp
     well_hand_sticker: assets/items/well_hand.svg
     neck_traces_sticker: assets/items/neck_traces.svg
     thread_sticker: assets/items/thread.svg
@@ -38,6 +41,7 @@ assets:
     yungil_sijang_sticker: assets/items/yungil_sijang.svg
   backgroundLabels:
     title: false
+    pill_detail: false
     well_night: "한성 훈도방 우물가"
     hanseongbu_yard: "한성부 마당"
     sihyeongdo: false
@@ -53,99 +57,102 @@ assets:
     서연:
       name: "의녀 {{player_name}}"
       placement: prompt-top
-      base: assets/char/seoyeon.svg
+      base: assets/char/seoyeon.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: calm
       emotions:
-        think: assets/char/seoyeon-think.svg
-        shock: assets/char/seoyeon-shock.svg
-        resolve: assets/char/seoyeon-resolve.svg
+        think: assets/char/seoyeon-think.webp
+        shock: assets/char/seoyeon-shock.webp
+        resolve: assets/char/seoyeon-resolve.webp
+        thread: assets/char/seoyeon-thread.webp
+        tears: assets/char/seoyeon-tears.webp
+        smile: assets/char/seoyeon-smile.webp
     도원:
       name: "판관 김도원"
       placement: prompt-top
-      base: assets/char/dowon.svg
+      base: assets/char/dowon.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: neutral
       emotions:
-        stern: assets/char/dowon-stern.svg
-        troubled: assets/char/dowon-troubled.svg
+        stern: assets/char/dowon-stern.webp
+        troubled: assets/char/dowon-troubled.webp
     막쇠:
       name: "오작인 막쇠"
       placement: prompt-top
-      base: assets/char/makssoe.svg
+      base: assets/char/makssoe.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: calm
       emotions:
-        grin: assets/char/makssoe-grin.svg
-        hurt: assets/char/makssoe-hurt.svg
+        grin: assets/char/makssoe-grin.webp
+        hurt: assets/char/makssoe-hurt.webp
     강치수:
       name: "포교 강치수"
       placement: prompt-top
-      base: assets/char/chisu.svg
+      base: assets/char/chisu.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: angry
       emotions:
-        angry: assets/char/chisu-angry.svg
+        angry: assets/char/chisu-angry.webp
     여금:
       name: "행수 여금"
       placement: prompt-top
-      base: assets/char/yeogeum.svg
+      base: assets/char/yeogeum.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: calm
       emotions:
-        wary: assets/char/yeogeum-wary.svg
+        wary: assets/char/yeogeum-wary.webp
     한명재:
       name: "의관 한명재"
       placement: prompt-top
-      base: assets/char/myeongjae.svg
+      base: assets/char/myeongjae.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: calm
       emotions:
-        cold: assets/char/myeongjae-cold.svg
+        cold: assets/char/myeongjae-cold.webp
     덕구:
       name: "짐꾼 덕구"
       placement: prompt-top
-      base: assets/char/deokgu.svg
+      base: assets/char/deokgu.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: nervous
       emotions:
-        scared: assets/char/deokgu-scared.svg
+        scared: assets/char/deokgu-scared.webp
     곰보:
       name: "복면 사내"
       placement: prompt-top
-      base: assets/char/gombo.svg
+      base: assets/char/gombo.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
   music:
     night_well: assets/music/night-well.flac

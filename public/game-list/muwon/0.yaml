@@ -21,12 +21,12 @@ scenes:
       - say:
           channel: thought
           with: []
-          text: "내일이 혼례라는데… 나이는 겨우 열아홉."
+          text: "비단전 침모 분이. 겨우 열아홉이다. 날이 밝으면 혼례라던데."
       - say:
           channel: action
           with: []
           camera: wide
-          text: "신고서엔 벌써 ‘익사’라고 적혀 있다."
+          text: "신고서에 벌써 두 글자가 적혔다. ‘익사’."
       - wait: 120
       - char: { id: 서연, position: left }
       - char: { id: 막쇠, position: right }
@@ -34,17 +34,17 @@ scenes:
           channel: action
           with: [서연, 막쇠]
           camera: wide
-          text: "거적 밖으로 손 하나가 나와 있다. 손톱이 깨졌다."
+          text: "거적 밖에 손 하나. 손톱 두 개가 나란히 깨져 있다."
       - say:
           char: 막쇠
           speakerName: "오작인"
           with: [서연]
-          text: "막쇠요. 제가 거뒀수."
+          text: "발 조심해요, 아가씨. 거기 분이 손이오."
       - say:
           channel: dialogue
           speakerName: "사령"
           with: [서연]
-          text: "관아에서 시신을 살피는 오작인이오."
+          text: "이 양반이 오작인 막쇠요. 시신 거두는 일은 이이가 도맡지요."
       - say:
           char: 서연
           with: [막쇠]
@@ -52,19 +52,19 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "속이 울렁거리면 담 밖으로 가요. 우물엔 말고."
+          text: "혜민서에서 여기까지 뛰어왔수? 숨부터 돌려요."
       - say:
           char: 서연
           with: [막쇠]
-          text: "등잔 좀 주세요. 손톱 밑에 뭐가 있어요."
+          text: "아저씨, 등잔 좀 낮춰 주실래요? 손톱 밑에 뭐가 있어요."
       - say:
           char: 막쇠
           with: [서연]
-          text: "판관 나리 오시기 전엔 다 걷으면 안 돼요."
+          text: "거적은 판관 나리가 와야 걷는데…"
       - say:
           char: 막쇠
           with: [서연]
-          text: "손만 내 드리리다."
+          text: "가만. 손만 이리 빼 드릴 테니."
 
   name_entry:
     title: "우물가의 신고서"
@@ -75,11 +75,11 @@ scenes:
           channel: action
           with: []
           sound: well_rope
-          text: "막쇠가 거적을 든다. 분이 손을 쥔다."
+          text: "막쇠가 거적 끝을 두 손가락으로 집어 든다. 분이의 손을 받친다."
       - say:
           channel: action
           with: []
-          text: "차갑다. 검지에 바늘 굳은살이 만져진다."
+          text: "차다. 검지 끝만 바늘에 찔려 단단하다."
       - wait: 120
       - say:
           channel: thought
@@ -99,7 +99,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "검안 기록인 시장은 비었다. 누가 익사라 적었지?"
+          text: "정작 검안 기록인 시장은 한 줄도 안 썼다. 익사라니, 누가 보고?"
       - wait: 120
 
   night_call:
@@ -115,31 +115,31 @@ scenes:
       - say:
           char: 막쇠.grin
           with: [서연]
-          text: "참말로 한글이네. 난 마흔 해를 그림만 보고 했는데."
+          text: "이게 다 한글이우? 허, 난 마흔 해를 그림만 들여다봤는데."
       - say:
           char: 막쇠
           with: [서연]
-          text: "의녀가 그런 책은 어디서 났수?"
+          text: "어디 이런 책을 파는 데가 있수?"
       - say:
           char: 서연
           with: [막쇠]
-          text: "혜민서 송 의녀님이 베껴 주셨어요. 재작년에 돌아가셨고요."
+          text: "제 스승이 한 자씩 베껴 주셨어요. 재작년에 돌아가신 송 의녀님이요."
       - say:
           char: 서연
           with: [막쇠]
-          text: "빈칸 글씨도 그분 거예요."
+          text: "여기 옆에 조그만 글씨까지요."
       - say:
           char: 막쇠
           with: [서연]
-          text: "아, 송 의녀. 손이 찬 양반이었지."
+          text: "송 의녀. 그 양반 손은 한여름에도 차서 금방 알지."
       - say:
           char: 막쇠
           with: [서연]
-          text: "아가씨 글씨는 없수?"
+          text: "그럼 아가씨는 어느 줄에 썼수?"
       - say:
           char: 서연
           with: [막쇠]
-          text: "…틀린 걸 적을까 봐요."
+          text: "…한 번 적으면 누가 그대로 믿을까 봐요. 제가 틀릴 수도 있잖아요."
       - say:
           channel: action
           with: [막쇠]
@@ -147,7 +147,7 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "저 글자는 왜 두 번 썼수? 생긴 게 똑같은데."
+          text: "아가씨, 저 글자는 왜 두 번 썼수? 요거랑 요거."
       - say:
           channel: action
           with: []
@@ -167,15 +167,15 @@ scenes:
           char: 도원.stern
           speakerName: "한성부 판관"
           with: [서연, 막쇠]
-          text: "한성부 판관 김도원이오. 혼례가 두려워 몸을 던졌다 하오."
+          text: "한성부 판관 김도원이오. 혼례가 두려워 뛰어들었다지?"
       - say:
           char: 도원.stern
           with: [서연]
-          text: "동트기 전에 시장을 올려야 하오. 사인은 내가 쓰겠소."
+          text: "날 밝기 전에 시장을 올려야 하오. 사인은 내가 적겠소."
       - say:
-          char: 서연
+          char: 서연.thread
           with: [도원, 막쇠]
-          text: "나리, 이 실부터 보세요. 분이가 뭘 잡았을까요?"
+          text: "나리, 잠깐만요. 분이 손톱 밑에서 이 실을 빼냈습니다."
       - say:
           channel: action
           with: []
@@ -194,7 +194,7 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "물에서 건졌으면 입하고 코부터 봐요. 그다음 손톱, 그리고 목."
+          text: "입하고 코부터. 내가 턱을 받칠 테니 아가씨가 봐요. 그다음 손톱하고 목."
       - goto: c1_examine
 
   c1_examine:
@@ -247,11 +247,11 @@ scenes:
       - say:
           char: 서연.think
           with: [막쇠]
-          text: "없어요. 한 점도요."
+          text: "거품은… 코에도 입에도 없어요."
       - say:
           char: 막쇠
           with: [서연]
-          text: "음. 그것만 갖고는 판관 나리가 안 써 줘요. 더 봅시다."
+          text: "그럼 하나 적어 둬요. 그것만 갖고는 안 되니 더 보고."
       - set: { c1_mouth: true }
       - goto: c1_examine
 
@@ -273,11 +273,11 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "어. 할퀸 거요."
+          text: "어이쿠. 두 개나 깨먹었네."
       - say:
           char: 막쇠
           with: [서연]
-          text: "뭘 붙잡다 살도 긁었을 거요. 누굴 잡아 오거든 손등부터 봐요."
+          text: "이만큼 긁혔으면 상대도 쓰릴 텐데. 누굴 잡아 오거든 손등부터 봐요."
       - say:
           channel: thought
           with: []
@@ -584,13 +584,13 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "우리 이름은 없수. 본래 그래요."
+          text: "아무리 봐도 우리 둘 이름은 없지요? 늘 그렇수."
       - say:
-          char: 서연
+          char: 서연.smile
           with: [막쇠]
-          text: "지게미는 아저씨가 얻어 오셨는데요."
+          text: "지게미 얻으러 주막까지 뛰어간 건 아저씬데요."
       - say:
           char: 막쇠.grin
           with: [서연]
-          text: "주모 이름도 없지."
+          text: "주모가 퍼 줬잖수. 그 양반 이름도 없네."
       - goto: /1.yaml

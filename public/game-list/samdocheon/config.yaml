@@ -2,7 +2,7 @@ title: "삼도천 3번 창구"
 pov: "수습 심사관 {{player_name}}"
 author:
   name: "uiwwsw"
-version: "0.2.0"
+version: "0.3.0"
 seo:
   description: "저승 입국 심사대 3번 창구에 앉아, 명부와 말이 다른 망자를 가려내 통과와 반려 도장을 찍는 심사 게임. 1일째 공개."
   keywords:
@@ -12,8 +12,8 @@ seo:
     - "서류 검사"
     - "비주얼노벨"
     - "선택형 이야기"
-  image: "assets/bg/title.svg"
-  imageAlt: "유리 칸막이가 있는 3번 창구 안쪽에 수습 명찰을 단 심사관이 등을 보이고 앉아 있고, 유리 너머로 긴 줄과 대기 인원 전광판이 보인다"
+  image: "assets/bg/title.webp"
+  imageAlt: "강을 건너 줄을 선 사람들 앞에서 도장을 들어 올리는 저승 심사관"
 textSpeed: 38
 textUnit: word
 autoSave: true
@@ -29,9 +29,9 @@ legalNotices:
 startScreen:
   enabled: true
   music: assets/music/window.flac
-  image: assets/bg/title.svg
-  imagePosition: "50% 50%"
-  mobileImagePosition: "68% 50%"
+  image: assets/bg/title.webp
+  imagePosition: "65% 50%"
+  mobileImagePosition: "86% 50%"
   showTitle: true
   titleColor: "#f6efe2"
   startButtonText: "창구를 연다"
@@ -54,14 +54,14 @@ startScreen:
 endings:
   clockout:
     title: "첫 퇴근"
-    message: "여섯 명을 보고 첫날 창구를 닫았다. 전광판은 4,906. 서랍에는 이름 칸이 빈 번호표가 한 장 있었다."
-    epilogue: "2일째부터는 죽은 까닭도 따진다. 다음 날 근무는 준비 중이다."
+    message: "여섯 명을 보고 첫날 창구를 닫았다. 전광판은 4,906. 서랍에는 아침에 주운 번호표가 들어 있었다."
+    epilogue: "내일 근무표에 내 이름을 적었다. 모레 칸은 아직 비워 뒀다."
     background: counter_night
     music: afterhours
     tone: hopeful
   fired:
     title: "줄 맨 뒤"
-    message: "하루에 세 번 틀렸다. 명찰을 반납하고 4,913번 번호표를 받았다. 줄 맨 뒤는 창문 밖 강가였다."
+    message: "하루에 세 번 틀렸다. 명찰을 반납하고 4,913번 번호표를 폈다. 줄 맨 뒤는 창문 밖 강가였다."
     epilogue: "육 주임이 3번 창구에 ‘수습 구함’ 팻말을 다시 세웠다."
     background: counter_night
     music: afterhours
