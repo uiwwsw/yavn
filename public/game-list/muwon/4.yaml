@@ -137,23 +137,23 @@ scenes:
       - choice:
           key: margin_desk
           presentation: explore
-          investigation: { width: 1600, height: 900 }
+          investigation: { width: 1024, height: 760, image: margin_detail }
           prompt: "내일 형조에서 꺼낼 증거를 살펴보자."
           with: []
           options:
             - text: "감청 주머니"
-              at: { x: 42, y: 52 }
+              at: { x: 14, y: 61 }
               when:
                 all:
                   - { var: child_pouch, op: eq, value: true }
                   - { var: night_pouch, op: eq, value: false }
               goto: margin_pouch
             - text: "언해 첫 장"
-              at: { x: 55, y: 50 }
+              at: { x: 44, y: 54 }
               when: { var: night_first, op: eq, value: false }
               goto: margin_first
             - text: "언해 맨 뒷장"
-              at: { x: 60, y: 46 }
+              at: { x: 82, y: 41 }
               requires: { var: night_first, op: eq, value: true }
               lockedText: "접힌 자리에 손이 가지 않는다."
               goto: margin_back
@@ -248,7 +248,7 @@ scenes:
       - say:
           char: 한명재.cold
           with: [서연]
-          text: "참의 나리, 그들이 형조 대청에서 증언할 자격이 있습니까?"
+          text: "참의 나리. 저 두 분 말씀도 형조에서 증언으로 받으십니까?"
       - say:
           channel: action
           when: { var: makssoe_alive, op: eq, value: true }
@@ -262,7 +262,7 @@ scenes:
       - say:
           char: 한명재
           with: [서연]
-          text: "의녀께 하나만 묻지요. 몇 사건이나 검안하셨습니까?"
+          text: "의녀께 먼저 여쭙지요. 직접 검안하신 게 모두 몇 건입니까?"
       - say:
           char: 서연.resolve
           with: [한명재]
@@ -271,16 +271,16 @@ scenes:
           char: 한명재
           motion: laugh
           with: [서연]
-          text: "세 사건."
+          text: "…셋이라. 모두 합쳐서 말입니까?"
       - say:
           char: 막쇠
           when: { var: makssoe_alive, op: eq, value: true }
           with: [서연]
-          text: "허. 난 마흔 해요."
+          text: "거 셈할 때 내 마흔 해도 좀 보태 주시오."
       - say:
           char: 한명재
           with: [서연]
-          text: "참의 나리, 세 사건 본 눈을 판관의 검안으로 치시겠습니까?"
+          text: "참의 나리, 세 건 살핀 분의 말을 판관의 검안과 나란히 적으시렵니까?"
       - sticker: { id: t_book, image: eonhae_sticker, x: 50, y: 32, width: "clamp(180px, 26%, 340px)", enter: fadeIn }
       - say:
           channel: action
@@ -304,11 +304,11 @@ scenes:
       - say:
           char: 도원.stern
           with: [서연, 한명재]
-          text: "내가 초검관으로 검안에 함께했소."
+          text: "내가 초검관이오. 우물가에 함께 있었소."
       - say:
           char: 도원.stern
           with: [서연, 한명재]
-          text: "의녀가 본 것은 내 눈으로도 다 보았소. 그 이름은 내가 적었소."
+          text: "의녀가 짚은 자리를 내 눈으로 확인했소. 그 이름도 내가 적었소."
       - say:
           char: 도원.stern
           with: [서연, 한명재]
@@ -334,7 +334,7 @@ scenes:
       - say:
           char: 서연
           with: [한명재]
-          text: "네."
+          text: "네, 나리. 제가 살핀 것만 아뢰겠습니다."
       - goto: round1
 
   round1:
@@ -345,7 +345,7 @@ scenes:
       - say:
           char: 한명재
           with: [서연]
-          text: "침모가 졸려 죽었다는 초검은 읽었습니다. 판관 이름으로 올라왔더군요."
+          text: "그 침모가 목이 졸렸다는 시장은 읽었습니다. 김 판관께서 수결하셨더군요."
       - say:
           char: 한명재
           with: [서연]
@@ -380,7 +380,7 @@ scenes:
       - say:
           char: 한명재.cold
           with: [서연]
-          text: "색과 수가 같으면 제 겁니까? 누가 주문했는지 보여 주시지요."
+          text: "같은 빛깔, 같은 수량. 좋습니다. 그럼 주문한 사람은 어디 적혀 있습니까?"
       - add: { misses: 1 }
       - say:
           channel: dialogue
@@ -1254,15 +1254,15 @@ scenes:
       - char: { id: 막쇠, position: right }
       - say:
           char: 막쇠.grin
-          text: "판결문에도 ‘오작인 막쇠 입회’라고 있답디다. 서리한테 두 번 읽어 달랬수."
+          text: "서리한테 두 번 읽어 달랬수. 판결문 맨 끝에 ‘오작인 막쇠 입회’."
       - say:
           char: 막쇠
           with: [서연]
-          text: "닭 값은 이제 관에서 내라 하고."
+          text: "내 이름 찾은 김에 닭 값도 관에서 좀 내라 했지."
       - say:
-          char: 서연
+          char: 서연.smile
           with: [막쇠]
-          text: "다음엔 종이를 아저씨 쪽으로 놓을게요."
+          text: "다음엔 제가 읽어 드릴게요. 닭 값 적힌 데까지요."
       - say:
           channel: narration
           text: "성문이 열린다. 맨 앞에서 덕구가 오른손으로 지게 끈을 고쳐 맨다."

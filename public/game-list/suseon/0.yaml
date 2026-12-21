@@ -11,29 +11,29 @@ scenes:
       - bg: { id: shop_front, transition: cut }
       - music: alley
       - say: { channel: message, thread: 새로고침 자원, side: them, speakerName: "새로고침 자원", text: "세탁소 폐업 수거 맞으시죠? 헌옷은 킬로에 300원입니다." }
-      - say: { channel: message, thread: 새로고침 자원, side: them, speakerName: "새로고침 자원", text: "비닐째 가져갑니다. 내일 오전 어때요?" }
+      - say: { channel: message, thread: 새로고침 자원, side: them, speakerName: "새로고침 자원", text: "옷걸이만 빼 놓으세요. 내일 오전에 갈까요?" }
       - say: { channel: message, thread: 새로고침 자원, side: me, char: 나, text: "네. 내일 오전 10시요." }
       - say: { channel: action, with: [], text: "엄마 세탁소 앞에 내렸다. 십 년 만이다." }
       - say: { channel: action, with: [], text: "‘喪中. 일요일 저녁 여섯 시까지 옷 찾아가세요.’" }
-      - say: { channel: thought, with: [], text: "어제가 엄마 49재였다. 그럼 누가 문을 열었지?" }
+      - say: { channel: thought, with: [], text: "어제 엄마 49재를 지냈다. 가게 열쇠는 지금 내 손에 있는데." }
       - char: { id: 기찬, position: right }
-      - say: { char: 기찬, speakerName: "앞치마 두른 청년", with: [], text: "영업 끝났어요. 옷 찾으러 오셨어요?" }
-      - say: { char: 나, with: [기찬], text: "여기 주인인데요." }
+      - say: { char: 기찬, speakerName: "앞치마 두른 청년", with: [], text: "오늘 영업 끝났… 아, 맡기신 거 찾으러 오셨어요?" }
+      - say: { char: 나, with: [기찬], text: "아니요. 제가 여기 주인인데요." }
       - say: { char: 기찬, speakerName: "앞치마 두른 청년", with: [], text: "주인은 돌아가셨는데요." }
-      - say: { char: 나, with: [기찬], text: "…그 주인 자식이요." }
-      - say: { char: 기찬, speakerName: "앞치마 두른 청년", with: [], text: "성함이요." }
+      - say: { char: 나, with: [기찬], text: "…그분이 저희 엄마예요." }
+      - say: { char: 기찬, speakerName: "앞치마 두른 청년", with: [], text: "그럼 혹시, 성함이…" }
       - input:
           prompt: "이름을 댄다."
           saveAs: player_name
           defaultValue: "한솔"
           maxLength: 6
       - say: { channel: action, with: [기찬], text: "청년이 나와 간판을 번갈아 본다." }
-      - say: { char: 기찬, speakerName: "앞치마 두른 청년", with: [], text: "아. 간판." }
+      - say: { char: 기찬, speakerName: "앞치마 두른 청년", with: [], text: "아. 간판이시구나." }
       - say: { char: 나, with: [기찬], text: "네?" }
-      - say: { char: 기찬, speakerName: "앞치마 두른 청년", with: [], text: "사장님이 맨날 그랬어요. ‘우리 간판이 또 전화를 안 받네.’" }
+      - say: { char: 기찬, speakerName: "앞치마 두른 청년", with: [], text: "사장님이 전화만 끊으면 그러셨거든요. ‘우리 간판 또 바쁘네.’" }
       - say: { channel: action, with: [], text: "간판 첫 글자가 볕에 바랬다. 그래도 읽을 수 있다." }
       - say: { channel: action, with: [], text: "{{player_name}}세탁. 내가 태어난 해에 건 간판이다." }
-      - say: { channel: thought, with: [], text: "온 동네가 매일 내 이름을 불렀다. 십 년 만에 문을 민다." }
+      - say: { channel: thought, with: [], text: "서울 가서는 이름 말할 때마다 뒤에 ‘세탁’이 붙는 기분이었다." }
       - goto: c1_inside
 
   c1_inside:
@@ -44,11 +44,11 @@ scenes:
       - say: { channel: action, with: [], sound: bell, text: "딸랑. 다리미 김과 눅눅한 비닐 냄새가 밀려온다." }
       - say: { channel: thought, with: [], text: "‘너한테서 세탁소 냄새 나.’ 그날부터 교복을 베란다에 걸었다." }
       - char: { id: 기찬, position: right }
-      - say: { char: 기찬, with: [], text: "알바 주기찬이에요. 사장님 쓰러지신 날부터 제가 열었어요." }
-      - say: { char: 기찬, with: [], text: "일당은 안 받았어요. 줄 사람이 없어서." }
+      - say: { char: 기찬, with: [], text: "알바 주기찬이에요. 사장님 쓰러지신 날부터 제가 문 열었고요." }
+      - say: { char: 기찬, with: [], text: "급여는… 됐고. 저기 좀 봐요." }
       - say: { char: 나, with: [기찬], text: "고맙습니다. 일당은 계산해 드릴게요." }
-      - say: { char: 기찬.sulk, with: [], text: "그 얘기 하려던 거 아닌데요." }
-      - say: { char: 기찬, with: [], text: "마흔 벌은 내줬어요. 남은 여섯 벌, 일요일까지 어쩌죠?" }
+      - say: { char: 기찬.sulk, with: [], text: "아니, 저기요. 저 끝에 옷들." }
+      - say: { char: 기찬, with: [], text: "마흔 벌 내줬는데 남은 여섯 벌, 일요일까지 누가 찾아가요?" }
       - goto: c1_look
 
   c1_look:
@@ -57,25 +57,25 @@ scenes:
       - choice:
           key: c1_look
           presentation: explore
-          investigation: { width: 1600, height: 900 }
+          investigation: { width: 760, height: 504, image: shop_inside }
           prompt: "남은 옷 여섯 벌. 주인을 찾을 단서는 어디 있을까?"
           with: []
           camera: wide
           options:
             - text: "벽에 붙은 종이"
-              at: { x: 13, y: 30 }
+              at: { x: 12, y: 29 }
               when: { var: c1_rules, op: eq, value: false }
               goto: c1_rules_scene
             - text: "카운터의 장부"
-              at: { x: 36, y: 62 }
+              at: { x: 16, y: 75 }
               when: { var: c1_ledger, op: eq, value: false }
               goto: c1_ledger_scene
             - text: "다리미대"
-              at: { x: 80, y: 64 }
+              at: { x: 85, y: 52 }
               when: { var: c1_iron, op: eq, value: false }
               goto: c1_iron_scene
             - text: "레일에 남은 옷"
-              at: { x: 60, y: 28 }
+              at: { x: 77, y: 26 }
               when: { var: c1_rack, op: eq, value: false }
               goto: c1_rack_scene
 
@@ -104,8 +104,8 @@ scenes:
       - clearSticker: { id: c1_rules, leave: fadeOut }
       - get: k_rules
       - char: { id: 기찬, position: right }
-      - say: { char: 기찬, with: [], text: "첫날 세 번 읽어 주셨어요. 외웠다니까 그제야 다리미를 주시던데요." }
-      - say: { channel: thought, with: [], text: "장사를 이렇게 하면 망한다. 삼십 년을 안 망한 게 이상하다." }
+      - say: { char: 기찬, with: [], text: "저거 다 외울 때까진 다리미에 물만 채웠어요." }
+      - say: { channel: thought, with: [], text: "헌옷 아저씨한테 내일 오랬는데." }
       - goto: c1_look_next
 
   c1_ledger_scene:
@@ -118,11 +118,11 @@ scenes:
       - clearSticker: { id: c1_ledger, leave: fadeOut }
       - char: { id: 기찬, position: right }
       - say: { char: 나, with: [기찬], text: "이름이 없네요." }
-      - say: { char: 기찬, with: [], text: "이름 대신 첫날 붙인 별명을 적으세요. 삼십 년 된 것도 있어요." }
+      - say: { char: 기찬, with: [], text: "처음 온 날 별명 붙여요. 그거 한 번 적히면 끝이에요." }
       - say: { char: 나, with: [기찬], text: "본인들은 알아요?" }
       - say: { char: 기찬, with: [], text: "알면 큰일 나죠. ‘말 많은 집’은 아직도 자기가 ‘인사 잘하는 집’인 줄 알아요." }
       - say: { channel: action, with: [기찬], text: "줄마다 옆에 표시가 있다. 동그라미, 별, 세모. ‘방’이라는 글자도 있다." }
-      - say: { char: 기찬, with: [], text: "동그라미가 외상인 건 알아요. 나머지는 사장님만 알았어요. 저도 다는 못 읽어요." }
+      - say: { char: 기찬, with: [], text: "동그라미는 외상. 거기까진 배웠어요." }
       - say: { channel: thought, with: [], text: "동그라미가 한두 개가 아니다. 한 장에 열 개씩이다." }
       - goto: c1_look_next
 
@@ -132,10 +132,10 @@ scenes:
       - set: { c1_iron: true }
       - say: { channel: action, with: [], text: "다리미대 밑 방석이 발 모양으로 꺼졌다. 코드는 둥글게 감겨 있다." }
       - char: { id: 기찬, position: right }
-      - say: { char: 기찬, with: [], text: "거기서 쓰러지셨어요. 와이셔츠는 반만 다려져 있고 다리미는 켜진 채로요." }
-      - say: { char: 나, with: [기찬], text: "그 와이셔츠는요." }
-      - say: { char: 기찬, with: [], text: "제가 마저 다려서 내줬죠. 손님 옷인데." }
-      - say: { channel: thought, with: [], text: "엄마는 하던 일을 중간에 놓지 않았다. 내 전화만 3분이면 끊었다." }
+      - say: { char: 기찬, with: [], text: "제가 왔을 때 다리미만 켜져 있었어요. 사장님은 저기 쓰러져 계시고." }
+      - say: { char: 나, with: [기찬], text: "…다리던 옷은요?" }
+      - say: { char: 기찬, with: [], text: "셔츠요? 제가 마저 해서 내줬죠." }
+      - say: { channel: thought, with: [], text: "엄마는 통화하다가도 다리미 내려놓는 소리가 나면 끊었다. ‘손님 왔다.’" }
       - goto: c1_look_next
 
   c1_rack_scene:

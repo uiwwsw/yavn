@@ -8,6 +8,24 @@ const source = (game: string, file: string) => readFileSync(resolve(root, game, 
 const record = (value: unknown): Record<string, any> => value as Record<string, any>;
 
 describe('bundled game presentation', () => {
+  it.each(['muwon', 'samdocheon', 'suseon'])('loads matching cover and transparent portrait files for %s', (game) => {
+    const config = record(load(source(game, 'config.yaml')));
+    const assets = record(load(source(game, 'base.yaml'))).assets;
+    expect(record(load(source(game, 'launcher.yaml'))).thumbnail).toBe(assets.backgrounds.title);
+    expect(config.startScreen.image).toBe(assets.backgrounds.title);
+    expect(config.seo.image).toBe(assets.backgrounds.title);
+    for (const character of Object.values(assets.characters).map(record)) {
+      for (const path of [character.base, ...Object.values(character.emotions ?? {})]) {
+        const file = readFileSync(resolve(root, game, path));
+        expect(file.toString('ascii', 8, 16), path).toBe('WEBPVP8X');
+        expect(file[20] & 0x10, path).toBe(0x10);
+      }
+    }
+    for (const image of Object.values(assets.backgrounds) as string[]) {
+      expect(existsSync(resolve(root, game, image)), image).toBe(true);
+    }
+  });
+
   it.each(['muwon', 'samdocheon', 'suseon'])('keeps %s short and tappable through every chapter', (game) => {
     const config = record(load(source(game, 'config.yaml')));
     expect(config).toMatchObject({ sceneLabels: 'intro', textUnit: 'word', clickToInstant: true });

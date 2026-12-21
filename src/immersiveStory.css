@@ -45,6 +45,25 @@
   inset: var(--marker-top) var(--marker-right) var(--marker-bottom) var(--marker-left);
   pointer-events: none;
 }
+.investigation-inset {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  grid-template: 100% / 100%;
+}
+.investigation-sheet {
+  position: relative;
+  width: min(100cqw, calc(100cqh * var(--investigation-aspect)));
+  aspect-ratio: var(--investigation-aspect);
+  box-shadow: 0 6px 28px #0008, 0 0 0 100vmax #161008ab;
+}
+.investigation-sheet > img {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  outline: 1px solid #fff4;
+}
 .investigation-field {
   --investigation-image-width: max(100vw, calc(100dvh * var(--investigation-aspect)));
   --investigation-image-height: max(100dvh, calc(100vw * var(--investigation-inverse-aspect)));

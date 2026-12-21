@@ -57,7 +57,7 @@ scenes:
       - say: { char: 기찬.sulk, with: [], text: "돌아가신 분 옷인데요." }
       - say: { char: 나, with: [기찬], text: "사진 찍으려고 엄마가 두 번이나 다렸는데 한 번도 못 입은 옷이에요." }
       - say: { channel: action, with: [기찬], text: "기찬에게 어깨가 한 주먹 남는다. 김병도 씨는 이십 년을 과일 상자를 들었다." }
-      - say: { char: 기찬, with: [], text: "어깨가 커요. 이러고 가면 빌려 입은 줄 알아요." }
+      - say: { char: 기찬, with: [], text: "어깨가 이만큼 남잖아요. 면접관도 빌린 거 바로 알아요." }
       - choice:
           key: c4_mend
           desk: { kind: laundry, title: "마지막 수선 · 어깨", notes: ["엄마가 쓰던 미싱이 그대로 남아 있다."] }
@@ -74,17 +74,17 @@ scenes:
   c4_mend_self:
     actions:
       - say: { channel: action, with: [기찬], text: "미싱 앞에 앉는다. 열네 살까진 이 옆에서 숙제를 했다." }
-      - say: { char: 기찬, with: [], text: "할 줄 알아요?" }
-      - say: { char: 나, with: [기찬], text: "실 끼우는 것까지는 알아요. 그다음은 해 봐야 알죠." }
+      - say: { char: 기찬, with: [], text: "잠깐만요. 그거 해 보신 거죠?" }
+      - say: { char: 나, with: [기찬], text: "실은 잘 꿰요. …팔 좀 내려 봐요." }
       - say: { channel: action, with: [기찬], sound: sewing, text: "어깨 솔기를 뜯는다. 가위는 내려놓고 남는 천을 접는다. 발판을 밟는다." }
       - say: { channel: action, with: [기찬], sound: sewing, text: "첫 줄이 비뚤다. 뜯고 다시 박는다. 이번엔 솔기를 따라간다." }
-      - say: { char: 기찬, with: [], text: "안 잘랐네요." }
-      - say: { char: 나, with: [기찬], text: "어깨는 일하면 도로 넓어져요. 그때 내면 되니까요." }
+      - say: { char: 기찬, with: [], text: "그만큼이나 남는데 안 잘라요?" }
+      - say: { char: 나, with: [기찬], text: "기찬 씨 어깨 더 넓어지면요. 그땐 어디서 천 구해요." }
       - say: { channel: action, with: [기찬], sound: hiss, text: "솔기를 다려 입혀 본다. 어깨선이 어깨 끝에 딱 걸린다." }
-      - say: { char: 기찬.soft, with: [], text: "…맞네요." }
+      - say: { char: 기찬.soft, with: [], text: "…저 팔 좀 들어 봐도 돼요?" }
       - set: { g_d: true }
       - add: { money: 20 }
-      - say: { char: 기찬.soft, with: [], text: "인수증 쓸게요. ‘과일 트럭 양복 한 벌, 주기찬 받음.’ 사장님 장부 식으로요." }
+      - say: { char: 기찬.soft, with: [], text: "오, 안 당겨요. 저 이거 받을게요. 인수증 어디 있어요?" }
       - goto: c4_last
 
   c4_mend_gichan:
@@ -140,11 +140,13 @@ scenes:
       - say: { channel: action, with: [기찬], text: "뒷면엔 예상 질문과 답. 스물네 살의 내 글씨다." }
       - say: { channel: record, with: [], text: "지원 동기: 옷을 오래 입게 하는 일을 하고 싶습니다." }
       - say: { channel: thought, with: [기찬], text: "지금 나는 하루에 사백 벌을 보고 버릴 옷을 찍는다." }
-      - say: { channel: action, with: [기찬], text: "감색 정장 바지를 뒤집는다. 안쪽에 3센치 간격으로 접었다 편 자국이 두 줄." }
+      - bg: { id: hem_detail, transition: dissolve, duration: 150, keepCast: true }
+      - say: { channel: action, with: [], text: "감색 바지를 뒤집는다. 접힌 자국이 두 줄이다. 손가락 두 마디쯤 떨어져 있다." }
+      - bg: { id: rack, transition: dissolve, duration: 150, keepCast: true }
       - sticker: { id: c4_hem, image: hem_sticker, x: 50, y: 34, width: "clamp(200px, 30%, 380px)", enter: fadeIn }
-      - say: { char: 기찬, with: [], text: "안 자르고 접은 거예요. 같은 타래로 박았네. 그날 바로 내리셨나 봐요." }
+      - say: { char: 기찬, with: [], text: "이거 보세요. 실이 같죠? 줄였다가 그날 바로 도로 내리셨나 봐요." }
       - clearSticker: { id: c4_hem, leave: fadeOut }
-      - say: { channel: thought, with: [기찬], text: "자르지 않고 접어서 다시 내릴 수 있었다. 입어 볼 사람만 십 년 늦었다." }
+      - say: { channel: thought, with: [기찬], text: "그날 아침에 엄마가 버스까지 따라왔다. 딱 한 번만 입어 보라고." }
       - choice:
           key: c4_try
           desk: { kind: laundry, title: "마지막 꼬리표", notes: ["본인이 와서 입어 봐야 함."] }
@@ -160,12 +162,12 @@ scenes:
     actions:
       - bg: { id: back_room, transition: dissolve, duration: 180 }
       - say: { channel: action, with: [], text: "엄마 거울 앞에서 입는다. 단이 구두 등에 닿는다. 발목은 안 보인다." }
-      - say: { channel: thought, with: [], text: "맞다. 그날 아침에도 맞았을 거다. 나는 입어 보지도 않고 버스를 탔다." }
+      - say: { channel: thought, with: [], text: "엄마, 이거 맞아. …입 밖으로 소리가 났다." }
       - say: { channel: action, with: [], text: "소매에 코를 댄다. 드라이 기름, 다리미 김, 눅눅한 비닐." }
       - bg: { id: shop_inside, transition: dissolve, duration: 180 }
       - char: { id: 기찬, position: right }
-      - say: { char: 기찬.soft, with: [], text: "단은 딱 맞네요. 어깨는 간판 씨가 컸고요. 내 드릴까요? 시접 남아 있을 텐데요." }
-      - say: { char: 나, with: [기찬], text: "아뇨. 이건 이대로 입을게요." }
+      - say: { char: 기찬.soft, with: [], text: "기장은 됐고. 어깨만 좀 낀다. 제가 내 드려요?" }
+      - say: { char: 나, with: [기찬], text: "아뇨. 잠깐만 더 이러고 있을게요." }
       - add: { money: 20 }
       - goto: c4_end
 

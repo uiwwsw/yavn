@@ -41,7 +41,7 @@ async function play(stamps: Record<string, string>, askFirst = false) {
       if (key === 'a3') expect(state.choiceGate.desk?.notes).toMatchObject(['한도윤', '10월 3일', '한도훈입니다.', '어제요. 10월 3일.']);
       if (key === 'a6') expect(state.choiceGate.desk?.notes[3]).toBe('대답 없음');
       const options = state.choiceGate.options.map((option) => option.text);
-      const question = askFirst ? options.find((text) => text.endsWith('다시 묻는다') && !asked.has(`${key}:${text}`)) : undefined;
+      const question = askFirst ? options.find((text) => text !== PASS && text !== DENY && !asked.has(`${key}:${text}`)) : undefined;
       const wanted = question ?? stamps[key];
       if (question) asked.add(`${key}:${question}`);
       const index = options.indexOf(wanted);
@@ -92,7 +92,7 @@ describe('삼도천 3번 창구 day 1', () => {
     expect(state.resolvedEndingId).toBe('clockout');
     expect(state.routeVars.chances).toBe(3);
     expect(state.routeVars.player_name).toBe('하루');
-    // Asking is what exposes the two frauds.
+    expect(seen.some((line) => line.includes('배 내리는 데도 붙이게'))).toBe(false);
     expect(seen).toContain('10월 5일이면 내일인데요.');
     expect(seen).toContain('명부에는 한도윤으로 돼 있는데요.');
     expect(seen).toContain('첫날에 오판이 없어. 재수 없게 잘하네.');
@@ -115,7 +115,8 @@ describe('삼도천 3번 창구 day 1', () => {
 
   it('remembers the two times the rulebook was bent out of kindness', async () => {
     await start();
-    const { state } = await play({ ...correct, a4: DENY, a6: PASS });
+    const { state, seen } = await play({ ...correct, a4: DENY, a6: PASS });
+    expect(seen.some((line) => line.includes('배 내리는 데도 붙이게'))).toBe(true);
     expect(state.resolvedEndingId).toBe('clockout');
     expect(state.routeVars.mercy).toBe(2);
     expect(state.routeVars.chances).toBe(1);

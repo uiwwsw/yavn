@@ -8,6 +8,10 @@
 
 작품 대사를 편집할 때는 [인물·관계·장면 상태 자료](NARRATIVE_CONTEXT.ko.md)를 먼저 읽습니다. `node scripts/narrative-context.mjs --check`로 모든 화자와 관계 참조를 확인하고, `--game`·`--scene`으로 해당 장면의 실제 대사와 조건부 사실을 함께 조회할 수 있습니다.
 
+## 2026-12-21 변경 기록 — 조사 그림 전체 보기
+
+선택지에 `investigation: { width: 760, height: 504, image: shop_inside }`를 쓰면 대화창 위에 조사 그림 전체가 보입니다. `image`는 `assets.backgrounds`의 키입니다. 각 지점의 `at`는 해당 그림에서 가로와 세로를 각각 100으로 본 좌표입니다. 예시는 [수선 첫 장](../public/game-list/suseon/0.yaml)의 `c1_look`입니다. `image`를 생략하면 기존처럼 무대 배경에 번호가 표시됩니다.
+
 ## 2026-12-21 변경 기록 — 첫 대사 전 안내와 어절 단위 진행
 
 - `sceneLabels: intro`는 대화, 선택, 입력을 시작하기 직전에 시각과 장소를 두 줄로 보여 줍니다. 서재의 네 작품과 대본 모드가 이 방식을 씁니다. 기존 YAML의 기본값은 상단 자막입니다.

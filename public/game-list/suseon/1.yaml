@@ -18,7 +18,7 @@ scenes:
       - say: { char: 기찬, with: [], text: "한복은 12만 원에 세모. 양복은 별. 코트는 ‘방’. 치마만 표시가 없어요." }
       - say: { char: 나, with: [기찬], text: "주소가 있는 건 목련빌라 하나네요." }
       - say: { char: 기찬, with: [], text: "걸어서 5분이요. 다른 별명은 저도 몰라요. 손님 얘기는 안 하셔서." }
-      - say: { char: 기찬, with: [], text: "장부 표시는 제가 오늘 밤에 읽어 볼게요. 간판 씨는 사람부터 찾아요." }
+      - say: { char: 기찬, with: [], text: "전 오늘 밤에 이 표시들 풀어 볼게요. 간판 씨는 주인들 좀 찾아봐요." }
       - goto: c2_hub
 
   c2_hub:
@@ -166,9 +166,9 @@ scenes:
       - say: { channel: record, with: [], text: "목련빌라 3층 새댁 — 혼주 한복. 속상해서 안 올 것임. 올 때까지 둔다." }
       - clearSticker: { id: c2_tb, leave: fadeOut }
       - say: { char: 말순, speakerName: "문틈의 여자", with: [], text: "…새댁." }
-      - say: { char: 말순.laugh, speakerName: "문틈의 여자", with: [], text: "워매, 예순둘인디 새댁이여. 94년에 시집와서 이불 빨러 갔제." }
+      - say: { char: 말순.laugh, speakerName: "문틈의 여자", with: [], text: "워매. 나 예순둘이여. 시집오던 해에 이불 한 번 맡겼다고 여태 새댁이여?" }
       - say: { channel: action, with: [말순], text: "웃던 입이 그대로 멈춘다. 걸쇠가 풀린다. 문이 다 열린다." }
-      - say: { char: 말순, speakerName: "문틈의 여자", with: [], text: "들어와. 식혜 있어." }
+      - say: { char: 말순, speakerName: "문틈의 여자", with: [], text: "거기 서 있지 말고. 식혜 한 사발 하고 가." }
       - goto: c2_b_story
 
   c2_b_hang:
@@ -177,7 +177,7 @@ scenes:
       - say: { char: 말순, speakerName: "문틈의 여자", with: [], text: "어이, 세탁소." }
       - say: { char: 말순, speakerName: "문틈의 여자", with: [], text: "…꼬리표에 뭐라고 써 놨냐. 순임이가." }
       - say: { char: 나, with: [말순], text: "‘목련빌라 3층 새댁. 속상해서 안 올 것임. 올 때까지 둔다.’" }
-      - say: { char: 말순.laugh, speakerName: "문틈의 여자", with: [], text: "새댁? 워매, 예순둘인디. 94년에 시집와서 이불 빨러 갔제." }
+      - say: { char: 말순.laugh, speakerName: "문틈의 여자", with: [], text: "새댁은 무슨. 시집오던 해에 이불 들고 간 게 언젠디. 내가 예순둘이여." }
       - say: { channel: action, with: [말순], text: "웃음이 멎는다. 여자가 한복을 품에 안고 턱으로 방을 가리킨다." }
       - say: { char: 말순, speakerName: "문틈의 여자", with: [], text: "올라와. 식혜 있어." }
       - goto: c2_b_story
@@ -186,14 +186,14 @@ scenes:
     title: "301호"
     actions:
       - say: { channel: action, with: [말순], text: "식혜 한 대접. 벽에 액자 자국만 네모나게 하얗다." }
-      - say: { char: 말순, with: [], text: "정말순이여. 니가 간판이구나. 순임이 덕에 니 신발 문수도 안다." }
+      - say: { char: 말순, with: [], text: "나 정말순이여. 넌 간판이지? 느그 엄마한테 니 발 문수까지 다 들었다." }
       - say: { char: 말순, with: [], text: "딸 혼례 한복 맞추다가 순임이가 그래. ‘사위 될 사람 눈이 불안하데.’" }
       - say: { char: 말순, with: [], text: "남의 잔치에 할 소리여? 줄자 던지고 나와 부렀제. 한복은 빌려 입고." }
       - say: { char: 나, with: [말순], text: "그래서 안 찾으러 오신 거예요?" }
-      - say: { char: 말순, with: [], text: "석 달 만에 딸이 짐 싸 왔어야. 니 말이 맞더라, 그 말 하기가 참…" }
-      - say: { char: 말순.cry, with: [], text: "설 쇠고, 보름 쇠고… 그러다 부고가 왔어. 장례식장 문턱도 못 넘었제." }
+      - say: { char: 말순, with: [], text: "딸년이 석 달 만에 짐 싸 들고 왔어야. 순임이한테 뭐라 그래, 내가." }
+      - say: { char: 말순.cry, with: [], text: "설 지나고 가자. 보름만 쇠고 가자. …그랬더니 부고가 오대." }
       - say: { channel: action, with: [말순], text: "꼬리표를 펴던 엄지가 멈춘다. ‘올 때까지 둔다.’" }
-      - say: { char: 말순.cry, with: [], text: "안 올 줄을 알았는갑네. 근디 올 줄도 알았어, 이 여편네는." }
+      - say: { char: 말순.cry, with: [], text: "‘올 때까지.’ 이년아, 니가 먼저 가면 나더러 어쩌라고." }
       - say: { char: 나, with: [말순], text: "반짝이 재킷 맡긴 ‘약국 뒤 키 큰 총각’. 누군지 아세요?" }
       - say: { char: 말순.laugh, with: [], text: "배동철이제! 약국 뒤 셋방 살던 총각. 시방은 그 약국 사위고 주민자치위원장이여." }
       - say: { char: 말순, with: [], text: "구민 노래자랑 인기상 탄 옷이여. 각시가 질색을 혀서 집에 못 들고 가." }
@@ -240,7 +240,7 @@ scenes:
       - char: { id: 동철, position: right, emotion: panic }
       - say: { char: 동철.panic, speakerName: "9번 조끼", with: [], text: "어이! 어이, 거기! 그것 가려! 가리라고!" }
       - say: { channel: action, with: [동철], text: "키 큰 남자가 공을 버리고 나를 구령대 뒤로 끌고 간다." }
-      - say: { char: 동철.panic, speakerName: "9번 조끼", with: [], text: "쉿. 집사람이 수돗가에 있당께. 그걸 여까지 들고 오면 어째!" }
+      - say: { char: 동철.panic, speakerName: "9번 조끼", with: [], text: "쉿, 쉿! 저 수돗가에 우리 각시! 반짝이 좀 가려 봐!" }
       - say: { char: 나, with: [동철], text: "배동철 씨 맞으시죠. 사거리 세탁소예요." }
       - say: { char: 동철, with: [], text: "알어, 알어. 순임 누님 장례식장에서 봤어. 니가 간판이제." }
       - say: { char: 동철, with: [], text: "봉투는. 주머니에 든 것이 있었을 것인디." }
@@ -268,9 +268,9 @@ scenes:
       - say: { channel: action, with: [동철], text: "심을 젖히려던 손이 멈춘다. 이미 한 번 펴진 자국이다." }
       - say: { char: 동철, with: [], text: "…뜯었네." }
       - say: { char: 나, with: [동철], text: "누군지 알아야 해서요." }
-      - say: { char: 동철, with: [], text: "누님은 17년을 안 뜯었어. 내가 달마다 가서 봉투부터 만져 봤응께 알어." }
+      - say: { char: 동철, with: [], text: "봉투 끝에 손톱으로 금을 내 놨었어. 십칠 년 내내 고대로였는디." }
       - say: { channel: action, with: [동철], text: "남자가 조끼에서 만 원짜리 일곱 장을 꺼내 내 손에 놓는다." }
-      - say: { char: 동철, with: [], text: "외상 7만 원. 맞제? 그 옷은 니가 알아서 해라. 나는 그 가게에 볼일 없다." }
+      - say: { char: 동철, with: [], text: "칠만 원. 세 봐라. …옷은 됐다." }
       - say: { channel: action, with: [], text: "남자가 운동장으로 돌아간다. 뛰지 않는다. 재킷은 내 팔에 그대로 걸려 있다." }
       - set: { d_a: true }
       - add: { money: 7 }
@@ -291,10 +291,10 @@ scenes:
   c2_a_good:
     actions:
       - say: { char: 나, with: [동철], text: "‘지가 온다 함.’ 꼬리표에 그렇게 써 있어요. 17년 동안 안 오신 거예요?" }
-      - say: { char: 동철, with: [], text: "안 가긴. 달마다 갔제. 첫 일요일, 공 차고 나서." }
-      - say: { char: 동철, with: [], text: "셔터 밑으로 기어들어가서 그 옷 입고 거울 앞에서 딱 한 소절. 벗고 기어 나와." }
+      - say: { char: 동철, with: [], text: "누가 안 가. 매달 첫 일요일, 공만 차면 거기로 갔어." }
+      - say: { char: 동철, with: [], text: "셔터 요만큼 열고 쏙. 딱 한 소절 부르고 도로 벗어 놓고." }
       - say: { char: 나, with: [동철], text: "17년을요." }
-      - say: { char: 동철, with: [], text: "집에 갖다 놓으면 집사람이 버려. 버리라고 내 손으로 내주지는 못하겄고." }
+      - say: { char: 동철, with: [], text: "집에 들고 가면 각시가 갖다 버릴 거 아녀. …그거 입고 상 탔는디." }
       - say: { char: 동철, with: [], text: "누님이 그래. ‘안 버려. 니가 올 때까지 둬.’ 이백 번은 입었을 것이다." }
       - say: { char: 동철, with: [], text: "외상 열네 번이 그 드라이 값이여. 돈만 내면 동그라미 치고 ‘다음에 줘.’" }
       - say: { char: 나, with: [동철], text: "내일 여섯 시에 가게 비워요. 복구비 200에 간판 철거비 30을 뺀대요." }
@@ -355,9 +355,9 @@ scenes:
       - say: { char: 나, with: [유나], text: "주머니에서 나온 건 봉투에 있어요. 안 열어 봤어요." }
       - say: { channel: action, with: [유나], text: "간호사가 심을 볼펜 끝으로 젖힌다. 빵 쿠폰 한 장, 네 번 접은 종이 한 장." }
       - say: { char: 유나.laugh, with: [], text: "‘교복 치마 허리를 접어 입지 않겠습니다.’ 맨날 걸려서 아예 줄이려고요." }
-      - say: { char: 유나, with: [], text: "절 알아보셨네요. 일 년을 매주 수요일 뵀는데 티도 안 내셨어요." }
+      - say: { char: 유나, with: [], text: "매주 수요일 저랑 빨래 세셨거든요. 교복 얘긴 한 번도 안 하시던데." }
       - say: { channel: action, with: [유나], text: "간호사가 치마를 허리에 대 본다. 치맛단이 무릎 위에서 멈춘다." }
-      - say: { char: 유나, with: [], text: "무릎 위 2센치. 지금 입어도 되는 길이네요. 사장님 자가 맞았어요." }
+      - say: { char: 유나, with: [], text: "딱 무릎 위네. 이 정도면 학생부도 그냥 보내 줬겠다." }
       - set: { g_c: true }
       - add: { money: 20 }
       - goto: c2_c_wed
@@ -365,9 +365,9 @@ scenes:
   c2_c_opened:
     actions:
       - say: { channel: action, with: [유나], text: "간호사가 봉투의 펴진 심을 본다. 웃음이 조금 준다." }
-      - say: { char: 유나, with: [], text: "봉투는 열어 보셨네요. 반성문 읽으셨겠다." }
+      - say: { char: 유나.worried, with: [], text: "…이거 심이 펴졌네요. 그럼 제 반성문도 읽으셨어요?" }
       - say: { char: 나, with: [유나], text: "누군지 알아야 해서요. 죄송합니다." }
-      - say: { char: 유나, with: [], text: "괜찮아요. 18년 전 건데요. 그냥, 사장님은 안 여셨구나 싶어서요." }
+      - say: { char: 유나.worried, with: [], text: "아니에요. 저 그거… 사장님도 읽으신 줄 알았거든요." }
       - say: { channel: action, with: [유나], text: "간호사가 치마를 반으로 접어 서랍에 넣는다. 허리에 대 보지는 않는다." }
       - set: { g_c: true }
       - add: { money: 20 }
@@ -432,9 +432,9 @@ scenes:
       - say: { channel: thought, with: [기찬], text: "주인이 죽은 옷이다. 찾아갈 사람이 없다. 정산서는 이 옷에도 20만 원을 매겼다." }
       - say: { char: 기찬, with: [], text: "사장님 장례 때도 제가 가게를 봤어요. 그래서 간판 씨도 어제 처음 본 거예요." }
       - say: { char: 나, with: [기찬], text: "기찬 씨는 가게 없어지면 뭐 해요." }
-      - say: { char: 기찬, with: [], text: "화요일에 면접 있어요. 물류센터 정규직. 세 번째예요." }
+      - say: { char: 기찬, with: [], text: "화요일에 면접 봐요. 물류센터요. 이번이 세 번째라 길은 알아요." }
       - say: { char: 나, with: [기찬], text: "양복은요." }
-      - say: { char: 기찬, with: [], text: "없어요. 세탁소에서 2년을 일했는데 제 양복은 없네요. 점퍼 입고 가죠 뭐." }
+      - say: { char: 기찬, with: [], text: "제 거요? …옷이 이렇게 많은데 제 건 하나도 없네요." }
       - goto: c2_coat
 
   c2_coat:
@@ -492,7 +492,7 @@ scenes:
       - say: { channel: action, with: [], text: "새벽 한 시. 문 두드리는 소리에 깬다." }
       - bg: { id: shop_night, transition: dissolve, duration: 180 }
       - char: { id: 기찬, position: right }
-      - say: { char: 기찬, with: [], text: "간판 씨. 표시를 다 읽었어요. 이것 좀 봐요." }
+      - say: { char: 기찬, with: [], text: "간판 씨, 잠깐만요. ‘방’이 방앗간 맞죠?" }
       - sticker: { id: c2_ledger_n, image: ledger_sticker, x: 50, y: 34, width: "clamp(220px, 34%, 420px)", enter: fadeIn }
       - say: { char: 기찬, with: [], text: "동그라미는 외상, 별은 공짜, 세모는 싸운 사람. 건물주 아들도 별이에요." }
       - say: { char: 기찬, with: [], text: "‘방앗간 집 코찔찔이.’ 그건 됐고, 이거요. 말일마다 ‘방 25.’" }

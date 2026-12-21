@@ -391,7 +391,7 @@ export type ChoiceAction = {
     key?: string;
     presentation?: 'dialogue' | 'explore' | 'approach';
     /** Place numbered targets over a cover-fitted background and list checked targets below. */
-    investigation?: { width: number; height: number };
+    investigation?: { width: number; height: number; image?: string };
     /** Consecutive activations of one positioned option before it commits. */
     clicks?: number;
     evidence?: string | string[];
@@ -767,7 +767,7 @@ export type InputGateState = {
 export type ChoiceGateState = {
   active: boolean;
   presentation: 'dialogue' | 'explore' | 'approach';
-  investigation?: { width: number; height: number };
+  investigation?: { width: number; height: number; image?: string };
   spatialOptions?: ChoiceOption[];
   clicks?: number;
   approachBaseMood?: MoodState;

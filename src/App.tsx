@@ -390,15 +390,26 @@ function useSeparateSceneMarkers(layoutKey: string) {
 }
 
 function SceneChoiceField({
-  className, layoutKey, style, label, children,
+  className, layoutKey, style, label, image, children,
 }: {
   className: string;
   layoutKey: string;
+  image?: string;
   style: CSSProperties;
   label: string;
   children: ReactNode;
 }) {
   const ref = useSeparateSceneMarkers(layoutKey);
+  if (image) {
+    return (
+      <div className="exploration-field investigation-inset" style={style}>
+        <div ref={ref} className="investigation-sheet" role="group" aria-label={label}>
+          <img src={image} alt="" draggable={false} />
+          {children}
+        </div>
+      </div>
+    );
+  }
   return <div ref={ref} className={className} style={style} role="group" aria-label={label}>{children}</div>;
 }
 
@@ -3877,6 +3888,7 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
 
 
   const investigation = choiceGate.active ? choiceGate.investigation : undefined;
+  const investigationArt = investigation?.image && game?.assets.backgrounds[investigation.image];
   const isApproach = choiceGate.presentation === 'approach';
   const isSpatialChoice = choiceGate.active && (choiceGate.presentation === 'explore' || isApproach);
   const spatialTargets = isSpatialChoice ? (choiceGate.spatialOptions ?? choiceGate.options).flatMap((option, position) => {
@@ -4123,9 +4135,10 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
       {!isDialogHidden && !choiceGate.active && <DialogueActionMarker inset={stickerSafeInset} />}
       {hasSpatialTargets && !isDialogHidden && (
         <SceneChoiceField
+          image={investigationArt ? resolveRuntimeAssetUrl(investigationArt, baseUrl, assetOverrides) : undefined}
           className={`exploration-field${investigation ? ' investigation-field' : ''}`}
           label={t("조사 지점")}
-          layoutKey={`${choiceGate.key}:${spatialTargets.map(({ at }) => `${at.x},${at.y}`).join(';')}:${investigation?.width}:${investigation?.height}`}
+          layoutKey={`${choiceGate.key}:${spatialTargets.map(({ at }) => `${at.x},${at.y}`).join(';')}:${investigation?.width}:${investigation?.height}:${investigationArt}`}
           style={{
             '--exploration-dialog-inset': `${stickerSafeInset}px`,
             ...(investigation && {

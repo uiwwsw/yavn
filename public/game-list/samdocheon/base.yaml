@@ -1,9 +1,10 @@
 assets:
   backgrounds:
-    title: assets/bg/title.svg
-    hall: assets/bg/hall.svg
-    counter: assets/bg/counter.svg
-    counter_night: assets/bg/counter_night.svg
+    waiting: assets/bg/waiting.webp
+    title: assets/bg/title.webp
+    hall: assets/bg/hall.webp
+    counter: assets/bg/counter.webp
+    counter_night: assets/bg/counter_night.webp
     rules_sticker: assets/items/rules.svg
     ledger_bong_sticker: assets/items/ledger_bong.svg
     ledger_cha_sticker: assets/items/ledger_cha.svg
@@ -16,6 +17,7 @@ assets:
     ticket_sticker: assets/items/ticket.svg
   backgroundLabels:
     title: false
+    waiting: "대기실"
     hall: "삼도천 입국 심사대 대기실"
     counter: "3번 창구"
     counter_night: "3번 창구"
@@ -23,93 +25,94 @@ assets:
     나:
       name: "수습 심사관 {{player_name}}"
       placement: offstage
-      base: assets/char/me.svg
+      base: assets/char/me.webp
       defaultDelivery: calm
     육주임:
       name: "2번 창구 육 주임"
       placement: prompt-top
-      base: assets/char/yuk.svg
+      base: assets/char/yuk.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: neutral
       emotions:
-        sigh: assets/char/yuk-sigh.svg
-        grin: assets/char/yuk-grin.svg
+        sigh: assets/char/yuk-sigh.webp
+        grin: assets/char/yuk-grin.webp
     봉달수:
       name: "봉달수"
       placement: prompt-top
-      base: assets/char/bong.svg
+      base: assets/char/bong.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: neutral
       emotions:
-        laugh: assets/char/bong-laugh.svg
+        laugh: assets/char/bong-laugh.webp
     차미경:
       name: "차미경"
       placement: prompt-top
-      base: assets/char/cha.svg
+      base: assets/char/cha.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: neutral
       emotions:
-        caught: assets/char/cha-caught.svg
+        caught: assets/char/cha-caught.webp
     한도훈:
       name: "한도훈"
       placement: prompt-top
-      base: assets/char/han.svg
+      base: assets/char/han.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: neutral
       emotions:
-        caught: assets/char/han-caught.svg
+        caught: assets/char/han-caught.webp
     오복녀:
       name: "오복녀"
       placement: prompt-top
-      base: assets/char/ok.svg
+      base: assets/char/ok.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: calm
       emotions:
-        firm: assets/char/ok-firm.svg
+        firm: assets/char/ok-firm.webp
     마진국:
       name: "마진국"
       placement: prompt-top
-      base: assets/char/ma.svg
+      base: assets/char/ma.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: neutral
       emotions:
-        fume: assets/char/ma-fume.svg
+        fume: assets/char/ma-fume.webp
     초코:
       name: "초코"
       placement: prompt-top
-      base: assets/char/choco.svg
+      base: assets/char/choco.webp
       facing: front
       defaultFraming: portrait
       framings:
-        portrait: { scale: 1, cropBottom: 0.3 }
+        portrait: { scale: 1, cropBottom: 0 }
         full: { scale: 1 }
       defaultDelivery: calm
       emotions:
-        happy: assets/char/choco-happy.svg
+        happy: assets/char/choco-happy.webp
+        sad: assets/char/choco-sad.webp
   music:
     window: assets/music/window.flac
     afterhours: assets/music/afterhours.flac
