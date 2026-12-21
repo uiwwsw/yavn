@@ -8,23 +8,23 @@ scenes:
   ice_vault:
     title: "얼음 사이"
     actions:
-      - bg: { id: seobinggo, transition: fade, duration: 900, place: "9월 25일 밤 · 한강 변 서빙고" }
+      - bg: { id: seobinggo, transition: fade, duration: 180, place: "9월 25일 밤 · 한강 변 서빙고" }
       - music: night_well
       - say:
           channel: record
-          text: "9월 25일 밤. 한강 변 서빙고. 한성부 서리 윤길, 얼음 더미 사이에서 발견."
+          text: "한성부 서리 윤길, 얼음 더미 사이에서 발견."
       - say:
           channel: action
           with: []
           camera: wide
-          text: "입김이 하얗다. 짚 아래 얼음 덩이가 층층이 쌓였고, 왼쪽 더미 하나가 비스듬히 기울었다."
+          text: "입김이 하얗다. 짚 아래 왼쪽 얼음 더미가 기울어 있다."
       - char: { id: 서연, position: left }
       - char: { id: 도원, position: center }
       - char: { id: 막쇠, position: right }
       - say:
           char: 도원.troubled
           with: [서연, 막쇠]
-          text: "얼음지기가 오늘 저녁에 찾았다 하오. 몸이 돌처럼 굳었으니 죽은 지 사흘은 됐다더군."
+          text: "얼음지기가 저녁에 찾았소. 돌처럼 굳었으니 사흘은 됐다더군."
       - say:
           char: 막쇠
           when: { var: makssoe_hurt, op: eq, value: true }
@@ -53,7 +53,7 @@ scenes:
       - say:
           char: 도원.troubled
           with: [서연, 막쇠]
-          text: "그저께 새벽에 한성부 서리가 출납부를 보자고 왔다 하오. 들여보냈는데 나가는 건 못 봤다고."
+          text: "그저께 새벽에 출납부를 보러 왔답디다. 나간 건 못 봤다고."
       - say:
           char: 도원.troubled
           with: [서연, 막쇠]
@@ -78,7 +78,7 @@ scenes:
 
   c4_body:
     actions:
-      - bg: { id: sihyeongdo, transition: dissolve, duration: 620 }
+      - bg: { id: sihyeongdo, transition: dissolve, duration: 180 }
       - music: inquest
       - choice:
           key: c4_body
@@ -113,7 +113,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "옷깃을 풀자 목에 깊은 끈 자국이 드러난다. 몸을 모로 돌려 등에 번진 붉은 얼룩을 누른다."
+          text: "목에 깊은 끈 자국. 몸을 돌려 등에 번진 붉은 얼룩을 누른다."
       - say:
           char: 막쇠
           with: [서연]
@@ -191,16 +191,13 @@ scenes:
       - say:
           channel: action
           with: []
-          continueLabel: "빈칸에 적는다"
           text: "언해를 편다. 둘째 장 시반 옆, 아무것도 없는 빈칸에 붓을 댄다."
       - sticker: { id: c4_first_line, image: eonhae_note_sticker, x: 50, y: 32, width: "clamp(180px, 26%, 340px)", enter: fadeIn, inputLockMs: 600 }
       - say:
           channel: record
-          wait: 1200
           text: "얼음에 든 송장. 시반은 더디 앉는다. 팔다리는 얼어 굳고 턱은 무르다."
       - say:
           channel: record
-          wait: 1200
           text: "손등을 눌러 자국이 남으면 겉만 언 것. 오작인 막쇠가 눌러 봄."
       - say:
           channel: action
@@ -225,7 +222,6 @@ scenes:
       - say:
           char: 막쇠.grin
           with: [서연]
-          wait: 900
           text: "이거하고 같네."
       - clearSticker: { id: c4_first_line, leave: fadeOut }
       - music: inquest
@@ -253,7 +249,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "끝에 한 줄이 덧붙었다. ‘9월 22일 전의감 의관 한명재 빌려 감.’ 이름에 붉은 동그라미."
+          text: "‘9월 22일 전의감 의관 한명재 빌려 감.’ 이름에 붉은 동그라미."
       - say:
           channel: action
           with: []
@@ -326,13 +322,13 @@ scenes:
 
   c4_reason:
     actions:
-      - bg: { id: seobinggo, transition: dissolve, duration: 620, place: "9월 25일 밤 · 한강 변 서빙고" }
+      - bg: { id: seobinggo, transition: dissolve, duration: 180, place: "9월 25일 밤 · 한강 변 서빙고" }
       - char: { id: 서연, position: left }
       - char: { id: 도원, position: center }
       - say:
           char: 서연.think
           with: [도원]
-          text: "목에 끈으로 조른 자국이 있습니다. 등을 대고 누워 있다가 옮겨졌고, 겉만 얼었습니다."
+          text: "목을 졸랐습니다. 바로 눕혔다 옮겼고, 겉만 얼었습니다."
       - say:
           char: 서연
           with: [도원]
@@ -388,7 +384,7 @@ scenes:
       - say:
           channel: action
           with: [도원]
-          text: "도원이 나를 한참 보다가 시장에 그대로 적는다. 추정한 때와 까닭을 함께. 손목의 끈 자국도."
+          text: "도원이 때와 까닭을 시장에 옮긴다. 손목의 끈 자국까지."
       - get: yungil_sijang
       - goto: c4_storeroom_intro
 
@@ -397,7 +393,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "도원이 얼음지기를 앞세워 곳간 문을 연다. 막쇠는 짚이 안쪽으로 끌린 자국이 있다며 등잔을 들고 더미 뒤로 간다."
+          text: "도원이 곳간을 연다. 막쇠가 짚이 끌린 자국을 따라간다."
       - goto: c4_storeroom
 
   c4_storeroom:
@@ -438,7 +434,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "오늘 날짜 아래 '얼음 열 덩이 반출, 약재 보관용'. 받은 사람 이름 대신 붉은 도장."
+          text: "‘오늘 얼음 열 덩이 반출. 약재 보관용.’ 받은 사람 이름 대신 붉은 도장."
       - say:
           channel: action
           with: []
@@ -446,7 +442,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "앞장을 넘겨 본다. 지난달에도, 지지난달에도, 지난여름에도 같은 도장으로 열 덩이씩이다."
+          text: "지난달도 지지난달도, 여름에도 같은 도장에 열 덩이씩."
       - say:
           char: 서연.think
           with: [도원]
@@ -473,7 +469,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "곳간 맨 안쪽 빙실 하나는 전의감이 빌려 쓴다고 얼음지기가 말한다. 자물쇠가 따로 달려 있다."
+          text: "전의감이 빌려 쓴다는 안쪽 빙실에 자물쇠가 따로 달렸다."
       - say:
           channel: action
           with: [도원]
@@ -497,7 +493,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "짚 아래 나무 상자에 감청 주머니가 가득하다. 하나를 열어 환을 쪼갠다. 속이 희다. 석회다."
+          text: "상자에 가득한 감청 주머니. 환을 쪼개니 흰 석회가 나온다."
       - say:
           channel: action
           with: []
@@ -618,10 +614,10 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "어깨로 더미를 민다. 저고리가 얼음에 붙었다 뜯긴다. 얼음 덩이들이 굴러 복면과 나 사이로 쏟아진다."
+          text: "어깨로 민다. 저고리가 뜯기며 얼음이 복면 앞에 쏟아진다."
       - say:
           channel: narration
-          text: "복면은 얼음에 정강이를 맞고 비틀거리다 뒷문으로 달아났다. 왼손의 칼이 바닥에 떨어졌다."
+          text: "얼음에 맞은 사내가 왼손의 칼을 놓치고 뒷문으로 달아났다."
       - branch:
           cases:
             - when: { var: makssoe_hurt, op: eq, value: true }
@@ -639,7 +635,7 @@ scenes:
           text: "불길이 짚을 타고 안쪽으로 번졌다. 복면은 그 틈에 사라졌다."
       - say:
           channel: narration
-          text: "불길을 잡고 돌아오니 막쇠가 얼음에 기대 있었다. 왼쪽 옆구리를 누른 손 사이로 피가 흘렀다."
+          text: "불을 끄고 보니 막쇠가 왼쪽 옆구리를 눌렀다. 손에서 피가 샜다."
       - set: { makssoe_alive: false }
       - goto: c4_farewell
 
@@ -688,14 +684,10 @@ scenes:
       - say:
           channel: action
           with: []
-          wait: 2000
-          unskippable: true
           text: "등잔을 책 바로 옆에 내린다. 막쇠는 제 이름을 한참 본다."
       - say:
           char: 막쇠.hurt
           with: [서연]
-          wait: 2400
-          unskippable: true
           delivery: "whisper"
           text: "손에 힘이 안 들어가네. 아가씨, 우물에서 그 실 보던 때처럼 봐요."
       - say:
@@ -712,14 +704,14 @@ scenes:
           with: [서연]
           delivery: "whisper"
           text: "처음보다 목소리가 커졌네."
-      - wait: 1600
+      - wait: 120
       - say:
           channel: narration
-          text: "오작인의 죽음에는 검관이 나오지 않았다. 그날 밤 {{player_name|은}} 처음으로 제 손으로 시장을 썼다."
+          text: "검관은 오지 않았다. {{player_name|은}} 처음으로 시장을 썼다."
       - say:
           channel: record
           sound: paper
-          text: "시장. 오작인 막쇠. 나이 모름. 왼쪽 옆구리 자상 하나. 깊이 두 치. 검안 의녀 {{player_name}}."
+          text: "오작인 막쇠. 왼쪽 옆구리 자상 두 치. 검안 의녀 {{player_name}}."
       - sticker: { id: c4_slip_kept, image: name_slip_sticker, x: 50, y: 34, width: "clamp(150px, 20%, 260px)", enter: fadeIn, inputLockMs: 300 }
       - say:
           channel: action
@@ -763,13 +755,13 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "한 손으로 상처를 누른 채 다른 손으로 칼을 집는다. 날 너비가 한 치. 탁본과 같다."
+          text: "상처를 누른 채 칼을 집는다. 너비 한 치. 탁본과 같다."
       - goto: c4_seal_owner
 
   c4_seal_owner:
     title: "깨진 도장"
     actions:
-      - bg: { id: hanseongbu_yard, transition: fade, duration: 800, place: "9월 26일 아침 · 한성부 마당" }
+      - bg: { id: hanseongbu_yard, transition: fade, duration: 180, place: "9월 26일 아침 · 한성부 마당" }
       - music: inquest
       - char: { id: 서연, position: left }
       - char: { id: 도원, position: center }
@@ -799,7 +791,7 @@ scenes:
       - say:
           char: 도원.troubled
           with: [서연]
-          text: "저자를 포도청에 넘기면 강치수가 하루면 받아 올 거요. 주인 이름도, 장에 나간 열하나가 어디 갔는지도."
+          text: "강치수라면 하루면 불게 할 거요. 주인도, 열하나가 간 곳도."
       - say:
           char: 도원
           with: [서연]
@@ -807,7 +799,7 @@ scenes:
       - say:
           channel: thought
           with: []
-          text: "덕구 살에 들러붙어 있던 짚이 생각난다. 열하나 중 하나는 내 소매에 있다. 나머지 열은 지금 누군가의 손에 있다."
+          text: "덕구 살에 붙은 짚이 떠오른다. 내겐 한 개. 나머지 열은 어디에?"
       - choice:
           key: c4_servant
           prompt: "하인을 포도청에 넘길까?"
@@ -891,7 +883,7 @@ scenes:
           channel: action
           when: { var: makssoe_alive, op: eq, value: true }
           with: [서연, 도원]
-          text: "막쇠가 옆구리를 싸맨 채 고발장 위로 몸을 숙인다. 한참 들여다보다가 손가락으로 짚는다."
+          text: "막쇠가 옆구리를 싸맨 채 고발장 한 곳을 짚는다."
       - say:
           char: 막쇠.grin
           when: { var: makssoe_alive, op: eq, value: true }

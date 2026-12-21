@@ -34,6 +34,21 @@
 .choice-desk[data-kind=rail] .desk-item::before { content: ''; position: absolute; top: -8px; left: -4px; right: -4px; border-top: 2px solid var(--accent); }
 .choice-desk[data-kind=rail] .desk-item::after { content: ''; width: 7px; height: 7px; border-radius: 100%; background: var(--accent); position: absolute; top: -11px; left: 48%; }
 .choice-desk[data-kind=registry] { --ink:#153934; --paper:#f0f2e6; --accent:#145849; border-left: 5px double var(--accent); }
+/* Keep the testimony and the stamp controls in view together on wide stages. */
+@media (min-width: 900px) {
+  .app .dialog-box.has-choice-gate:has(.choice-desk[data-kind=registry]) {
+    contain: layout;
+    height: auto;
+    min-height: min(338px, var(--dialog-safe-max-height));
+  }
+  .choice-desk[data-kind=registry] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: center;
+  }
+  .choice-desk[data-kind=registry] :is(header, .desk-review) { grid-column: 1 / -1; }
+}
 .choice-desk table { width:100%; margin: 7px 0; border-collapse:collapse; font-size:13px; }
 .choice-desk :is(th,td) { padding:4px 6px; border:1px solid #95a69b; text-align:left; }
 .choice-desk th, .choice-desk td:first-of-type { white-space:nowrap; }

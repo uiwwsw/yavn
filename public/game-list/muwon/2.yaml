@@ -8,17 +8,17 @@ scenes:
   jail_visit:
     title: "포도청 옥"
     actions:
-      - bg: { id: jail, transition: fade, duration: 800 }
-      - place: { text: "9월 23일 · 포도청 남옥", presentation: center }
+      - bg: { id: jail, transition: fade, duration: 180 }
+      - place: { text: "9월 23일 아침 · 포도청 남옥", presentation: center }
       - music: pressure
       - say:
           channel: record
-          text: "9월 23일. 포도청 남옥. 죄인 짐꾼 덕구. 박씨 약방 방화와 살인을 자복함. 처결 9월 26일."
+          text: "짐꾼 덕구. 박씨 약방 방화와 살인을 자복함. 처결 9월 26일."
       - say:
           channel: action
           with: []
           camera: wide
-          text: "창살 너머 짚더미 위에 사내가 모로 누워 있다. 바지 엉덩이 쪽이 검붉게 굳었다."
+          text: "짚 위에 모로 누운 사내. 바지에 피가 검게 굳었다."
       - char: { id: 서연, position: left }
       - char: { id: 덕구, position: center }
       - say:
@@ -76,7 +76,7 @@ scenes:
       - say:
           char: 서연
           with: [덕구]
-          text: "약만 바를 거예요. 아프면 멈출게요. 처음 잡혀 왔을 때 무슨 말을 들었는지 알려 줄래요?"
+          text: "약만 바를게요. 처음 잡혀 왔을 때 뭐라고 하던가요?"
       - say:
           char: 덕구.scared
           with: [서연]
@@ -104,7 +104,7 @@ scenes:
       - say:
           channel: action
           with: [덕구]
-          text: "고약을 펴 바르는 동안 덕구는 오른손으로 창살을 꽉 쥐고 있다. 손바닥 굳은살이 두껍다."
+          text: "창살을 쥔 오른손에 굳은살이 두껍다."
       - char: { id: 강치수, position: right }
       - say:
           char: 강치수.angry
@@ -224,7 +224,7 @@ scenes:
       - say:
           channel: thought
           with: []
-          text: "탁본의 자국은 오른쪽 위에서 왼쪽 아래로 비스듬하다. 마주 보고 왼손으로 그을 때의 방향이다."
+          text: "오른쪽 위에서 왼쪽 아래로. 마주 서서 왼손으로 그은 방향이다."
       - say:
           char: 서연
           with: [덕구]
@@ -232,7 +232,7 @@ scenes:
       - say:
           channel: action
           with: [덕구]
-          text: "덕구가 왼손으로 낫을 잡으려 한다. 손가락이 제대로 오므라들지 않아 낫을 떨어뜨린다."
+          text: "왼손가락이 오므라들지 않는다. 낫이 떨어진다."
       - say:
           char: 덕구.scared
           with: [서연]
@@ -331,7 +331,7 @@ scenes:
 
   c3_silence:
     actions:
-      - bg: { id: hanseongbu_yard, transition: fade, duration: 800, place: "9월 24일 아침 · 한성부 마당" }
+      - bg: { id: hanseongbu_yard, transition: fade, duration: 180, place: "9월 24일 아침 · 한성부 마당" }
       - music: night_well
       - say:
           channel: narration
@@ -357,7 +357,7 @@ scenes:
           char: 막쇠
           with: [서연]
           text: "에이."
-      - bg: { id: hyeminseo, transition: fade, duration: 700, place: "9월 24일 오후 · 혜민서 약재실" }
+      - bg: { id: hyeminseo, transition: fade, duration: 180, place: "9월 24일 오후 · 혜민서 약재실" }
       - say:
           channel: action
           with: []
@@ -370,7 +370,6 @@ scenes:
       - say:
           channel: action
           with: []
-          continueLabel: "주머니를 받아 든다"
           text: "어미 손에 감청 주머니가 쥐여 있다."
       - sticker: { id: c3_deal_pouch, image: fake_pill_sticker, x: 50, y: 34, width: "clamp(150px, 20%, 260px)", enter: fadeIn, inputLockMs: 300 }
       - say:
@@ -387,20 +386,17 @@ scenes:
           with: []
           text: "혜민서 청심원을 물에 개어 점순이 입에 흘려 넣는다."
       - music: null
-      - say: { channel: card, with: [], text: "그날 밤", autoAdvance: 1300 }
+      - place: "9월 24일 밤 · 혜민서 약재실"
       - say:
           channel: action
           with: []
-          continueLabel: "뒷장을 편다"
           text: "언해 맨 뒷장을 처음으로 편다."
       - sticker: { id: c3_margin, image: eonhae_margin_sticker, x: 50, y: 32, width: "clamp(180px, 26%, 340px)", enter: fadeIn, inputLockMs: 600 }
       - say:
           channel: record
-          wait: 1200
-          text: "정조 십사 년 동짓달 열엿새 밤. 아이 둘 업혀 옴. 옆 약방 청심원을 한 환씩 먹였다 함."
+          text: "정조 십사 년 동짓달 열엿새. 옆 약방 청심원을 먹은 아이 둘이 왔다."
       - say:
           channel: record
-          wait: 1200
           text: "주머니는 남빛. 약 냄새 없음. 둘 다 그 밤을 넘기지 못함."
       - say:
           channel: record
@@ -418,8 +414,6 @@ scenes:
       - say:
           channel: action
           with: []
-          wait: 1600
-          unskippable: true
           text: "그 장을 다시 접는다."
       - clearSticker: { id: c3_margin, leave: fadeOut }
       - ending: price_of_silence
@@ -427,7 +421,7 @@ scenes:
   c3_confront_intro:
     title: "대질"
     actions:
-      - bg: { id: hanseongbu_yard, transition: fade, duration: 700, place: "9월 23일 오후 · 한성부 마당" }
+      - bg: { id: hanseongbu_yard, transition: fade, duration: 180, place: "9월 23일 오후 · 한성부 마당" }
       - char: { id: 서연, position: left }
       - char: { id: 도원, position: center }
       - char: { id: 강치수, position: right }
@@ -594,7 +588,7 @@ scenes:
       - say:
           char: 서연
           with: [도원, 강치수]
-          text: "불이 나기 전에 독을 먹은 것으로 보입니다. 덕구에게서 독을 찾았다는 말은 못 들었습니다."
+          text: "불이 나기 전에 독을 먹었습니다. 덕구한테서 독이 나왔습니까?"
       - say:
           char: 강치수.angry
           with: [서연, 도원]
@@ -648,7 +642,7 @@ scenes:
           text: "…증좌로만 말하라 했소."
       - say:
           channel: narration
-          text: "그날 밤 {{player_name|은}} 포도청 여옥에 갇혔다. 덕구의 처결은 예정대로 사흘 뒤였다."
+          text: "그날 밤 의녀는 옥에 갇혔다. 덕구의 처결은 사흘 뒤였다."
       - gameOver:
           title: "증좌 없는 고발"
           message: "도원은 증거로 말하라고 했다. 덕구가 왼손으로 낫을 들어 보이려던 일을 떠올린다."
@@ -659,11 +653,11 @@ scenes:
       - say:
           char: 서연.resolve
           with: [도원, 강치수]
-          text: "덕구는 왼손으로 숟가락도 겨우 든다고 했습니다. 옥에서 낫을 쥐게 했더니 놓치더군요."
+          text: "왼손으론 숟가락도 겨우 든다더니 낫을 쥐자마자 놓쳤습니다."
       - say:
           char: 서연
           with: [도원, 강치수]
-          text: "마주 서서 그었다면 왼손 쪽 방향입니다. 공초에는 어느 손으로 어디를 그었는지조차 없습니다."
+          text: "마주 서서 왼손으로 그은 자국입니다. 공초엔 어느 손인지도 없습니다."
       - say:
           channel: action
           with: [도원]
@@ -671,7 +665,7 @@ scenes:
       - say:
           char: 도원.stern
           with: [서연, 강치수]
-          text: "흉기도 맞지 않고 자복은 매질 끝에 받았소. 덕구가 죽였다는 증좌는 부족하오. 풀어 주시오."
+          text: "매질 끝의 자복이오. 덕구가 죽였다는 증좌는 부족하오. 풀어 주시오."
       - say:
           char: 강치수.angry
           with: [서연, 도원]
@@ -699,7 +693,7 @@ scenes:
   c3_after:
     title: "사라진 서리"
     actions:
-      - bg: { id: hanseongbu_yard, transition: fade, duration: 700, place: "9월 24일 아침 · 한성부 마당" }
+      - bg: { id: hanseongbu_yard, transition: fade, duration: 180, place: "9월 24일 아침 · 한성부 마당" }
       - music: night_well
       - char: { id: 서연, position: left }
       - char: { id: 도원, position: center }
@@ -715,7 +709,7 @@ scenes:
           char: 도원
           when: { var: c1_brother, op: eq, value: true }
           with: [서연]
-          text: "의녀한테 전해 달라 하오. 그날 묶기 전에 제 손등부터 봐 준 사람은 의녀뿐이었다고."
+          text: "제 손등부터 봐 준 사람은 의녀뿐이었다고 전해 달라 하오."
       - say:
           char: 도원.troubled
           with: [서연]
@@ -741,7 +735,7 @@ scenes:
   c3_child:
     title: "점순 어미"
     actions:
-      - bg: { id: hyeminseo, transition: fade, duration: 700, place: "9월 24일 오후 · 혜민서 약재실" }
+      - bg: { id: hyeminseo, transition: fade, duration: 180, place: "9월 24일 오후 · 혜민서 약재실" }
       - music: inquest
       - char: { id: 서연, position: left }
       - say:
@@ -771,9 +765,8 @@ scenes:
       - say:
           channel: action
           with: []
-          continueLabel: "주머니를 받아 든다"
           text: "어미 손에 주머니가 쥐여 있다."
-      - wait: 400
+      - wait: 120
       - say:
           channel: action
           with: []
@@ -806,11 +799,10 @@ scenes:
           channel: action
           with: []
           text: "물에 갠 환을 점순이 입에 조금씩 흘려 넣는다. 작은 손을 쥐고 기다린다."
-      - say: { channel: card, with: [], text: "해 질 녘", autoAdvance: 1300 }
+      - place: "9월 24일 해 질 녘 · 혜민서 약재실"
       - say:
           channel: action
           with: []
-          wait: 1400
           text: "열이 내린다. 점순이 손을 그때까지 쥐고 있다가 놓는다."
       - say:
           channel: action
@@ -877,7 +869,7 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "그런 건 꼭 송장으로 나와. 나오면 또 불려 갈 테니, 책에 시반은 뭐라 적혔나 들어 두려고."
+          text: "또 송장이 나오면 불려 갈 테니 시반 대목이나 들어 두려고."
       - goto: c3_night_read
 
   c3_night_read:
@@ -886,7 +878,6 @@ scenes:
       - say:
           channel: action
           with: []
-          continueLabel: "둘째 장을 읽어 준다"
           text: "언해 둘째 장을 편다. 막쇠가 등잔을 책 가까이 낮춘다."
       - say:
           char: 서연
@@ -915,7 +906,6 @@ scenes:
       - say:
           channel: action
           with: []
-          wait: 900
           text: "붓을 들었다가 내려놓는다. 막쇠는 더 말하지 않는다."
       - clearSticker: { id: c3_book, leave: fadeOut }
       - say:
@@ -930,7 +920,7 @@ scenes:
           char: 막쇠.grin
           with: [서연]
           text: "닭이 늙었더라고."
-      - wait: 700
+      - wait: 120
       - say:
           char: 막쇠
           with: [서연]
@@ -938,13 +928,11 @@ scenes:
       - say:
           channel: action
           with: []
-          continueLabel: "막쇠라고 쓴다"
-          text: "약 싸는 종이 한 장을 편다. 붓에 먹을 찍는다."
+          text: "약 싸는 종이에 두 글자를 쓴다. 막쇠."
       - sticker: { id: c3_name_slip, image: name_slip_sticker, x: 50, y: 34, width: "clamp(150px, 20%, 260px)", enter: fadeIn, inputLockMs: 600 }
       - say:
           channel: action
           with: []
-          wait: 1200
           text: "막쇠가 종이를 등잔 가까이 들었다가, 멀리 들었다가, 다시 가까이 든다."
       - say:
           char: 막쇠
@@ -998,5 +986,5 @@ scenes:
       - mood: off
       - say:
           channel: narration
-          text: "9월 25일 저녁, 서빙고지기가 한성부 문을 두드렸다. 얼음 사이에서 사람이 나왔다고."
+          text: "9월 25일 저녁. 서빙고에서 얼음 사이로 사람이 나왔다고 한다."
       - goto: /3.yaml
