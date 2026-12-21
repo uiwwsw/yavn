@@ -109,8 +109,21 @@ describe('막차 full playthrough', () => {
   const order = (seen: string[], ...needles: string[]) => needles.map((needle) => seen.findIndex((text) => text.includes(needle)));
 
   it('reaches terminus with truth 3, proof true, calls 0 on the best route', async () => {
-    await start();
-    const { state, picked, seen } = await play(best);
+    const intros: string[] = [];
+    const unsubscribe = useVNStore.subscribe(({ placeCaption }, previous) => {
+      if (placeCaption?.centered && placeCaption !== previous.placeCaption) intros.push(placeCaption.text);
+    });
+    const { state, picked, seen } = await start().then(() => play(best)).finally(unsubscribe);
+    const origin = '2024년 11월 14일 23:52\n원주발 막차 승무원실';
+    expect(intros[0]).toBe(origin);
+    expect(intros.filter(text => text === origin)).toHaveLength(3);
+    expect(intros.filter(text => text.includes('00:19'))).toEqual([
+      '2024년 11월 15일 00:19\n솔재역 승강장', '2024년 11월 15일 00:19\n막차 승무원실',
+    ]);
+    expect(intros).toContain('2009년 11월 15일 00:15\n사고 열차 운전실');
+    expect(intros.at(-1)).toBe('2024년 11월 15일 01:40\n강릉역 대합실');
+    expect(intros.every((text, i) => text !== intros[i - 1] && !text.includes('미상'))).toBe(true);
+    expect(seen.slice(0, 4)).toEqual(['승무원 한지오입니다.', '우리 애 하나만 좀 찾아 주세요!', '아이 이름이요?', '한지오요.']);
     expect(state.gameOver, picked.join('\n')).toBeUndefined();
     expect(state.resolvedEndingId, picked.join('\n')).toBe('terminus');
     expect(state.routeVars).toMatchObject({ truth: 3, proof: true, calls: 0 });

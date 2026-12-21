@@ -75,6 +75,8 @@ type VNState = {
   characterMotions: Record<string, CharacterMotionState>;
   placeCaption?: PlaceCaption;
   sceneTime?: string;
+  sceneLocation?: string;
+  lastSceneIntro?: string;
   stickers: Record<string, StickerSlot>;
   characters: Partial<Record<Position, CharacterSlot>>;
   speakerOrder: string[];
@@ -309,6 +311,8 @@ export const useVNStore = create<VNState>((set) => ({
       characterStances: {},
       characterMotions: {},
       placeCaption: undefined,
+      sceneLocation: undefined,
+      lastSceneIntro: undefined,
       sceneTime: game.scenes[game.script[0].scene]?.time,
       effect: undefined,
       mood: undefined,
@@ -511,6 +515,8 @@ export const useVNStore = create<VNState>((set) => ({
       characterStances: {},
       characterMotions: {},
       placeCaption: undefined,
+      sceneLocation: undefined,
+      lastSceneIntro: undefined,
       sceneTime: undefined,
       effect: undefined,
       mood: undefined,

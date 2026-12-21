@@ -1947,8 +1947,13 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
 
   const handleManualAdvance = useCallback(() => {
     const current = useVNStore.getState();
-    if (playbackCovered || startGateLaunchLockRef.current || current.attack || current.placeCaption?.centered) {
+    if (playbackCovered || startGateLaunchLockRef.current || current.attack || (current.placeCaption?.centered && !current.placeCaption.automatic)) {
       queuedManualAdvanceAtRef.current = null;
+      return;
+    }
+    if (current.placeCaption?.centered) {
+      queuedManualAdvanceAtRef.current = null;
+      handleAdvance();
       return;
     }
     const nextTempo = registerManualAdvance();
@@ -4230,8 +4235,13 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
       )}
 
       {placeCaption && (placeCaption.centered || placeCaption.automatic) && (
-        <div className={`place-caption-overlay${placeCaption.automatic ? " is-automatic" : ""}`} key={placeCaption.revision} role="status">
-          <span>{placeCaption.text}</span>
+        <div className={`place-caption-overlay${placeCaption.automatic ? (placeCaption.centered ? " is-intro" : " is-automatic") : ""}`} key={placeCaption.revision} role="status">
+          {placeCaption.centered && placeCaption.automatic ? (
+            <span className="scene-intro">
+              <small>{placeCaption.text.split('\n')[0]}</small>
+              <strong>{placeCaption.text.slice(placeCaption.text.indexOf('\n') + 1)}</strong>
+            </span>
+          ) : <span>{placeCaption.text}</span>}
         </div>
       )}
       <div className="hud">

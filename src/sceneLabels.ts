@@ -25,7 +25,7 @@ export function followingPlace(actions: Action[], index: number): number | undef
 
 export function resolveSceneLabel(
   game: GameData, scene: Pick<Scene, 'time'>, bg: BackgroundDirective, previousTime?: string, legacyText?: string,
-): { text?: string; time?: string } {
+): { text?: string; time?: string; location?: string } {
   const id = backgroundId(bg);
   const metadata = game.assets.backgroundLabels?.[id];
   const definition = typeof metadata === 'string' ? { name: metadata } : metadata || {};
@@ -34,13 +34,15 @@ export function resolveSceneLabel(
   const legacy = legacyText ? captionContext(legacyText) : {};
   const time = typeof override.time === 'string' ? override.time
     : legacy.time ?? previousTime ?? scene.time ?? definition.time;
+  const intro = game.settings.sceneLabels === 'intro';
   const enabled = options === false ? false : options === true || typeof options === 'object'
-    ? true : game.settings.sceneLabels !== false && metadata !== false;
+    ? true : game.settings.sceneLabels !== false && (metadata !== false || (intro && !!legacyText));
   if (!enabled) return { time };
   // Preserve authored punctuation and POV text unless a structured override was supplied.
-  if (legacyText && typeof options !== 'object') return { text: legacyText, time };
+  if (!intro && legacyText && typeof options !== 'object') return { text: legacyText, time };
   const name = override.name === false ? undefined : override.name ?? legacy.name
     ?? definition.name ?? id.replace(/[_-]+/g, ' ');
   const displayTime = override.time === false ? undefined : time ?? '시간 미상';
-  return { text: [displayTime, name].filter(Boolean).join(' · ') || undefined, time };
+  const text = [displayTime, name].filter(Boolean).join(' · ') || undefined;
+  return intro ? { text, time, location: name } : { text, time };
 }

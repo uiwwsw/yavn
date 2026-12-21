@@ -41,6 +41,22 @@ describe('막차', () => {
     });
   });
 
+  it('keeps the opening and each speaker legible without a character sprite', () => {
+    expect(config.data?.data).toMatchObject({ sceneLabels: 'intro', textUnit: 'word' });
+    const names = new Set<string>();
+    for (const chapter of chapterPaths) {
+      for (const line of collectKey(readYaml(chapter), 'say')) {
+        const say = asRecord(line);
+        expect([...String(say.text)].length, String(say.text)).toBeLessThanOrEqual(46);
+        if (!say.speakerName) continue;
+        expect(say.channel).toBe('dialogue');
+        names.add(String(say.speakerName));
+      }
+    }
+    for (const speaker of ['승무원 한지오', '열네 살 지오 · 2009', '4호차 신고자', '엄마 윤경희 · 2009',
+      '윤경희 · 사고 녹음', '전 기관사 백성호', '기관사 백성호 · 2009']) expect(names.has(speaker)).toBe(true);
+  });
+
   it('ships every referenced asset as an original file in the game folder', () => {
     const baseYaml = readYaml('base.yaml');
     const declared = [

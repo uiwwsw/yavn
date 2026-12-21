@@ -179,7 +179,7 @@ describe('screenplay playback', () => {
   });
 
   // Picks by option text in order; stops at an ending, a game over or the chapter's last line.
-  const LAST_LINE = '이번엔 엄마가 어디 있는지부터 묻자.';
+  const LAST_LINE = '교환기에 남은 불은 둘. 이번엔 엄마가 있는 방부터 찾자.';
   async function play(url: string, picks: string[]) {
     void loadGameFromUrl(url);
     await vi.advanceTimersByTimeAsync(3000);
@@ -208,8 +208,7 @@ describe('screenplay playback', () => {
     const original = await play('http://test/game-list/makcha/', picks);
     const scripted = await play('http://test/script/', picks);
     expect(scripted.seen.length).toBeGreaterThan(90);
-    const lines = (seen: string[]) => seen.filter((text) => !/^(11월 14일 23시|00시 19분|00시 42분|00시 51분|23시 52분)/.test(text));
-    expect(lines(scripted.seen)).toEqual(lines(original.seen));
+    expect(scripted.seen).toEqual(original.seen);
     expect(scripted.state.resolvedEndingId).toBe('다음 통화');
     expect(scripted.state.routeVars).toMatchObject({ 통화: 2 });
   }, 60000);

@@ -39,6 +39,7 @@ export type SaveProgress = {
   actionIndex: number;
   backgroundAssetId?: string;
   sceneTime?: string;
+  sceneLocation?: string;
   routeVars: Record<string, RouteVarValue>;
   inventory: InventoryOwnedMap;
   routeHistory: RouteHistoryEntry[];
@@ -103,6 +104,7 @@ export function parseSaveProgress(raw: string | null): SaveProgress | undefined 
       chapterPath?: unknown;
       backgroundAssetId?: unknown;
       sceneTime?: unknown;
+      sceneLocation?: unknown;
       routeVars?: unknown;
       inventory?: unknown;
       routeHistory?: unknown;
@@ -228,6 +230,7 @@ export function parseSaveProgress(raw: string | null): SaveProgress | undefined 
           ? normalizeGotoChapterTarget(parsed.chapterPath) ?? normalizeChapterPathKey(parsed.chapterPath)
           : undefined,
       ...(typeof parsed.sceneTime === 'string' && parsed.sceneTime.trim() ? { sceneTime: parsed.sceneTime } : {}),
+      ...(typeof parsed.sceneLocation === 'string' && parsed.sceneLocation.trim() ? { sceneLocation: parsed.sceneLocation } : {}),
       sceneId: parsed.sceneId,
       actionIndex: parsed.actionIndex,
       backgroundAssetId:

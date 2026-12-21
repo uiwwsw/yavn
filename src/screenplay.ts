@@ -705,6 +705,7 @@ export function compileScreenplay(source: string, options: ScreenplayOptions = {
     textSpeed: 30,
     autoSave: true,
     clickToInstant: true,
+    sceneLabels: 'intro',
     chapters: chapters.length,
     ui: { template: template ?? 'cinematic-noir' },
     ...(header.get('내용 안내') ? { legalNotices: [{ id: 'content-warning', title: '내용 안내', text: header.get('내용 안내') }] } : {}),

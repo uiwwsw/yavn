@@ -52,6 +52,16 @@ describe('dialogue delivery', () => {
     expect(slowStep?.delayMs).toBeGreaterThan(fastStep?.delayMs ?? Number.MAX_SAFE_INTEGER);
   });
 
+  it('keeps complete words, whitespace, and the speaker’s pauses', () => {
+    const text = '  나도  지오야…\n👩‍💻 그래. ';
+    const plan = buildTypingPlan({ text, baseSpeed: 36, words: true });
+    expect(plan.map(s => s.visibleText)).toEqual(['  나도', '  나도  지오야…', '  나도  지오야…\n👩‍💻', text]);
+    expect(plan[0].delayMs).toBe(0);
+    expect(plan[2].delayMs).toBeGreaterThan(plan[1].delayMs);
+    expect(buildTypingPlan({ text, baseSpeed: 18, words: true })[1].delayMs).toBeGreaterThan(plan[1].delayMs);
+    expect(buildTypingPlan({ text: '엄마?', baseSpeed: 30, words: true })).toHaveLength(1);
+  });
+
   it('does not split emoji or composed graphemes', () => {
     const plan = buildTypingPlan({ text: 'A👩‍💻한', baseSpeed: 40 });
 

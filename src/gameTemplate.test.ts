@@ -30,6 +30,7 @@ describe('contributor game starter', () => {
       if (!ending || !('ending' in ending)) throw new Error('Starter route needs an ending');
       expect(config.data.data.endings?.[ending.ending]).toBeDefined();
     }
+    expect(game.settings.sceneLabels).toBe('intro');
     expect(game.assets.backgroundLabels?.hallway).toBe('집 복도');
     expect(opening[0]).toEqual({ bg: 'hallway' });
     expect(game.scenes.opening.time).toBe('오전 8시');
