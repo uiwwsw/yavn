@@ -125,6 +125,8 @@ describe('수선 full playthrough', () => {
     expect(seen.some((text) => text.includes('연우 — 감색 정장'))).toBe(true);
     expect(seen.some((text) => text.includes('삼백오십아홉 줄이에요. 제가 다 셌어요.'))).toBe(true);
     expect(seen.some((text) => text.includes('제가 했는데요.'))).toBe(true);
+    expect(seen.join(' ')).toContain('새벽 한 시에 나 깨운 것도 넣고요');
+    expect(seen.join(' ')).not.toContain('그걸 월세에서 빼기로 했다는 게');
     // Chapter 1 walks the rail in one pass: the tags are read without a second menu or a 'done' button.
     expect(picked.some((line) => line.startsWith('c1_tags='))).toBe(false);
     expect(picked.filter((line) => line.startsWith('c1_look=')).length).toBe(4);
@@ -141,6 +143,12 @@ describe('수선 full playthrough', () => {
     await start();
     const { state, picked, seen } = await play({ ...best, c2_hub: [HUB_ENV, HUB_B, HUB_C, HUB_A], c2_env: [ENV_C] });
     expect(state.resolvedEndingId, picked.join('\n')).toBe('tab');
+    expect(seen.join(' ')).toContain('서유나 씨도 아세요?');
+    expect(seen.join(' ')).not.toContain('‘치마 줄여 달라는 학생’은요');
+    expect(seen.join(' ')).toContain('그걸 월세에서 빼기로 했다는 게');
+    const promise = seen.findIndex((line) => line.includes('다음 달이 순임이'));
+    expect(promise).toBeGreaterThanOrEqual(0);
+    expect(seen.findIndex((line) => line.includes('다음 달에 주신다면서요'))).toBeGreaterThan(promise);
     expect(seen.some((text) => text.includes('350만 원에 삼백을 얹는다. 카드값이 된다.'))).toBe(true);
     expect(state.routeVars).toMatchObject({ money: 350, a_ok: true, b_ok: true, c_ok: false, e_proper: false });
   }, 60000);

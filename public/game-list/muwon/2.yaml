@@ -76,7 +76,7 @@ scenes:
       - say:
           char: 서연
           with: [덕구]
-          text: "약 좀 바를게요. 여기 오자마자 뭘 물었어요?"
+          text: "약 바를게요. 여기 잡혀 와서 맨 처음 들은 말이 뭐였어요?"
       - say:
           char: 덕구.scared
           with: [서연]
@@ -100,7 +100,7 @@ scenes:
       - say:
           channel: thought
           with: []
-          text: "공초에 불 붙인 자리가 적혔는지 판관에게 물어야 한다."
+          text: "불 놓은 자리는 묻지도 않고, 불을 놨다는 말만 받아 적었다."
       - say:
           channel: action
           with: [덕구]
@@ -344,7 +344,7 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "덕구는 지게 지고 장에 나왔습디다. 걷는 건 아직 게걸음이고."
+          text: "덕구 오늘 지게 지고 나왔수. 앉았다 일어설 땐 아직 벽을 짚더구먼."
       - say:
           char: 막쇠
           with: [서연]
@@ -352,11 +352,11 @@ scenes:
       - say:
           char: 서연
           with: [막쇠]
-          text: "…네."
+          text: "어디서요?"
       - say:
           char: 막쇠
           with: [서연]
-          text: "에이."
+          text: "혜민서 코앞이오. 내 눈앞에서 벌써 셋이 사 갔수."
       - bg: { id: hyeminseo, transition: fade, duration: 180, place: "9월 24일 오후 · 혜민서 약재실" }
       - say:
           channel: action
@@ -380,7 +380,7 @@ scenes:
       - say:
           channel: thought
           with: []
-          text: "가져갈 데가 없다."
+          text: "가짜라고 외치면 누가 믿을까. 내 손으로 검안을 접었는데."
       - say:
           channel: action
           with: []

@@ -179,7 +179,7 @@ describe('screenplay playback', () => {
   });
 
   // Picks by option text in order; stops at an ending, a game over or the chapter's last line.
-  const LAST_LINE = '교환기에 남은 불은 둘. 이번엔 엄마가 있는 방부터 찾자.';
+  const LAST_LINE = '불은 이제 둘. 메모지 맨 위에 쓴다. ‘엄마가 있는 문부터.’';
   async function play(url: string, picks: string[]) {
     void loadGameFromUrl(url);
     await vi.advanceTimersByTimeAsync(3000);

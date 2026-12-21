@@ -20,9 +20,9 @@ scenes:
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: 나 지금 스물아홉이야. 엄마보다 다섯 살 어려., with: []}
       - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: 너 지금 옆에 어른 없어?, with: []}
       - say: {channel: action, text: 미란 언니가 문을 연다. 손을 내밀어 언니를 붙잡는다., with: [], sound: knock}
-      - say: {channel: dialogue, speakerName: 승무원 한지오, text: "언니, 4호차에서 백성호 기사님만 모셔 와 줘.", with: []}
+      - say: {channel: dialogue, speakerName: 승무원 한지오, text: "언니, 4호차에 백성호 기사님 계셔. 여기 좀 모셔 와 줘.", with: []}
       - say: {channel: dialogue, speakerName: 선배 오미란, text: 무슨 일인데. 왜 울어?, with: []}
-      - say: {channel: dialogue, speakerName: 승무원 한지오, text: 말하면 오래 걸려. 부탁이야., with: []}
+      - say: {channel: dialogue, speakerName: 승무원 한지오, text: "지난번엔 늦었어. 이번엔 꼭 이분 먼저. 부탁해.", with: []}
       - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: "지오야, 엄마 봐 봐. 아니, 엄마 말 들어 봐. 아까 어디 부딪쳤어?", with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: 눈썹 위에 여섯 바늘. 엄마 말대로 앞머리 내리니까 가려져., with: []}
       - bg: { id: ledger, transition: dissolve, duration: 140 }
@@ -35,22 +35,22 @@ scenes:
     title: 창가 자리
     actions:
       - set: {talked: true}
-      - say: {channel: dialogue, speakerName: 승무원 한지오, text: 자리 바꿔 달라고. 창가 아니면 안 앉는다고. 그래서 엄마가 통로 쪽에 있었잖아., with: []}
-      - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: 아냐. 내가 창가 싫다고 했어., with: []}
+      - say: {channel: dialogue, speakerName: 승무원 한지오, text: "창가에 앉겠다고 내가 우겼잖아. 그래서 엄마 발이 깔린 거잖아.", with: []}
+      - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: "아이고, 저게 아직도. 내가 통로 쪽에 앉겠다고 했다니까.", with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: "엄마, 그건 내가 기억해.", with: []}
       - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: 내가 오줌이 마려워서 그래. 너 앉자마자 엄마 화장실 갔잖아., with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: ……그랬어?, with: []}
       - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: 어. 그리고 넌 돌아오니까 벌써 자고. 창밖은 보지도 않더만., with: []}
-      - say: {channel: action, text: 엄마가 나를 옆으로 밀었다. 맞다. 그때 화장실에 갔다., with: []}
+      - say: {channel: action, text: "맞다. 엄마 가방을 내가 안고 있었다. 화장실 갔다 올 동안 맡아 달랬다.", with: []}
       - goto: zero
   absence:
     title: 비상 연락망
     actions:
-      - say: {channel: dialogue, speakerName: 승무원 한지오, text: 해마다 엄마 직업 쓰라는 거. 모르면 빈칸으로 내랬는데 나는 아는데., with: []}
-      - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: 뭐라고 썼는데., with: []}
+      - say: {channel: dialogue, speakerName: 승무원 한지오, text: "새 학기마다 가정환경조사서 줘. 엄마 직업 쓰는 칸, 난 비워 두래.", with: []}
+      - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: "…그래서 뭐라고 썼어?", with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: 옷 수선. 고등학교 졸업할 때까지 그렇게 썼어., with: []}
-      - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: 그래. 그게 맞지. 그럼 뭐라고 써., with: []}
-      - say: {channel: action, text: "수선집 재봉틀 앞에서 옷핀을 입에 물고 대답할 때도 저랬다. 그래, 그게 맞지.", with: []}
+      - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: "잘 썼네. 네가 맨날 내 가게 와서 실밥 다 쓸었는데 그걸 왜 비워.", with: []}
+      - say: {channel: action, text: "손바닥이 따끔거린다. 빗자루에 감긴 실밥 뽑다가 바늘에 찔리곤 했다.", with: []}
       - goto: zero
   zero:
     title: 같은 선
@@ -59,24 +59,25 @@ scenes:
       - music: rail
       - say: {channel: dialogue, speakerName: 선배 오미란, text: "기사님 오셨어. 이리 들어오세요. 조심, 발밑에 선 있어요.", with: [], sound: radio}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: "기사님, 이 전화로 15년 전의 기사님을 부를 수 있어요.", with: []}
-      - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: 잠깐. 그 전화 뚜껑에 번호 있어요? 세 자리., with: []}
-      - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: 끝에 6만 보여요. 그 앞에 두 자리는 줄이 깊게 나서……., with: []}
-      - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: 내가 열쇠로 표시해 뒀어. 불 나가도 손끝으로 찾게., with: []}
-      - say: {channel: dialogue, speakerName: 승무원 한지오, text: 0번을 길게 누르는 거 맞죠?, with: []}
-      - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: 예. 누른 동안엔 운전실이든 차장실이든 다 들려요. 아가씨가 그걸 어떻게……., with: []}
+      - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: "뒤에 은색 딱지 있어요? 전화기 번호 세 자리 적힌 거.", with: []}
+      - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: "맨 뒤에 6. 앞은 누가 긁어 놨어요. 칼로 그은 것처럼.", with: []}
+      - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: "내가 열쇠로 표시해 뒀어. 불 꺼져도 손으로 더듬어 찾게. 그걸 단 게 나요.", with: []}
+      - say: {channel: dialogue, speakerName: 승무원 한지오, text: "엄마, 맨 아래 0번 보여? 기사님, 길게 누르면 되죠?", with: []}
+      - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: 예. 누르고 있으면 비상 전화가 다 연결돼요. 그걸 어떻게 알았어요?, with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: 기사님한테요. 지난 통화 때요., with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: "엄마, 지금 눌러 줘.", with: [], sound: radio}
       - bg: { id: reply, transition: dissolve, duration: 140 }
-      - place: "2009년 11월 14일 밤 · 사고 열차 운전실"
+      - place: "2009년 11월 15일 00:03 · 사고 열차 운전실"
       - say: {channel: dialogue, speakerName: 기관사 백성호 · 2009, text: 어디서 거는 겁니까? 차장님이세요?, with: []}
       - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: 저 4호차에 갇혔어요. 전화가 이상한 데로 걸려요. 여기 우리 딸이……., with: []}
       - say: {channel: dialogue, speakerName: 열네 살 지오 · 2009, text: 엄마!, with: []}
       - music: null
-      - say: {channel: action, text: 손바닥으로 수화기 구멍을 막는다. 그렇게 원망했던 열네 살짜리가 반가워 죽겠다., with: []}
+      - say: {channel: action, text: "내 울음소리가 저 애한테 갈까 봐 수화기를 틀어막는다.", with: []}
       - say: {with: [], channel: action, when: {var: child, op: eq, value: true}, text: "언니가 말해 준 대로다. ‘아가, 소매 좀 놔 봐.’ 기사님이 몇 번이고 타이른다."}
       - say: {with: [], channel: action, when: {var: child, op: eq, value: false}, text: 저 목소리. 손바닥에 쓴 번호가 지워져서 운전실까지 달려갔던 게 이제야 생각난다.}
       - say: {channel: dialogue, speakerName: 열네 살 지오 · 2009, text: 엄마 나 때문에 못 나왔죠? 내가 이쪽에 앉겠다고 해서., with: []}
-      - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: "에구, 또 그 자리 얘기. 지오야. 수화기 좀 놔 봐. 엄마 금방 갈게.", with: []}
+      - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: "아냐, 엄마가 거기 앉았어. 우리 딸, 잠깐만 아저씨한테 전화 좀 줘 봐.", with: []}
+      - say: { channel: dialogue, speakerName: 열네 살 지오 · 2009, with: [], text: "엄마, 나 그쪽으로 갈래. 나도 유리창으로 다시 들어갈 수 있어." }
       - choice: {key: little, prompt: 저쪽의 내가 울면서 수화기를 꽉 잡고 있다., with: [], options: [{text: 열네 살의 나한테 먼저 말을 건다, goto: myself}, {text: 미란에게 어린 나를 부탁한다, goto: older}]}
   myself:
     title: 내 쪽에서
@@ -86,7 +87,7 @@ scenes:
       - say: {channel: dialogue, speakerName: 열네 살 지오 · 2009, text: ……어떻게 알아요?, with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: 파란 옷 언니가 신발 빌려줄 거야. 그거 신고 사람 좀 불러 줘., with: []}
       - say: {channel: dialogue, speakerName: 열네 살 지오 · 2009, text: 아저씨 오면 전화 끊을 거잖아요., with: []}
-      - say: {channel: dialogue, speakerName: 승무원 한지오, text: 내가 여기 있어. 엄마랑 통화 계속할게. 약속할게., with: []}
+      - say: {channel: dialogue, speakerName: 승무원 한지오, text: "내가 듣고 있을게. 엄마 혼자 전화 들고 있게 안 해. 약속해.", with: []}
       - say: {channel: dialogue, speakerName: 열네 살 지오 · 2009, text: "아줌마, 성함이 어떻게 되세요?", with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: ……나도 한지오야., with: []}
       - say: {channel: dialogue, speakerName: 열네 살 지오 · 2009, text: 거짓말., with: []}
@@ -99,26 +100,26 @@ scenes:
       - say: {channel: action, text: 잠깐 부산하더니 언니가 입을 가린다., with: []}
       - say: {channel: dialogue, speakerName: 선배 오미란, text: "나 저때 저 말 들었어. 내 목소리로, 내 이름 부르는 소리.", with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: 어떻게 했어?, with: []}
-      - say: {channel: dialogue, speakerName: 선배 오미란, text: 한 짝 벗어 줬지. 그때 나도 열아홉이었거든. 무서워서 시키는 대로 했어., with: []}
+      - say: {channel: dialogue, speakerName: 선배 오미란, text: "한 짝 벗어 줬어. 나도 열아홉이었잖아. 누가 시키니까 그제야 발이 떼지더라.", with: []}
       - say: {channel: dialogue, speakerName: 열네 살 지오 · 2009, text: 언니도 한쪽 발로 뛰면 돼요. 내가 손 잡아 줄게요., with: []}
       - goto: tap
   tap:
     title: 찾는 소리
     actions:
       - bg: { id: shift, transition: dissolve, duration: 140 }
-      - place: "2024년 11월 14일 밤 · 막차 승무원실"
+      - place: "2024년 11월 15일 00:03 · 막차 승무원실"
       - music: pressure
-      - say: {channel: dialogue, speakerName: 기관사 백성호 · 2009, text: "여기 연락 왔는데요, 차장님이 4호차는 다 내렸답니다. 혹시 5호차 아니세요?", with: []}
+      - say: {channel: dialogue, speakerName: 기관사 백성호 · 2009, text: "차장님은 4호차에 사람 안 보인다는데요. 혹시 5호차 아니세요?", with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: "틀렸어요! 안에서 신호를 보낼게요. 엄마, 반지 꼈지?", with: []}
       - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: 그거 설거지할 때도 안 빼잖아., with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: 나 학원 끝나고 밤에 집에 오면 대문 어떻게 두드렸어?, with: []}
       - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: "세 번. 두 번 하고, 좀 있다가 한 번.", with: [], sound: door_signal}
+      - say: { channel: thought, with: [], text: "첫 통화가 끊길 때도 두 번, 쉬었다가 한 번. 엄마가 나한테 문을 열어 달랬다." }
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: 그래. 아저씨가 오면 그렇게. 힘 아껴 놔., with: []}
       - get: k_tap
-      - say: {channel: dialogue, speakerName: 기관사 백성호 · 2009, text: 사람 모아 올게요. 0시 15분에 어디로 갈지 알려 주세요., with: []}
-      - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: "이 친구야, 지금부터 가면 되잖아!", with: []}
+      - say: {channel: dialogue, speakerName: 기관사 백성호 · 2009, text: "절단기랑 사람 데려올게요. 0시 15분에 0번 다시 눌러요.", with: []}
+      - say: {channel: dialogue, speakerName: 전 기관사 백성호, text: "야, 성호야! 전기 나가기 전에 장비부터 빼!", with: []}
       - say: {channel: dialogue, speakerName: 기관사 백성호 · 2009, text: ……누구세요?, with: []}
-      - say: {channel: action, text: 기사님이 입을 다물었다. 나는 처음으로 이 방에 있는 사람들의 얼굴을 하나씩 본다., with: [], sound: radio}
-      - place: "2024년 11월 15일 00:03 · 막차 승무원실"
-      - say: {channel: dialogue, speakerName: 승무원 한지오, text: 다시 연결될 때까지 12분. 전원 하차가 거짓이란 증거가 필요해요., with: []}
+      - say: {channel: action, text: "엄마가 0번에서 손을 뗀다. 운전실 소리만 뚝 끊긴다.", with: [], sound: radio}
+      - say: {channel: dialogue, speakerName: 승무원 한지오, text: "엄마, 나 여기 있어. 12분 뒤에 0번 다시 누르자. 그때까지 나랑 있어.", with: []}
       - goto: /4.yaml

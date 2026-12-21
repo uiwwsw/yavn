@@ -678,7 +678,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "책을 펴서 들이댄다. 막쇠가 고개를 젓는다."
+          text: "책을 펴서 눈앞에 바짝 댄다. 막쇠가 고개를 젓는다."
       - say:
           char: 막쇠.hurt
           with: [서연]
@@ -706,7 +706,8 @@ scenes:
           char: 막쇠.hurt
           with: [서연]
           delivery: "whisper"
-          text: "우물가에선 목소리가 요만하더니."
+          text: "첫날엔 귀를 갖다 대도 안 들리더니. 이젠 저쪽 성문까지 들리겠수."
+      - say: { channel: action, with: [], text: "손바닥에 얹힌 무게가 조금씩 늘어난다. 같이 누르던 손이 더는 힘을 주지 않는다." }
       - wait: 120
       - say:
           channel: narration
@@ -754,7 +755,7 @@ scenes:
       - say:
           char: 막쇠
           with: [서연]
-          text: "칼부터 재요. 내 옆구리야 어디 도망가겠수?"
+          text: "칼부터 재 놔요. 내 옆구리야 어디 도망가겠수?"
       - say:
           channel: action
           with: []
@@ -794,15 +795,15 @@ scenes:
       - say:
           char: 도원.troubled
           with: [서연]
-          text: "강치수한테 맡기면 오늘 안에 불 거요. 주인 이름도, 열한 환이 간 곳도."
+          text: "포도청에 넘기면 오늘 안에 알아낼 수 있소. 누가 시켰는지, 약은 어디로 갔는지."
       - say:
           char: 도원
           with: [서연]
-          text: "곤장 열 대면."
+          text: "강치수 말로는 열 대면 된다더군."
       - say:
           channel: thought
           with: []
-          text: "덕구 살에 붙은 짚이 떠오른다. 내겐 한 개. 나머지 열은 어디에?"
+          text: "“아프다고 하면 거길 또 때려요.” 덕구 목소리다. 오늘도 장은 섰을 텐데."
       - choice:
           key: c4_servant
           prompt: "하인을 포도청에 넘길까?"
@@ -820,15 +821,20 @@ scenes:
       - say:
           char: 서연
           with: [도원]
-          text: "저 사람 정강이는 제가 보겠습니다. 곤장은 안 됩니다."
+          text: "곤장은 안 됩니다. 저 사람 정강이부터 좀 보게 해 주세요."
       - say:
           char: 도원.troubled
           with: [서연]
-          text: "그럼 나머지 열은 어떻게 찾을 거요."
+          text: "그럼 장에 풀린 열 환은 어찌할 거요?"
       - say:
           char: 서연
           with: [도원]
-          text: "혜민서에 오는 어미들한테 주머니를 가져오라고 하겠습니다. 장에도 나가 보고요."
+          text: "제가 장에 나가겠습니다. 혜민서에 오는 어미들은 제 얼굴을 압니다."
+      - say: { channel: action, with: [], text: "하인의 정강이에서 피에 굳은 헝겊을 떼려 하자 어깨가 움찔한다." }
+      - say: { char: 서연, with: [], text: "손 뗐어요. 다시 댈 땐 먼저 말할게요." }
+      - say: { channel: dialogue, speakerName: 묶인 하인, with: [], text: "…나한테는 안 물어봅니까?" }
+      - say: { char: 서연, with: [], text: "여쭐 게 많아요. 성함부터요." }
+      - say: { channel: dialogue, speakerName: 묶인 하인, with: [], text: "길상이요. 약은… 그건 못 대요. 누이가 아직 그 집에 있어요." }
       - say:
           channel: action
           with: [도원]
@@ -840,15 +846,16 @@ scenes:
       - say:
           char: 서연
           with: [도원]
-          text: "…넘기십시오. 열이 지금 누구 손에 있는지 알아야 합니다."
+          text: "…넘기십시오. 해 지기 전에 장에서 약을 거둬야 합니다."
       - say:
           char: 도원
           with: [서연]
-          text: "알겠소."
+          text: "포도청으로 데려가라."
       - say:
           channel: action
           with: []
           text: "포졸들이 하인을 끌고 나간다. 하인이 문간에서 한 번 돌아본다."
+      - say: { channel: thought, with: [], text: "약이 어디로 갔는지만 물었다. 이름 한 번 못 물어보고." }
       - goto: c4_accusation
 
   c4_accusation:
@@ -856,7 +863,7 @@ scenes:
       - say:
           char: 서연
           with: [도원]
-          text: "제 이름으로 올릴 수는 없습니까. 나리 이름은 빼고요."
+          text: "나리, 고발장엔 제 이름만 적으시면 안 됩니까?"
       - say:
           char: 도원
           with: [서연]

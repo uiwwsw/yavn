@@ -99,7 +99,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "정작 검안 기록인 시장은 한 줄도 안 썼다. 익사라니, 누가 보고?"
+          text: "시장은 아직 비었다. 시신도 안 보고 누가 벌써 익사라 썼지?"
       - wait: 120
 
   night_call:
@@ -382,7 +382,7 @@ scenes:
           text: "입에 거품이 있었수, 아가씨? 물에 빠져 숨을 못 쉰 흔적부터 봐야지."
       - say:
           channel: thought
-          text: "없었다. 다시 생각하자."
+          text: "손부터 보느라 목을 놓쳤다."
       - goto: c1_reasoning
 
   c1_cause_wrong_self:
@@ -409,7 +409,7 @@ scenes:
       - say:
           char: 도원.troubled
           with: [서연]
-          text: "익사라 쓰면 날 밝기 전에 끝날 일이었소."
+          text: "익사 두 글자면 날 밝기 전에 집에 갈 수 있었는데."
       - say:
           channel: action
           with: [도원]
@@ -435,11 +435,11 @@ scenes:
       - say:
           char: 강치수
           with: [서연, 도원]
-          text: "노름빚 갚는다고 혼수 비단을 팔자다가 저녁에 크게 싸웠답디다."
+          text: "노름빚 갚겠다고 누이 혼숫감을 내다 팔려다 한바탕했답디다."
       - say:
           char: 강치수
           with: [서연, 도원]
-          text: "동네가 다 들었소."
+          text: "건넛집에서도 밥 먹다 뛰어나왔소."
       - say:
           channel: thought
           with: [강치수]
@@ -506,15 +506,15 @@ scenes:
       - say:
           char: 강치수
           with: [서연]
-          text: "…뭐요."
+          text: "그럼 누이는 죽어 가면서 꼭 오라비 살부터 긁어야 하오?"
       - say:
           char: 강치수.angry
           with: [서연, 도원]
-          text: "의녀가 종이 한 장 들고 포도청 일을 가르치려 드네."
+          text: "고작 그걸로 이놈을 놓아주란 말이오?"
       - say:
           char: 도원.stern
           with: [서연, 강치수]
-          text: "이 사람 소매엔 남빛 실도 없소. 포교, 실부터 확인하겠소."
+          text: "포교, 저 소매 좀 당겨 보오. 여기서 남빛 실이 나올 수 있겠소?"
       - set: { c1_brother: true }
       - goto: c1_follow_thread
 
@@ -525,7 +525,7 @@ scenes:
       - say:
           char: 도원.stern
           with: [서연, 강치수]
-          text: "실이 어디서 나왔는지 먼저 알아보겠소. 포교, 오늘은 그 사내를 놓아주시오."
+          text: "손톱에 낀 실부터 알아보겠소. 그동안 그 사내를 놓아주시오."
       - say:
           char: 강치수.angry
           with: [서연, 도원]
@@ -542,11 +542,11 @@ scenes:
       - say:
           char: 막쇠
           with: [서연, 도원]
-          text: "가만. 그 실 좀 봅시다."
+          text: "아가씨. 등잔 이리 좀 줘 보우."
       - say:
           char: 막쇠
           with: [서연, 도원]
-          text: "이 짙은 색은 쪽을 여러 번 들여야 나오는 감청이오."
+          text: "이건 쪽물 한 번 들여선 안 나와요. 대여섯 번은 먹인 감청이오."
       - say:
           char: 막쇠
           with: [서연, 도원]
