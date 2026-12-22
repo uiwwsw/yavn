@@ -122,8 +122,10 @@ scenes:
       - say: { char: 기찬, with: [], text: "전화기에 있어요. 근데 찍고 그대로 읽으시면 안 돼요." }
       - say: { char: 나, with: [기찬], text: "설마 거기도…" }
       - say: { char: 기찬, with: [], text: "제가 한번 받으면서 “네, 바지 선생님” 해 갖고… 아, 웃지 마세요." }
+      - say: { char: 나, with: [기찬], text: "그럼 여기서 찾아보면 되겠네요." }
+      - say: { char: 기찬, with: [], text: "요즘 옷은요. 저 레일에 있는 건 걸면 자꾸 없는 번호래요." }
       - say: { channel: action, with: [기찬], text: "줄마다 옆에 표시가 있다. 동그라미, 별, 세모. ‘방’이라는 글자도 있다." }
-      - say: { char: 기찬, with: [], text: "동그라미 친 건 돈 못 받은 거예요. 저도 그거 하나 알아요." }
+      - say: { char: 기찬, with: [], text: "동그라미는 아직 받을 돈이에요. 저도 그거 하나 알아요." }
       - say: { channel: thought, with: [], text: "동그라미가 한두 개가 아니다. 한 장에 열 개씩이다." }
       - goto: c1_look_next
 
@@ -292,7 +294,7 @@ scenes:
       - say: { char: 기찬.sulk, with: [], text: "…아까 그 사람 말 듣고요?" }
       - say: { char: 나, with: [기찬], text: "아니요. 여기 오기 전에요." }
       - say: { char: 기찬.sulk, with: [], text: "그럼 아까 옷은 뭐 하러 하나씩 다 보셨어요?" }
-      - say: { char: 나, with: [기찬], text: "저 장례비 카드로 긁었거든요. 저거 다 버려야 백이십이라도 나와요." }
+      - say: { char: 나, with: [기찬], text: "장례비가 다음 주에 빠져요. 저거 다 버리면 백이십은 나오잖아요." }
       - say: { char: 기찬, with: [], text: "알아요. 저도 들었어요. 근데 찾아가도 똑같이 이십이잖아요." }
       - say: { char: 나, with: [기찬], text: "그럼 이거요. ‘약국 뒤 키 큰 총각’. 약국 뒤에 지금 주차장밖에 없는데." }
       - say: { char: 기찬, with: [], text: "그게, 안에 사진이 한 장…" }

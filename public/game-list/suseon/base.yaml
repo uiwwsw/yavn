@@ -148,6 +148,9 @@ assets:
 state:
   player_name: "한솔"
   money: 0
+  cash: 0
+  asked_son: false
+  rent_ok: false
   called_mom: false
   traced_sign: false
   c1_rack: false

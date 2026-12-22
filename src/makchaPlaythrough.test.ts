@@ -144,8 +144,19 @@ describe('막차 full playthrough', () => {
     expect(state.resolvedEndingId).toBe('terminus');
     const words = seen.join(' ');
     expect(words).toContain('나랑 그거 먹었잖아');
-    expect(words).toContain('그건 지우지 마');
+    expect(seen.join(' ')).toMatch(/태우야. 나 좀 봐.*자네 손으로 열어 봤나.*손잡이는 잡았어요/);
+    const [read, answer] = order(seen, '언니가 열여덟 번째 줄', '그건 지우지 마');
+    expect(read).toBeGreaterThan(-1);
+    expect(answer).toBeGreaterThan(read);
     expect(words).not.toContain('그날 녹음이 남아 있었어?');
+  }, 60000);
+
+  it('keeps the recording out of the call when Miran speaks first', async () => {
+    await start();
+    const { state, seen } = await play({ ...best, response: '미란이 적은 진술' });
+    expect(state.resolvedEndingId).toBe('saved_one');
+    expect(seen.join(' ')).toContain('언니 목소리는 남았다');
+    expect(seen.join(' ')).not.toContain('수화기에 대고 튼 차장');
   }, 60000);
 
   it('gets got_off when stepping off at platform', async () => {
@@ -274,8 +285,12 @@ describe('막차 full playthrough', () => {
 
   it('reaches terminus with signal=hold (전화 놓지 말고 내 목소리만 들어)', async () => {
     await start();
-    const { state } = await play({ ...best, signal: '“전화 놓지 말고 내 목소리만 들어.”' });
+    const { state, seen } = await play({ ...best, signal: '“전화 놓지 말고 내 목소리만 들어.”' });
     expect(state.resolvedEndingId).toBe('terminus');
+    const [pair, child, last] = order(seen, '똑, 똑. 금속', '우리 집은 한 번 더', '그 소리 사이로');
+    expect(pair).toBeGreaterThan(-1);
+    expect(child).toBeGreaterThan(pair);
+    expect(last).toBeGreaterThan(child);
   }, 60000);
 
   it('reaches endless with again=miss (식당 쪽으로 다시 가 보라고 한다)', async () => {
@@ -286,8 +301,9 @@ describe('막차 full playthrough', () => {
       little: '미란에게 어린 나를 부탁한다',
       again: '식당 쪽으로 다시 가 보라고 한다',
     };
-    const { state, picked } = await play(route);
+    const { state, picked, seen } = await play(route);
     expect(state.resolvedEndingId, picked.join('\n')).toBe('endless');
+    expect(seen.join(' ')).not.toContain('그 소리 사이로');
   }, 60000);
 
   it.each([
@@ -350,6 +366,7 @@ describe('막차 full playthrough', () => {
     });
     expect(picked.some(text => text.startsWith('again='))).toBe(true);
     expect(seen.join(' ')).toContain('두 번 하고, 좀 있다가 한 번');
+    expect(seen.join(' ')).toContain('그 소리 사이로');
     expect(state.resolvedEndingId).toBe('terminus');
   }, 60000);
 });

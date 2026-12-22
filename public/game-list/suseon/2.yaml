@@ -69,7 +69,7 @@ scenes:
   c3_coat:
     actions:
       - say: { channel: action, with: [만복], text: "코트 소매를 만지던 노인이 꼬리표를 눈에서 멀리 떼어 읽는다." }
-      - say: { char: 만복.clear, with: [], text: "이거 봐라. 방앗간 문 닫은 지가 삼십 년인디." }
+      - say: { char: 만복.clear, with: [], text: "이거 봐라. 방앗간 문 닫은 지가 언젠디." }
       - say: { char: 만복.clear, with: [], text: "내가 괜히 찾으러 간다고 그래 갖고… 이걸 너까지 오게 했네." }
       - say: { char: "나", with: ["만복"], text: "저, 어르신. 이거 말고도 여쭤보러 온 게 있어요." }
       - say: { char: "나", with: ["만복"], text: "저희가 월세를 여섯 달 동안 반밖에 안 냈다고 해서요." }
@@ -219,8 +219,24 @@ scenes:
               goto: c3_son_soft
             - text: "‘방앗간 집 코찔찔이’가 누구냐고 묻는다"
               goto: c3_son_nick
+            - text: "아버님 안주머니에 든 봉투 얘기를 한다"
+              when:
+                all:
+                  - { var: env_e, op: eq, value: false }
+                  - { var: e_proper, op: eq, value: false }
+              goto: c3_son_book
             - text: "목례만 하고 지나간다"
               goto: c3_son_pass
+
+  c3_son_book:
+    actions:
+      - set: { asked_son: true }
+      - say: { char: 나, with: [현수], text: "코트 안주머니에 수첩이 있어요. 월세 받은 날 적어 두신 거 없나 여쭤봐 주실래요?" }
+      - say: { char: 현수, with: [], text: "초록색이요? 요만한 농협 거?" }
+      - say: { char: 나, with: [현수], text: "봉투에 넣어 두셨어요. 제가 열어 보긴 좀 그래서…" }
+      - say: { char: 현수, with: [], text: "아, 그거 찾는다고 저번에 집을 다 뒤졌는데." }
+      - say: { channel: action, with: [현수], text: "현수가 귤 봉지를 무릎 사이에 끼우고 손바닥에 ‘수첩’이라고 쓴다." }
+      - goto: c3_back
 
   c3_son_soft:
     actions:
@@ -278,5 +294,5 @@ scenes:
               - { var: env_e, op: eq, value: true }
               - { var: e_proper, op: eq, value: false }
           text: "복도에서 수첩을 바로 못 내밀었다. 뜯은 걸 뭐라고 설명하지. 저녁엔 말해야 한다."
-      - say: { channel: thought, with: [], when: { all: [ { var: env_e, op: eq, value: false }, { var: e_proper, op: eq, value: false } ] }, text: "가방은 비었다. 코트 한 벌 값은 돌아왔고, 월세 150만 원은 그대로다." }
+      - say: { channel: thought, with: [], when: { all: [ { var: env_e, op: eq, value: false }, { var: e_proper, op: eq, value: false } ] }, text: "가방은 비었다. 코트값 이십. 월세 백오십은 아직 모른다." }
       - goto: /3.yaml

@@ -1,0 +1,178 @@
+schemaVersion: 1
+gameId: samdocheon
+authorOnlyFacts:
+  - 창구 안 수습은 한 번에 하루씩 얻는다. 맨 끝 번호표와 빈 사망일은 퇴근 전까지 보이지 않는다.
+  - 규칙대로 심사해도 보호자를 남길 수 있다. 오복녀가 원하는 것은 옆자리다.
+arc:
+  premise: 사망일을 기억하지 못하는 수습이 다른 이들의 사망일을 심사한다.
+  question: 누군가를 기다려 주려면 꼭 도장을 잘못 찍어야 할까.
+  기: {start: d1_open, summary: 내 표를 빼앗기고 남의 표에 도장을 찍는다.}
+  승: {start: a2, summary: 하루 일찍 온 엄마와 형 대신 온 동생을 집으로 돌려보낼 수 있다.}
+  전: {start: a4, summary: 반려를 사정하는 할머니의 빈자리에 개가 찾아온다.}
+  결: {start: d1_waiting, summary: 누구와 누가 같이 남는지 보고 내 번호표를 돌려받는다.}
+chapters:
+  0:
+    title: 첫 출근
+    beat: 기승전결
+    tells: 이름과 날짜 두 칸을 대조하는 사이에 여섯 손님이 기다리는 사람을 알아간다.
+    turn: 개에게 사유를 설명하는 동안 보호자는 남아도 된다.
+    carries: 하루를 번 수습에게 육 주임은 내일 자기 자리 벨도 부탁한다.
+characters:
+  나:
+    name: 수습
+    assetIds: ["나"]
+    speakerNames: ["수습 심사관"]
+    role: "3번 창구 신입"
+    desire: "오늘 살아서 나간다"
+    fear: "줄 끝의 물"
+    contradiction: "제 날짜도 모르고 남의 날짜를 확인한다"
+    dailyLife: "볼펜 끝을 문다"
+    voice: "짧은 존댓말 뒤에 제 사정이 샌다"
+  육:
+    name: 육 주임
+    assetIds: ["육주임"]
+    speakerNames: ["육 주임"]
+    role: "옆 창구 선임"
+    desire: "신입을 내일도 본다"
+    fear: "도장 탓에 사람이 잘못 건넌다"
+    contradiction: "입으로 핀잔을 주고 몸으로 문을 막는다"
+    dailyLife: "여분 장화를 빌려줬다"
+    voice: "손님에겐 존댓말로 수습한다"
+  봉:
+    name: 봉달수
+    assetIds: ["봉달수"]
+    role: "첫 손님"
+    desire: "아내 배낭을 멘다"
+    fear: "또 업혀 가는 일"
+    contradiction: "대장인데 짐은 아내가 들었다"
+    dailyLife: "해 뜰 때 산을 탄다"
+    voice: "무릎 자랑부터 한다"
+  차:
+    name: 차미경
+    assetIds: ["차미경"]
+    role: "하루 일찍 왔다"
+    desire: "다섯 시에 아이를 만난다"
+    fear: "남은 하루를 또 회의로 보낸다"
+    contradiction: "자기가 잡은 약속을 못 깬다"
+    dailyLife: "김 대리와 통화한다"
+    voice: "일정을 시간 순으로 읊다 아이 앞에서 끊긴다"
+  훈:
+    name: 한도훈
+    assetIds: ["한도훈"]
+    role: "살아 있는 동생"
+    desire: "줄 서기 힘든 형을 돕는다"
+    fear: "엄마가 또 걱정한다"
+    contradiction: "제 이름을 말하고 형의 날짜를 댄다"
+    dailyLife: "급식판을 두 개씩 든다"
+    voice: "둘러대다가 형한텐 따진다"
+  윤:
+    name: 한도윤
+    speakerNames: ["한도윤", "한도윤 · 자판기 뒤"]
+    role: "명부에 오른 형"
+    desire: "동생을 돌려보낸다"
+    fear: "혼자 줄을 서는 일"
+    contradiction: "뒤에 숨었다가 동생의 후드를 잡는다"
+    dailyLife: "동생에게 줄을 부탁한다"
+    voice: "동생 말을 자꾸 정정한다"
+  복:
+    name: 오복녀
+    assetIds: ["오복녀"]
+    speakerNames: ["오복녀"]
+    role: "늦게 올 남편을 기다린다"
+    desire: "옆자리를 남긴다"
+    fear: "남편이 길을 잃는다"
+    contradiction: "부탁한 하루가 너무 짧다"
+    dailyLife: "남편 왼편에서 말한다"
+    voice: "손부터 움직이고 이유는 나중에 댄다"
+  마:
+    name: 마진국
+    assetIds: ["마진국"]
+    role: "다섯째 손님"
+    desire: "회장으로 불린다"
+    fear: "아무도 뒤에 없다"
+    contradiction: "가방도 못 내려놓고 남의 의자를 고친다"
+    dailyLife: "버디를 자랑한다"
+    voice: "명령이 짧고 직함은 길다"
+  초:
+    name: 초코
+    assetIds: ["초코"]
+    role: "여섯째 손님"
+    desire: "식구들과 걷는다"
+    fear: "뒤에 누군가 남는다"
+    contradiction: "누가 불러도 돌아본다"
+    dailyLife: "세 걸음마다 뒤돌아본다"
+    voice: "신발 끈과 꼬리로 재촉한다"
+relationships:
+  - id: desk
+    participants: [나, 육]
+    history: 아침에 펜을 빌렸다
+    friction: 내 번호표를 돌려주지 않는다
+    perspectives:
+      나: { seesOtherAs: "답을 아는 사람", address: "주임님" }
+      육: { seesOtherAs: "첫날 자기 모습", address: "신입" }
+  - id: twins
+    participants: [훈, 윤]
+    history: 학교부터 줄을 대신 섰다
+    friction: 죽음까지 대신할 순 없다
+    perspectives:
+      훈: { seesOtherAs: "챙겨야 하는 형", address: "형" }
+      윤: { seesOtherAs: "먼저 돌려보낼 동생", address: "야" }
+  - id: walk
+    participants: [복, 초]
+    history: 함께 남편을 이끌었다
+    friction: 둘의 도장이 다를 수 있다
+    perspectives:
+      복: { seesOtherAs: "영감을 데려올 길잡이", address: "초코야" }
+      초: { seesOtherAs: "산책 줄을 쥔 식구", address: "신발 끈" }
+scenes:
+  0/d1_seat:
+    participants: [나, 육]
+    relations: [desk]
+    before: 내 번호표는 서랍에 있다
+    exchange: 규정 설명 도중 물에 잠긴 사람 얘기를 꺼낸다
+    avoid: 날짜가 빈 표를 보이지 않는다
+    gesture: 볼펜의 잇자국
+  0/a3_deny:
+    participants: [훈, 윤]
+    relations: [twins]
+    before: 동생이 먼저 왔다
+    exchange: 형이 자기 이름을 직접 말한다
+    avoid: 죽은 사람이 전화를 받은 것으로 만들지 않는다
+    gesture: 형이 후드를 펴 준다
+    branches:
+      - when: { var: a3_d, op: eq, value: true }
+        fact: 동생이 엄마의 전화를 언급했다
+  0/a5:
+    participants: [마, 복]
+    relations: []
+    before: 앞사람 의자가 기운다
+    exchange: 가방을 받아 줄 사람이 없다
+    avoid: 주인공이 이미 괸 의자를 또 고치지 않는다
+    gesture: 명함을 접어 발로 밀어 넣는다
+    branches:
+      - when: { var: mercy, op: eq, value: 0 }
+        fact: 할머니가 통과해 신입은 의자를 고치지 않았다
+  0/a6_pair:
+    participants: [복, 초, 나, 육]
+    relations: [walk, desk]
+    before: 할머니가 산책 줄을 꺼냈다
+    exchange: 날짜 대신 보호자를 묻는다
+    avoid: 규정을 바꾸지 않는다
+    gesture: 줄이 느슨해진다
+  0/d1_guardian:
+    participants: [복, 초, 나, 육]
+    relations: [walk, desk]
+    before: 할머니 통과와 개 반려
+    exchange: 육 주임이 동석을 허락한다
+    avoid: 두 자리를 청한 적이 없으면 왼쪽 귀 얘기를 앞세우지 않는다
+    gesture: 할머니가 의자를 바꾼다
+    branches:
+      - when: { var: a4_n, op: eq, value: true }
+        fact: 남편 왼쪽에 앉아야 한다고 했다
+  0/d1_report:
+    participants: [나, 육]
+    relations: [desk]
+    before: 도장을 여섯 번 찍었다
+    exchange: 표를 읽고 출근 시간을 묻는다
+    avoid: 주임이 수습의 생사를 설명하지 않는다
+    gesture: 잇자국에 앞니가 맞는다

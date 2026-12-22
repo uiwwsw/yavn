@@ -143,6 +143,37 @@ describe('수선 full playthrough', () => {
     expect(state.resolvedEndingId).toBe('scrapped');
   }, 60000);
 
+  it('can recover the rent without opening the coat or waking Manbok', async () => {
+    await start();
+    const { state, seen } = await play({
+      ...best,
+      c2_hub: [HUB_B, HUB_A, '오늘은 그만 다닌다'],
+      c3_son: '아버님 안주머니에 든 봉투 얘기를 한다',
+    });
+    expect(state.resolvedEndingId).toBe('claimed');
+    expect(state.routeVars).toMatchObject({ asked_son: true, e_proper: false, env_e: false, rent_ok: true, money: 500 });
+    expect(seen.join(' ')).toContain('초록색이요?');
+    expect(seen.join(' ')).toMatch(/발목이 이만큼.*청바지 입고.*단을 한 번 내렸네요/);
+    expect(seen.join(' ')).toContain('아버지가 먼저 꺼내');
+    expect(seen.join(' ')).toContain('제가 병원 가서');
+    expect(seen.join(' ')).not.toContain('그걸 월세에서 빼기로');
+  }, 60000);
+
+  it('recognizes earlier deliveries and keeps collected cash out of the transfer', async () => {
+    await start();
+    const { state, seen } = await play({
+      ...best, c1_env: '봉투를 뜯는다', c2_hub: [HUB_A, HUB_ENV, HUB_C, HUB_B], c2_env: [ENV_C],
+    });
+    const words = seen.join(' ');
+    expect(state.routeVars).toMatchObject({ cash: 7, money: 137 });
+    expect(words).toContain('외상값 7만 원까지 합쳐 137만 원');
+    expect(words).toContain('아까 운동장에서');
+    expect(words).toContain('그때 그 치마 받아');
+    expect(words).not.toContain('오늘 달못초 가 봐');
+    expect(words).toContain('화요일에 문자해도 돼요?');
+    expect(words).not.toContain('운동화 벗어!');
+  }, 60000);
+
   it('loses the rent line when the skirt envelope was opened, and the savings club covers it', async () => {
     await start();
     const { state, picked, seen } = await play({ ...best, c2_hub: [HUB_ENV, HUB_B, HUB_C, HUB_A], c2_env: [ENV_C] });
@@ -154,6 +185,8 @@ describe('수선 full playthrough', () => {
     expect(promise).toBeGreaterThanOrEqual(0);
     expect(seen.findIndex((line) => line.includes('다음 달에 주신다면서요'))).toBeGreaterThan(promise);
     expect(seen.some((text) => text.includes('350만 원에 삼백을 얹는다. 카드값이 된다.'))).toBe(true);
+    expect(seen.join(' ')).toContain('이번엔 바로 답할게요.');
+    expect(seen.join(' ')).toContain('오늘 것도 재고');
     expect(state.routeVars).toMatchObject({ money: 350, a_ok: true, b_ok: true, c_ok: false, e_proper: false });
   }, 60000);
 
@@ -213,6 +246,6 @@ describe('수선 full playthrough', () => {
       c4_try: '입지 않고 커버째 들고 간다',
     });
     expect(state.resolvedEndingId, picked.join('\n')).toBe('empty');
-    expect(state.routeVars).toMatchObject({ money: 79, a_ok: false, b_ok: false, c_ok: false, g_d: false });
+    expect(state.routeVars).toMatchObject({ money: 79, cash: 19, a_ok: false, b_ok: false, c_ok: false, g_d: false });
   }, 60000);
 });

@@ -147,6 +147,8 @@ assets:
     clack: assets/sfx/clack.wav
     knock: assets/sfx/knock.wav
     door_signal: assets/sfx/door_signal.wav
+    door_pair: assets/sfx/door_pair.wav
+    door_last: assets/sfx/door_last.wav
     radio: assets/sfx/radio.wav
     note: assets/sfx/note.wav
     alarm: assets/sfx/alarm.wav
@@ -170,6 +172,9 @@ state:
   d_log: false
   d_photo: false
   d_witness: false
+  used_voice: false
+  used_tape: false
+  used_direct: false
   proof: false
   rescue_ok: false
 

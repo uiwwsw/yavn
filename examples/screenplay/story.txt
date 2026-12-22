@@ -205,8 +205,10 @@
 ```yaml
 - say: { channel: action, with: [], text: "운전실 호출을 또 누른다. 이번에도 우리 기사님 목소리다." }
 - say: { channel: dialogue, speakerName: 기관사 차재훈 · 무전, with: [], text: "지오 씨, 나예요. 관제도 지금 고리굴에 열차 없대요." }
-- say: { channel: dialogue, speakerName: 승무원 한지오, with: [], text: "그럼 저쪽에선 어떻게 걸었는데요? 여보세요? 저기요!" }
-- say: { channel: action, with: [], text: "솔재에 닿을 때까지 스물세 번. 나중엔 기사님도 그냥 한숨만 쉰다." }
+- say: { channel: dialogue, speakerName: 승무원 한지오, with: [], text: "그럼 저쪽에선 어떻게 걸었는데요? 사 호차 맞다니까요!" }
+- say: { channel: action, with: [], text: "솔재까지 스물세 번. 나중엔 누르자마자 “지오 씨, 물은요?”부터 물으신다." }
+- say: { channel: dialogue, speakerName: 기관사 차재훈 · 무전, with: [], text: "지오 씨. 지금은 전시 칸 문 좀 닫아 줘요. 다들 거기로 몰려요." }
+- say: { channel: dialogue, speakerName: 선배 오미란, with: [], text: "내가 갈게요. 두 분 찾으면 바로 데리고 올게요." }
 ```
 [솔재역 · 2024년 11월 15일 00:19]
 ```yaml
@@ -273,7 +275,7 @@
 - say: { channel: dialogue, speakerName: 엄마 윤경희 · 2009, with: [], text: "아가씨? 누구 오셨어요? 나 발이 아까부터 감각이 없는데…" }
 - say: { channel: dialogue, speakerName: 당시 차장 강태우, with: [], text: "잠깐, 어디서 나는 소리야? 오 승무원, 이거 어디서 틀어?" }
 - say: { channel: dialogue, speakerName: 승무원 한지오, with: [], text: "여기로 와서 직접 들으세요. 제발요." }
-- say: { channel: action, with: [], text: "무전기 너머로 두 사람의 발소리가 급해진다." }
+- say: { channel: action, with: [], text: "무전기 너머로 남자 둘이 다툰다. “못 가겠으면 왜 따라왔어!”" }
 ```
 → relay_out
 
@@ -282,14 +284,17 @@
 - say: { channel: action, with: [], text: "무전이 끊긴다. 수화기 너머로 쇠가 덜컹거린다. 한 번, 두 번." }
 - say: { channel: dialogue, speakerName: 엄마 윤경희 · 2009, with: [], text: "아가씨. 나 열아홉 번째 얘기 했어요?" }
 - say: { channel: dialogue, speakerName: 승무원 한지오, with: [], text: "…아뇨. 저 듣고 있어요." }
+- say: { channel: action, with: [], text: "언니가 이번엔 맨 뒤 칸에서 무전을 보낸다. 누가 거기까지 뛰어갔다고." }
+- say: { channel: dialogue, speakerName: 선배 오미란, with: [], text: "지오야, 차장님이 자꾸 피하셔. 기사님부터 모시고 갈게." }
+- say: { channel: dialogue, speakerName: 승무원 한지오, with: [], text: "기사님 먼저 보내 줘. 엄마가 자꾸 춥대. 언니, 빨리." }
 ```
 [승무원실]
 스무 번째 얘기를 받아 적다 여백에 두 이름을 적었다. 백성호. 강태우.
 [승무원실 · 2024년 11월 15일 00:42]
-문 앞에 선 두 남자가 서로 먼저 들어가라고 비켜 선다.
+기사님이 문턱을 넘는다. 차장님은 한쪽 소매를 언니한테 잡힌 채다.
 미란: 기사님, 여기 앉으세요. 지오야, 이쪽이 그때 차장님이셔. 강태우 차장님.
 백성호: …이거 저쪽에서 듣고 있어요?
-지오: 네. 지금도 듣고 계세요. 물이 허리까지 찼대요.
+지오: 네. 지금도 듣고 계세요. 물이 자꾸 찬대요.
 기사님이 내게서 수화기를 빼 간다. 엄지 자국이 하얗게 남는다.
 백성호: 이상하네. 4호차에서 걸면 내 자리로 오는데. …운전실?
 [승무원실]

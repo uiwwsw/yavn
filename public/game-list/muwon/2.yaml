@@ -197,6 +197,8 @@ scenes:
           char: 강치수
           with: [서연]
           text: "저놈 지게에 꽂힌 걸 내가 뽑았단 말이오."
+      - say: { char: 서연, with: [강치수], text: "덕구가 손에 들고 있었다던데요?" }
+      - say: { char: 강치수, with: [서연], text: "지게는 누가 졌는데. 내가 졌소?" }
       - say:
           char: 서연
           with: [강치수]
@@ -631,7 +633,7 @@ scenes:
           prompt: "자백을 뒤집을 마지막 한 가지는?"
           char: 강치수
           options:
-            - text: "포교가 주머니 얘기를 먼저 꺼냈다고 밝힌다"
+            - text: "포교도 범인과 한패라고 지목한다"
               saveText: "포교가 범인과 한패라고 외친다"
               goto: c3_accuse_chisu
             - text: "덕구의 손"
@@ -655,7 +657,7 @@ scenes:
       - say:
           char: 서연.shock
           with: [강치수, 도원]
-          text: "그보다 나리, 포교 나리께서 제게 약주머니 일은 덮자고 하셨습니다. 옥문 밖에서…"
+          text: "포교 나리도 한패입니다. 제게 약주머니 일은 덮자고 하셨어요. 아까 옥문 밖에서…"
       - say:
           char: 강치수.angry
           with: [서연, 도원]
@@ -796,7 +798,7 @@ scenes:
   c3_pouch_0:
     actions:
       - say: { char: 서연, with: [], text: "그저께 보여 주시려던 거요. 그때도 이런 주머니였어요?" }
-      - say: { channel: dialogue, speakerName: 점순 어미, with: [서연], text: "예. 그때도 안에 가루가 이렇게 묻어 있었어요. 원래 이런가 싶어서요." }
+      - say: { channel: dialogue, speakerName: 점순 어미, with: [서연], text: "아뇨. 그건 무명이고요. 이번엔 비단이라고 돈을 더 달라대요." }
       - goto: c3_pouch_out
 
   c3_pouch_1:
@@ -816,7 +818,7 @@ scenes:
       - say:
           channel: action
           with: []
-          text: "감청 비단이다. 바늘땀이 촘촘하다. 분이의 저고리 안섶에서 본 땀이다."
+          text: "감청 비단에 세 땀, 다시 뒤로 한 땀. 분이의 저고리 안섶에서 본 바느질이다."
       - say:
           channel: action
           with: []
