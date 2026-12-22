@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Block personal work notes in public content and recognizable credentials in tracked changes."""
 import argparse
+import json
 import os
 from pathlib import PurePosixPath
 import re
@@ -47,6 +48,39 @@ def git(*args):
     return subprocess.check_output(["git", *args], text=True, encoding="utf-8", errors="replace")
 
 
+def showcase_errors(text):
+    """Apply MOVV copy limits to the version being committed, using JS string length."""
+    try:
+        data = json.loads(text)
+    except ValueError:
+        return ["showcase-invalid-json"]
+    if not isinstance(data, dict):
+        return ["showcase-invalid-object"]
+    if data.get("visibility") != "public":
+        return []
+    errors = []
+
+    def check(field, value, limit):
+        if not isinstance(value, str) or not value.strip():
+            errors.append(f"showcase-{field}-invalid")
+        elif len(value.encode("utf-16-le", errors="surrogatepass")) // 2 > limit:
+            errors.append(f"showcase-{field}-max-{limit}")
+
+    for key, limit in (("summary", 60), ("description", 400)):
+        if key in data:
+            check(key, data[key], limit)
+    items = data.get("features", [])
+    if not isinstance(items, list) or ("features" in data and not 1 <= len(items) <= 10):
+        errors.append("showcase-features-count-1-10")
+    else:
+        for i, value in enumerate(items, 1):
+            check(f"feature-{i}", value, 50)
+    page = data.get("page", {})
+    if isinstance(page, dict) and "problem" in page:
+        check("page-problem", page["problem"], 40)
+    return errors
+
+
 def scan(base=None, head="HEAD", staged=False, all_tracked=False):
     args = ["diff", "--no-ext-diff", "--no-color", "--unified=0", "--diff-filter=ACMR"]
     args += ["--cached"] if staged else [base, head]
@@ -54,6 +88,9 @@ def scan(base=None, head="HEAD", staged=False, all_tracked=False):
     text_paths = set(git("grep", "--cached", "-I", "-l", "-z", "-e", "").split("\0")) if all_tracked else None
     findings = []
     for path in filter(None, names):
+        if path == ".workspace/showcase.json":
+            revision = "" if staged or all_tracked else head
+            findings.extend((path, 1, rule) for rule in showcase_errors(git("show", revision + ":" + path)))
         if sensitive_file(path):
             findings.append((path, 1, "private-file"))
         if all_tracked:
@@ -108,6 +145,8 @@ def main():
     findings = scan(base, args.head, args.staged, args.all_tracked)
     for path, line, rule in findings:
         message = f"Commit hygiene violation ({rule}); remove private content or rewrite as reader-facing product facts. Matched content withheld."
+        if rule.startswith("showcase-"):
+            message = f"MOVV copy check failed ({rule}). Correct the indicated field before publishing."
         if os.environ.get("GITHUB_ACTIONS") == "true":
             print(f"::error file={escape(path, True)},line={line},title=Public documentation review::{escape(message)}")
         else:
