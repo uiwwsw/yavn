@@ -1,0 +1,213 @@
+schemaVersion: 1
+gameId: suseon
+authorOnlyFacts:
+  - 현수의 질문은 받은 돈과 받아야 할 돈이 달라서 나온다. 월세 약속은 아버지와 순임 둘만 했다.
+  - 손님 이름을 적지 않는 집에서 이름이 적힌 옷 한 벌은 마지막에 나온다.
+arc:
+  premise: 엄마의 세탁소를 정리하러 온 자식이 일요일까지 옷 여섯 벌의 주인을 찾는다.
+  question: 닫을 가게에 왜 한 번 더 사람을 들여야 할까.
+  기: {chapters: [0], summary: 버리면 돈이 되는 옷에 엄마가 남긴 별명이 붙어 있다.}
+  승: {chapters: [1, 2], summary: 봉투를 먼저 여는 쪽과 물어보는 쪽이 서로 다른 손님을 만난다.}
+  전: {chapters: [3], summary: 남의 양복 어깨를 고치고 나서야 엄마가 다시 내린 바짓단을 본다.}
+  결: {chapters: [4], summary: 정산서에서 지운 줄과 돌아온 사람을 세고 열쇠를 넘긴다.}
+chapters:
+  0: {title: 보관 기한, beat: 기, tells: 장례비 380만 원이 급하다., turn: 버려도 찾아가도 한 벌에 이십이다., carries: 봉투와 여섯 별명}
+  1: {title: 별명, beat: 승, tells: 주머니 물건을 보지 않고 누군지 찾는다., turn: 기찬이 매달 같은 액수를 발견한다., carries: 방 25와 코트}
+  2: {title: 주머니에서 나온 것, beat: 승, tells: 코트를 주인에게 입혀 드린다., turn: 수첩을 누가 볼지 정해진다., carries: 복도에서 현수에게 건넨 말}
+  3: {title: 마지막 꼬리표, beat: 전, tells: 면접에 입을 옷이 없는 기찬을 본다., turn: 엄마가 자기 바지도 이미 고쳐 뒀다., carries: 내 이름이 적힌 꼬리표}
+  4: {title: 셔터, beat: 결, tells: 돌아온 사람들과 정산한다., turn: 남겨 갈 옷과 챙길 것을 가른다., carries: 셔터를 끝까지 닫는 버릇}
+characters:
+  나:
+    name: 세탁소집 자식
+    assetIds: ["나"]
+    role: "십 년 만에 돌아온 상주"
+    desire: "결제일을 넘긴다"
+    fear: "엄마 손을 닮은 자신을 발견한다"
+    contradiction: "남의 옷을 버리는 일로 먹고산다"
+    dailyLife: "반품 센터에서 옷을 가른다"
+    voice: "비용을 말할 때 빠르고 엄마 얘기는 끝을 흐린다"
+  순임:
+    name: 순임
+    role: "세탁소 주인"
+    desire: "옷을 다시 입혀 본다"
+    fear: "미처 맞춰 보지 못한 옷이 남는다"
+    contradiction: "외상을 적되 독촉하지 않는다"
+    dailyLife: "별명으로 맡긴 이를 적는다"
+    voice: "꼬리표의 짧은 메모와 남들의 인용으로만 남는다"
+  기찬:
+    name: 주기찬
+    assetIds: ["기찬"]
+    role: "가게에 남은 알바생"
+    desire: "제 손으로 한 벌을 끝낸다"
+    fear: "사장님을 두고 신고가 늦었다"
+    contradiction: "떠날 준비를 하면서도 주말 근무를 자청한다"
+    dailyLife: "주름과 코드를 정리한다"
+    voice: "질문 뒤에 수당과 시간을 꼭 붙인다"
+  현수:
+    name: 오현수
+    assetIds: ["현수"]
+    role: "건물주 아들"
+    desire: "병원비에 쓸 돈을 정리한다"
+    fear: "아버지 약속을 모른다"
+    contradiction: "숫자는 따져도 자기 별명은 지우고 싶다"
+    dailyLife: "병실에 귤을 가져간다"
+    voice: "하나씩 근거를 물으며 존댓말을 지킨다"
+  만복:
+    name: 오만복
+    assetIds: ["만복"]
+    role: "방앗간 영감"
+    desire: "코트를 입는다"
+    fear: "남이 자기 대신 셈한다"
+    contradiction: "날짜는 흐려져도 다림질 선을 알아본다"
+    dailyLife: "콩고물에 실밥이 섞일까 걱정한다"
+    voice: "방앗간과 떡을 지금 일로 말한다"
+  말순:
+    name: 정말순
+    assetIds: ["말순"]
+    role: "목련빌라 새댁"
+    desire: "친구가 남긴 말을 듣는다"
+    fear: "딸 혼사로 다툰 날이 마지막이 된다"
+    contradiction: "문은 잠가도 식혜는 더 따른다"
+    dailyLife: "계를 맡는다"
+    voice: "별명을 듣자 동네 사정이 줄줄 나온다"
+  동철:
+    name: 배동철
+    assetIds: ["동철"]
+    role: "약국 뒤 키 큰 총각"
+    desire: "한 곡 더 부른다"
+    fear: "아내에게 반짝이를 들킨다"
+    contradiction: "사람을 이끄는 위원장이 셔터 밑으로 숨는다"
+    dailyLife: "매달 첫 일요일에 노래한다"
+    voice: "명령하다가 아내 쪽을 기웃거린다"
+  유나:
+    name: 서유나
+    assetIds: ["유나"]
+    role: "교복 치마 주인"
+    desire: "반성문을 남에게 안 보인다"
+    fear: "남의 얘기가 된다"
+    contradiction: "치마 얘기를 하다 서류 얘기엔 선을 긋는다"
+    dailyLife: "수요일 인수 대장을 쓴다"
+    voice: "치수에 놀랐다가 면회 시간으로 돌아온다"
+  병도:
+    name: 김병도
+    role: "과일 트럭 주인"
+    desire: "기찬이 양복을 입고 면접에 간다"
+    fear: "또 점퍼로 면접을 본다"
+    contradiction: "영정 사진을 예약해 놓고 다음 면접을 기약한다"
+    dailyLife: "기찬을 차에 태워 줬다"
+    voice: "기찬이 흉내 내는 말로만 듣는다"
+  수거:
+    name: 헌옷 매입처
+    speakerNames: ["새로고침 자원"]
+    role: "트럭 기사"
+    desire: "동선을 맞춘다"
+    fear: "빈차로 간다"
+    contradiction: "급한 사정과 무관하게 무게로 셈한다"
+    dailyLife: "저울을 쓴다"
+    voice: "시간과 단가만 묻는다"
+  카드:
+    name: 카드 결제 알림
+    speakerNames: ["달못카드"]
+    role: "자동 안내"
+    desire: "결제 예정액을 알린다"
+    fear: "해당 없음"
+    contradiction: "장례를 숫자로 표시한다"
+    dailyLife: "결제일을 고지한다"
+    voice: "한 줄 알림"
+relationships:
+  - id: shop
+    participants: [나, 기찬]
+    history: 문자에 답하지 않았다
+    friction: 처분해야 할 옷과 찾아 주고 싶은 옷이 같다
+    perspectives:
+      나: { seesOtherAs: "엄마의 마지막을 본 사람", address: "기찬 씨" }
+      기찬: { seesOtherAs: "메시지를 읽고도 말이 없는 서울", address: "저기요" }
+  - id: hem
+    participants: [나, 순임]
+    history: 감색 바지 때문에 다퉜다
+    friction: 십 년간 입어 보지 않았다
+    perspectives:
+      나: { seesOtherAs: "다시 줄여 달랄 수 없는 사람", address: "엄마" }
+      순임: { seesOtherAs: "직접 입혀 봐야 할 손님", address: "우리 애" }
+  - id: coat
+    participants: [현수, 만복]
+    history: 아들이 통장을 넘겨받았다
+    friction: 기록 밖 약속을 모른다
+    perspectives:
+      현수: { seesOtherAs: "병원비를 감당해 드릴 아버지", address: "아버지" }
+      만복: { seesOtherAs: "내 글씨를 아는 아들", address: "현수" }
+  - id: friends
+    participants: [말순, 순임]
+    history: 혼주 한복 가봉 때 다퉜다
+    friction: 먼저 전화하기가 어려웠다
+    perspectives:
+      말순: { seesOtherAs: "딸 사정을 먼저 본 친구", address: "순임이" }
+      순임: { seesOtherAs: "다시 찾아올 손님", address: "새댁" }
+  - id: interview
+    participants: [기찬, 병도]
+    history: 면접에 데려다줬다
+    friction: 약속을 지켜 볼 사람이 없다
+    perspectives:
+      기찬: { seesOtherAs: "잠바를 기억한 어른", address: "아저씨" }
+      병도: { seesOtherAs: "내 양복을 입을 아이", address: "너" }
+scenes:
+  0/c1_iron_scene:
+    participants: [나, 기찬]
+    relations: [shop]
+    before: 방석 아래 다리미 자국이 있다
+    exchange: 기찬은 신고가 늦었다고 한다
+    avoid: 기찬에게 사인을 단정하지 않는다
+    gesture: 발로 방석을 더 민다
+  1/c2_call_out:
+    participants: [나, 말순, 순임]
+    relations: [friends]
+    before: 둘이 혼주 한복 얘기를 끝냈다
+    exchange: 누굴 먼저 찾아갔는지에 맞춰 안부를 묻는다
+    avoid: 이미 다녀온 곳에 또 보내지 않는다
+    gesture: 식혜를 내려놓는다
+    branches:
+      - when: { var: d_a, op: eq, value: true }
+        fact: 이미 운동장에 갔다
+      - when: { var: d_c, op: eq, value: true }
+        fact: 이미 치마를 돌려줬다
+  2/c3_son_book:
+    participants: [나, 현수, 만복]
+    relations: [coat]
+    before: 열 시 면회 때 봉투를 놓고 나왔다
+    exchange: 아들에게 위치만 알려 준다
+    avoid: 수첩의 약속을 먼저 말하지 않는다
+    gesture: 현수가 손바닥에 메모한다
+  3/c4_suit:
+    participants: [나, 기찬, 병도]
+    relations: [shop, interview]
+    before: 면접을 앞두고 있다
+    exchange: 누가 고칠지 정한다
+    avoid: 양복을 버렸으면 다음 장에서 기찬의 인수 서명이 없어야 한다
+    gesture: 어깨 한쪽이 남는다
+  3/c4_turn:
+    participants: [나, 기찬, 순임]
+    relations: [shop, hem]
+    before: 마지막 꼬리표를 뒤집었다
+    exchange: 바짓단의 두 자국을 보고 버스까지 뛰어온 엄마를 떠올린다
+    avoid: 기찬이 먼저 발목 얘기를 꺼내지 않는다
+    gesture: 접은 자국을 만진다
+  4/c5_sum:
+    participants: [나, 기찬, 현수]
+    relations: [shop]
+    before: 남은 옷을 셌다
+    exchange: 보증금과 외상값을 나누고 열쇠를 넘긴다
+    avoid: 현수는 이미 받은 현금까지 보내지 않는다
+    gesture: 아들 별명 위를 긁는다
+    branches:
+      - when: { var: rent_ok, op: eq, value: true }
+        fact: 월세를 확인해 수요일 빨래도 아들이 맡는다
+  4/c5_close:
+    participants: [나, 기찬]
+    relations: [shop]
+    before: 열쇠를 넘겼다
+    exchange: 근무표에 새벽 한 시를 더한다
+    avoid: 면접 연락은 양복을 받은 경로에서만 약속한다
+    gesture: 코드를 둥글게 감는다
+    branches:
+      - when: { var: g_d, op: eq, value: true }
+        fact: 검정 양복을 기찬이 받았다

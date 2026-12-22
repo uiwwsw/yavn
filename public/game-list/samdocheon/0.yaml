@@ -14,7 +14,7 @@ scenes:
       - say: { channel: action, with: [], text: "전광판에 ‘대기 4,912명’. 줄 끝이 강물에 잠겨 있다." }
       - say: { channel: thought, with: [], text: "나도 저기 줄 서 있었는데. 왜 창구 안에 있지?" }
       - char: { id: 육주임, position: right }
-      - say: { char: 육주임, speakerName: "옆 창구 주임", with: [], text: "거기 명찰 단 사람! 종 좀 꺼요. 아까부터 삼 번만 울리잖아." }
+      - say: { char: 육주임, speakerName: "옆 창구 주임", with: [], text: "거기 명찰 단 사람! 벨 좀 꺼요. 아까부터 삼 번만 울리잖아." }
       - say: { char: 나, with: [육주임], text: "저요? 저도 번호표 뽑았는데요. 여기 죽어서 오는 데 맞죠?" }
       - say: { char: 육주임, speakerName: "옆 창구 주임", with: [], text: "맞아. 잠깐, 자넨 그거 어디서 났어?" }
       - say: { channel: action, with: [육주임], text: "구두 밑에서 번호표를 빼내자마자 주임이 낚아챈다. 맨 위 서랍이 탁 닫힌다." }
@@ -44,7 +44,7 @@ scenes:
       - say: { char: 나, with: [육주임], text: "저기 장화 신고 계신 분 뒤요? 저분 무릎까지 물이 차는데요?" }
       - say: { char: 육주임.grin, with: [], text: "응. 저거 내 장화야. 여분 없어." }
       - clearSticker: { id: rules, leave: fadeOut }
-      - say: { with: ["육주임"], text: "주임이 손을 뻗어 벨을 끈다. 그새 누가 또 누른다.", channel: "action" }
+      - say: { with: ["육주임"], text: "주임이 벨을 끈다. 내 손에 쥐여 준 볼펜 끝에 잇자국이 두 줄 나 있다.", channel: "action" }
       - goto: a1
 
   a1:
@@ -89,7 +89,7 @@ scenes:
       - set: { a1_n: true }
       - say: { char: 봉달수, with: [], text: "봉 대장! 근데 집사람은 꼬박꼬박 “대장님, 배낭 주시죠” 그래." }
       - say: { char: "나", with: ["봉달수"], text: "두 분이 같이 다니셨어요?" }
-      - say: { char: "봉달수", with: [], text: "내 무릎이 이 모양이니께. 집사람이 늘 두 개를 멨어." }
+      - say: { char: "봉달수", with: [], text: "말이 대장이지. 오르막만 나오면 그 양반 등에 배낭이 두 개여." }
       - goto: a1_menu
 
   a1_d:
@@ -108,7 +108,7 @@ scenes:
       - say: { char: 봉달수.laugh, with: [], text: "저쪽에도 산이 좀 있나? 너무 험한 거 말고." }
       - say: { char: 나, with: [봉달수], text: "글쎄요. 근데 어르신, 그거 놓고 가세요? 지팡이." }
       - say: { char: 봉달수, with: [], text: "아, 그건 있어야지. 집사람 오면 이거 쥐여 주고 배낭은 내가 멜 거야." }
-      - say: { channel: action, with: [], text: "노인이 지팡이를 거꾸로 쥐고 간다. 뾰족한 끝이 자꾸 하늘로 솟는다." }
+      - say: { channel: action, with: [], text: "노인이 빈손으로 계단을 두 칸씩 오른다. 지팡이는 배낭에 꽂았다." }
       - clearSticker: { id: stamp1, leave: fadeOut }
       - clearSticker: { id: doc1, leave: fadeOut }
       - goto: a2
@@ -176,7 +176,7 @@ scenes:
     actions:
       - set: { a2_n: true }
       - say: { char: 차미경, with: [], when: { var: a2_d, op: eq, value: false }, text: "여기 문자에 ‘미리 준비하세요’라고… 미리 오란 소리 아니에요?" }
-      - say: { char: 차미경, with: [], when: { var: a2_d, op: eq, value: true }, text: "저는 그냥… 오늘 서류만 미리 내고 가면 내일 아침엔 덜 바쁠 줄 알았어요." }
+      - say: { char: 차미경, with: [], when: { var: a2_d, op: eq, value: true }, text: "오늘 서류만 미리 내고 내일은 바로 배 타면 되잖아요. …그것도 안 돼요?" }
       - goto: a2_menu
 
   a2_d:
@@ -185,10 +185,10 @@ scenes:
       - set: { a2_d: true }
       - say: { char: 나, with: [차미경], text: "10월 5일이면 내일인데요." }
       - say: { char: 차미경.caught, with: [], text: "네. 내일 아침 일곱 시 반. 저도 알아요." }
-      - say: { char: 차미경, with: [], text: "열 시, 두 시, 네 시. 오늘 회의만 세 개예요. 다 끝나고 오려면…" }
-      - say: { with: ["차미경"], text: "여자가 화면을 한참 들여다본다. 손톱으로 일정 하나를 톡톡 친다.", channel: "action" }
+      - say: { char: 차미경, with: [], text: "일곱 시 반이면… 김 대리가 여덟 시에 전화할 텐데." }
+      - say: { with: ["차미경"], text: "달력 앱에서 내일 일정을 하나씩 지운다. 손끝이 오늘 날짜에서 멎는다.", channel: "action" }
       - say: { char: "차미경.caught", with: [], text: "다섯 시엔 제가 애 데리러 가기로 했는데. 네 시 회의가 한 시간 반이네." }
-      - say: { char: "나", with: ["차미경"], text: "혹시 그 회의… 꼭 가셔야 돼요?" }
+      - say: { char: "나", with: ["차미경"], text: "네 시 회의, 누가 잡았는데요?" }
       - say: { char: "차미경", with: [], text: "제가 잡은 건데요. …아. 그럼 제가 취소하면 되겠네요." }
       - goto: a2_menu
 
@@ -269,6 +269,7 @@ scenes:
       - set: { a3_n: true }
       - say: { char: 나, with: [한도훈], text: "이 번호표, 누구 이름으로 뽑으셨어요?" }
       - say: { char: 한도훈.caught, with: [], text: "한도윤이요. 전 도훈이고. 저기 자판기 뒤에… 저랑 똑같이 생긴 애 있죠?" }
+      - say: { char: 한도훈, with: [], when: { var: a3_d, op: eq, value: true }, text: "아까 그 전화요. 형 죽었다고. 근데 끊자마자 제가 형한테 걸었어요." }
       - say: { char: 한도훈, with: [], text: "형이 줄만 서면 숨을 못 쉬어요. 학교 다닐 때도 제가 급식판 두 개씩 들고…" }
       - say: { char: 한도훈, with: [], text: "어제 꿈에 오더니 또 그러잖아요. 야, 너 먼저 가서 줄 좀 서." }
       - say: { channel: "dialogue", speakerName: "한도윤 · 자판기 뒤", with: ["한도훈"], text: "내가 언제 그렇게 말했냐. 부탁했지." }
@@ -279,7 +280,7 @@ scenes:
     actions:
       - set: { a3_d: true }
       - say: { char: 한도훈, with: [], when: { var: a3_n, op: eq, value: false }, text: "어제 엄마가 전화로… 제가 날짜 잘못 말했어요? 삼 일 맞는데." }
-      - say: { char: 한도훈, with: [], when: { var: a3_n, op: eq, value: true }, text: "엄마한테 전화 받고 제일 먼저 형한테 걸었어요. 형 죽었다는 전환데." }
+      - say: { char: 한도훈, with: [], when: { var: a3_n, op: eq, value: true }, text: "엄마한테 전화 받고 제일 먼저 형한테 걸었어요. 형 죽었다는 전화였는데." }
       - goto: a3_menu
 
   a3_pass:
@@ -309,6 +310,9 @@ scenes:
       - say: { char: 육주임, with: [], text: "예. 동생분은 눈 뜨면 집이에요." }
       - say: { char: 한도훈, with: [], when: { var: a3_n, op: eq, value: true }, text: "형, 나 깨면 엄마한테 얘기해도 돼? 형 만났다고." }
       - say: { channel: dialogue, speakerName: 한도윤, with: [], when: { var: a3_n, op: eq, value: true }, text: "응. 줄은 내가 혼자 잘 섰다 그래." }
+      - say: { channel: dialogue, speakerName: 한도윤, with: [한도훈], when: { var: a3_d, op: eq, value: true }, text: "근데 너 어제 나한테 전화했지?" }
+      - say: { char: 한도훈, with: [], when: { var: a3_d, op: eq, value: true }, text: "어. 못 받으면서 뭘 또 물어." }
+      - say: { channel: dialogue, speakerName: 한도윤, with: [한도훈], when: { var: a3_d, op: eq, value: true }, text: "진동 울리더라. 주머니에 손 넣었는데 아무것도 없고." }
       - clearSticker: { id: stamp3, leave: fadeOut }
       - clearSticker: { id: doc3, leave: fadeOut }
       - goto: a4
@@ -396,9 +400,9 @@ scenes:
       - add: { mercy: 1 }
       - say: { char: 오복녀, with: [], text: "아이고, 고마워라. 그럼 내일도 이 창구로 오면 되지?" }
       - say: { with: ["오복녀"], text: "육 주임이 내 근무표에 빨간 줄을 긋는다. 손가락으로 할머니 쪽을 가리킨다.", channel: "action" }
-      - say: { char: 육주임.sigh, with: [오복녀], text: "저거 다리 하나 짧은데. 가서 뭐 좀 괴 드려." }
+      - say: { char: 육주임.sigh, with: [오복녀], text: "저 의자, 왼쪽 뒷다리가 짧아. 가서 뭐 좀 괴 드려." }
       - say: { char: "나", with: ["육주임"], text: "저 방금 틀렸죠?" }
-      - say: { char: "육주임", with: [], text: "응. 종인 이거 써. 어차피 버릴 거야." }
+      - say: { char: "육주임", with: [], text: "응. 이거 접어 써. 어제 자 근무표야." }
       - say: { channel: action, with: [], text: "의자 밑에 종이를 접어 넣자 할머니가 한번 앉아 보더니 손으로 동그라미를 그린다." }
       - clearSticker: { id: stamp4, leave: fadeOut }
       - clearSticker: { id: doc4, leave: fadeOut }
@@ -422,6 +426,10 @@ scenes:
       - say: { char: 마진국, speakerName: "줄무늬 양복의 사내", with: [], text: "마진국. 10월 3일. 됐지? 아까 앞에서도 두 번이나 얘기했는데." }
       - say: { char: 마진국.fume, with: [], text: "박 실장. 가방." }
       - say: { channel: "action", with: ["마진국"], text: "사내가 가방을 뒤로 내민다. 아무도 안 받는다. 헛기침을 하고 도로 올려놓는다." }
+      - say: { channel: action, with: [마진국], when: { var: mercy, op: eq, value: 0 }, text: "뒤에서 의자가 끽끽거린다. 남자가 명함 한 장을 꺼낸다." }
+      - say: { char: 마진국, with: [], when: { var: mercy, op: eq, value: 0 }, text: "어머니. 잠깐 일어나 봐요." }
+      - say: { channel: action, with: [마진국], when: { var: mercy, op: eq, value: 0 }, text: "명함을 네 번 접어 의자 밑에 밀어 넣는다. 구둣발로 한 번 더 꼭." }
+      - say: { char: 마진국, with: [], when: { var: mercy, op: eq, value: 0 }, text: "됐죠? …뭐 해. 내 건 아직 멀었어?" }
       - goto: a5_menu
 
   a5_menu:
@@ -485,7 +493,7 @@ scenes:
       - say: { char: 마진국.fume, with: [], text: "{{player_name}}. 맞지? 나 이 이름 기억해 뒀어. 책임자 불러!" }
       - say: { char: 육주임, with: [마진국], text: "네, 제가 책임자예요. 선생님, 가방 놓고 말씀하세요." }
       - say: { channel: "action", with: ["마진국"], text: "사내가 가방을 내민다. 육 주임이 두 손을 등 뒤로 돌린다." }
-      - say: { char: 육주임.sigh, with: [마진국], text: "바닥에요. …신입, 웃지 마. 이 사람 얄미운 거랑 날짜 맞는 거랑 따로야." }
+      - say: { char: 육주임.sigh, with: [마진국], text: "바닥에 놓으세요. …신입, 저 양반 이름이 틀렸어, 날짜가 틀렸어?" }
       - clearSticker: { id: stamp5, leave: fadeOut }
       - clearSticker: { id: doc5, leave: fadeOut }
       - goto: a5_next
@@ -549,14 +557,15 @@ scenes:
       - char: { id: 초코, position: center, emotion: happy }
       - say: { channel: action, with: [초코], text: "왕! 귀가 쫑긋 선다. 꼬리 치는 소리가 옆 창구까지 울린다." }
       - say: { char: 육주임, with: [초코], text: "이름 불러 주면 안 된댔지. 얘, 두부야?" }
-      - say: { channel: action, with: [초코], text: "옆 창구에서 고개를 내민다. 꼬리가 칸막이를 더 세게 친다." }
+      - say: { channel: action, with: [초코], text: "초코가 옆 창구로 고개를 쑥 내민다. 꼬리가 칸막이를 더 세게 친다." }
       - goto: a6_menu
 
   a6_d:
     title: "번호표 6번"
     actions:
       - set: { a6_d: true }
-      - say: { channel: action, with: [초코], text: "개가 문 앞을 빤히 본다. 저쪽에서 할머니가 빨간 산책 줄을 꺼내 흔든다." }
+      - say: { channel: action, with: [초코], text: "개가 문 앞을 빤히 본다. 할머니가 조끼에 손을 넣는다." }
+      - say: { channel: action, with: [초코], when: { any: [{ var: a4_n, op: eq, value: true }, { var: a4_d, op: eq, value: true }] }, text: "나랑 눈이 마주치자 할머니가 빨간 산책 줄을 쓱 내민다." }
       - goto: a6_menu
 
   a6_pair:
@@ -564,7 +573,7 @@ scenes:
     actions:
       - set: { paired: true }
       - say: { channel: action, with: [초코], text: "목걸이 고리에 줄을 건다. 팽팽하던 줄이 할머니 무릎 앞에서 느슨해진다." }
-      - say: { char: 오복녀, with: [초코], text: "저놈이랑 나가면 영감이 길을 안 잃었어. 골목 꺾을 때마다 뒤를 돌아봐." }
+      - say: { char: 오복녀, with: [초코], text: "초코야. 할아버지 길 잃으시면 어쩌려고 니가 먼저 왔어." }
       - say: { char: 나, with: [초코], text: "할머니, 줄 좀 잡아 주세요. …주임님, 보호자는요? 보호자도 따로 보내요?" }
       - say: { char: 육주임.sigh, with: [], text: "도장은 따로 찍어야지. …가만있어 봐. 보호자라." }
       - goto: a6_menu
@@ -579,7 +588,7 @@ scenes:
       - add: { mercy: 1 }
       - say: { char: 육주임.sigh, with: [초코], text: "자네 잠깐만. 쟤가 죽은 날짜를 언제 말했어?" }
       - say: { channel: action, with: [], text: "초코가 할머니 무릎에 턱을 괸다. 조끼에 갈색 털이 붙는다." }
-      - say: { char: 오복녀, with: [], text: "초코야. 너 할아버지 두고 혼자 오면 어떡해." }
+      - say: { char: 오복녀, with: [], text: "넌 오늘 가라고? 가만있어 봐. 내 표는 어디 갔나." }
       - say: { with: ["오복녀"], when: {"var":"paired","op":"eq","value":false}, text: "초코가 승선표를 덥석 문다. 할머니의 손바닥에 쏙 내려놓는다.", channel: "action" }
       - say: { with: ["오복녀"], when: { all: [{ var: paired, op: eq, value: true }, { var: mercy, op: eq, value: 1 }] }, text: "할머니가 줄을 짧게 감아 쥐고 일어선다. 주임이 배 타는 쪽으로 문을 열어 준다.", channel: "action" }
       - say: { char: 육주임, with: [오복녀], when: { var: mercy, op: eq, value: 2 }, text: "할머니는 내일 다시 오셔야 되는데 얘만 먼저 보낼 수도 없고…" }
@@ -595,7 +604,9 @@ scenes:
       - say: { channel: action, with: [초코], sound: stamp, text: "쾅. 반려." }
       - say: { with: ["초코"], text: "…미안. 나도 네가 며칠이라고 하는지 모르겠어.", char: "나" }
       - say: { channel: action, with: [], text: "초코가 내 신발 끈을 한 번 물더니 이번엔 할머니 운동화 끈을 잡아당긴다." }
-      - say: { char: 오복녀, with: [], text: "이놈아, 이거 당기면 산책 가는 줄은 또 기억하고." }
+      - say: { char: 오복녀, with: [], text: "어이구. 끈 풀어 놓고 어디 가려고." }
+      - say: { channel: action, with: [초코], text: "개가 세 걸음 가다 돌아본다. 할머니가 일어서자 세 걸음 더 간다." }
+      - say: { char: 오복녀, with: [초코], text: "저래야 영감이 따라오니까. 횡단보도 하나 건너는 데 한세월이여." }
       - say: { channel: action, with: [오복녀], text: "할머니가 개 옆에 쪼그려 앉아 두 귀를 한꺼번에 긁어 준다." }
       - say: { char: 육주임, with: [오복녀], when: { var: mercy, op: eq, value: 1 }, text: "할머니도 내일 다시 오시는 거죠? 그럼 얘도 같이 데려와 주세요." }
       - clearSticker: { id: stamp6, leave: fadeOut }
@@ -646,6 +657,9 @@ scenes:
       - say: { channel: record, with: [], text: "초코. 반려 사유를 설명할 때까지 보호자 오복녀 동석." }
       - say: { channel: dialogue, speakerName: "수습 심사관", with: [], text: "주임님, 개한테 어떻게 설명해요?" }
       - say: { channel: dialogue, speakerName: "육 주임", with: [], text: "그러게. 며칠 걸리겠네." }
+      - say: { channel: action, with: [], when: { var: a4_n, op: eq, value: false }, text: "할머니가 조끼에서 빗을 꺼낸다. 초코가 무릎에 턱을 얹고 눈을 감는다." }
+      - say: { channel: action, with: [], when: { var: a4_n, op: eq, value: true }, text: "육 주임이 의자를 하나 더 끌어다 놓는다. 할머니가 얼른 자리를 바꾼다." }
+      - say: { channel: dialogue, speakerName: 오복녀, with: [], when: { var: a4_n, op: eq, value: true }, text: "난 왼쪽. 영감은 왼쪽 귀만 들려." }
       - goto: d1_report
 
   d1_report:
@@ -654,15 +668,16 @@ scenes:
     actions:
       - bg: { id: counter_night, transition: dissolve, duration: 180 }
       - music: afterhours
-      - say: { channel: action, with: [], text: "마감 종이 울렸다. 내 창구에서 처리한 사람 여섯. …다섯에 한 마리." }
+      - say: { channel: action, with: [], text: "마감 종이 울렸다. 도장을 여섯 번 찍었다. 사람 다섯, 개 한 마리." }
       - char: { id: 육주임, position: right }
       - say: { char: 육주임, with: [], when: { var: chances, op: eq, value: 3 }, text: "첫날에 오판이 없어. 재수 없게 잘하네." }
       - say: { char: 육주임, with: [], when: { var: chances, op: eq, value: 2 }, text: "빨간 줄 하나. 첫날에 난 두 줄 그었어. 내 손으로." }
       - say: { char: 육주임.sigh, with: [], when: { var: chances, op: eq, value: 1 }, text: "아슬아슬했네. 하나만 더 틀렸으면 내일 저 끝에서 나한테 손 흔들 뻔했어." }
-      - say: { char: 육주임, with: [], text: "이리 줘 봐. 손가락 펴. 도장부터 내려놓고." }
+      - say: { char: 육주임, with: [], text: "엄지 좀 줘 봐. …어휴. 첫날엔 다들 거기다 찍더라." }
       - say: { char: 나, with: [육주임], text: "이제 퇴근이죠? 그럼 저… 아침에 그 번호표는 왜 뽑은 거예요? 저도 죽었어요?" }
-      - say: { char: 육주임.sigh, with: [], text: "아침에 이거 받으면서 뭐 적은 건 기억나? 난 봐도 모르겠더라." }
-      - say: { with: [], text: "주임이 맨 위 서랍을 연다. 아침에 내가 밟은 구두 자국이 그대로다.", channel: "action" }
+      - say: { char: 육주임.sigh, with: [], text: "그 펜 빌려 간 건 기억나? 아침에 저기 서서 뭘 한참 쓰던데." }
+      - say: { channel: action, with: [육주임], text: "입에 물고 있던 볼펜을 빼 본다. 아침에 본 잇자국에 내 앞니가 딱 맞는다." }
+      - say: { with: [], text: "서랍에서 내 번호표가 나온다. 주임이 엄지로 구두 자국을 문질러 지운다.", channel: "action" }
       - sticker: { id: ticket, image: ticket_sticker, x: 50, y: 36, width: "clamp(180px, 28%, 360px)", enter: fadeIn }
       - say: { channel: thought, with: [], text: "명부 맨 끝, 4,913번. {{player_name}}. 내 이름 옆 사망일만 비어 있다." }
       - say: { with: [], text: "번호표를 뒤집는다. 내 글씨다. ‘하루 일하면 하루 더 산다.’", channel: "action" }

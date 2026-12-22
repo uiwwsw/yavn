@@ -93,7 +93,7 @@ scenes:
       - say: {channel: dialogue, speakerName: 열네 살 지오 · 2009, text: "…아줌마 이름 뭐예요? 나 적어 놓을 거예요.", with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: "한지오. 지혜 지, 깨달을 오. 너랑 똑같아.", with: []}
       - say: {channel: dialogue, speakerName: 열네 살 지오 · 2009, text: "웃기지 마요. …나 뭐 하면 되는데요?", with: []}
-      - say: { text: "아저씨한테 전화 드려. 거기서 잘 듣고 있어. 엄마가 문 두드리면 네가 알잖아.", with: [], sound: "clack", channel: "dialogue", speakerName: "승무원 한지오" }
+      - say: { text: "아저씨한테 전화 드리고 잘 들어 봐. 엄마가 문 두드리면 너는 알잖아.", with: [], sound: "clack", channel: "dialogue", speakerName: "승무원 한지오" }
       - goto: tap
   older:
     title: 양말
@@ -112,12 +112,12 @@ scenes:
       - bg: { id: shift, transition: dissolve, duration: 140 }
       - place: "2024년 11월 15일 00:03 · 막차 승무원실"
       - music: pressure
-      - say: {channel: dialogue, speakerName: 기관사 백성호 · 2009, text: "여기 운전실. 어머니, 정말 4호차 맞아요? 방금 차장이 거긴 비었다고 하던데.", with: []}
+      - say: {channel: dialogue, speakerName: 기관사 백성호 · 2009, text: "어머니, 사 호차 맞아요? 차장이 아까 나한텐 다 나왔다고 했는데.", with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: "4호차 맞아요! 3호차 식당하고 붙은 쪽, 흰 줄 있는 문이에요.", with: []}
       - say: { channel: "dialogue", speakerName: "기관사 백성호 · 2009", with: [], text: "식당 쪽이요? 알았어요. 거기 문이 다 찌그러졌을 텐데…" }
       - say: { channel: "dialogue", speakerName: "승무원 한지오", with: [], text: "안에서 표시할게요. 엄마, 반지 꼈지?" }
       - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: 그거 설거지할 때도 안 빼잖아., with: []}
-      - say: {channel: dialogue, speakerName: 승무원 한지오, text: "내가 학원 갔다 오면 대문 어떻게 두드려?", with: []}
+      - say: {channel: dialogue, speakerName: 승무원 한지오, text: "나 학원 갔다 와서 열쇠 없으면, 대문 어떻게 쳤지?", with: []}
       - say: {channel: dialogue, speakerName: 엄마 윤경희 · 2009, text: "세 번. 두 번 하고, 좀 있다가 한 번.", with: [], sound: door_signal}
       - say: { channel: thought, with: [], text: "첫 통화가 끊기기 전에 들은 소리다. 엄마가 안에서 문을 두드리고 있었다." }
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: "그래. 그 소리 나게 해 줘. 사람들 발소리 들리면 그때.", with: []}

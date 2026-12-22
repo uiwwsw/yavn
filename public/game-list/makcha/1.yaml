@@ -77,8 +77,9 @@ scenes:
       - get: k_room
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: 그 방이 어느 쪽인데?, with: []}
       - say: {channel: dialogue, speakerName: 선배 오미란, text: "오 호차… 아니다. 내가 열어 본 문이 오 호차 쪽이야. 거기 뭐가 있었더라.", with: []}
+      - say: { channel: action, with: [], text: "언니가 수첩 여백의 두 이름을 무전기에 대고 읽는다. “방송 좀 부탁드려요.”" }
       - say: {channel: dialogue, speakerName: 기관사 차재훈 · 무전, text: "오 승무원, 아까 찾던 두 분요. 사진전 끝나면 그리로 가시겠답니다.", with: []}
-      - say: {channel: dialogue, speakerName: 승무원 한지오, text: "벌써 찾았어? 내가 누구라고 얘기했나?", with: []}
+      - say: {channel: dialogue, speakerName: 승무원 한지오, text: "그 두 사람, 언니가 어떻게 알았어?", with: []}
       - say: {channel: dialogue, speakerName: 선배 오미란, text: "네가 써 놨잖아. 여기, 기사님하고 차장님 이름. …너 이거 언제 썼어?", with: []}
       - say: {channel: dialogue, speakerName: 승무원 한지오, text: "언니, 나 갔다 올게. 엄마가 신발 물어보면 두 짝 다 신었다고 해 줘.", with: []}
       - say: {channel: dialogue, speakerName: 선배 오미란, text: "…내가 그렇게 말한 거 너한테 얘기했었나?", with: []}

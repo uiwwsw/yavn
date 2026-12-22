@@ -196,7 +196,7 @@ scenes:
       - sticker: { id: c4_first_line, image: eonhae_note_sticker, x: 50, y: 32, width: "clamp(180px, 26%, 340px)", enter: fadeIn, inputLockMs: 600 }
       - say:
           channel: record
-          text: "얼음에 든 송장. 시반은 더디 앉는다. 팔다리는 얼어 굳고 턱은 무르다."
+          text: "얼음에 든 송장. 팔다리는 얼어 굳고 턱은 무르다."
       - say:
           channel: record
           text: "손등을 눌러 자국이 남으면 겉만 언 것. 오작인 막쇠가 눌러 봄."
@@ -233,6 +233,7 @@ scenes:
 
   c4_sleeve_scene:
     actions:
+      - say: { channel: action, with: [막쇠], text: "오른손은 매듭에서 반쯤 빠져 있다. 손가락 사이에 짧은 먹 한 토막이 끼었다." }
       - say:
           channel: action
           with: []
@@ -527,6 +528,7 @@ scenes:
           channel: action
           with: []
           text: "상자 뚜껑에 붉은 도장이 찍혀 있다. 오른쪽 아래 모서리만 깨진 듯 비어 있다."
+      - say: { channel: record, with: [], text: "뚜껑 안쪽에 붙인 쪽지. ‘열아흐레 삼백 환. 장날마다 내준 만큼 셈함.’" }
       - say:
           channel: action
           with: []
@@ -534,7 +536,7 @@ scenes:
       - say:
           char: 서연.shock
           with: []
-          text: "스물아홉 줄에서 하나가 비어요. 이백여든아홉. …열하나는 벌써 나갔어요."
+          text: "이백여든아홉. 나리, 열하나가 벌써 나갔어요."
       - say:
           channel: action
           with: []
@@ -686,6 +688,7 @@ scenes:
       - char: { id: 막쇠, position: right }
       - music: null
       - mood: { tone: grief, level: 2 }
+      - say: { channel: action, with: [막쇠], text: "사령이 막쇠의 등잔을 다시 밝혀 온다. 문밖에서 도원이 포졸을 부른다." }
       - say:
           char: 막쇠.hurt
           with: [서연]
@@ -735,7 +738,7 @@ scenes:
       - wait: 120
       - say:
           channel: narration
-          text: "검관은 끝내 오지 않았다. 핏자국 없는 종이를 한 장 골라 내 손으로 시장을 쓴다."
+          text: "도원이 내민 붓이 떨린다. 내가 받아 든다. 핏자국 없는 종이가 한 장 남았다."
       - say:
           channel: record
           sound: paper

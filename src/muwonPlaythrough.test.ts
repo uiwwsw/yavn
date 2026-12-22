@@ -154,6 +154,10 @@ describe('무원 full playthrough', () => {
     expect(seen.join(' ')).toContain('길상의 정강이 상처');
     expect(seen.join(' ')).not.toContain('내가 묻지 않았음');
     expect(seen.some((text) => text.includes('의녀 송씨에게 씌운 죄는 지운다'))).toBe(true);
+    const story = seen.join(' ');
+    expect(story).toMatch(/세 땀 뜨고.*세 땀, 다시 뒤로.*열아흐레 삼백 환.*이백여든아홉.*장에 사흘을 나갔다/);
+    expect(story).toMatch(/약고 뒤채를 열어야겠다.*어명이 내렸다.*제가 갈았어요.*박씨에게 독을 먹이고/);
+    expect(story).not.toContain('장돌림한테서 여덟');
     // Writing the margin of error is attacked in court and upheld.
     expect(seen.some((text) => text.includes('틀릴 폭을 적은 기록은 쓴다'))).toBe(true);
     expect(state.isFinished).toBe(true);
@@ -171,6 +175,8 @@ describe('무원 full playthrough', () => {
     // He is treated on the night of 9/24, then dies asking about the line with his name.
     expect(seen.some((text) => text.includes('그 궤짝은 무사하우'))).toBe(true);
     expect(seen.some((text) => text.includes('나 이번엔 혼자 한번'))).toBe(true);
+    expect(seen.join(' ')).toMatch(/세 땀마다.*세 땀, 다시 뒤로.*등잔을 다시 밝혀.*눈이 부셔.*도원이 내민 붓/);
+    expect(seen.join(' ')).toContain('막쇠를 찔러 죽인 죄');
     // Yeogeum shut her mouth, so the ledger has to stand in for her at the trial.
     expect(seen.some((text) => text.includes('셈은 하고 왔어요'))).toBe(false);
     expect(seen.some((text) => text.includes('약을 받아 간 사람은 박씨'))).toBe(true);
@@ -215,6 +221,7 @@ describe('무원 full playthrough', () => {
     // The verdict says in so many words which link was missing.
     expect(seen.some((text) => text.includes('약방 주인이 의관에게서 약을 받았다는 증좌가 없다'))).toBe(true);
     expect(seen.join(' ')).toContain('누이를 데려올 때까지만');
+    expect(seen.join(' ')).not.toContain('어명이 내렸다');
     expect(seen.join(' ')).not.toContain('내가 분이 목을 졸랐습니다');
     expect(state.routeVars).toMatchObject({ order_proven: false, makssoe_alive: true, ledger_whole: false, trust_yeogeum: 0 });
     expect(state.resolvedEndingId).toBe('covered_ledger');
@@ -252,6 +259,8 @@ describe('무원 full playthrough', () => {
     await start();
     const { state, seen } = await play({ ...best, c4_servant: '하인을 포도청에 넘긴다' });
     expect(seen.some((text) => text.includes('반 환씩 먹인 두 집 아이는 살았다'))).toBe(true);
+    expect(seen.join(' ')).toMatch(/장돌림한테서 여덟.*채택되지 않았다.*박씨한테 내준 게.*한 장에 받은 자복/);
+    expect(seen.join(' ')).not.toMatch(/장에 사흘을 나갔다|어명이 내렸다/);
     expect(seen.join(' ')).not.toContain('길상이요.');
     expect(seen.join(' ')).not.toContain('내가 분이 목을 졸랐습니다');
     expect(seen.join(' ')).toContain('내가 묻지 않았음');

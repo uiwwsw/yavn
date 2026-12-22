@@ -232,12 +232,17 @@ scenes:
       - say: { char: 말순, with: [], text: "아유, 저놈의 반짝이. 마누라가 갖다 버리랬더니 거기다 감췄구먼." }
       - say: { char: 말순, with: [], text: "첫 일요일마다 셔터 밑으로 기어들어가길래 나는 또…" }
       - say: { char: 나, with: [말순], text: "설마 저희 엄마랑요?" }
-      - say: { char: 말순, with: [], text: "나만 그랬겄냐? 오늘 달못초 가 봐. 공 차고 있을 거여." }
+      - say: { char: 말순, with: [], text: "나만 그랬겄냐?" }
+      - say: { char: 말순, with: [], when: { var: d_a, op: eq, value: false }, text: "오늘 달못초 가 봐. 공 차고 있을 거여." }
+      - say: { char: 나, with: [말순], when: { var: d_a, op: eq, value: true }, text: "아까 운동장에서 뵀어요. 봉투 열어 본 걸 아시고는 옷도 안 받으셨어요." }
+      - say: { char: 말순, with: [], when: { var: d_a, op: eq, value: true }, text: "사진 봤냐? 아이고. 그 양반 오늘 공 다 찼네." }
       - set: { who_a: true }
       - say: { char: 나, with: [말순], when: { var: who_c, op: eq, value: false }, text: "이 학생은 혹시 아세요? 달못고 치마 줄여 달라고 졸랐다는데." }
       - say: { char: 나, with: [말순], when: { var: who_c, op: eq, value: true }, text: "서유나 씨도 이 동네 살았어요?" }
       - say: { char: 말순, with: [], text: "서유나. 내 친구 딸이여. 치마 안 잘라 준다고 세탁소 앞에서 대판 울었어." }
-      - say: { char: 말순, with: [], text: "지금은 달못요양병원 가면 돼. 주사 하나는 기가 막히게 놔." }
+      - say: { char: 말순, with: [], when: { var: d_c, op: eq, value: true }, text: "걔 봤어? 그때 그 치마 받아 들고 뭐라디?" }
+      - say: { char: 나, with: [말순], when: { var: d_c, op: eq, value: true }, text: "제가 안에 든 걸 먼저 봐 버려서요. …치마, 그냥 서랍에 넣으시던데요." }
+      - say: { char: 말순, with: [], when: { var: d_c, op: eq, value: false }, text: "지금은 달못요양병원에서 일해. 주사 하나는 기가 막히게 놔." }
       - set: { who_c: true }
       - say: { char: 나, with: [말순], text: "‘과일 트럭’은요." }
       - say: { channel: action, with: [말순], text: "여자가 식혜 대접을 내려놓는다." }
@@ -261,7 +266,7 @@ scenes:
       - say: { char: 말순, speakerName: "문틈의 여자", with: [], text: "됐다. 한복은 걸어 놓고 가." }
       - say: { channel: action, with: [], text: "걸쇠 소리, 보조키 소리. 다시 커지는 텔레비전 소리." }
       - set: { g_b: true, d_b: true }
-      - add: { money: 32 }
+      - add: { money: 32, cash: 12 }
       - say: { channel: thought, with: [], text: "외상 12만 원에 옷값 20만 원. 다른 별명은 묻지도 못했다." }
       - goto: c2_return
 
@@ -309,7 +314,7 @@ scenes:
       - say: { char: 동철, with: [], text: "드라이 값 칠만 원. 맞지? 나 들어가 봐야겠다." }
       - say: { channel: action, with: [], text: "남자가 운동장으로 돌아간다. 뛰지 않는다. 재킷은 내 팔에 그대로 걸려 있다." }
       - set: { d_a: true }
-      - add: { money: 7 }
+      - add: { money: 7, cash: 7 }
       - goto: c2_return
 
   c2_a_talk:
@@ -360,7 +365,7 @@ scenes:
       - say: { char: 동철, with: [], text: "거기 두면 안 되는 거지, 이제는? …그럼 버려." }
       - say: { channel: action, with: [], text: "남자가 운동장으로 돌아간다. 누가 공을 넘겨줘도 받지 않고 스탠드에 앉는다." }
       - set: { d_a: true }
-      - add: { money: 7 }
+      - add: { money: 7, cash: 7 }
       - say: { channel: thought, with: [], text: "7만 원이 들어왔고, 재킷은 내 팔에 남았다." }
       - goto: c2_return
 
@@ -373,7 +378,7 @@ scenes:
       - char: { id: 유나, position: right }
       - say: { char: 유나, speakerName: "간호사", with: [], text: "면회는 네 시까지예요. 어느 분 보호자세요?" }
       - say: { char: 나, with: [유나], text: "서유나 선생님을 찾아왔어요. 사거리 세탁소에서요." }
-      - say: { char: 유나, with: [], text: "전데요. 오늘도 빨래 걷어 가세요? 오늘은 없는데." }
+      - say: { char: 유나, with: [], text: "전데요. 오늘도 빨래요? 수요일에 다 가져가셨는데." }
       - say: { channel: action, with: [유나], text: "남색 주름치마 안쪽 ‘달못고’ 자수. 간호사가 볼펜을 놓친다." }
       - sticker: { id: c2_tc, image: tag_c_sticker, x: 50, y: 34, width: "clamp(200px, 30%, 380px)", enter: fadeIn }
       - say: { channel: record, with: [], text: "치마 줄여 달라는 학생. 08.5. 엄마 허락받아 오라 함. 2센치만 줄여 놨음." }
@@ -563,7 +568,7 @@ scenes:
       - char: { id: 기찬, position: right }
       - say: { char: 기찬, with: [], text: "주무세요? 죄송한데 여기 한 줄만 봐 주세요. 제가 졸려서 잘못 보나 싶어서." }
       - sticker: { id: c2_ledger_n, image: ledger_sticker, x: 50, y: 34, width: "clamp(220px, 34%, 420px)", enter: fadeIn }
-      - say: { char: 기찬, with: [], text: "세모는 싸운 집, 별은 돈 안 받은 집이더라고요. 건물주 아들도 별이고요." }
+      - say: { char: 기찬, with: [], text: "표지에 써 있어요. ‘세모는 싸운 집, 별은 돈 받지 말 것.’ 이 별 좀 봐요." }
       - say: { char: 기찬, with: [], text: "‘방앗간 집 코찔찔이.’ 아니, 거기 말고요. 쭉 내려와서 말일." }
       - say: { char: 기찬, with: [], text: "‘방 25.’ 이게 빨래 값이면… 나머지 이십오랑 딱 맞아요." }
       - say: { char: 기찬, with: [], text: "96년 3월부터 올 1월까지 삼백오십아홉 줄이에요. 제가 다 셌어요." }

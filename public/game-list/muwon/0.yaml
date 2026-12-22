@@ -21,7 +21,7 @@ scenes:
       - say:
           channel: thought
           with: []
-          text: "비단전에서 바느질하던 분이. 열아홉. 날 밝으면 혼례를 치를 애다."
+          text: "비단전에서 바느질하던 분이. 열아홉. 날이 밝으면 혼례를 치를 참이었다."
       - say:
           channel: action
           with: []
@@ -274,7 +274,7 @@ scenes:
       - say:
           channel: thought
           with: []
-          text: "몇 시진을 물에 있었는데 실이 안 빠졌다."
+          text: "손톱에 걸려 끊긴 쪽은 여기 있다. 그럼 반대쪽은?"
       - get: blue_thread
       - clearSticker: { id: c1_thread, leave: fadeOut }
       - set: { c1_nails: true }
