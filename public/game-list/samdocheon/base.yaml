@@ -125,6 +125,9 @@ assets:
     paper: assets/sfx/paper.wav
 
 state:
+  verified: false
+  dog_name: '이름표 미확인'
+  dog_date: '서류 미확인'
   player_name: "신입"
   chances: 3
   mercy: 0
@@ -138,14 +141,13 @@ state:
   a4_d: false
   a5_n: false
   a5_d: false
-  a6_n: false
   a6_d: false
   paired: false
 
 inventory:
   k_rules:
     name: "심사 규정 1조"
-    description: "명부의 이름과 사망일을 본인이 직접 말해야 한다. 명부와 같으면 통과. 다르거나 사망일이 오늘(10월 4일)보다 늦으면 반려."
+    description: "명부의 이름과 사망일을 확인한다. 사람은 본인이 직접 말하고, 동물은 이름표와 사망확인서로 대조한다. 둘 다 맞으면 통과. 다르거나 확인하지 못한 칸이 있으면 반려. 사망일이 비어 있으면 살아 있으므로 반려."
     image: assets/items/rules.svg
     category: "규정"
     order: 10

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 5,
-  "generatedAt": "2026-12-22T02:44:38.091Z",
+  "generatedAt": "2026-12-24T06:30:58.908Z",
   "games": [
     {
       "id": "makcha",
@@ -143,17 +143,16 @@
       "name": "삼도천 3번 창구",
       "path": "/game-list/samdocheon/",
       "author": "uiwwsw",
-      "version": "0.7.0",
-      "summary": "저승에서 번호표를 뽑았더니 도장을 쥐여 준다. 내 앞엔 내일 죽을 사람, 형 대신 줄을 선 동생, 제발 반려해 달라는 할머니. 세 번 틀리면 내가 줄 맨 뒤다.",
-      "summaryEn": "Window 3 at the far bank's immigration desk. On your first day as a trainee inspector you take each dead applicant's ledger, make them say their name and date of death, and stamp pass or deny. Someone due to die tomorrow shows up early, a brother queues for his twin, and a grandmother will not walk through even when passed. Three wrong stamps in a day and you join the back of the line. Day 1 is open now.",
-      "tagline": "“내일 돌아가신다고요?” · 저승 창구 소동극",
-      "taglineEn": "An afterlife counter where you stamp the dead in or out by their paperwork",
+      "version": "1.0.0",
+      "summary": "잠깐 졸았다는 직장인, 형 대신 줄을 선 동생, 서류를 물고 온 개. 여섯 건을 마치자 내 번호가 불렸다.",
+      "summaryEn": "Six cases, two stamps, three endings. A woman who only took a nap and a dog carrying paperwork reach your counter in the afterlife. Then it is your turn.",
+      "tagline": "“저, 잠깐 졸았는데요.” · 저승 창구 소동극",
+      "taglineEn": "A comedy at the immigration desk of the afterlife",
       "thumbnail": "/game-list/samdocheon/assets/bg/title.webp",
       "tags": [
         "inspection",
         "comedy",
         "afterlife",
-        "serial",
         "quick-play",
         "consequential-choices"
       ],
@@ -161,7 +160,6 @@
         "inspection": "서류 심사",
         "comedy": "코미디",
         "afterlife": "저승",
-        "serial": "연재 중",
         "quick-play": "한 명 1분",
         "consequential-choices": "무거운 선택"
       },
@@ -187,10 +185,10 @@
         }
       ],
       "chapterCount": 1,
-      "endingCount": 2,
+      "endingCount": 3,
       "seo": {
         "title": "삼도천 3번 창구",
-        "description": "저승 입국 심사대 3번 창구에 앉아, 명부와 말이 다른 망자를 가려내 통과와 반려 도장을 찍는 심사 게임. 1일째 공개.",
+        "description": "저승 입국 심사대 첫 출근. 여섯 손님을 심사하고 내 번호표를 돌려받는다. 선택에 따라 세 가지 결말이 기다린다.",
         "keywords": [
           "심사 게임",
           "저승",
@@ -201,7 +199,6 @@
           "inspection",
           "comedy",
           "afterlife",
-          "serial",
           "quick-play",
           "consequential-choices"
         ],
@@ -300,7 +297,6 @@
       "inspection",
       "comedy",
       "afterlife",
-      "serial",
       "quick-play",
       "drama",
       "family",
