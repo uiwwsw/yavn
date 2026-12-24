@@ -1,22 +1,23 @@
 schemaVersion: 1
 gameId: samdocheon
 authorOnlyFacts:
-  - 창구 안 수습은 한 번에 하루씩 얻는다. 맨 끝 번호표와 빈 사망일은 퇴근 전까지 보이지 않는다.
-  - 규칙대로 심사해도 보호자를 남길 수 있다. 오복녀가 원하는 것은 옆자리다.
+  - 하루 일하면 하루 더 산다는 말은 수습이 겁에 질려 적은 메모다. 사망일이 비어 있는 사람은 반려한다.
+  - 초코는 이름표와 사망확인서를 대조하면 통과시킨다. 산책 줄은 가족을 잇지만 서류를 대신할 수 없다.
+  - 할머니가 통과하고 산책 줄을 채운 뒤 서류 미확인으로 초코를 반려하면 보호자 동석이 가능하다.
 arc:
   premise: 사망일을 기억하지 못하는 수습이 다른 이들의 사망일을 심사한다.
-  question: 누군가를 기다려 주려면 꼭 도장을 잘못 찍어야 할까.
+  question: 남을 집에 돌려보내던 수습은 자기 번호표에도 같은 규정을 적용할 수 있을까.
   기: {start: d1_open, summary: 내 표를 빼앗기고 남의 표에 도장을 찍는다.}
-  승: {start: a2, summary: 하루 일찍 온 엄마와 형 대신 온 동생을 집으로 돌려보낼 수 있다.}
-  전: {start: a4, summary: 반려를 사정하는 할머니의 빈자리에 개가 찾아온다.}
-  결: {start: d1_waiting, summary: 누구와 누가 같이 남는지 보고 내 번호표를 돌려받는다.}
+  승: {start: a2, summary: 잠결에 찾아온 엄마와 형 대신 줄을 선 동생을 집으로 돌려보낸다.}
+  전: {start: a4, summary: 할머니가 남편을 기다리는 사이 초코가 먼저 도착한다.}
+  결: {start: d1_report, summary: 내 번호표를 돌려받고 내일도 일할지 손님으로 심사를 받을지 정한다.}
 chapters:
   0:
     title: 첫 출근
     beat: 기승전결
-    tells: 이름과 날짜 두 칸을 대조하는 사이에 여섯 손님이 기다리는 사람을 알아간다.
-    turn: 개에게 사유를 설명하는 동안 보호자는 남아도 된다.
-    carries: 하루를 번 수습에게 육 주임은 내일 자기 자리 벨도 부탁한다.
+    tells: 여섯 손님의 이름과 날짜를 대조하는 동안 누가 누구를 기다리는지 알게 된다.
+    turn: 차미경처럼 내 사망일도 비었다. 번호표 뒷면의 글씨는 내 것이다.
+    carries: 세 번 틀리면 줄 맨 뒤로 간다. 근무를 마치면 첫 퇴근을 하거나 옆 창구에서 반려받고 깨어난다.
 characters:
   나:
     name: 수습
@@ -50,12 +51,12 @@ characters:
   차:
     name: 차미경
     assetIds: ["차미경"]
-    role: "하루 일찍 왔다"
+    role: "회의실 소파에서 잠든 손님"
     desire: "다섯 시에 아이를 만난다"
-    fear: "남은 하루를 또 회의로 보낸다"
-    contradiction: "자기가 잡은 약속을 못 깬다"
-    dailyLife: "김 대리와 통화한다"
-    voice: "일정을 시간 순으로 읊다 아이 앞에서 끊긴다"
+    fear: "아이와의 약속을 또 잊는다"
+    contradiction: "아이와 약속하고도 밤새 일했다"
+    dailyLife: "가방을 베고 쪽잠을 잔다"
+    voice: "시간을 물으면 메모지에 동그라미를 친 아이 얘기를 한다"
   훈:
     name: 한도훈
     assetIds: ["한도훈"]
@@ -155,24 +156,24 @@ scenes:
   0/a6_pair:
     participants: [복, 초, 나, 육]
     relations: [walk, desk]
-    before: 할머니가 산책 줄을 꺼냈다
-    exchange: 날짜 대신 보호자를 묻는다
-    avoid: 규정을 바꾸지 않는다
+    before: 초코가 보는 쪽에 할머니가 있다
+    exchange: 먼저 내민 줄을 받거나 직접 청해 목걸이에 건다
+    avoid: 산책 줄로 사망일을 확인하지 않는다
     gesture: 줄이 느슨해진다
   0/d1_guardian:
     participants: [복, 초, 나, 육]
     relations: [walk, desk]
-    before: 할머니 통과와 개 반려
+    before: 할머니 통과와 산책 줄 연결 뒤 서류 미확인으로 초코 반려
     exchange: 육 주임이 동석을 허락한다
     avoid: 두 자리를 청한 적이 없으면 왼쪽 귀 얘기를 앞세우지 않는다
     gesture: 할머니가 의자를 바꾼다
     branches:
       - when: { var: a4_n, op: eq, value: true }
-        fact: 남편 왼쪽에 앉아야 한다고 했다
+        fact: 남편의 왼쪽에 앉겠다고 했다
   0/d1_report:
     participants: [나, 육]
     relations: [desk]
     before: 도장을 여섯 번 찍었다
-    exchange: 표를 읽고 출근 시간을 묻는다
-    avoid: 주임이 수습의 생사를 설명하지 않는다
+    exchange: 명부와 번호표를 읽고 근무표와 옆 창구 사이에서 고른다
+    avoid: 두 번째 손님의 메모지를 묻지 않았다면 동그라미를 회상하지 않는다
     gesture: 잇자국에 앞니가 맞는다

@@ -49,9 +49,11 @@ describe('bundled game presentation', () => {
     expect(well).toContain('익사');
     expect(well).toContain('남빛 실');
     const day = record(load(source('samdocheon', '0.yaml')));
-    const desks = Object.values(day.scenes).flatMap((scene) => record(scene).actions)
+    const choices = Object.values(day.scenes).flatMap((scene) => record(scene).actions)
       .map(({ choice }) => choice).filter(Boolean);
+    const desks = choices.filter(choice => choice.desk?.kind === 'registry');
     expect(desks).toHaveLength(6);
+    expect(choices.filter(choice => !choice.desk).map(choice => choice.key)).toEqual(['ticket']);
     for (const choice of desks) {
       expect(choice.promptHeight).toBeGreaterThanOrEqual(400);
       expect(choice.desk.notes).toHaveLength(4);
@@ -59,6 +61,7 @@ describe('bundled game presentation', () => {
     const desk = opening('samdocheon');
     expect(desk).toContain('꼭 본인 입으로');
     expect(desk).toContain('아직 안 죽었으면 반려');
+    expect(desk).toContain('이름표랑 사망확인서');
     expect(desk).toContain('세 번 틀리면');
     const shop = opening('suseon');
     expect(shop).toContain('일요일 저녁 여섯 시');
