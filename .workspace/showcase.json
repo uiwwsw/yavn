@@ -7,13 +7,12 @@
   "category": "창작·콘텐츠",
   "symbol": "❧",
   "color": "#b8c8b0",
-  "summary": "코드보다 이야기에 집중한다. YAML로 쓰면 비주얼노벨이 된다",
-  "description": "YAML로 쓴 이야기를 브라우저에서 바로 플레이한다. 《수선》에선 세탁소에 남은 옷을 돌려주며 엄마의 장부를 읽는다. 《삼도천 3번 창구》에선 초코가 물고 온 서류를 심사하고 내 번호표를 돌려받는다. 《막차》에선 15년 전 엄마가 문을 두드리는 소리에 귀를 기울인다. 《무원》에선 의녀가 되어 바늘땀을 따라가고 법정에서 증언을 뒤집는다.",
+  "summary": "YAML로 대사와 선택지를 쓰고 브라우저에서 바로 플레이한다",
+  "description": "회송 열차의 앞문과 뒷문에서 언니가 나를 부른다. 공포 추리 데모 《어느 쪽이 언니야?》에서 방송 장치를 눌러 두 목소리를 시험해 볼 수 있다. 직접 이야기를 쓸 때는 소지품을 얻거나 장소와 날짜가 바뀌는 순간에 엔진이 효과음을 넣어 준다.",
   "features": [
-    "목격자의 증언을 대조하는 추리극부터 세탁소 가족극까지 한국어 작품 네 편",
-    "YAML로 장면, 대사, 선택지 쓰기",
-    "첫 대사 전에 시각과 장소 표시, 네 작품 모두 어절씩 대사 넘기기",
-    "휴대폰에서도 조사 그림 전체를 보고 단서 누르기",
+    "방송할 말을 직접 입력하는 공포 추리 데모",
+    "아이템을 얻는 순간 그림과 이름 표시",
+    "획득, 이동, 다음 날, 조사, 확인, 노크 효과음",
     "story.txt 하나만 있어도 게임으로 열린다",
     "만든 게임은 ZIP으로 올려 브라우저에서 실행",
     "이야기 지도에서 지나온 갈림길로 돌아가기"
@@ -22,7 +21,7 @@
   "page": {
     "problem": "이야기를 고칠 때마다 코드를 다시 짜야 한다",
     "notes": [
-      "엔진 화면 언어와 작품 언어는 따로다. 지금 서재의 네 작품은 한국어다."
+      "데모는 한국어로 진행된다. 메뉴는 한국어와 영어를 지원한다."
     ],
     "applicationCategory": "EntertainmentApplication",
     "motion": "branch"
@@ -34,7 +33,7 @@
     }
   ],
   "evidence": {
-    "verifiedAt": "2026-12-10",
-    "note": "yavn.vercel.app HTTP 200 serving main ca662e7, deployed 2026-12-10. #366-#373 rewrote 수선, 막차 and 무원 (fewer endings, no hidden scores); the public game-list (generated 2026-12-10) still has the same three works. Engine features (YAML, story.txt, ZIP upload, story map) are unchanged."
+    "verifiedAt": "2026-12-28",
+    "note": "Demo script and catalog metadata in public/game-list/signal. Engine effects in src/assets/audio."
   }
 }

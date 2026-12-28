@@ -4,16 +4,16 @@
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
 	}
-	redir /game-list/deokman /game-list/muwon/ 308
-	redir /game-list/deokman/ /game-list/muwon/ 308
-	redir /game-list/deokman/* /game-list/muwon/ 308
-	redir /game-list/deokman-v8-preview /game-list/muwon/ 308
-	redir /game-list/deokman-v8-preview/ /game-list/muwon/ 308
-	redir /game-list/deokman-v8-preview/* /game-list/muwon/ 308
-	redir /game-list/english-deokman /game-list/muwon/ 308
-	redir /game-list/english-deokman/ /game-list/muwon/ 308
-	redir /game-list/english-deokman/* /game-list/muwon/ 308
-redir /game-list/360 / 308
+	redir /game-list/deokman / 308
+	redir /game-list/deokman/ / 308
+	redir /game-list/deokman/* / 308
+	redir /game-list/deokman-v8-preview / 308
+	redir /game-list/deokman-v8-preview/ / 308
+	redir /game-list/deokman-v8-preview/* / 308
+	redir /game-list/english-deokman / 308
+	redir /game-list/english-deokman/ / 308
+	redir /game-list/english-deokman/* / 308
+	redir /game-list/360 / 308
 	redir /game-list/360/ / 308
 	redir /game-list/360/* / 308
 	redir /game-list/8bit-heart / 308
@@ -37,6 +37,30 @@ redir /game-list/360 / 308
 	redir /game-list/english-conan / 308
 	redir /game-list/english-conan/ / 308
 	redir /game-list/english-conan/* / 308
+	redir /game-list/makcha / 308
+	redir /game-list/makcha/ / 308
+	redir /game-list/makcha/* / 308
+	redir /en/game-list/makcha /en/ 308
+	redir /en/game-list/makcha/ /en/ 308
+	redir /en/game-list/makcha/* /en/ 308
+	redir /game-list/muwon / 308
+	redir /game-list/muwon/ / 308
+	redir /game-list/muwon/* / 308
+	redir /en/game-list/muwon /en/ 308
+	redir /en/game-list/muwon/ /en/ 308
+	redir /en/game-list/muwon/* /en/ 308
+	redir /game-list/samdocheon / 308
+	redir /game-list/samdocheon/ / 308
+	redir /game-list/samdocheon/* / 308
+	redir /en/game-list/samdocheon /en/ 308
+	redir /en/game-list/samdocheon/ /en/ 308
+	redir /en/game-list/samdocheon/* /en/ 308
+	redir /game-list/suseon / 308
+	redir /game-list/suseon/ / 308
+	redir /game-list/suseon/* / 308
+	redir /en/game-list/suseon /en/ 308
+	redir /en/game-list/suseon/ /en/ 308
+	redir /en/game-list/suseon/* /en/ 308
 	redir /en /en/ 308
 	redir /create /create/ 308
 	redir /en/create /en/create/ 308

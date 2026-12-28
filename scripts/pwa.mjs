@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { deflateSync } from 'node:zlib';
-import { isStory } from './story-catalog.mjs';
+import { isStory, RETIRED_IDS } from './story-catalog.mjs';
 
 /**
  * Installable PWA for the YAVN site, without plugin dependencies:
@@ -204,7 +204,7 @@ export function collectOfflinePacks(publicDir, { maxBytes = OFFLINE_MAX_BYTES } 
     // A YAML package, or a screenplay the app compiles when it opens (see src/screenplay.ts).
     if (!['config.yaml', 'story.txt', 'story.md', '대본.txt'].some((name) => existsSync(path.join(gameDir, name)))) continue;
     // Fixtures do not ship (scripts/prune-fixtures.mjs), so there is nothing to save offline.
-    if (!isStory({ id: entry.name })) continue;
+    if (RETIRED_IDS.includes(entry.name) || !isStory({ id: entry.name })) continue;
     const files = listFiles(gameDir).map((file) => {
       const absolute = path.join(gameDir, file);
       return { path: file, bytes: statSync(absolute).size, hash: shortHash(readFileSync(absolute)) };

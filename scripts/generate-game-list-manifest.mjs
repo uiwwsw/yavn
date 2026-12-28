@@ -1,6 +1,6 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { isStory } from './story-catalog.mjs';
+import { isStory, RETIRED_IDS } from './story-catalog.mjs';
 import { compileScreenplayFolder } from './screenplay-node.mjs';
 import { load as parseYaml } from 'js-yaml';
 
@@ -345,6 +345,10 @@ async function collectGameFolders() {
 
   const games = [];
   for (const folder of folders) {
+    // Skip retired games in manifest generation
+    if (RETIRED_IDS.includes(folder.name)) {
+      continue;
+    }
     const gameDirPath = path.join(gameListDir, folder.name);
     const yamlPaths = await collectYamlPaths(gameDirPath);
     const chapterYamlPaths = yamlPaths.filter((yamlPath) => !/^(config|base|launcher)\.ya?ml$/i.test(path.basename(yamlPath)));

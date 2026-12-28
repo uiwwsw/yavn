@@ -4,7 +4,7 @@ import type { Action, BackgroundDirective, GameData, Scene } from './types';
 /** Read existing author captions without deriving a clock time from the device. */
 export function captionContext(text: string): { name?: string; time?: string } {
   const parts = text.split('·').map((part) => part.trim()).filter(Boolean);
-  const isTime = (part: string) => /\d\s*[:시년월일]|오전|오후|새벽|아침|점심|저녁|밤|그날|다음\s*날|같은\s*날|잠시\s*뒤|며칠|직후|직전|이튿날|해 질 녘|[월화수목금토일]요일|morning|afternoon|evening|night|\d:\d/i.test(part);
+  const isTime = (part: string) => /\d\s*[:시년월일]|오전|오후|새벽|아침|점심|저녁|밤|그날|다음\s*날|같은\s*날|잠시\s*뒤|며칠|직후|직전|이튿날|해 질 녘|[월화수목금토일]요일|morning|afternoon|evening|night|\bnext day\b|\d:\d/i.test(part);
   return {
     name: parts.filter((part) => !isTime(part)).join(' · ') || undefined,
     time: parts.filter(isTime).join(' · ') || undefined,

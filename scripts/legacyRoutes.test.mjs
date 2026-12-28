@@ -15,9 +15,10 @@ const manifest = JSON.parse(await readFile(new URL('../public/game-list/index.js
 const liveGameIds = new Set(manifest.games.map((game) => game.id));
 
 const RETIRED = {
-  deokman: '/game-list/muwon/',
-  'deokman-v8-preview': '/game-list/muwon/',
-  'english-deokman': '/game-list/muwon/',
+  makcha: '/', muwon: '/', samdocheon: '/', suseon: '/',
+  deokman: '/',
+  'deokman-v8-preview': '/',
+  'english-deokman': '/',
   '360': '/',
   '8bit-heart': '/',
   'erase-first': '/',
@@ -41,13 +42,19 @@ describe('retired game routes', () => {
     }
   });
 
+  it.each(['makcha', 'muwon', 'samdocheon', 'suseon'])('redirects the English pages for %s', id => {
+    for (const suffix of ['', '/', '/*']) {
+      expect(bySource.get(`/en/game-list/${id}${suffix}`)).toMatchObject({ destination: '/en/', status: 308 });
+    }
+  });
+
   it('never redirects a game that is still published', () => {
     for (const id of Object.keys(RETIRED)) expect(liveGameIds.has(id)).toBe(false);
   });
 
   it('points every redirect at the library or a game that exists', () => {
     for (const destination of new Set(Object.values(RETIRED))) {
-      if (destination === '/') continue;
+      if (destination === '/' || destination === '/en/') continue;
       const id = destination.replace('/game-list/', '').replace(/\/$/, '');
       expect(liveGameIds.has(id), destination).toBe(true);
     }

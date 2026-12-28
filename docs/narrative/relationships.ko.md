@@ -99,6 +99,19 @@ graph LR
   p8 -->|"산책 줄을 쥔 식구"| p6
 ```
 
+## signal
+
+[인물 카드·관계 원본](signal.yaml)
+
+```mermaid
+graph LR
+  p0["윤"]
+  p1["진"]
+  p2["3호차"]
+  p0 -->|"혼자 다 하려는 선임"| p1
+  p1 -->|"처음으로 문을 맡긴 후배"| p0
+```
+
 ## suseon
 
 [인물 카드·관계 원본](suseon.yaml)

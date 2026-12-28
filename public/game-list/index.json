@@ -1,331 +1,67 @@
 {
   "schemaVersion": 5,
-  "generatedAt": "2026-12-24T06:30:58.908Z",
+  "generatedAt": "2026-12-28T02:04:33.968Z",
   "games": [
     {
-      "id": "makcha",
-      "name": "막차",
-      "path": "/game-list/makcha/",
-      "author": "uiwwsw",
-      "version": "2.5.0",
-      "summary": "“아이 이름이요?” “한지오요.” 막차 승무원 한지오가 받은 실종 신고. 아이는 열네 살의 나다. 15년 전 사고 열차에 남은 엄마를 구하려면 물이 차기 전에 4호차의 문을 찾아야 한다.",
-      "summaryEn": "On the last train through Gorigul, an attendant answers a call from her mother, who died in the tunnel fifteen years ago. Trace the call through old photographs and conflicting accounts before the tunnel floods. Five chapters, four endings.",
-      "tagline": "“우리 애 하나만 좀 찾아 주세요!” 막차에 걸려 온 전화 · 시간 반복 추리극",
-      "taglineEn": "The missing child has your name. A mystery across two trains, fifteen years apart.",
-      "thumbnail": "/game-list/makcha/assets/bg/shift.webp",
+      "id": "signal",
+      "name": "어느 쪽이 언니야?",
+      "path": "/game-list/signal/",
+      "author": "MOVV",
+      "version": "0.1.0",
+      "summary": "내가 있는 곳은 2호차. 앞문과 뒷문에서 언니가 나를 부른다. 마이크를 켜고 둘에게 똑같은 질문을 던져 보자.",
+      "summaryEn": "Your sister is calling from both ends of car two. Test the voices over the intercom before you open a door. A playable horror demo in Korean.",
+      "tagline": "“윤아. 윤아, 나 좀 들여보내 줘.”",
+      "taglineEn": "Two doors. One sister.",
+      "thumbnail": "/game-list/signal/art/door.webp",
       "tags": [
-        "mystery",
-        "time-loop",
-        "modern",
-        "complete",
-        "investigation",
-        "consequential-choices"
+        "demo",
+        "horror",
+        "mystery"
       ],
       "tagLabels": {
-        "mystery": "추리",
-        "time-loop": "시간 반복",
-        "modern": "현대",
-        "complete": "완결",
-        "investigation": "직접 조사",
-        "consequential-choices": "무거운 선택"
+        "demo": "데모",
+        "horror": "공포",
+        "mystery": "추리"
       },
       "languages": [
         "ko"
       ],
       "showcase": {
-        "label": "TIME LOOP · 5 CHAPTERS",
-        "backgroundColor": "#10151a",
+        "label": "NIGHT SHIFT  /  DEMO",
+        "backgroundColor": "#130e0d",
         "image": {
-          "positionX": 64,
-          "positionY": 50,
-          "scale": 1,
-          "offsetX": 0,
-          "offsetY": 0
-        }
-      },
-      "legalNotices": [
-        {
-          "id": "content-warning",
-          "title": "내용 안내",
-          "text": "열차 사고와 침수, 가족을 잃은 기억을 다룹니다."
-        }
-      ],
-      "chapterCount": 5,
-      "endingCount": 4,
-      "seo": {
-        "title": "막차",
-        "description": "“아이 이름이요?” “한지오요.” 막차 승무원 한지오가 받은 실종 신고. 아이는 열네 살의 나다. 15년 전 사고 열차에 남은 엄마를 구하려면 물이 차기 전에 4호차의 문을 찾아야 한다.",
-        "keywords": [
-          "시간 반복",
-          "타임루프 추리",
-          "야간열차",
-          "추리 게임",
-          "비주얼노벨",
-          "선택형 이야기",
-          "mystery",
-          "time-loop",
-          "modern",
-          "complete",
-          "investigation",
-          "consequential-choices"
-        ],
-        "image": "/game-list/makcha/assets/bg/shift.webp",
-        "imageAlt": "원주를 떠난 막차의 승무원실"
-      }
-    },
-    {
-      "id": "muwon",
-      "name": "무원 — 한성 검안록",
-      "path": "/game-list/muwon/",
-      "author": "uiwwsw",
-      "version": "2.7.0",
-      "summary": "1792년 한성. 혼례 전날 밤, 분이가 우물에서 건져진다. 혜민서 의녀 서연은 분이의 손톱 밑에서 남빛 실 한 올을 발견한다. 시신과 문서에 남은 흔적을 살피고 관아에서 증거를 내놓는 검시 추리극. 5장, 결말 다섯 가지.",
-      "summaryEn": "Hanseong, 1792. A royal clinic maid reads the dead with a newly translated forensic manual. Examine body charts, run historical forensic tests and overturn a confession beaten out of an innocent man. Five chapters, five endings.",
-      "tagline": "시신에 남은 흔적으로 세 죽음을 푸는 조선 검시 추리극",
-      "taglineEn": "A Joseon forensic mystery: read three deaths from what the bodies show",
-      "thumbnail": "/game-list/muwon/assets/bg/title.webp",
-      "tags": [
-        "historical-fiction",
-        "joseon",
-        "mystery",
-        "complete",
-        "investigation",
-        "consequential-choices"
-      ],
-      "tagLabels": {
-        "historical-fiction": "역사극",
-        "joseon": "조선",
-        "mystery": "추리",
-        "complete": "완결",
-        "investigation": "직접 조사",
-        "consequential-choices": "무거운 선택"
-      },
-      "languages": [
-        "ko"
-      ],
-      "showcase": {
-        "label": "COMPLETE · 5 CHAPTERS",
-        "backgroundColor": "#141c26",
-        "image": {
-          "positionX": 68,
-          "positionY": 50,
-          "scale": 1,
-          "offsetX": 0,
-          "offsetY": 0
+          "positionX": 54,
+          "positionY": 48
         }
       },
       "legalNotices": [],
-      "chapterCount": 5,
-      "endingCount": 5,
-      "seo": {
-        "title": "무원 — 한성 검안록",
-        "description": "1792년 한성. 혜민서 의녀 서연이 한글로 풀어 쓴 검시 지침서를 따라 세 죽음의 까닭을 좇습니다. 시형도에서 시신의 흔적을 살피고, 찾아낸 증거로 포도청의 자백을 뒤집고 형조에서 의관과 맞서는 5장 추리극입니다. 결말은 다섯 가지입니다.",
-        "keywords": [
-          "조선 추리",
-          "검시",
-          "무원록",
-          "역사 비주얼노벨",
-          "추리 게임",
-          "선택형 이야기",
-          "historical-fiction",
-          "joseon",
-          "mystery",
-          "complete",
-          "investigation",
-          "consequential-choices"
-        ],
-        "image": "/game-list/muwon/assets/bg/title.webp",
-        "imageAlt": "달밤의 우물가에서 남빛 실 한 올을 등불에 비춰 보는 의녀"
-      }
-    },
-    {
-      "id": "samdocheon",
-      "name": "삼도천 3번 창구",
-      "path": "/game-list/samdocheon/",
-      "author": "uiwwsw",
-      "version": "1.0.0",
-      "summary": "잠깐 졸았다는 직장인, 형 대신 줄을 선 동생, 서류를 물고 온 개. 여섯 건을 마치자 내 번호가 불렸다.",
-      "summaryEn": "Six cases, two stamps, three endings. A woman who only took a nap and a dog carrying paperwork reach your counter in the afterlife. Then it is your turn.",
-      "tagline": "“저, 잠깐 졸았는데요.” · 저승 창구 소동극",
-      "taglineEn": "A comedy at the immigration desk of the afterlife",
-      "thumbnail": "/game-list/samdocheon/assets/bg/title.webp",
-      "tags": [
-        "inspection",
-        "comedy",
-        "afterlife",
-        "quick-play",
-        "consequential-choices"
-      ],
-      "tagLabels": {
-        "inspection": "서류 심사",
-        "comedy": "코미디",
-        "afterlife": "저승",
-        "quick-play": "한 명 1분",
-        "consequential-choices": "무거운 선택"
-      },
-      "languages": [
-        "ko"
-      ],
-      "showcase": {
-        "label": "DAY 1 · 6 CASES",
-        "backgroundColor": "#2b3330",
-        "image": {
-          "positionX": 64,
-          "positionY": 50,
-          "scale": 1,
-          "offsetX": 0,
-          "offsetY": 0
-        }
-      },
-      "legalNotices": [
-        {
-          "id": "content-warning",
-          "title": "내용 안내",
-          "text": "죽은 사람과 죽은 개가 민원인으로 나옵니다. 죽는 장면은 없습니다."
-        }
-      ],
       "chapterCount": 1,
       "endingCount": 3,
       "seo": {
-        "title": "삼도천 3번 창구",
-        "description": "저승 입국 심사대 첫 출근. 여섯 손님을 심사하고 내 번호표를 돌려받는다. 선택에 따라 세 가지 결말이 기다린다.",
+        "title": "어느 쪽이 언니야?",
+        "description": "2호차 앞뒤에서 동시에 들려오는 언니 목소리. 방송을 보내고 한쪽 문만 여는 야간 열차 공포 추리 데모.",
         "keywords": [
-          "심사 게임",
-          "저승",
-          "관공서 코미디",
-          "서류 검사",
-          "비주얼노벨",
-          "선택형 이야기",
-          "inspection",
-          "comedy",
-          "afterlife",
-          "quick-play",
-          "consequential-choices"
+          "demo",
+          "horror",
+          "mystery"
         ],
-        "image": "/game-list/samdocheon/assets/bg/title.webp",
-        "imageAlt": "강을 건너 줄을 선 사람들 앞에서 도장을 들어 올리는 저승 심사관"
-      }
-    },
-    {
-      "id": "suseon",
-      "name": "수선",
-      "path": "/game-list/suseon/",
-      "author": "uiwwsw",
-      "version": "1.7.0",
-      "summary": "엄마가 세상을 떠나고 세탁소는 일요일 저녁에 문을 닫는다. 십 년 만에 돌아온 자식이 찾아가지 않은 옷 여섯 벌의 주인을 찾아다닌다. 꼬리표에는 이름 대신 엄마가 붙인 별명만 적혀 있다. 살인도 범인도 없는 사흘짜리 생활극. 5장, 결말 네 가지.",
-      "summaryEn": "After their mother dies, her dry-cleaning shop must close by Sunday evening. Back after ten years, her child spends three days finding the owners of six unclaimed garments. The tags carry no names, only the nicknames she gave people. A neighborhood drama with no murder and no culprit. Five chapters, four endings.",
-      "tagline": "엄마가 남긴 세탁소를 닫기까지, 사흘 동안의 동네 생활극",
-      "taglineEn": "A three-day neighborhood drama about closing the laundry your mother left",
-      "thumbnail": "/game-list/suseon/assets/bg/title.webp",
-      "tags": [
-        "drama",
-        "family",
-        "modern",
-        "complete",
-        "neighborhood",
-        "consequential-choices"
-      ],
-      "tagLabels": {
-        "drama": "생활극",
-        "family": "가족",
-        "modern": "현대",
-        "complete": "완결",
-        "neighborhood": "동네 사람들",
-        "consequential-choices": "무거운 선택"
-      },
-      "languages": [
-        "ko"
-      ],
-      "showcase": {
-        "label": "THREE DAYS · 5 CHAPTERS",
-        "backgroundColor": "#2b2a33",
-        "image": {
-          "positionX": 60,
-          "positionY": 50,
-          "scale": 1,
-          "offsetX": 0,
-          "offsetY": 0
-        }
-      },
-      "legalNotices": [
-        {
-          "id": "content-warning",
-          "title": "내용 안내",
-          "text": "부모의 죽음과 치매를 앓는 노인이 나옵니다. 사람이 죽는 장면은 없습니다."
-        }
-      ],
-      "chapterCount": 5,
-      "endingCount": 4,
-      "seo": {
-        "title": "수선",
-        "description": "엄마가 세상을 떠나고 세탁소는 일요일 저녁에 문을 닫는다. 십 년 만에 돌아온 자식이 사흘 동안, 찾아가지 않은 옷의 주인을 찾아다닌다. 꼬리표에는 이름 대신 엄마가 붙인 별명만 적혀 있다. 5장 생활극, 결말은 네 가지입니다.",
-        "keywords": [
-          "세탁소",
-          "생활 드라마",
-          "가족 이야기",
-          "비주얼노벨",
-          "선택형 이야기",
-          "전라도 사투리",
-          "drama",
-          "family",
-          "modern",
-          "complete",
-          "neighborhood",
-          "consequential-choices"
-        ],
-        "image": "/game-list/suseon/assets/bg/title.webp",
-        "imageAlt": "분홍 꼬리표가 달린 옷들이 걸린 세탁소 유리문 앞에 선 주인공의 뒷모습"
+        "image": "/game-list/signal/art/door.webp",
+        "imageAlt": "빗물에 젖은 객차 유리문 너머의 손바닥"
       }
     }
   ],
   "seo": {
     "title": "야븐엔진 (YAVN) 게임 목록",
-    "description": "야븐엔진(YAVN)에서 플레이 가능한 게임: 막차, 무원 — 한성 검안록, 삼도천 3번 창구, 수선.",
+    "description": "야븐엔진(YAVN)에서 플레이 가능한 게임: 어느 쪽이 언니야?.",
     "keywords": [
-      "막차",
-      "무원 — 한성 검안록",
-      "삼도천 3번 창구",
-      "수선",
-      "mystery",
-      "time-loop",
-      "modern",
-      "complete",
-      "investigation",
-      "consequential-choices",
-      "historical-fiction",
-      "joseon",
-      "inspection",
-      "comedy",
-      "afterlife",
-      "quick-play",
-      "drama",
-      "family",
-      "neighborhood",
-      "시간 반복",
-      "타임루프 추리",
-      "야간열차",
-      "추리 게임",
-      "비주얼노벨",
-      "선택형 이야기",
-      "조선 추리",
-      "검시",
-      "무원록",
-      "역사 비주얼노벨",
-      "심사 게임",
-      "저승",
-      "관공서 코미디",
-      "서류 검사",
-      "세탁소",
-      "생활 드라마",
-      "가족 이야기",
-      "전라도 사투리"
+      "어느 쪽이 언니야?",
+      "demo",
+      "horror",
+      "mystery"
     ],
     "gameTitles": [
-      "막차",
-      "무원 — 한성 검안록",
-      "삼도천 3번 창구",
-      "수선"
+      "어느 쪽이 언니야?"
     ],
-    "gameCount": 4
+    "gameCount": 1
   }
 }

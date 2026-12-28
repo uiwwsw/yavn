@@ -1,0 +1,73 @@
+schemaVersion: 1
+gameId: signal
+authorOnlyFacts:
+  - 1호차는 진이다. 3호차는 스피커로 들은 소리를 그대로 낸다. 누구 목소리든 된다.
+  - 분리는 해당 칸에서 들어온 음성만 받는다. 데모에서는 3호차가 왜 동의를 요구하는지 밝히지 않는다.
+arc:
+  premise: 정차한 회송 열차의 가운데 칸. 양쪽 문에서 언니가 문을 열어 달라고 한다.
+  question: 내 말을 그대로 돌려주는 입에 무슨 말을 넣을까?
+  기: {start: call, summary: 양쪽에서 똑같은 부탁을 받는다.}
+  승: {start: panel, summary: 송화기를 쓰거나 손으로 신호를 보낸다.}
+  전: {start: rescue, summary: 언니를 들였는데 다른 쪽에서 자진해서 떨어져 나가야 한다.}
+  결: {start: release, summary: 한 칸을 떼어 내거나 전원을 끊고 날을 샌다.}
+chapters:
+  0:
+    title: 야간 회송
+    beat: 기승전결
+    tells: 누구를 들이고 누구를 버릴지 정하는 동안 흉내 내는 법을 배운다.
+    turn: 적이 가진 목소리로만 비상 장치를 작동시킬 수 있다.
+    carries: 아침이 오면 내가 보낸 신호가 객차 밖에서도 들린다.
+characters:
+  me:
+    name: 윤
+    role: 회송 열차의 견습 승무원
+    desire: 언니와 같이 퇴근해서 첫차를 탄다
+    fear: 제 손으로 엉뚱한 문을 여는 일
+    contradiction: 혼자 판단하고 싶지만 언니가 답을 가르쳐 주길 기다린다
+    dailyLife: 교대 때마다 무전기 배터리를 바꾼다
+    voice: 언니 앞에서는 말이 짧다
+    speakerNames: [윤]
+  jin:
+    name: 진
+    role: 언니이자 선임
+    desire: 동생이 얼른 문에서 손을 떼게 한다
+    fear: 자기 목소리로 동생이 문을 여는 일
+    contradiction: 도와 달란 말을 주워 담아야 한다
+    dailyLife: 문이 닫히면 꼭 손으로 당겨 본다
+    voice: 동생을 부를 때는 이름부터 두 번
+    speakerNames: [1호차, 진]
+  echo:
+    name: 3호차
+    role: 수신한 소리를 돌려주는 것
+    desire: 문을 통과한다
+    fear: 알 수 없음
+    contradiction: 갇히기 싫어도 제 입으로 분리에 동의한다
+    dailyLife: 방송이 끝날 때까지 기다린다
+    voice: 받은 말만 한다
+    speakerNames: [3호차]
+relationships:
+  - id: sisters
+    participants: [me, jin]
+    history: 첫 야간 근무. 언니가 문 단속을 맡겼다.
+    friction: 진이 안으로 들어오려면 윤이 잠금장치를 풀어야 한다.
+    perspectives:
+      me: {seesOtherAs: 혼자 다 하려는 선임, address: 언니}
+      jin: {seesOtherAs: 처음으로 문을 맡긴 후배, address: 윤아}
+scenes:
+  0/call:
+    participants: [me, jin, echo]
+    relations: [sisters]
+    before: 언니가 두 칸을 순찰하러 갔다.
+    exchange: 두 사람이 같은 목소리로 부른다.
+    avoid: 어느 문이 진짜인지 미리 말하지 않는다.
+    gesture: 손바닥이 유리에 닿는다.
+  0/rescue:
+    participants: [me, jin]
+    relations: [sisters]
+    before: 윤이 앞문을 열었다.
+    exchange: 진이 방송을 막는다.
+    avoid: 방송하지 않은 문장을 기억하면 안 된다.
+    gesture: 진이 손가락을 입술에 댄다.
+    branches:
+      - when: {var: spoke, op: eq, value: true}
+        fact: 윤이 방송한 말을 둘이 다 들었다.

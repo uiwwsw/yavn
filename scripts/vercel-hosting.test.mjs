@@ -52,12 +52,21 @@ describe('Vercel production hosting', () => {
   });
 
   it.each([
-    ['deokman', '/game-list/muwon/'], ['deokman-v8-preview', '/game-list/muwon/'],
-    ['english-deokman', '/game-list/muwon/'], ['erase-first', '/'], ['erase', '/'], ['360', '/'], ['8bit-heart', '/'],
+    ['makcha', '/'], ['muwon', '/'], ['samdocheon', '/'], ['suseon', '/'],
+    ['deokman', '/'], ['deokman-v8-preview', '/'],
+    ['english-deokman', '/'], ['erase-first', '/'], ['erase', '/'], ['360', '/'], ['8bit-heart', '/'],
     ['conan', '/'], ['conan-demo', '/'], ['conan-midnight-alibi', '/'], ['english-conan', '/'],
   ])('preserves retired game links: %s', (id, destination) => {
     for (const suffix of ['', '/', '/:path*']) {
       expect(config.redirects).toContainEqual({ source: `/game-list/${id}${suffix}`, destination, permanent: true });
+    }
+  });
+
+  it.each(['makcha', 'muwon', 'samdocheon', 'suseon'])('keeps the English library locale for %s', id => {
+    for (const suffix of ['', '/', '/:path*']) {
+      expect(config.redirects).toContainEqual({
+        source: `/en/game-list/${id}${suffix}`, destination: '/en/', permanent: true,
+      });
     }
   });
 

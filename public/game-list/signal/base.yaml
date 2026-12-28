@@ -1,0 +1,32 @@
+assets:
+  backgrounds:
+    door: art/door.webp
+    radio: art/radio.webp
+    jin: art/jin.webp
+    sun: art/sun.webp
+  backgroundLabels: {door: false, radio: false, jin: false, sun: false}
+  music: {rain: rain.wav}
+  musicLabels: {rain: 객차 지붕에 내리는 비}
+  characters: {}
+  sfx:
+    static: static.wav
+    latch: latch.wav
+    alarm: alarm.wav
+state:
+  phrase: ""
+  order: ""
+  spoke: false
+  tapped: false
+  read: false
+  retries: 0
+inventory:
+  key:
+    name: "빨간 차단 키"
+    description: "뽑으면 방송과 전동문이 동시에 멎는다. 다시 꽂으면 양쪽 문이 열린다."
+    image: art/key.webp
+    category: 장비
+  memo:
+    name: "비상 분리 절차"
+    description: "분리할 칸에서 ‘분리 동의’라는 음성이 들어와야 한다. 버튼을 누른 쪽의 말은 무효."
+    image: art/radio.webp
+    category: 지침

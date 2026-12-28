@@ -5,6 +5,9 @@
  */
 const FIXTURE_IDS = new Set(['live2dtest']);
 
+// Keep source packages available for regression tests, outside the deployed build.
+export const RETIRED_IDS = ['makcha', 'muwon', 'samdocheon', 'suseon'];
+
 export function isStory(game) {
   return Boolean(game?.id) && !FIXTURE_IDS.has(game.id);
 }

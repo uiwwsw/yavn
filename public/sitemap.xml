@@ -34,66 +34,18 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://yavn.vercel.app/game-list/makcha/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yavn.vercel.app/game-list/makcha/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yavn.vercel.app/en/game-list/makcha/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yavn.vercel.app/en/game-list/makcha/"/>
+    <loc>https://yavn.vercel.app/game-list/signal/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yavn.vercel.app/game-list/signal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yavn.vercel.app/en/game-list/signal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yavn.vercel.app/en/game-list/signal/"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yavn.vercel.app/en/game-list/makcha/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yavn.vercel.app/game-list/makcha/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yavn.vercel.app/en/game-list/makcha/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yavn.vercel.app/en/game-list/makcha/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://yavn.vercel.app/game-list/muwon/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yavn.vercel.app/game-list/muwon/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yavn.vercel.app/en/game-list/muwon/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yavn.vercel.app/en/game-list/muwon/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://yavn.vercel.app/en/game-list/muwon/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yavn.vercel.app/game-list/muwon/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yavn.vercel.app/en/game-list/muwon/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yavn.vercel.app/en/game-list/muwon/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://yavn.vercel.app/game-list/samdocheon/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yavn.vercel.app/game-list/samdocheon/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yavn.vercel.app/en/game-list/samdocheon/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yavn.vercel.app/en/game-list/samdocheon/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://yavn.vercel.app/en/game-list/samdocheon/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yavn.vercel.app/game-list/samdocheon/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yavn.vercel.app/en/game-list/samdocheon/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yavn.vercel.app/en/game-list/samdocheon/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://yavn.vercel.app/game-list/suseon/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yavn.vercel.app/game-list/suseon/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yavn.vercel.app/en/game-list/suseon/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yavn.vercel.app/en/game-list/suseon/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://yavn.vercel.app/en/game-list/suseon/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yavn.vercel.app/game-list/suseon/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yavn.vercel.app/en/game-list/suseon/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yavn.vercel.app/en/game-list/suseon/"/>
+    <loc>https://yavn.vercel.app/en/game-list/signal/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yavn.vercel.app/game-list/signal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yavn.vercel.app/en/game-list/signal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yavn.vercel.app/en/game-list/signal/"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

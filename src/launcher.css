@@ -546,3 +546,6 @@
 .workspace-game-card.is-offline-unavailable .workspace-game-launch { display: none; }
 .workspace-game-card.is-offline-unavailable .workspace-game-select:hover .workspace-game-cover img { transform: none; }
 @media (prefers-reduced-motion: reduce) { .launcher-offline-progress > i { transition: none; } }
+
+.launcher .demo-intro h1 { font-size: clamp(25px, 4vw, 48px); word-break: keep-all; }
+.launcher .demo-intro + .launcher-showcase .launcher-carousel { cursor: auto; }
