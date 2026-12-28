@@ -8,6 +8,19 @@
 
 작품 대사를 편집할 때는 [인물·관계·장면 상태 자료](NARRATIVE_CONTEXT.ko.md)를 먼저 읽습니다. `node scripts/narrative-context.mjs --check`로 모든 화자와 관계 참조를 확인하고, `--game`·`--scene`으로 해당 장면의 실제 대사와 조건부 사실을 함께 조회할 수 있습니다.
 
+## 2026-12-28 변경 기록 — 배경 구도와 대사 음성
+
+세로 화면에서 인물의 얼굴이나 단서가 잘리면 `base.yaml`의 `assets.backgroundFocusX`에 배경 ID와 가로 위치를 적습니다. 값은 CSS의 `object-position`과 같이 0이 왼쪽, 50이 중앙, 100이 오른쪽입니다. 값이 없는 배경은 중앙을 유지합니다. 배경이 교차하는 동안에도 각 그림의 구도를 따로 유지합니다.
+
+```yaml
+assets:
+  backgrounds: {wall: art/wall.webp}
+  backgroundFocusX: {wall: 90}
+  sfx: {wallAsk: audio/wallAsk.wav}
+```
+
+장면의 대사에 `say: {speakerName: 진, text: "자냐?", voice: wallAsk}`를 쓰면 플레이어의 AUTO는 낭독이 끝날 때까지 기다립니다. 직접 다음 대사로 넘어가면 음성이 멈춥니다. 재생 오류가 발생하거나 재생 위치가 6초 동안 그대로면 자동으로 진행합니다. 작가가 직접 지정한 `autoAdvance` 시간은 유지합니다.
+
 ## 2026-12-28 변경 기록 — 획득 연출과 기본 효과음
 
 `get`으로 소지 여부가 바뀔 때 물건의 이름과 그림을 잠시 보여 주고 `pickup`을 재생합니다. 이미 가진 물건이나 저장을 불러올 때 복원한 물건은 다시 알리지 않습니다. `use`로 사용한 뒤 다시 얻으면 새로 알립니다.

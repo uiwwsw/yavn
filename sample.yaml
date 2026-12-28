@@ -5,6 +5,15 @@
 #     summary: A Korean-language mystery with branching choices.
 # This gives the English catalog a translated summary, not an English story edition.
 
+# In base.yaml, keep a face near the right edge in view on a portrait phone.
+# assets:
+#   backgrounds: {room: art/room.webp}
+#   backgroundFocusX: {room: 90}
+#   sfx: {sister: audio/call.wav}
+# In a scene's actions:
+# - bg: room
+# - say: {speakerName: 진, text: "윤아. 윤아, 나 좀 들여보내 줘.", voice: sister}
+
 # Built-in effects in a scene (assets.sfx can override the same IDs)
 # - sound: knock
 # - say: {text: "잠금쇠가 걸렸다.", sound: confirm}

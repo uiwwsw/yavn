@@ -1,15 +1,15 @@
 {
   "schemaVersion": 5,
-  "generatedAt": "2026-12-28T02:04:33.968Z",
+  "generatedAt": "2026-12-28T02:35:57.926Z",
   "games": [
     {
       "id": "signal",
       "name": "어느 쪽이 언니야?",
       "path": "/game-list/signal/",
       "author": "MOVV",
-      "version": "0.1.0",
-      "summary": "내가 있는 곳은 2호차. 앞문과 뒷문에서 언니가 나를 부른다. 마이크를 켜고 둘에게 똑같은 질문을 던져 보자.",
-      "summaryEn": "Your sister is calling from both ends of car two. Test the voices over the intercom before you open a door. A playable horror demo in Korean.",
+      "version": "0.2.0",
+      "summary": "언니가 이사 가기 전날, 우리는 마지막 야간 근무를 섰다. 열차 앞뒤에서 언니가 나를 부른다. 둘 다 내 이름을 두 번씩.",
+      "summaryEn": "Your sister moves out tomorrow. Tonight two voices call your name from opposite ends of the train. A Korean horror demo with voiced scenes.",
       "tagline": "“윤아. 윤아, 나 좀 들여보내 줘.”",
       "taglineEn": "Two doors. One sister.",
       "thumbnail": "/game-list/signal/art/door.webp",
@@ -39,7 +39,7 @@
       "endingCount": 3,
       "seo": {
         "title": "어느 쪽이 언니야?",
-        "description": "2호차 앞뒤에서 동시에 들려오는 언니 목소리. 방송을 보내고 한쪽 문만 여는 야간 열차 공포 추리 데모.",
+        "description": "한밤의 열차에서 언니의 목소리가 두 번 들린다. 자매만 아는 노크로 두 목소리를 구별하는 한국어 공포 추리 데모.",
         "keywords": [
           "demo",
           "horror",

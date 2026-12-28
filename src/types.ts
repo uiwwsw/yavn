@@ -630,6 +630,8 @@ export type GameData = {
   assets: {
     backgrounds: Record<string, string>;
     backgroundLabels?: Record<string, BackgroundLabel>;
+    /** Focus X offset for backgrounds (0-100); keys are background ids. */
+    backgroundFocusX?: Record<string, number>;
     /** Titles for the gallery's music list; keys are music ids. */
     musicLabels?: Record<string, string>;
     characters: Record<string, CharacterAssetDefinition>;

@@ -4,21 +4,41 @@ assets:
     radio: art/radio.webp
     jin: art/jin.webp
     sun: art/sun.webp
-  backgroundLabels: {door: false, radio: false, jin: false, sun: false}
+    wall: art/wall.webp
+    scarf: art/scarf.webp
+    hold: art/hold.webp
+    morning: art/morning.webp
+    line: art/line.svg
+  backgroundFocusX: {wall: 87, scarf: 51, door: 56, morning: 54, hold: 53, radio: 43}
+  backgroundLabels: {line: false, door: false, radio: false, jin: false, sun: false, wall: false, scarf: false, hold: false, morning: false}
   music: {rain: rain.wav}
   musicLabels: {rain: 객차 지붕에 내리는 비}
   characters: {}
   sfx:
+    call: audio/call.wav
+    copy: audio/copy.wav
+    wallAsk: audio/wallAsk.wav
+    moving: audio/moving.wav
+    offMic: audio/offMic.wav
+    arm: audio/arm.wav
+    promise: audio/promise.wav
+    where: audio/where.wav
+    hush: audio/hush.wav
+    one: audio/one.wav
+    returnTwo: audio/returnTwo.wav
+    returnOne: audio/returnOne.wav
+    uncouple: audio/uncouple.wav
     static: static.wav
     latch: latch.wav
     alarm: alarm.wav
 state:
   phrase: ""
-  order: ""
   spoke: false
   tapped: false
   read: false
   retries: 0
+  answered: false
+  looked: false
 inventory:
   key:
     name: "빨간 차단 키"
@@ -26,7 +46,7 @@ inventory:
     image: art/key.webp
     category: 장비
   memo:
-    name: "비상 분리 절차"
-    description: "분리할 칸에서 ‘분리 동의’라는 음성이 들어와야 한다. 버튼을 누른 쪽의 말은 무효."
+    name: "분리 신호표"
+    description: "3호차에서 두 번, 2호차에서 한 번. 각 칸의 마이크가 받은 타격음으로 분리를 승인한다."
     image: art/radio.webp
     category: 지침

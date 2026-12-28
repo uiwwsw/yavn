@@ -29,6 +29,7 @@ export const BackgroundTransition = memo(function BackgroundTransition({
   easing = 'cubic-bezier(0.2, 0.72, 0.24, 1)',
   kind = 'dissolve',
   requestRevision = 0,
+  focusBySource,
   onComplete,
 }: {
   source?: string;
@@ -36,6 +37,7 @@ export const BackgroundTransition = memo(function BackgroundTransition({
   easing?: string;
   kind?: BackgroundTransitionKind;
   requestRevision?: number;
+  focusBySource?: ReadonlyMap<string, number>;
   onComplete?: (revision: number, ok?: boolean) => void;
 }) {
   const [presentation, setPresentation] = useState(EMPTY_PRESENTATION);
@@ -159,6 +161,7 @@ export const BackgroundTransition = memo(function BackgroundTransition({
           : layerSource === presentation.previous ? 'previous' : 'pending';
         const transitioning = presentation.previous !== undefined
           && (role === 'current' || role === 'previous');
+        const focusPercent = focusBySource?.get(layerSource);
         return (
           <ResourceImage
             {...HIGH_PRIORITY_IMAGE_PROPS}
@@ -176,6 +179,7 @@ export const BackgroundTransition = memo(function BackgroundTransition({
             style={{
               '--background-crossfade-duration': `${presentation.durationMs}ms`,
               '--background-crossfade-easing': presentation.easing,
+              ...(focusPercent !== undefined ? { objectPosition: `${focusPercent}% 50%` } : {}),
             } as CSSProperties}
           />
         );

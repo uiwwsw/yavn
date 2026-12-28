@@ -2177,6 +2177,14 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
     (resolvedEnding?.background ? game?.assets.backgrounds[resolvedEnding.background] : undefined) ?? game?.endingScreen?.image,
     baseUrl, assetOverrides,
   );
+  const backgroundFocusXMap = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const [id, percent] of Object.entries(game?.assets.backgroundFocusX ?? {})) {
+      const url = resolveRuntimeAssetUrl(game?.assets.backgrounds[id], baseUrl, assetOverrides);
+      if (url) map.set(url, percent);
+    }
+    return map;
+  }, [game?.assets.backgrounds, game?.assets.backgroundFocusX, baseUrl, assetOverrides]);
   const totalEndingCount = Object.keys(game?.endings ?? {}).length;
   const seenEndingIdsInCurrentGame = seenEndingIds.filter((endingId) => Boolean(game?.endings?.[endingId]));
   const seenEndingCount = seenEndingIdsInCurrentGame.length;
@@ -4071,6 +4079,7 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
         easing={backgroundTransitionEasing}
         kind={backgroundPresentation.transition}
         requestRevision={backgroundPresentation.revision}
+        focusBySource={backgroundFocusXMap}
         onComplete={completeBackgroundTransition}
       />
       <CinematicLayer attack={attack} />
@@ -5565,6 +5574,7 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
       )}
       {isFinished && !endingCreditsOpen && !storyMapOpen && (
         <OutcomePrelude kind="ending" title={endingTitle} message={endingMessage}
+          focusX={endingBackgroundUrl ? backgroundFocusXMap.get(endingBackgroundUrl) : undefined}
           epilogue={resolvedEnding?.epilogue ? fillText(resolvedEnding.epilogue) : undefined} background={endingBackgroundUrl} tone={resolvedEnding?.tone}
           onContinue={() => setStoryMapOpen(true)} />
       )}
