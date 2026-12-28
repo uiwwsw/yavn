@@ -7,7 +7,7 @@ import { parseBaseYaml, parseChapterYaml, parseConfigYaml, resolveChapterGame } 
 // muwonGame.test.ts and makchaGame.test.ts check their own game in detail; this one is the
 // floor under all of them, so a typo in a scene id or a goto that points nowhere fails here
 // instead of in a player's browser.
-const games = ['makcha', 'muwon', 'samdocheon', 'suseon'];
+const games = ['signal', 'makcha', 'muwon', 'samdocheon', 'suseon'];
 
 const gameRoot = (id: string): string => fileURLToPath(new URL(`../public/game-list/${id}/`, import.meta.url));
 
@@ -26,7 +26,7 @@ const chapterPaths = (id: string): string[] => {
   return found;
 };
 
-describe('published games resolve through the production schema', () => {
+describe('public and archived scripts resolve through the production schema', () => {
   games.forEach((id) => {
     it(id, () => {
       const root = gameRoot(id);

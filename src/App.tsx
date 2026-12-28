@@ -331,6 +331,7 @@ function NumberedSceneMarker({
     return (
       <button
         type="button"
+        ref={buttonRef}
         className="investigation-marker is-locked"
         style={style}
         aria-label={`${label}, ${t('잠김')}${lockedText ? `: ${lockedText}` : ''}`}
@@ -1388,6 +1389,7 @@ const StickerView = memo(function StickerView({
 export default function App({ initialZip }: { initialZip?: File } = {}) {
   const routeVars = useVNStore((state) => state.routeVars);
   const meterChange = useVNStore((state) => state.meterChange);
+  const pickup = useVNStore((state) => state.pickups[0]);
   const [meterNoticeRevision, setMeterNoticeRevision] = useState<number>();
   // Reading text may carry {{variable}} placeholders such as a player-chosen name.
   const fillText = useCallback((text: string) => interpolateText(text, routeVars), [routeVars]);
@@ -1954,6 +1956,14 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
     const timer = window.setTimeout(() => setMeterNoticeRevision(undefined), 2600);
     return () => window.clearTimeout(timer);
   }, [meterChange, stageCovered]);
+  useEffect(() => {
+    if (!pickup) return undefined;
+    if (settingsOpen || stageCovered) return undefined;
+    const timer = window.setTimeout(() => {
+      useVNStore.setState(({ pickups }) => ({ pickups: pickups.slice(1) }));
+    }, 2350);
+    return () => window.clearTimeout(timer);
+  }, [pickup, settingsOpen, stageCovered]);
   const playbackCovered = Boolean(startGate) || chapterCurtainVisible || documentHidden || storyMapOpen;
 
   const handleManualAdvance = useCallback(() => {
@@ -2286,6 +2296,7 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
         order: typeof item.order === 'number' ? item.order : 9999,
       }));
   }, [assetOverrides, baseUrl, game?.inventory?.defaults, inventory]);
+  const pickupEntry = pickup ? inventoryCatalogEntries.find((entry) => entry.id === pickup) : undefined;
   const ownedInventoryCount = useMemo(
     () => inventoryCatalogEntries.reduce((acc, entry) => acc + (entry.owned ? 1 : 0), 0),
     [inventoryCatalogEntries],
@@ -4268,7 +4279,7 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
           )}
           {showPlayerBadge && (
             <div className="hud-pov">
-              <PhoneAvatar src={playerPortrait} name={playerPortrait ? undefined : '?'} />
+              {(playerPortrait || !playerName) && <PhoneAvatar src={playerPortrait} name={playerPortrait ? undefined : '?'} />}
               <span className="hud-pov-name">{playerName ?? choicePlayerName}</span>
             </div>
           )}
@@ -4346,11 +4357,24 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
         </div>
       </div>
 
-      {meterNotice && meterChange && !settingsOpen && !stageCovered && (
+      {!pickupEntry && meterNotice && meterChange && !settingsOpen && !stageCovered && (
         <div className={`meter-notice ${meterChange.delta > 0 ? 'is-up' : 'is-down'}`} key={meterChange.revision} role="status" aria-live="polite">
           <b>{meterNotice.name}</b>
           <MeterGauge min={meterNotice.min} max={meterNotice.max} value={meterChange.value} />
           <span className="meter-notice-delta">{meterChange.delta > 0 ? `+${meterChange.delta}` : `−${Math.abs(meterChange.delta)}`}</span>
+        </div>
+      )}
+      {pickupEntry && !settingsOpen && !stageCovered && (
+        <div className="item-pickup-notice" key={pickup} role="status" aria-live="polite">
+          <span className="item-pickup-icon" aria-hidden="true">
+            {pickupEntry.imageUrl
+              ? <img src={pickupEntry.imageUrl} alt="" />
+              : <GameIcon name="bag" />}
+          </span>
+          <b>{pickupEntry.name}</b>
+          <span className="item-pickup-label">
+            {uiLanguage === 'en' ? 'Acquired' : '획득'}
+          </span>
         </div>
       )}
       {settingsOpen && (
@@ -5432,8 +5456,13 @@ export default function App({ initialZip }: { initialZip?: File } = {}) {
                       const total = choiceGate.clicks ?? (option.reveal?.length ?? 0) + 1;
                       return (
                         <li key={number} className="investigation-option" data-active={step > 0 || undefined}>
-                          <b>{index < 0 ? '✓' : number}</b> {fillText(option.text)}
-                          {index < 0 && <small>{t("확인함")}</small>}
+                          {index < 0 ? (
+                            <><b>✓</b> {fillText(option.text)} <small>{t("확인함")}</small></>
+                          ) : (
+                            <button type="button" disabled={busy} onClick={() => choiceOptionButtonRefs.current[index]?.click()}>
+                              <b>{number}</b> {fillText(option.text)}
+                            </button>
+                          )}
                           {step > 0 && <small role="status">{step}/{total}</small>}
                         </li>
                       );

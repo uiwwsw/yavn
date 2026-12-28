@@ -1,0 +1,57 @@
+title: "어느 쪽이 언니야?"
+author: MOVV
+version: "0.1.0"
+pov: 윤
+chapters: 1
+textSpeed: 32
+textUnit: word
+autoSave: true
+clickToInstant: true
+sceneLabels: intro
+ui: {template: cinematic-noir}
+seo:
+  description: "2호차 앞뒤에서 동시에 들려오는 언니 목소리. 방송을 보내고 한쪽 문만 여는 야간 열차 공포 추리 데모."
+  image: art/door.webp
+  imageAlt: "빗물에 젖은 객차 유리문 너머의 손바닥"
+startScreen:
+  enabled: true
+  image: art/door.webp
+  music: rain.wav
+  imagePosition: "50% 50%"
+  mobileImagePosition: "54% 50%"
+  showTitle: true
+  titleColor: "#fff1da"
+  startButtonText: "무전 받기"
+  buttonPosition: bottom-left
+  eyebrow: "공포 추리  /  체험판"
+  subtitle: "문을 열기 전에, 양쪽에 똑같은 말을 보내 보자."
+  tagline: "“윤아. 윤아, 나 좀 들여보내 줘.”"
+  scene:
+    layout: split
+    motion: drift
+    duration: 22000
+    parallax: 7
+    particles: rain
+    intensity: 0.35
+    light: breathe
+    accent: "#f06038"
+endings:
+  cut:
+    title: "첫차 · 데모 끝"
+    message: "뒷칸에 내가 앉아 있었다. 내가 늘 앉는 창가 자리에."
+    epilogue: "그쪽도 언니 손을 잡고 있었다."
+    background: sun
+    tone: mystery
+  dark:
+    title: "야간 근무 일지 · 데모 끝"
+    message: "05시 41분. 비 그침. 3호차 인계 완료."
+    epilogue: "언니가 내 일지를 읽더니 펜을 내려놨다. “윤아. 우린 아직 아무한테도 안 넘겼어.”"
+    background: radio
+    tone: tragic
+  guest:
+    title: "한 명 더 · 데모 끝"
+    message: "머릿수를 세는 동안 셋 다 손을 들었다."
+    epilogue: "“오늘부터 저도 여기서 일해요?” 이번엔 우리 둘 다 한 적 없는 말이었다."
+    background: jin
+    tone: mystery
+defaultEnding: dark

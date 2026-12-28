@@ -30,7 +30,7 @@ See [CONTRIBUTING](CONTRIBUTING.en.md) for setup, collaboration, validation and 
 
 Use [the scene continuity guidelines](docs/DEVELOPMENT_GUIDE.en.md#scene-continuity) when staging a cut, moving between times or places, or introducing a character.
 
-The library's main story, *Muwon*, is a five-chapter forensic mystery set in Hanseong in 1792. Its characters and cases are original; only the period setting and the historical inquest methods are borrowed. It is currently available in Korean.
+The [Korean horror demo](https://yavn.vercel.app/en/game-list/signal/) lets you test two voices over a train intercom. The playable excerpt ends after the first shift. New inventory items trigger a brief visual and sound. Use `pickup`, `move`, `nextDay`, `inspect`, `confirm` or `knock` in a sound action or dialogue without supplying an audio file.
 
 ## Production hosting
 

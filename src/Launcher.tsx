@@ -512,7 +512,7 @@ export default function Launcher({ onOpenZip }: { onOpenZip: (file: File) => voi
   return (
     <div className="launcher">
       {updateBanner(false)}
-      <a className="launcher-skip-link" href="#launcher-library-title">{t("게임 목록으로 건너뛰기")}</a>
+      <a className="launcher-skip-link" href={gameList.length === 1 ? "#launcher-demo" : "#launcher-library-title"}>{gameList.length === 1 ? (uiLanguage === 'en' ? 'Skip to demo' : '데모로 건너뛰기') : t("게임 목록으로 건너뛰기")}</a>
       <header className="launcher-topbar">
         <a className="launcher-brand" href={libraryHref()} aria-label={t("YAVN 홈")}>
           <YavnLogo />
@@ -520,7 +520,7 @@ export default function Launcher({ onOpenZip }: { onOpenZip: (file: File) => voi
         </a>
         <a className="launcher-language-switch" href={uiLanguage === 'en' ? '/' : '/en/'} hrefLang={uiLanguage === 'en' ? 'ko' : 'en'}>{uiLanguage === 'en' ? '한국어' : 'English'}</a>
         <nav className="launcher-nav" aria-label={t("메인 메뉴")}>
-          <a className="launcher-nav-library" href="#launcher-library">{t("이야기 둘러보기")}</a>
+          <a className="launcher-nav-library" href={gameList.length === 1 ? '#launcher-demo' : '#launcher-library'}>{gameList.length === 1 ? (uiLanguage === 'en' ? 'Demo' : '데모') : t("이야기 둘러보기")}</a>
           <a className="launcher-nav-guide" href={developmentGuideUrl} target="_blank" rel="noreferrer">{t("만들기 가이드")}<span aria-hidden="true">↗</span>
           </a>
           <a className="launcher-nav-github" href={repositoryUrl} target="_blank" rel="noreferrer">GitHub ↗</a>
@@ -540,23 +540,34 @@ export default function Launcher({ onOpenZip }: { onOpenZip: (file: File) => voi
       {!siteReachable && <OfflineNote />}
 
       <main className="launcher-console">
-        <section className="launcher-intro" aria-labelledby="launcher-intro-title">
-          <div>
-            <p className="launcher-eyebrow"><span aria-hidden="true" /> EVERY CHOICE, A NEW STORY</p>
-            <h1 id="launcher-intro-title">{t("이야기를 읽다.")}<br /><em>{t("세계를 바꾸다.")}</em></h1>
-          </div>
-          <div className="launcher-intro-note">
-            <p>{t("다음 장면을 결정하는 건, 당신.")}<br />{t("선택으로 완성하는 비주얼 노벨을 만나보세요.")}</p>
-            <a href="#launcher-library">{t("당신의 이야기 찾기")}<span aria-hidden="true">↘</span></a>
-            <span className="launcher-browser-note">{t("설치 없이, 브라우저에서 바로.")}</span>
-          </div>
-        </section>
-        <div className="launcher-section-label">
-          <span><b>01</b> SPOTLIGHT</span>
-          <span>{t("지금 펼쳐볼 이야기")}</span>
-        </div>
+        {gameList.length === 1 ? (
+          <section className="launcher-intro demo-intro" aria-labelledby="launcher-intro-title">
+            <div>
+              <p className="launcher-eyebrow"><span aria-hidden="true" /> 01 / PLAYABLE DEMO</p>
+              <h1 id="launcher-intro-title">{uiLanguage === 'en' ? 'Visual novels in YAML' : 'YAML로 쓰는 비주얼노벨'}</h1>
+            </div>
+          </section>
+        ) : (
+          <>
+            <section className="launcher-intro" aria-labelledby="launcher-intro-title">
+              <div>
+                <p className="launcher-eyebrow"><span aria-hidden="true" /> EVERY CHOICE, A NEW STORY</p>
+                <h1 id="launcher-intro-title">{t("이야기를 읽다.")}<br /><em>{t("세계를 바꾸다.")}</em></h1>
+              </div>
+              <div className="launcher-intro-note">
+                <p>{t("다음 장면을 결정하는 건, 당신.")}<br />{t("선택으로 완성하는 비주얼 노벨을 만나보세요.")}</p>
+                <a href="#launcher-library">{t("당신의 이야기 찾기")}<span aria-hidden="true">↘</span></a>
+                <span className="launcher-browser-note">{t("설치 없이, 브라우저에서 바로.")}</span>
+              </div>
+            </section>
+            <div className="launcher-section-label">
+              <span><b>01</b> SPOTLIGHT</span>
+              <span>{t("지금 펼쳐볼 이야기")}</span>
+            </div>
+          </>
+        )}
         {carouselGames.length > 0 ? (
-          <section className="launcher-showcase" aria-label={t("플레이 가능한 데모")}>
+          <section id="launcher-demo" tabIndex={-1} className="launcher-showcase" aria-label={t("플레이 가능한 데모")}>
             <div
               ref={launcherCarouselRef}
               className="launcher-carousel"
@@ -604,10 +615,10 @@ export default function Launcher({ onOpenZip }: { onOpenZip: (file: File) => voi
                         ) : (
                           <div className="launcher-feature-fallback">YAVN</div>
                         )}
-                        <span className="launcher-art-caption" aria-hidden="true">
+                        {carouselGames.length > 1 && <span className="launcher-art-caption" aria-hidden="true">
                           <YavnLogo compact />
                           <span>THE YAVN COLLECTION<br /><b>STORY {String(index + 1).padStart(2, '0')}</b></span>
-                        </span>
+                        </span>}
                       </div>
 
                       <div className="launcher-feature-copy">
@@ -692,7 +703,7 @@ export default function Launcher({ onOpenZip }: { onOpenZip: (file: File) => voi
               </div>
             </div>
 
-            <div className="launcher-carousel-controls">
+            {carouselGames.length > 1 && <div className="launcher-carousel-controls">
               <button
                 type="button"
                 className="launcher-carousel-arrow launcher-carousel-arrow-prev"
@@ -742,7 +753,7 @@ export default function Launcher({ onOpenZip }: { onOpenZip: (file: File) => voi
               >
                 <span aria-hidden="true">→</span>
               </button>
-            </div>
+            </div>}
           </section>
         ) : (
           <div
@@ -766,7 +777,7 @@ export default function Launcher({ onOpenZip }: { onOpenZip: (file: File) => voi
 
         {gameList.length > 0 && (
           <>
-        <section id="launcher-library" className="launcher-library" aria-labelledby="launcher-library-title">
+        {gameList.length > 1 && <section id="launcher-library" className="launcher-library" aria-labelledby="launcher-library-title">
           <div className="launcher-library-heading">
             <div>
               <p className="launcher-eyebrow">02 / THE COLLECTION</p>
@@ -930,10 +941,10 @@ export default function Launcher({ onOpenZip }: { onOpenZip: (file: File) => voi
               })}
             </div>
           )}
-        </section>
+        </section>}
         <section className="launcher-engine-overview" aria-labelledby="launcher-engine-overview-title">
           <div className="launcher-engine-overview-copy">
-            <p className="launcher-eyebrow">03 / FOR THE STORYTELLERS</p>
+            <p className="launcher-eyebrow">{gameList.length === 1 ? '02' : '03'} / FOR THE STORYTELLERS</p>
             <h2 id="launcher-engine-overview-title">{t("이번엔 당신의")}<br />{t("이야기를 들려주세요.")}</h2>
             <p>{uiLanguage === 'en' ? 'Make a visual novel or story RPG for the web. Write YAML scenes, dialogue, branching choices and inventory; this is a narrative engine, not a 3D combat editor.' : '웹게임 만들기, 비주얼노벨 제작, 선택형 스토리 RPG 만들기를 시작하세요. YAML로 대사·분기·아이템을 구성하는 이야기 엔진입니다.'}</p>
             <a href={uiLanguage === 'en' ? '/en/create/' : '/create/'}>{uiLanguage === 'en' ? 'How to make a web game →' : '웹게임·RPG 만들기 안내 →'}</a>

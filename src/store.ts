@@ -99,6 +99,8 @@ type VNState = {
   /** Set when a save could not resume at its exact spot (an older story version). */
   resumeNotice?: string;
   inventory: Record<string, boolean>;
+  /** Presentation only. Restoring inventory never queues a pickup. */
+  pickups: string[];
   busy: boolean;
   waitingInput: boolean;
   isFinished: boolean;
@@ -267,6 +269,7 @@ export const useVNStore = create<VNState>((set) => ({
   choiceGate: initialChoiceGate,
   routeVars: {},
   inventory: {},
+  pickups: [],
   routeHistory: [],
   storyLog: [],
   resolvedEndingId: undefined,
@@ -319,6 +322,7 @@ export const useVNStore = create<VNState>((set) => ({
       busy: false,
       waitingInput: false,
       isFinished: false,
+      pickups: [],
     })),
   setCursor: (sceneId, actionIndex) => set({ currentSceneId: sceneId, actionIndex }),
   setBackground: (url, presentation = DEFAULT_BACKGROUND_PRESENTATION) => set((state) => ({
@@ -523,6 +527,7 @@ export const useVNStore = create<VNState>((set) => ({
       busy: false,
       waitingInput: false,
       isFinished: false,
+      pickups: [],
       chapterLoading: false,
       chapterLoadingProgress: 0,
       chapterLoadingMessage: undefined,

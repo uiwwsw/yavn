@@ -176,3 +176,18 @@
 @media (prefers-reduced-motion: reduce) {
   .app .dialog-action-button, .app .investigation-marker > span { transition: none; }
 }
+
+.investigation-option button {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  padding: 4px 0;
+  text-align: left;
+  cursor: pointer;
+}
+.investigation-option button:is(:hover, :focus-visible) { text-decoration: underline; }
+.investigation-option button b { margin-right: 4px; }
+
+.app .dialog-box.has-exploration .dialog-content-scroll:not(:has(> .speaker)) { padding-top: 4px; }
+.app .has-exploration .investigation-options { row-gap: 2px; }

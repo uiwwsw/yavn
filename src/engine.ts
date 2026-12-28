@@ -5,6 +5,7 @@ import { collectStartSceneAssets, mapStartSceneAssets } from './startScene';
 import { CINEMATIC_SOUNDS } from './cinematicAudio';
 import { backgroundId, normalizeAttack, normalizeBackground } from './cinematic';
 import { captionContext, followingPlace, resolveSceneLabel } from './sceneLabels';
+import { getFoleyAsset, introSound } from './foley';
 import type JSZip from 'jszip';
 import { beginStickerLeave } from './assetTransition';
 import { resolveDeclaredChapterNumbers } from './chapterDiscovery';
@@ -2881,6 +2882,16 @@ function playVoice(url: string) {
   void audio.play().catch(() => { if (activeVoice === audio) activeVoice = undefined; });
 }
 
+function playCue(id: string) {
+  const { game, baseUrl } = useVNStore.getState();
+  if (!game) return;
+  const url = Object.prototype.hasOwnProperty.call(game.assets.sfx, id)
+    ? resolveAsset(baseUrl, game.assets.sfx[id]) : getFoleyAsset(id);
+  if (!url) return;
+  if (storyClock.paused) scheduleCinematic(() => playSound(url), 0, true);
+  else playSound(url);
+}
+
 function playSound(url: string) {
   if (runtimeGameSettings.sfxVolume <= 0 || typeof Audio === 'undefined') return;
   const audio = new Audio(url);
@@ -3120,17 +3131,23 @@ function applyStateAdd(addMap?: StateAddMap): void {
 }
 
 function applyInventoryGet(itemId?: string): void {
-  if (!itemId) {
-    return;
-  }
-  useVNStore.getState().setInventoryItem(itemId, true);
+  const state = useVNStore.getState();
+  if (!itemId || state.inventory[itemId]) return;
+  state.setInventoryItem(itemId, true);
+  if (state.skipReadActive) return;
+  if (!state.pickups.length) playCue('pickup');
+  useVNStore.setState({ pickups: [...state.pickups, itemId] });
 }
 
 function applyInventoryUse(itemId?: string): void {
   if (!itemId) {
     return;
   }
-  useVNStore.getState().setInventoryItem(itemId, false);
+  const state = useVNStore.getState();
+  state.setInventoryItem(itemId, false);
+  if (state.pickups.includes(itemId)) {
+    useVNStore.setState({ pickups: state.pickups.filter(id => id !== itemId) });
+  }
 }
 
 function compareConditionLeaf(
@@ -4517,6 +4534,8 @@ function beginSceneIntro(): boolean {
   useVNStore.setState({ lastSceneIntro: text });
   if (state.skipReadActive) return false;
   state.setBusy(true);
+  const cue = introSound(state.lastSceneIntro, text);
+  if (cue) playCue(cue);
   state.setPlaceCaption(text, true, true);
   waitTimer = storyClock.set(finishSceneIntro, 1550);
   return true;
@@ -4721,10 +4740,7 @@ function runActionsUntilPause(loopGuard: number): void {
   }
 
   if ('sound' in action) {
-    const path = game.assets.sfx[action.sound];
-    const soundUrl = resolveAsset(state.baseUrl, path);
-    if (storyClock.paused) scheduleCinematic(() => playSound(soundUrl), 0, true);
-    else playSound(soundUrl);
+    if (!state.skipReadActive || !getFoleyAsset(action.sound)) playCue(action.sound);
     incrementCursor();
     runToNextPause(loopGuard + 1);
     return;
@@ -5143,9 +5159,7 @@ function runActionsUntilPause(loopGuard: number): void {
     currentLineUnread = !readHistory.markRead(
       readLineKey(getCurrentChapterPathKey(), state.currentSceneId, state.actionIndex),
     );
-    if (action.say.sound && (!state.skipReadActive || currentLineUnread)) {
-      playSound(resolveAsset(state.baseUrl, game.assets.sfx[action.say.sound]));
-    }
+    if (action.say.sound && (!state.skipReadActive || currentLineUnread)) playCue(action.say.sound);
     if (action.say.voice && !state.skipReadActive) {
       playVoice(resolveAsset(state.baseUrl, game.assets.sfx[action.say.voice]));
     } else {

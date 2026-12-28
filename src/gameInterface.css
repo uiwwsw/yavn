@@ -1336,7 +1336,8 @@
 
 /* Leave the train window visible behind the dialogue. */
 @media (forced-colors: none) and (prefers-contrast: no-preference) {
-  .app[data-ui-template='cinematic-noir'] .stage-content-frame .dialog-box:not(.channel-message, .channel-card, .has-exploration):not(:has(.input-gate-form)) {
+  .app[data-ui-template='cinematic-noir'] .stage-content-frame .dialog-box:not(.channel-message, .channel-card) {
+    --game-line: #dbc49a66;
     --game-text: #fff7e8;
     --game-accent: #efc088;
     --game-muted: #cac4ba;
@@ -1465,4 +1466,43 @@
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
+}
+
+.app .item-pickup-notice {
+  position: absolute;
+  z-index: 41;
+  top: calc(max(12px, env(safe-area-inset-top)) + 58px);
+  right: max(14px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(370px, calc(100% - 28px));
+  padding: 7px 16px 7px 8px;
+  background: #141c1bf5;
+  border: 1px solid #dac28b66;
+  border-left: 3px solid #edc175;
+  border-radius: 4px;
+  color: #fff6e7;
+  font-size: 15px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  animation: pickup-in 2350ms both;
+}
+.item-pickup-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  color: #edc175;
+}
+.item-pickup-icon img { width: 40px; height: 40px; object-fit: contain; }
+.item-pickup-label { flex: none; color: #edc175; font-size: 13px; font-weight: 700; }
+@keyframes pickup-in {
+  0% { opacity: 0; transform: translateX(14px); }
+  10%, 85% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app .item-pickup-notice { animation: none; }
 }

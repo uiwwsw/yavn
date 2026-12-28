@@ -5,6 +5,10 @@
 #     summary: A Korean-language mystery with branching choices.
 # This gives the English catalog a translated summary, not an English story edition.
 
+# Built-in effects in a scene (assets.sfx can override the same IDs)
+# - sound: knock
+# - say: {text: "잠금쇠가 걸렸다.", sound: confirm}
+# - get: key  # inventory.key, with automatic pickup feedback
 chapterTitle: "이야기의 시작"
 
 # 시간 예산 예시. left_a에서 이동 뒤 3분을 빼는 장면으로 연결한다.

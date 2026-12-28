@@ -5,6 +5,7 @@ import { ZodError } from 'zod';
 import { baseLayerSchema, chapterSchema, configSchema, gameSchema } from './schema';
 import { collectTextVariables } from './textVariables';
 import { choiceSaveValue } from './history';
+import { getFoleyAsset } from './foley';
 import type { Action, CameraDirective, ConditionNode, GameData, RouteVarValue, VNError } from './types';
 
 type ConfigYamlData = {
@@ -1249,7 +1250,7 @@ export function validateGameData(data: GameData): { data?: GameData; error?: VNE
           }
         }
         const sound = 'sound' in action ? action.sound : 'say' in action ? action.say.sound : undefined;
-        if (sound && !data.assets.sfx[sound]) {
+        if (sound && !hasOwn(data.assets.sfx, sound) && !getFoleyAsset(sound)) {
           return {
             error: {
               message: `scene '${sceneId}' uses missing sfx '${sound}'`,

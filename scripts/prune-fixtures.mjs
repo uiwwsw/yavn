@@ -5,7 +5,7 @@
  */
 import { readFile, writeFile, rm, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { isStory } from './story-catalog.mjs';
+import { isStory, RETIRED_IDS } from './story-catalog.mjs';
 
 const distRoot = fileURLToPath(new URL('../dist/', import.meta.url));
 const manifestPath = `${distRoot}game-list/index.json`;
@@ -34,7 +34,8 @@ async function main() {
   }
 
   const games = Array.isArray(manifest.games) ? manifest.games : [];
-  const fixtures = games.filter((game) => !isStory(game));
+  // Retired folders are copied by Vite but absent from the generated manifest.
+  const fixtures = [...games.filter(game => !isStory(game)), ...RETIRED_IDS.map(id => ({ id }))];
   if (fixtures.length === 0) {
     console.log('No fixtures in the manifest; nothing to prune.');
     return;
@@ -47,7 +48,7 @@ async function main() {
     await rm(folder, { recursive: true, force: true });
   }
 
-  manifest.games = games.filter(isStory);
+  manifest.games = games.filter((game) => isStory(game) && !RETIRED_IDS.includes(game.id));
   await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
 
   const names = fixtures.map((fixture) => fixture.id).join(', ');

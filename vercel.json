@@ -40,47 +40,47 @@
   "redirects": [
     {
       "source": "/game-list/deokman",
-      "destination": "/game-list/muwon/",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/game-list/deokman/",
-      "destination": "/game-list/muwon/",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/game-list/deokman/:path*",
-      "destination": "/game-list/muwon/",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/game-list/deokman-v8-preview",
-      "destination": "/game-list/muwon/",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/game-list/deokman-v8-preview/",
-      "destination": "/game-list/muwon/",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/game-list/deokman-v8-preview/:path*",
-      "destination": "/game-list/muwon/",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/game-list/english-deokman",
-      "destination": "/game-list/muwon/",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/game-list/english-deokman/",
-      "destination": "/game-list/muwon/",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/game-list/english-deokman/:path*",
-      "destination": "/game-list/muwon/",
+      "destination": "/",
       "permanent": true
     },
     {
@@ -201,6 +201,126 @@
     {
       "source": "/game-list/english-conan/:path*",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/game-list/makcha",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/game-list/makcha/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/game-list/makcha/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/game-list/makcha",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/game-list/makcha/",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/game-list/makcha/:path*",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/game-list/muwon",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/game-list/muwon/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/game-list/muwon/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/game-list/muwon",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/game-list/muwon/",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/game-list/muwon/:path*",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/game-list/samdocheon",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/game-list/samdocheon/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/game-list/samdocheon/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/game-list/samdocheon",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/game-list/samdocheon/",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/game-list/samdocheon/:path*",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/game-list/suseon",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/game-list/suseon/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/game-list/suseon/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/game-list/suseon",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/game-list/suseon/",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/game-list/suseon/:path*",
+      "destination": "/en/",
       "permanent": true
     },
     {

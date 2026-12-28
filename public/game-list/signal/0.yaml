@@ -1,0 +1,236 @@
+chapterTitle: 야간 회송
+script: [{scene: call}]
+scenes:
+  call:
+    title: 언니가 두 명
+    actions:
+      - bg: door
+      - music: rain
+      - place: "23:58 · 회송 열차 2호차"
+      - say: {speakerName: 1호차, text: "윤아. 윤아, 나 좀 들여보내 줘.", sound: static}
+      - wait: 320
+      - say: {speakerName: 3호차, text: "윤아. 윤아, 나 좀 들여보내 줘.", sound: static}
+      - say: {channel: action, text: "앞문에 언니 손바닥이 찍힌다. 뒤에서도 두 번.", sound: knock}
+      - say: {channel: thought, text: "회송이라 손님은 없다. 이 기차엔 나랑 언니뿐이다."}
+      - goto: panel
+  panel:
+    title: 방송 장치
+    actions:
+      - bg: door
+      - choice:
+          key: panel
+          prompt: "양쪽 문이 잠겨 있다. 누굴 들여보내지?"
+          presentation: explore
+          investigation: {width: 834, height: 468, image: radio}
+          options:
+            - text: "양쪽에 방송한다"
+              at: {x: 17, y: 15}
+              when: {var: spoke, op: eq, value: false}
+              goto: mic
+            - text: "두 번 두드린다"
+              at: {x: 59, y: 21}
+              when: {var: tapped, op: eq, value: false}
+              goto: tap
+            - text: "꼬리표를 뒤집는다"
+              at: {x: 37, y: 67}
+              when: {var: read, op: eq, value: false}
+              goto: tag
+            - {text: "앞문 · 1호차", at: {x: 55, y: 57}, goto: front}
+            - {text: "뒷문 · 3호차", at: {x: 73, y: 57}, goto: rear}
+  mic:
+    title: 내 목소리
+    actions:
+      - bg: radio
+      - sound: confirm
+      - input: {prompt: "두 사람에게 동시에 할 말은?", saveAs: phrase, maxLength: 18, defaultValue: "손가락 하나만 펴 봐"}
+      - set: {spoke: true}
+      - say: {speakerName: 윤, text: "{{phrase}}", sound: static}
+      - bg: door
+      - say: {speakerName: 3호차, text: "{{phrase}}", sound: static}
+      - say: {channel: action, text: "끝에 내가 숨 들이마신 소리까지 똑같다."}
+      - say: {speakerName: 1호차, text: "야, 너 거기서 말하지 마. 걔한테 네 목소리 주지 마!"}
+      - goto: panel
+  tap:
+    title: 두 번
+    actions:
+      - set: {tapped: true}
+      - sound: knock
+      - wait: 720
+      - sound: knock
+      - say: {channel: action, text: "톡, 톡. 3호차 스피커에서 같은 간격으로 돌아온다."}
+      - say: {speakerName: 1호차, text: "…들리면 한 번만 더 쳐 봐."}
+      - choice:
+          key: test
+          prompt: "한 번 더?"
+          options:
+            - {text: "딱 한 번 친다", goto: once}
+            - {text: "손을 뗀다", goto: still}
+  once:
+    actions:
+      - sound: latch
+      - wait: 650
+      - say: {channel: action, text: "3호차에서 딱 한 번. 이번엔 더 가깝다.", sound: latch}
+      - say: {speakerName: 1호차, text: "됐다. 살아 있네. 아, 씨… 나 손이 안 펴져."}
+      - goto: panel
+  still:
+    actions:
+      - wait: 750
+      - say: {speakerName: 1호차, text: "윤아? 야. 너도 거기 없으면 나 진짜 어떡하냐."}
+      - say: {channel: action, text: "3호차 쪽은 조용하다."}
+      - goto: panel
+  tag:
+    title: 뒷면의 작은 글씨
+    actions:
+      - bg: radio
+      - set: {read: true}
+      - say: {channel: record, text: "차단 키를 뽑으면 전동문 정지. 재삽입 시 양쪽 문 열림.", sound: inspect}
+      - get: memo
+      - say: {channel: record, text: "비상 분리 시 해당 칸에서 ‘분리 동의’ 음성 수신 필수."}
+      - goto: panel
+  rear:
+    title: 뒷문
+    actions:
+      - bg: door
+      - sound: confirm
+      - say: {channel: action, text: "빗장이 풀린다. 유리에 댄 손은 그대로인데 손잡이가 돌아간다."}
+      - say: {speakerName: 3호차, text: "{{phrase}}", when: {var: spoke, op: eq, value: true}}
+      - say: {speakerName: 1호차, text: "윤아, 거긴 짐칸이야. 거기 문은 안쪽에 손잡이가 없어!"}
+      - effect: damage
+      - gameOver: {title: "세 번째 손", message: "문틈으로 뻗어 온 손이 내 입을 막았다. 송화기로 신호를 주면 누가 그대로 돌려줄까?", recoverToChoice: panel}
+  front:
+    title: 앞문
+    actions:
+      - sound: confirm
+      - bg: door
+      - say: {channel: action, text: "앞문이 손가락 두 마디만큼 열린다. 틈으로 빨간 스카프가 보인다."}
+      - choice:
+          key: gap
+          prompt: "“윤아. 윤아, 나 좀 들여보내 줘.”"
+          options:
+            - {text: "스카프를 잡아당긴다", goto: rescue}
+            - {text: "다시 잠그고 확인한다", goto: panel}
+  rescue:
+    title: 셋째 목소리
+    actions:
+      - bg: jin
+      - place: "23:59 · 앞문 안쪽"
+      - say: {speakerName: 진, text: "켁. 야. 팔을 잡아야지, 팔을."}
+      - say: {channel: action, text: "언니가 문을 잠그고 손잡이를 두 번 잡아당긴다.", sound: latch}
+      - say: {speakerName: 진, text: "너 아까 방송할 때 나 진짜 심장 멎는 줄 알았어.", when: {var: spoke, op: eq, value: true}}
+      - say: {speakerName: 진, text: "내가 너 부를 때마다 저게 꼭 한 박자 늦게 따라 해."}
+      - say: {speakerName: 윤, text: "언니, 양손 다 보여 줘 봐."}
+      - say: {channel: action, text: "언니가 양손을 든다. 뒷문 손잡이는 계속 내려간다.", sound: alarm}
+      - mood: {tone: dread, level: 1}
+      - goto: switchboard
+  switchboard:
+    title: 연결부
+    actions:
+      - bg: radio
+      - place: "23:59 · 방송대"
+      - choice:
+          key: isolate
+          prompt: "잠금쇠가 휜다. 뒷칸을 떼어 내야 한다."
+          options:
+            - {text: "비상 분리 절차를 읽는다", goto: manual, when: {var: read, op: eq, value: false}}
+            - {text: "3호차에 방송한다", goto: transmit}
+            - {text: "차단 키를 뽑아 문을 멈춘다", goto: pull}
+  manual:
+    actions:
+      - sound: inspect
+      - set: {read: true}
+      - say: {channel: record, text: "분리할 객차의 마이크로 ‘분리 동의’ 네 글자가 들어와야 합니다."}
+      - get: memo
+      - say: {speakerName: 진, text: "저쪽에서 그 말을 해 줘야 떨어진다고? 쟤가 퍽이나 해 주겠다."}
+      - goto: switchboard
+  transmit:
+    title: 저쪽 입으로
+    actions:
+      - say: {speakerName: 진, text: "잘 생각해. 스피커로 나가면 걔가 그대로 해.", when: {var: retries, op: eq, value: 0}}
+      - input:
+          prompt: "3호차 마이크에 어떤 말이 돌아오게 할까?"
+          saveAs: order
+          maxLength: 18
+          routes:
+            - {equals: "분리 동의", goto: release}
+            - {equals: "분리동의", goto: release}
+            - {equals: "분리 동의.", goto: release}
+            - {equals: "문 열어", goto: welcome}
+            - {equals: "문열어", goto: welcome}
+      - say: {speakerName: 3호차, text: "{{order}}", sound: static}
+      - add: {retries: 1}
+      - branch:
+          cases:
+            - {when: {var: retries, op: gte, value: 2}, goto: breach}
+      - say: {channel: action, text: "분리등은 빨갛다. 잠금쇠를 잡은 나사 두 개 중 하나가 튄다.", sound: latch}
+      - say: {speakerName: 진, text: "딱 한 번 더 버티겠어. 필요한 말이 ‘분리 동의’랬지?", when: {var: read, op: eq, value: true}}
+      - say: {speakerName: 진, text: "한 번 더 하면 부러져. 빨간 키에 뭐라고 쓰여 있어?", when: {var: read, op: eq, value: false}}
+      - goto: switchboard
+  breach:
+    actions:
+      - bg: door
+      - effect: damage
+      - say: {channel: action, text: "두 번째 나사가 언니 구두에 떨어진다.", sound: latch}
+      - gameOver: {title: "동의 없음", message: "분리 절차에 적힌 네 글자를 그대로 저쪽에 들려주면 된다.", recoverToChoice: isolate}
+  pull:
+    title: 정전
+    actions:
+      - sound: latch
+      - bg: jin
+      - music: null
+      - get: key
+      - say: {channel: action, text: "손잡이가 딱 멈춘다. 언니가 주먹째로 내 손을 감싼다."}
+      - say: {speakerName: 진, text: "다시 꽂으면 양쪽 다 열려. 아침까지 이렇게 있자."}
+      - say: {channel: action, text: "톡, 톡. 언니 등 뒤의 사물함에서 난다.", sound: knock}
+      - choice:
+          key: locker
+          prompt: "“윤아. 윤아, 나 좀 들여보내 줘.”"
+          options:
+            - {text: "언니 손을 꼭 쥔다", goto: blackout}
+            - {text: "키를 다시 꽂고 손전등을 켠다", goto: insert}
+  insert:
+    actions:
+      - use: key
+      - sound: confirm
+      - say: {channel: action, text: "앞뒤 문이 열린다. 손전등을 켜자 사물함 문도 열려 있다."}
+      - goto: guest
+  welcome:
+    actions:
+      - say: {speakerName: 3호차, text: "문 열어.", sound: static}
+      - say: {speakerName: 윤, text: "아니, 언니! 그거 내 목소리 아니야!"}
+      - say: {channel: action, text: "언니가 벌써 문을 당기고 있다.", sound: latch}
+      - goto: guest
+  release:
+    title: 스스로 떨어지는 칸
+    actions:
+      - say: {speakerName: 윤, text: "분리 동의.", sound: confirm}
+      - wait: 620
+      - say: {speakerName: 3호차, text: "분리 동의.", sound: static}
+      - sound: latch
+      - mood: off
+      - bg: door
+      - say: {channel: action, text: "한 뼘, 두 뼘. 유리에 붙은 손이 멀어진다."}
+      - say: {speakerName: 진, text: "아… 너 다음부터 혼자 근무해도 되겠다."}
+      - say: {speakerName: 윤, text: "싫어. 나 오늘 관둘 거야."}
+      - music: null
+      - bg: sun
+      - place: "다음 날 05:41 · 첫차"
+      - say: {channel: action, text: "언니가 내 사직서에 맞춤법을 고쳐 주다가 고개를 든다."}
+      - say: {channel: action, text: "뒤에서 누가 내 목소리로 ‘{{phrase}}’ 하고 웃는다.", when: {var: spoke, op: eq, value: true}}
+      - say: {channel: action, text: "톡, 톡. 등받이가 두 번 울린다.", sound: knock, when: {var: spoke, op: eq, value: false}}
+      - ending: cut
+  blackout:
+    title: 날이 새도록
+    actions:
+      - mood: off
+      - music: null
+      - bg: sun
+      - place: "이튿날 05:41 · 회송 열차 2호차"
+      - say: {channel: action, text: "손을 펴니 빨간 키가 손바닥에 박혀 있다. 밤새 한 줄도 못 쓴 근무 일지를 편다."}
+      - ending: dark
+  guest:
+    title: 신입
+    actions:
+      - mood: off
+      - bg: jin
+      - say: {speakerName: 진, text: "잠깐. 우리 지금부터 한 명씩 손 들어 봐."}
+      - ending: guest
