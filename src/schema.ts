@@ -203,6 +203,8 @@ const backgroundLabelsSchema = z.record(z.union([
   z.object({ name: placeTextSchema.optional(), time: placeTextSchema.optional() }).strict(),
 ]));
 
+const backgroundFocusXSchema = z.record(z.number().min(0).max(100)).optional();
+
 const actionBodySchema = z.union([
   z.object({ bg: z.union([z.string().min(1), z.object({
     id: z.string().min(1),
@@ -776,6 +778,7 @@ const inventoryItemSchema = z
 const fullAssetsSchema = z.object({
   backgrounds: z.record(z.string()),
   backgroundLabels: backgroundLabelsSchema.optional(),
+  backgroundFocusX: backgroundFocusXSchema,
   characters: characterAssetsSchema,
   music: z.record(z.string()),
   /** Titles for the gallery's music list; keys are music ids. */
@@ -787,6 +790,7 @@ export const layerAssetsSchema = z
   .object({
     backgrounds: z.record(z.string()).optional(),
     backgroundLabels: backgroundLabelsSchema.optional(),
+    backgroundFocusX: backgroundFocusXSchema,
     characters: characterAssetsSchema.optional(),
     music: z.record(z.string()).optional(),
     musicLabels: z.record(z.string().trim().min(1).max(60)).optional(),

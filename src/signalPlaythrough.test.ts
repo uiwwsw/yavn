@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   handleAdvance, loadChoiceRecovery, loadGameFromUrl, loadSaveSlot, quickSave,
   setPlayerExperienceSettings, setScenePresentationPaused, submitChoiceOption, submitInputAnswer,
+  completeBackgroundTransition,
 } from './engine';
 import { getFoleyAsset, introSound } from './foley';
 import { useVNStore } from './store';
@@ -107,6 +108,7 @@ async function play(...actions: string[]) {
     expect(s.error).toBeUndefined();
     lines.add(s.dialog.fullText);
     if (s.gameOver || s.isFinished) break;
+    if (s.busy) completeBackgroundTransition(s.backgroundPresentation.revision, true);
     if (!s.busy && (s.choiceGate.active || s.inputGate.active)) {
       const next = actions.shift();
       if (!next) break;
@@ -135,7 +137,7 @@ describe('night train demo', () => {
   });
 
   it('remembers a broadcast, restores a clue silently and separates the car', async () => {
-    const before = await play('mic', 'Signal 17', 'tag');
+    const before = await play('answer', 'mic', 'Signal 17', 'tag');
     expect(before).toContain('Signal 17');
     expect(state().inventory.memo).toBe(true);
     expect(played).toContain(getFoleyAsset('pickup'));
@@ -144,37 +146,42 @@ describe('night train demo', () => {
     await restore(loadSaveSlot('quick'));
     expect(played).not.toContain(getFoleyAsset('pickup'));
     expect(state().pickups).toEqual([]);
-    const after = await play('front', 'rescue', 'transmit', '분리 동의');
+    const after = await play('front', 'rescue', 'transmit', 'pair', 'single');
     expect(after).toContain('Signal 17');
     expect(state().resolvedEndingId).toBe('cut');
+    expect(state().routeVars.answered).toBe(true);
     expect(played).toContain(getFoleyAsset('move'));
     expect(played).toContain(getFoleyAsset('nextDay'));
   });
 
   it('recovers at the panel after opening the wrong door', async () => {
-    await play('tap', 'once', 'rear');
+    await play('quiet', 'tap', 'rear');
     expect(state().gameOver?.title).toBe('세 번째 손');
     await restore(loadChoiceRecovery());
-    await play('front', 'rescue', 'pull', 'blackout');
+    await play('front', 'panel', 'front', 'rescue', 'pull', 'blackout');
     expect(state().inventory.key).toBe(true);
     expect(state().resolvedEndingId).toBe('dark');
+    expect(state().routeVars.answered).toBe(false);
   });
 
   it('uses the key to admit a third passenger', async () => {
-    await play('tap', 'still', 'front', 'panel', 'front', 'rescue', 'pull', 'insert');
+    await play('answer', 'tap', 'front', 'panel', 'front', 'rescue', 'pull', 'insert');
     expect(state().inventory.key).toBe(false);
     expect(state().resolvedEndingId).toBe('guest');
   });
-  it('can open the door by speaking', async () => {
-    await play('front', 'rescue', 'transmit', '문 열어');
-    expect(state().resolvedEndingId).toBe('guest');
-  });
-  it('gives a second try before the lock fails', async () => {
-    await play('front', 'rescue', 'transmit', 'wrong', 'manual', 'transmit', 'wrong again');
-    expect(state().gameOver?.title).toBe('동의 없음');
+
+  it('recovers after both kinds of incorrect knock', async () => {
+    await play('quiet', 'front', 'rescue', 'transmit', 'solo', 'manual', 'transmit', 'pair', 'repeat');
+    expect(state().gameOver?.title).toBe('끊어진 선');
     await restore(loadChoiceRecovery());
     expect(state().routeVars.retries).toBe(1);
-    await play('transmit', '분리동의');
+    await play('transmit', 'pair', 'single');
     expect(state().resolvedEndingId).toBe('cut');
+  });
+
+  it('can cut the power after one missed signal', async () => {
+    await play('answer', 'front', 'rescue', 'manual', 'transmit', 'pair', 'repeat', 'pull', 'blackout');
+    expect(state().routeVars.retries).toBe(1);
+    expect(state().resolvedEndingId).toBe('dark');
   });
 });

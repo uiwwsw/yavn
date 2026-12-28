@@ -1,6 +1,6 @@
 languages: [ko]
 thumbnail: art/door.webp
-summary: "내가 있는 곳은 2호차. 앞문과 뒷문에서 언니가 나를 부른다. 마이크를 켜고 둘에게 똑같은 질문을 던져 보자."
+summary: "언니가 이사 가기 전날, 우리는 마지막 야간 근무를 섰다. 열차 앞뒤에서 언니가 나를 부른다. 둘 다 내 이름을 두 번씩."
 tags: [demo, horror, mystery]
 tagLabels: {demo: 데모, horror: 공포, mystery: 추리}
 showcase:
@@ -9,5 +9,5 @@ showcase:
   image: {positionX: 54, positionY: 48}
 translations:
   en:
-    summary: "Your sister is calling from both ends of car two. Test the voices over the intercom before you open a door. A playable horror demo in Korean."
+    summary: "Your sister moves out tomorrow. Tonight two voices call your name from opposite ends of the train. A Korean horror demo with voiced scenes."
     tagline: "Two doors. One sister."

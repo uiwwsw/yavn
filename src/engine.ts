@@ -886,6 +886,7 @@ export function setPlayerExperienceSettings(patch: Partial<PlayerExperienceSetti
   }
 
   if (patch.sfxVolume === 0) stopSoundEffects();
+  else if (activeVoice) activeVoice.volume = runtimeGameSettings.sfxVolume;
 
   if ('autoPlayEnabled' in patch) {
     if (runtimeGameSettings.autoPlayEnabled) {
@@ -1059,6 +1060,8 @@ function schedulePlayerAutoAdvance(): void {
 
   const expectedSceneId = state.currentSceneId;
   const expectedActionIndex = state.actionIndex;
+  let voicePosition = -1;
+  let stalledTicks = 0;
   const tryAdvance = () => {
     playerAutoAdvanceTimer = undefined;
     const current = useVNStore.getState();
@@ -1077,6 +1080,15 @@ function schedulePlayerAutoAdvance(): void {
       current.chapterLoading
     ) {
       return;
+    }
+    // Wait for the performance, but give up after six seconds without playback progress.
+    if (activeVoice) {
+      if (voicePosition !== activeVoice.currentTime) stalledTicks = 0;
+      voicePosition = activeVoice.currentTime;
+      if (stalledTicks++ < 50) {
+        playerAutoAdvanceTimer = storyClock.set(tryAdvance, 120);
+        return;
+      }
     }
     if (playerAutoPlayPaused || current.dialogUiHidden || current.busy) {
       playerAutoAdvanceTimer = storyClock.set(tryAdvance, 120);
@@ -2868,6 +2880,7 @@ function stopVoice(): void {
   if (!activeVoice) return;
   activeVoice.pause();
   activeVoice.onended = null;
+  activeVoice.onerror = null;
   activeVoice = undefined;
 }
 
@@ -2878,8 +2891,10 @@ function playVoice(url: string) {
   const audio = new Audio(url);
   audio.volume = runtimeGameSettings.sfxVolume;
   activeVoice = audio;
-  audio.onended = () => { if (activeVoice === audio) activeVoice = undefined; };
-  void audio.play().catch(() => { if (activeVoice === audio) activeVoice = undefined; });
+  const release = () => { if (activeVoice === audio) activeVoice = undefined; };
+  audio.onended = release;
+  audio.onerror = release;
+  void audio.play().catch(release);
 }
 
 function playCue(id: string) {
@@ -6186,6 +6201,7 @@ export function handleAdvance(confirmAction = false) {
     }
     if (state.dialog.continueLabel && (!confirmAction || state.dialog.typing)) return;
     clearPlayerAutoAdvance();
+    stopVoice();
     currentDialogueHasAuthoredAutoAdvance = false;
     currentLineUnread = false;
     useVNStore.getState().setWaitingInput(false);

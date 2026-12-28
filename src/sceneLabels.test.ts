@@ -221,6 +221,19 @@ describe('automatic captions in the engine', () => {
 });
 
 describe('scene label YAML contract', () => {
+  it('merges focus overrides from a layer containing only framing and validates the ids', () => {
+    const config = parseConfigYaml('title: Focus\ntextSpeed: 30\nclickToInstant: true', 'config.yaml').data!;
+    const base = parseBaseYaml(dump({ assets: { ...game([]).assets, backgroundFocusX: { hall: 0, cafe: 55 } } }), 'base.yaml').data!;
+    const chapter = parseChapterYaml(dump({ assets: { backgroundFocusX: { cafe: 100 } },
+      script: [{ scene: 'intro' }], scenes: game([{ bg: 'cafe' }]).scenes }), '0.yaml').data!;
+    const result = resolveChapterGame({ config, bases: [base], chapter });
+    expect(result.data?.assets.backgroundFocusX).toEqual({ hall: 0, cafe: 100 });
+    base.data.assets!.backgroundFocusX = { missing: 90 };
+    expect(resolveChapterGame({ config, bases: [base], chapter }).error?.message).toContain('unknown background');
+  });
+  it.each([-1, 101, '50%'])('rejects invalid focus %j', value => {
+    expect(parseBaseYaml(dump({ assets: { backgroundFocusX: { hall: value } } }), 'base.yaml').error).toBeDefined();
+  });
   it('merges reusable metadata and rejects invalid background references', () => {
     const config = parseConfigYaml('title: Labels\ntextSpeed: 30\nclickToInstant: true\nsceneLabels: false', 'config.yaml').data!;
     const base = parseBaseYaml(dump({ assets: game([]).assets }), 'base.yaml').data!;

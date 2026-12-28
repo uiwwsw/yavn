@@ -30,7 +30,7 @@ See [CONTRIBUTING](CONTRIBUTING.en.md) for setup, collaboration, validation and 
 
 Use [the scene continuity guidelines](docs/DEVELOPMENT_GUIDE.en.md#scene-continuity) when staging a cut, moving between times or places, or introducing a character.
 
-The [Korean horror demo](https://yavn.vercel.app/en/game-list/signal/) lets you test two voices over a train intercom. The playable excerpt ends after the first shift. New inventory items trigger a brief visual and sound. Use `pickup`, `move`, `nextDay`, `inspect`, `confirm` or `knock` in a sound action or dialogue without supplying an audio file.
+The [Korean horror demo](https://yavn.vercel.app/en/game-list/signal/) lets you test two voices over a train intercom. Listen to Jin’s voiced lines or follow the captions. A knock shared by the sisters becomes a way to test what is behind the door. Player auto-advance waits for voice playback. Use `assets.backgroundFocusX` to frame each shot on narrow screens. New inventory items trigger a brief visual and sound. Use `pickup`, `move`, `nextDay`, `inspect`, `confirm` or `knock` in a sound action or dialogue without supplying an audio file.
 
 ## Production hosting
 

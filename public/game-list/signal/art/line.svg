@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="night" cx=".52" cy=".38" r=".65">
+      <stop stop-color="#223537"/><stop offset="1" stop-color="#030709"/>
+    </radialGradient>
+    <radialGradient id="light" cx="0" cy=".1" r=".68">
+      <stop stop-color="#f29c53" stop-opacity=".56"/><stop offset="1" stop-color="#ce6335" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lines"><stop stop-color="#ffdbac"/><stop offset=".55" stop-color="#eefcde"/><stop offset="1" stop-color="#98dbcd"/></linearGradient>
+    <pattern id="paper" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path stroke="#fff" stroke-opacity=".026" d="M0 0h6"/>
+    </pattern>
+    <g id="knock" stroke-linecap="round" stroke-width="4">
+      <path d="M0-5v10m7-22v34m7-49v64m7-78v92m7-81v70m7-57v44m7-33v22m7-19v16m7-13v10m7-8v6"/>
+    </g>
+  </defs>
+  <path fill="url(#night)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#light)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#paper)" d="M0 0h1600v900H0z"/>
+  <g transform="translate(800 176)" fill="none" stroke="#bae6d9" stroke-width="3" stroke-linecap="round">
+    <path d="M-17-14l7-4 7 10-5 6q2 6 10 10l6-5 10 7-4 7c-11 5-36-20-31-31Z"/>
+    <path d="M4-9q6 0 6 6m-6-13q13 0 13 13"/>
+  </g>
+  <g font-family="Apple SD Gothic Neo,Malgun Gothic,sans-serif" text-anchor="middle">
+    <text x="800" y="261" fill="#c9f7e7" font-size="20" letter-spacing="6">통화 중</text>
+    <text x="800" y="346" font-size="58" fill="#ffeedb" font-weight="600" letter-spacing="3">우리 언니</text>
+  </g>
+  <path stroke="#b8cfbd" stroke-width="1" stroke-opacity=".36" d="M0 472h1600"/>
+  <g stroke="url(#lines)" transform="translate(0 472)">
+    <use href="#knock" x="669"/><use href="#knock" x="743"/><use href="#knock" x="881"/>
+  </g>
+</svg>

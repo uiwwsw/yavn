@@ -8,10 +8,10 @@
   "symbol": "❧",
   "color": "#b8c8b0",
   "summary": "YAML로 대사와 선택지를 쓰고 브라우저에서 바로 플레이한다",
-  "description": "회송 열차의 앞문과 뒷문에서 언니가 나를 부른다. 공포 추리 데모 《어느 쪽이 언니야?》에서 방송 장치를 눌러 두 목소리를 시험해 볼 수 있다. 직접 이야기를 쓸 때는 소지품을 얻거나 장소와 날짜가 바뀌는 순간에 엔진이 효과음을 넣어 준다.",
+  "description": "회송 열차의 앞문과 뒷문에서 똑같은 목소리가 나를 부른다. 공포 추리 데모 《어느 쪽이 언니야?》에서 자매가 밤마다 주고받던 노크로 진짜 언니를 찾는다. 이야기 제작자는 배경마다 화면에 남길 지점을 정하고 대사에 음성을 붙일 수 있다.",
   "features": [
-    "방송할 말을 직접 입력하는 공포 추리 데모",
-    "아이템을 얻는 순간 그림과 이름 표시",
+    "한국어 음성과 노크로 풀어 가는 추리 데모",
+    "자동 진행 중 음성 재생이 끝날 때까지 대기",
     "획득, 이동, 다음 날, 조사, 확인, 노크 효과음",
     "story.txt 하나만 있어도 게임으로 열린다",
     "만든 게임은 ZIP으로 올려 브라우저에서 실행",
@@ -34,6 +34,6 @@
   ],
   "evidence": {
     "verifiedAt": "2026-12-28",
-    "note": "Demo script and catalog metadata in public/game-list/signal. Engine effects in src/assets/audio."
+    "note": "Voice clips, artwork and branching script in public/game-list/signal."
   }
 }

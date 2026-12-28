@@ -33,6 +33,7 @@ type ConfigYamlData = {
 type LayerAssets = {
   backgrounds?: GameData['assets']['backgrounds'];
   backgroundLabels?: GameData['assets']['backgroundLabels'];
+  backgroundFocusX?: GameData['assets']['backgroundFocusX'];
   characters?: GameData['assets']['characters'];
   music?: GameData['assets']['music'];
   musicLabels?: GameData['assets']['musicLabels'];
@@ -420,6 +421,7 @@ function canonicalizeLayerAssets(
   };
 
   if (assets.backgroundLabels) result.backgroundLabels = { ...assets.backgroundLabels };
+  if (assets.backgroundFocusX) result.backgroundFocusX = { ...assets.backgroundFocusX };
   if (assets.musicLabels) result.musicLabels = { ...assets.musicLabels };
 
   for (const [key, value] of Object.entries(assets.backgrounds ?? {})) {
@@ -519,6 +521,7 @@ function canonicalizeLayerAssets(
 
   if (
     Object.keys(result.backgroundLabels ?? {}).length === 0 &&
+    Object.keys(result.backgroundFocusX ?? {}).length === 0 &&
     Object.keys(result.musicLabels ?? {}).length === 0 &&
     Object.keys(result.backgrounds).length === 0 &&
     Object.keys(result.characters).length === 0 &&
@@ -847,6 +850,9 @@ function mergeLayerAssets(target: GameData['assets'], source?: LayerAssets) {
   if (source.backgroundLabels) {
     target.backgroundLabels = { ...target.backgroundLabels, ...source.backgroundLabels };
   }
+  if (source.backgroundFocusX) {
+    target.backgroundFocusX = { ...target.backgroundFocusX, ...source.backgroundFocusX };
+  }
   Object.assign(target.characters, source.characters ?? {});
   Object.assign(target.music, source.music ?? {});
   if (source.musicLabels) target.musicLabels = { ...target.musicLabels, ...source.musicLabels };
@@ -958,6 +964,11 @@ export function validateGameData(data: GameData): { data?: GameData; error?: VNE
     for (const id of Object.keys(data.assets.backgroundLabels ?? {})) {
       if (!Object.prototype.hasOwnProperty.call(data.assets.backgrounds, id)) {
         return { error: { message: `assets.backgroundLabels references unknown background '${id}'` } };
+      }
+    }
+    for (const id of Object.keys(data.assets.backgroundFocusX ?? {})) {
+      if (!Object.prototype.hasOwnProperty.call(data.assets.backgrounds, id)) {
+        return { error: { message: `assets.backgroundFocusX references unknown background '${id}'` } };
       }
     }
     for (const id of Object.keys(data.assets.musicLabels ?? {})) {

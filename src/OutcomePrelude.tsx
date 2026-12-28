@@ -21,6 +21,7 @@ type Props = {
   message: string;
   epilogue?: string;
   background?: string;
+  focusX?: number;
   tone?: 'hopeful' | 'tragic' | 'mystery';
   onContinue: () => void;
   /** Overrides the primary button label (game over: return to the causing choice). */
@@ -33,7 +34,7 @@ type Props = {
 };
 
 /** The final scene stays underneath this reveal; reading pace belongs to the player. */
-export function OutcomePrelude({ kind, title, message, epilogue, background, tone, onContinue, continueLabel, continueDetail, continueDisabled, footnote, secondary }: Props) {
+export function OutcomePrelude({ kind, title, message, epilogue, background, focusX, tone, onContinue, continueLabel, continueDetail, continueDisabled, footnote, secondary }: Props) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   useEffect(() => { buttonRef.current?.focus({ preventScroll: true }); }, []);
   return (
@@ -41,7 +42,8 @@ export function OutcomePrelude({ kind, title, message, epilogue, background, ton
       role="dialog" aria-modal="true" aria-labelledby="outcome-title" aria-describedby="outcome-message"
       onKeyDown={trapOutcomeFocus}
       onClick={(event) => event.stopPropagation()}>
-      {background && <ResourceImage className="outcome-background" src={background} alt="" aria-hidden="true" />}
+      {background && <ResourceImage className="outcome-background" src={background} alt="" aria-hidden="true"
+        style={focusX === undefined ? undefined : { objectPosition: `${focusX}% 50%` }} />}
       <div className="outcome-shade" aria-hidden="true" />
       <div className="outcome-content">
         <div className="outcome-rule" aria-hidden="true"><i /></div>
