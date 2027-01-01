@@ -2,7 +2,7 @@
 
 # YAVN (야븐)
 
-Type your story. Play your novel.
+**Deprecated** — 유지보수와 웹 데모를 종료했습니다.
 
 [![Node](https://img.shields.io/badge/node-22.x-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Vite](https://img.shields.io/badge/vite-6-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
@@ -16,7 +16,7 @@ Type your story. Play your novel.
 
 [기여 가이드](CONTRIBUTING.md) · [게임 목록에 작품 추가하기](docs/ADDING_A_GAME.ko.md) · [English contribution guide](CONTRIBUTING.en.md)
 
-## [어느 쪽이 언니야?](https://yavn.vercel.app/game-list/signal/)
+## 어느 쪽이 언니야?
 
 언니가 이사 가기 전날 밤, 회송 열차 앞문과 뒷문에서 언니가 나를 부릅니다. 마이크로 말을 보내거나 둘만 아는 노크를 해 보세요. 진의 주요 대사는 한국어 음성으로 들을 수 있습니다. 소리를 꺼도 자막과 신호 표시로 진행할 수 있습니다.
 
@@ -1256,7 +1256,7 @@ scenes:
 
 ## 한·영 화면과 게임 지원 언어
 
-[한국어 데모](https://yavn.vercel.app/) · [English demo](https://yavn.vercel.app/en/) · [English creator guide](docs/DEVELOPMENT_GUIDE.en.md)
+[English creator guide](docs/DEVELOPMENT_GUIDE.en.md)
 
 야븐은 비주얼노벨·선택형 스토리 RPG 웹게임 만들기를 위한 엔진입니다. 목록과 엔진 조작 UI의 한·영 전환, 데모별 실제 지원 언어 표시, 언어명/코드 검색 및 언어 필터를 제공합니다. `launcher.yaml`에 `languages: [ko]`처럼 선언하세요. 작품의 대사·선택지는 창작자가 제공한 언어를 유지합니다. 한·영 제작 안내·초기 HTML·게임별 구조화 데이터·canonical/hreflang·사이트맵을 함께 빌드합니다. [SEO 기록](docs/SEO.md).
 

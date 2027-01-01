@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "yavn",
-  "visibility": "public",
+  "visibility": "private",
   "name": "야븐",
   "en": "YAVN",
   "category": "창작·콘텐츠",
@@ -17,7 +17,7 @@
     "만든 게임은 ZIP으로 올려 브라우저에서 실행",
     "이야기 지도에서 지나온 갈림길로 돌아가기"
   ],
-  "status": "live",
+  "status": "paused",
   "page": {
     "problem": "이야기를 고칠 때마다 코드를 다시 짜야 한다",
     "notes": [
@@ -26,12 +26,7 @@
     "applicationCategory": "EntertainmentApplication",
     "motion": "branch"
   },
-  "links": [
-    {
-      "platform": "web",
-      "url": "https://yavn.vercel.app/"
-    }
-  ],
+  "links": [],
   "evidence": {
     "verifiedAt": "2026-12-28",
     "note": "Voice clips, artwork and branching script in public/game-list/signal."
